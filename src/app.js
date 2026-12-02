@@ -225,28 +225,28 @@
   ];
 
   const BASIC_ITEMS = [
-    'Envías tus tomas de video y el guion listo',
-    'Selección, recorte y montaje en DaVinci Resolve Studio',
-    'Música de fondo acorde al ritmo + efectos de sonido base',
-    'Títulos limpios o subtítulos dinámicos para retención',
-    'Balance de color y ajuste básico de exposición',
-    'Hasta 2 revisiones incluidas sobre el mismo guion'
+    { lead: 'Material listo:', text: 'envías tus tomas de video y guion' },
+    { lead: 'Montaje profesional', text: 'en DaVinci Resolve Studio' },
+    { lead: 'Música y sonido:', text: 'pista acorde al ritmo + SFX base' },
+    { lead: 'Títulos y subtítulos', text: 'dinámicos para mayor retención' },
+    { lead: 'Balance de color', text: 'y ajuste limpio de exposición' },
+    { lead: '2 revisiones incluidas', text: 'sobre el mismo guion' }
   ];
 
   const ADVANCED_ITEMS = [
-    'Envías tus tomas y guion (o estructuramos el ritmo visual)',
-    'Curvas de velocidad, color cinematográfico (.cube) y Fairlight',
-    'Motion Graphics 3D en Fusion: señaladores y textos flotantes',
-    'Marcado y trazado animado de 1 terreno o lote',
-    'Hasta 2 videos + 1 locución comercial generados con IA',
-    'Hasta 2 revisiones incluidas sin costo adicional'
+    { lead: 'Dirección de ritmo:', text: 'estructuramos tus tomas y guion' },
+    { lead: 'Color cine y audio:', text: 'LUTs (.cube), speed ramps y Fairlight' },
+    { lead: 'Motion 3D en Fusion:', text: 'señaladores y textos flotantes' },
+    { lead: '1 terreno animado:', text: 'marcado y trazado aéreo profesional' },
+    { lead: 'Contenido con IA:', text: 'hasta 2 videos + 1 locución comercial' },
+    { lead: '2 revisiones incluidas', text: 'sin costo adicional' }
   ];
 
   const EXTRAS = [
-    { desc: 'Video extra con IA', price: '+Bs. 50' },
-    { desc: 'Terreno adicional', price: '+Bs. 80' },
-    { desc: 'Revisión extra (3ra+)', price: '+Bs. 30 / 60' },
-    { desc: 'Cada +30 seg extras', price: '+Bs. 60 / 100' }
+    { title: 'Video extra con IA', detail: 'Escena o apoyo visual generado', price: '+Bs. 50' },
+    { title: 'Terreno adicional', detail: 'Trazado y delimitación extra', price: '+Bs. 80' },
+    { title: 'Revisión extra (3ra+)', detail: 'Básica Bs. 30 · Avanzada Bs. 60', price: '+Bs. 30 / 60' },
+    { title: 'Cada +30 seg extras', detail: 'Extensión de duración del video', price: '+Bs. 60 / 100' }
   ];
 
   const ICON_MUTED =
@@ -649,17 +649,24 @@
   const extrasGrid = document.getElementById('extrasGrid');
 
   if (basicList) {
-    basicList.innerHTML = BASIC_ITEMS.map((t) => `<li>${ICON_CHECK}<span>${t}</span></li>`).join('');
+    basicList.innerHTML = BASIC_ITEMS.map(
+      (item) => `<li>${ICON_CHECK}<span><strong>${item.lead}</strong> ${item.text}</span></li>`
+    ).join('');
   }
   if (advancedList) {
-    advancedList.innerHTML = ADVANCED_ITEMS.map((t) => `<li>${ICON_CHECK}<span>${t}</span></li>`).join('');
+    advancedList.innerHTML = ADVANCED_ITEMS.map(
+      (item) => `<li>${ICON_CHECK}<span><strong>${item.lead}</strong> ${item.text}</span></li>`
+    ).join('');
   }
   if (extrasGrid) {
     extrasGrid.innerHTML = EXTRAS.map(
       (ex) => `
-        <div class="extras-bar__item">
-          <span class="extras-bar__desc">${ex.desc}</span>
-          <strong class="extras-bar__price">${ex.price}</strong>
+        <div class="extra-row">
+          <div class="extra-row__info">
+            <span class="extra-row__title">${ex.title}</span>
+            <span class="extra-row__detail">${ex.detail}</span>
+          </div>
+          <strong class="extra-row__price">${ex.price}</strong>
         </div>
       `
     ).join('');
@@ -680,7 +687,7 @@
       activeDurationHint.textContent = `${plan.label} · ${plan.tag}`;
     }
     document.querySelectorAll('[data-duration-label]').forEach((el) => {
-      el.textContent = `/ video · ${plan.label}`;
+      el.textContent = plan.label;
     });
     if (basicPriceEl) basicPriceEl.textContent = plan.basicPrice;
     if (advancedPriceEl) advancedPriceEl.textContent = plan.advancedPrice;
