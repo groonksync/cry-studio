@@ -2103,10 +2103,15 @@ a {
 
 .studio-hero__desc {
   font-size: clamp(14.5px, 1.25vw, 16.5px);
-  color: rgba(255, 255, 255, 0.62);
-  line-height: 1.6;
-  max-width: 620px;
+  color: rgba(255, 255, 255, 0.64);
+  line-height: 1.62;
+  max-width: 680px;
   margin-bottom: 28px;
+}
+
+.studio-hero__desc strong {
+  color: #ffffff;
+  font-weight: 600;
 }
 
 .studio-tabs {
