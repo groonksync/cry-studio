@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#090A0C"/>
+  <text x="7" y="40" fill="#FFFFFF" font-family="system-ui,-apple-system,sans-serif" font-weight="800" font-size="16">C</text>
+  <rect x="20" y="37.5" width="7" height="2.4" fill="#FFFFFF"/>
+  <text x="29" y="40" fill="#FFFFFF" font-family="system-ui,-apple-system,sans-serif" font-weight="800" font-size="16">R</text>
+  <rect x="42" y="37.5" width="7" height="2.4" fill="#FFFFFF"/>
+  <text x="50.5" y="40" fill="#FFFFFF" font-family="system-ui,-apple-system,sans-serif" font-weight="800" font-size="16">Y</text>
+</svg>
