@@ -12,6 +12,18 @@
     el.setAttribute('rel', 'noopener noreferrer');
   });
 
+  // Video ambiental fluido de fondo en Diseño Web
+  const webAmbientVideo = document.getElementById('webAmbientVideo');
+  if (webAmbientVideo) {
+    const markReady = () => webAmbientVideo.classList.add('is-ready');
+    if (webAmbientVideo.readyState >= 2) {
+      markReady();
+    } else {
+      webAmbientVideo.addEventListener('canplay', markReady, { once: true });
+    }
+    webAmbientVideo.play().catch(() => {});
+  }
+
   /* ------------------------------------------------------------
      1. DISEÑO WEB — Filtros + Modal Multidispositivo (PC / Tablet / Móvil)
      ------------------------------------------------------------ */
