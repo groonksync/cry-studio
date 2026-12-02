@@ -13,8 +13,42 @@
   });
 
   /* ------------------------------------------------------------
-     1. DISEÑO WEB — Filtros + Modal de Vista Previa en Vivo
+     1. DISEÑO WEB — Filtros + Modal Multidispositivo (PC / Tablet / Móvil)
      ------------------------------------------------------------ */
+  const WEB_PROJECTS = {
+    'cry-electronics': {
+      title: 'CRY Electronics',
+      subtitle: 'Elaborado por CRY Studio · Catálogo amplio',
+      url: 'https://cryelectronics.vercel.app',
+      detailImg: './media/proyectos/web/cry-electronics-detalle.jpg',
+      detailCaption: 'Sección real de catálogo diseñada para comparar productos y precios.',
+      desc: 'Un sitio web pensado para negocios que venden varios productos y necesitan presentar precios, colores, garantías y detalles técnicos de forma simple y ordenada.',
+      points: [
+        'Ideal para tiendas con amplio catálogo de productos',
+        'Cada artículo guía al cliente directo a consultarte por WhatsApp',
+        'Adaptado para verse limpio y rápido en celular, tablet y computadora'
+      ],
+      waMsg: 'Hola CRY Studio, vi el proyecto CRY Electronics y quiero cotizar una página web similar para mis productos.'
+    },
+    'cry-bo': {
+      title: 'CRY Bo — Mochilas Técnicas',
+      subtitle: 'Elaborado por CRY Studio · Tienda de marca',
+      url: 'https://cry-bo.vercel.app',
+      detailImg: './media/proyectos/web/cry-bo-detalle.jpg',
+      detailCaption: 'Vitrina destacada creada para resaltar diseño, calidad y valor de marca.',
+      desc: 'Un sitio web elaborado para marcas con colecciones seleccionadas que buscan verse profesionales, modernas y transmitir confianza desde el primer vistazo.',
+      points: [
+        'Ideal para marcas y tiendas que venden por imagen y calidad',
+        'Vitrina de productos destacados con navegación simple y sin distracciones',
+        'Experiencia fluida y cómoda para clientes que compran desde el celular'
+      ],
+      waMsg: 'Hola CRY Studio, vi el proyecto CRY Bo y quiero cotizar una página web con un estilo limpio similar para mi marca.'
+    }
+  };
+
+  const ICON_CHECK =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>';
+
   const webFilterTabs = document.getElementById('webFilterTabs');
   const webProjectGrid = document.getElementById('webProjectGrid');
 
@@ -40,15 +74,23 @@
   const previewModal = document.getElementById('webPreviewModal');
   const previewFrame = document.getElementById('webPreviewFrame');
   const previewTitle = document.getElementById('webPreviewTitle');
-  const previewDomain = document.getElementById('webPreviewDomain');
-  const previewExternal = document.getElementById('webPreviewExternal');
+  const previewSubtitle = document.getElementById('webPreviewSubtitle');
+  const previewQuote = document.getElementById('webPreviewQuote');
   const previewClose = document.getElementById('webPreviewClose');
-  const previewViewport = document.getElementById('webPreviewViewport');
+  const previewStage = document.getElementById('webPreviewStage');
   const deviceToggle = document.getElementById('webDeviceToggle');
+  const asideTitle = document.getElementById('webAsideTitle');
+  const asideDesc = document.getElementById('webAsideDesc');
+  const asideImg = document.getElementById('webAsideImg');
+  const asideImgCaption = document.getElementById('webAsideImgCaption');
+  const asidePoints = document.getElementById('webAsidePoints');
+  const asideCta = document.getElementById('webAsideCta');
 
   function setDeviceMode(mode) {
-    if (!previewViewport || !deviceToggle) return;
-    previewViewport.classList.toggle('is-mobile', mode === 'mobile');
+    if (!previewStage || !deviceToggle) return;
+    previewStage.classList.remove('is-desktop', 'is-tablet', 'is-mobile');
+    previewStage.classList.add(`is-${mode}`);
+
     deviceToggle.querySelectorAll('.duration-tab').forEach((btn) => {
       const active = btn.dataset.device === mode;
       btn.classList.toggle('is-active', active);
@@ -56,13 +98,30 @@
     });
   }
 
-  function openWebPreview(url, title, domain) {
-    if (!previewModal || !previewFrame) return;
-    if (previewTitle) previewTitle.textContent = title || 'Vista previa';
-    if (previewDomain) previewDomain.textContent = domain || url;
-    if (previewExternal) previewExternal.href = url;
+  function openWebPreview(projectId) {
+    const project = WEB_PROJECTS[projectId];
+    if (!project || !previewModal || !previewFrame) return;
+
+    if (previewTitle) previewTitle.textContent = project.title;
+    if (previewSubtitle) previewSubtitle.textContent = project.subtitle;
+    if (previewQuote) previewQuote.href = waUrl(project.waMsg);
+
+    if (asideTitle) asideTitle.textContent = project.title;
+    if (asideDesc) asideDesc.textContent = project.desc;
+    if (asideImg) {
+      asideImg.src = project.detailImg;
+      asideImg.alt = `Detalle del catálogo de ${project.title}`;
+    }
+    if (asideImgCaption) asideImgCaption.textContent = project.detailCaption;
+    if (asidePoints) {
+      asidePoints.innerHTML = project.points
+        .map((pt) => `<li>${ICON_CHECK}<span>${pt}</span></li>`)
+        .join('');
+    }
+    if (asideCta) asideCta.href = waUrl(project.waMsg);
+
     setDeviceMode('desktop');
-    previewFrame.src = url;
+    previewFrame.src = project.url;
     previewModal.hidden = false;
     document.body.style.overflow = 'hidden';
   }
@@ -74,13 +133,9 @@
     document.body.style.overflow = '';
   }
 
-  document.querySelectorAll('[data-preview-url]').forEach((trigger) => {
+  document.querySelectorAll('[data-preview-project]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
-      openWebPreview(
-        trigger.dataset.previewUrl,
-        trigger.dataset.previewTitle,
-        trigger.dataset.previewDomain
-      );
+      openWebPreview(trigger.dataset.previewProject);
     });
   });
 
