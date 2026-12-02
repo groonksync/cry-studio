@@ -224,29 +224,22 @@
     }
   ];
 
-  const BASIC_ITEMS = [
-    'Envías tus tomas de video y el guion listo',
-    'Selección, recorte y montaje en DaVinci Resolve Studio',
-    'Música de fondo acorde al ritmo + efectos de sonido base',
-    'Títulos limpios o subtítulos dinámicos para retención',
-    'Balance de color y ajuste básico de exposición',
-    'Hasta 2 revisiones incluidas sobre el mismo guion'
-  ];
-
-  const ADVANCED_ITEMS = [
-    'Envías tus tomas y guion (o estructuramos el ritmo visual)',
-    'Curvas de velocidad, color cinematográfico (.cube) y Fairlight',
-    'Motion Graphics 3D en Fusion: señaladores y textos flotantes',
-    'Marcado y trazado animado de 1 terreno o lote',
-    'Hasta 2 videos + 1 locución comercial generados con IA',
-    'Hasta 2 revisiones incluidas sin costo adicional'
+  const PLAN_FEATURES = [
+    { text: 'Montaje profesional en DaVinci Resolve Studio', tiers: ['basic', 'advanced'], icon: null },
+    { text: 'Música acorde al ritmo + efectos de sonido base', tiers: ['basic', 'advanced'], icon: null },
+    { text: 'Títulos limpios o subtítulos dinámicos', tiers: ['basic', 'advanced'], icon: null },
+    { text: 'Balance de color y ajuste de exposición', tiers: ['basic', 'advanced'], icon: null },
+    { text: 'Hasta 2 revisiones incluidas sin costo', tiers: ['basic', 'advanced'], icon: null },
+    { text: 'Color cinematográfico (.cube) y audio Fairlight', tiers: ['advanced'], icon: 'pro' },
+    { text: 'Motion Graphics 3D en Fusion + 1 terreno', tiers: ['advanced'], icon: 'pro' },
+    { text: 'Hasta 2 videos + 1 locución comercial IA', tiers: ['advanced'], icon: 'ai' }
   ];
 
   const EXTRAS = [
-    { desc: 'Video extra con IA', price: '+Bs. 50' },
-    { desc: 'Terreno adicional', price: '+Bs. 80' },
-    { desc: 'Revisión extra (3ra+)', price: '+Bs. 30 / 60' },
-    { desc: 'Cada +30 seg extras', price: '+Bs. 60 / 100' }
+    { desc: 'Video extra generado con IA', price: '+Bs. 50', icon: 'ai' },
+    { desc: 'Marcado y trazado de terreno adicional', price: '+Bs. 80', icon: 'pro' },
+    { desc: 'Revisión adicional (3ra en adelante)', price: '+Bs. 30 / 60', icon: null },
+    { desc: 'Extensión cada +30 seg extras', price: '+Bs. 60 / 100', icon: null }
   ];
 
   const ICON_MUTED =
@@ -254,7 +247,11 @@
   const ICON_SOUND =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
   const ICON_CHECK =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>';
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 12.5 4.2 4.2 8.8-9.2"/></svg>';
+  const ICON_INFO =
+    '<svg class="plans-feature-icon plans-feature-icon--pro" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 4.8a1.25 1.25 0 1 1-1.25 1.25A1.25 1.25 0 0 1 12 6.8Zm1.6 10.4h-3.2v-1.5h.85v-4.1h-.85v-1.5h2.35v5.6h.85Z"/></svg>';
+  const ICON_AI =
+    '<svg class="plans-feature-icon plans-feature-icon--ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 4-1 3-3 1 3 1 1 3 1-3 3-1-3-1-1-3Z"/><path d="M4 20 14 10"/><path d="M6.5 7.5 8 8l.5 1.5L9 8l1.5-.5L9 7l-.5-1.5L8 7l-1.5.5Z"/></svg>';
 
   /* ============================================================
      ENLACES WHATSAPP GLOBALES
@@ -636,36 +633,104 @@
   }
 
   /* ============================================================
-     RENDER PLANES DE EDICIÓN + ADICIONALES
+     RENDER PLANES DE EDICIÓN — PANEL INTERACTIVO DIVIDIDO
      ============================================================ */
   const durationTabs = document.getElementById('durationTabs');
   const activeDurationHint = document.getElementById('activeDurationHint');
   const basicPriceEl = document.getElementById('basicPrice');
   const advancedPriceEl = document.getElementById('advancedPrice');
-  const basicCta = document.getElementById('basicCta');
-  const advancedCta = document.getElementById('advancedCta');
-  const basicList = document.getElementById('basicList');
-  const advancedList = document.getElementById('advancedList');
-  const extrasGrid = document.getElementById('extrasGrid');
-
-  if (basicList) {
-    basicList.innerHTML = BASIC_ITEMS.map((t) => `<li>${ICON_CHECK}<span>${t}</span></li>`).join('');
-  }
-  if (advancedList) {
-    advancedList.innerHTML = ADVANCED_ITEMS.map((t) => `<li>${ICON_CHECK}<span>${t}</span></li>`).join('');
-  }
-  if (extrasGrid) {
-    extrasGrid.innerHTML = EXTRAS.map(
-      (ex) => `
-        <div class="extras-bar__item">
-          <span class="extras-bar__desc">${ex.desc}</span>
-          <strong class="extras-bar__price">${ex.price}</strong>
-        </div>
-      `
-    ).join('');
-  }
+  const planTierSelector = document.getElementById('planTierSelector');
+  const planFeatureList = document.getElementById('planFeatureList');
+  const planDetailsEyebrow = document.getElementById('planDetailsEyebrow');
+  const planDetailsContext = document.getElementById('planDetailsContext');
+  const planMainCta = document.getElementById('planMainCta');
 
   let selectedDurationIdx = 1; // 31 a 60 seg por defecto
+  let selectedTier = 'advanced'; // Edición Avanzada seleccionada por defecto
+
+  const getFeatureIcon = (kind) => {
+    if (kind === 'pro') return ICON_INFO;
+    if (kind === 'ai') return ICON_AI;
+    return '';
+  };
+
+  function renderPlanPanel() {
+    const plan = DURATION_PLANS[selectedDurationIdx];
+
+    if (planTierSelector) {
+      planTierSelector.querySelectorAll('.plan-tier').forEach((card) => {
+        const isSelected = card.dataset.tier === selectedTier;
+        card.classList.toggle('is-selected', isSelected);
+        card.setAttribute('aria-checked', String(isSelected));
+      });
+    }
+
+    if (planFeatureList) {
+      if (selectedTier === 'extras') {
+        if (planDetailsEyebrow) planDetailsEyebrow.textContent = 'ADICIONALES OPCIONALES';
+        if (planDetailsContext) planDetailsContext.textContent = 'Combinables con cualquier plan';
+        planFeatureList.innerHTML =
+          EXTRAS.map(
+            (ex) => `
+              <li class="plans-checklist__item is-included">
+                <span class="plans-checklist__label">
+                  ${getFeatureIcon(ex.icon)}
+                  <span>${ex.desc}</span>
+                </span>
+                <span class="plans-checklist__right">
+                  <strong class="plans-checklist__price">${ex.price}</strong>
+                  <span class="plans-check is-active" aria-hidden="true">${ICON_CHECK}</span>
+                </span>
+              </li>
+            `
+          ).join('') +
+          `<li class="plans-checklist__note">Envías tus tomas y guion; sumamos exactamente los módulos que tu proyecto necesite.</li>`;
+      } else {
+        const tierLabel = selectedTier === 'advanced' ? 'Edición Avanzada' : 'Edición Básica';
+        if (planDetailsEyebrow) planDetailsEyebrow.textContent = 'QUÉ INCLUYE';
+        if (planDetailsContext) planDetailsContext.textContent = `${tierLabel} · ${plan.label}`;
+
+        planFeatureList.innerHTML = PLAN_FEATURES.map((feat) => {
+          const included = feat.tiers.includes(selectedTier);
+          return `
+            <li class="plans-checklist__item ${included ? 'is-included' : 'is-muted'}">
+              <span class="plans-checklist__label">
+                ${getFeatureIcon(feat.icon)}
+                <span>${feat.text}</span>
+              </span>
+              <span class="plans-check ${included ? 'is-active' : ''}" aria-label="${included ? 'Incluido' : 'Disponible en Edición Avanzada'}">${ICON_CHECK}</span>
+            </li>
+          `;
+        }).join('');
+      }
+    }
+
+    if (planMainCta) {
+      const ctaTextEl = planMainCta.querySelector('.plan-panel-cta__text');
+      let labelText = '';
+      let waMessage = '';
+
+      if (selectedTier === 'advanced') {
+        labelText = `Solicitar Edición Avanzada · Bs. ${plan.advancedPrice}`;
+        waMessage = `Hola CRY Studio, quiero contratar *Edición Avanzada* (${plan.label} - Bs. ${plan.advancedPrice}). Tengo mis tomas listas para empezar.`;
+      } else if (selectedTier === 'basic') {
+        labelText = `Solicitar Edición Básica · Bs. ${plan.basicPrice}`;
+        waMessage = `Hola CRY Studio, quiero contratar *Edición Básica* (${plan.label} - Bs. ${plan.basicPrice}). Tengo mis tomas listas para empezar.`;
+      } else {
+        labelText = 'Personalizar plan con adicionales';
+        waMessage = `Hola CRY Studio, quiero cotizar un plan (${plan.label}) con adicionales a medida.`;
+      }
+
+      if (ctaTextEl) {
+        ctaTextEl.textContent = labelText;
+      } else {
+        planMainCta.textContent = labelText;
+      }
+      planMainCta.href = waUrl(waMessage);
+      planMainCta.target = '_blank';
+      planMainCta.rel = 'noopener noreferrer';
+    }
+  }
 
   function renderDurationState() {
     const plan = DURATION_PLANS[selectedDurationIdx];
@@ -679,40 +744,19 @@
     if (activeDurationHint) {
       activeDurationHint.textContent = `${plan.label} · ${plan.tag}`;
     }
-    document.querySelectorAll('[data-duration-label]').forEach((el) => {
-      el.textContent = `/ video · ${plan.label}`;
-    });
     if (basicPriceEl) basicPriceEl.textContent = plan.basicPrice;
     if (advancedPriceEl) advancedPriceEl.textContent = plan.advancedPrice;
 
-    if (basicCta) {
-      const basicLabel = basicCta.querySelector('.plan-cta__text');
-      const labelText = `Solicitar Básica · Bs. ${plan.basicPrice}`;
-      if (basicLabel) {
-        basicLabel.textContent = labelText;
-      } else {
-        basicCta.textContent = labelText;
-      }
-      basicCta.href = waUrl(
-        `Hola CRY Studio, quiero contratar *Edición Básica* (${plan.label} - Bs. ${plan.basicPrice}). Tengo mis tomas listas para empezar.`
-      );
-      basicCta.target = '_blank';
-      basicCta.rel = 'noopener noreferrer';
-    }
-    if (advancedCta) {
-      const advLabel = advancedCta.querySelector('.plan-cta__text');
-      const labelText = `Solicitar Avanzada · Bs. ${plan.advancedPrice}`;
-      if (advLabel) {
-        advLabel.textContent = labelText;
-      } else {
-        advancedCta.textContent = labelText;
-      }
-      advancedCta.href = waUrl(
-        `Hola CRY Studio, quiero contratar *Edición Avanzada* (${plan.label} - Bs. ${plan.advancedPrice}). Tengo mis tomas listas para empezar.`
-      );
-      advancedCta.target = '_blank';
-      advancedCta.rel = 'noopener noreferrer';
-    }
+    renderPlanPanel();
+  }
+
+  if (planTierSelector) {
+    planTierSelector.addEventListener('click', (e) => {
+      const card = e.target.closest('.plan-tier');
+      if (!card || !card.dataset.tier) return;
+      selectedTier = card.dataset.tier;
+      renderPlanPanel();
+    });
   }
 
   if (durationTabs) {
