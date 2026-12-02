@@ -31,7 +31,7 @@
       waMsg: 'Hola CRY Studio, vi el proyecto CRY Electronics y quiero cotizar una página web similar para mis productos.'
     },
     'cry-bo': {
-      title: 'CRY Bo — Mochilas Técnicas',
+      title: 'CRY.bo',
       subtitle: 'Elaborado por CRY Studio · Tienda de marca',
       url: 'https://cry-bo.vercel.app',
       detailImg: './media/proyectos/web/cry-bo-detalle.jpg',
@@ -42,7 +42,7 @@
         'Vitrina de productos destacados con navegación simple y sin distracciones',
         'Experiencia fluida y cómoda para clientes que compran desde el celular'
       ],
-      waMsg: 'Hola CRY Studio, vi el proyecto CRY Bo y quiero cotizar una página web con un estilo limpio similar para mi marca.'
+      waMsg: 'Hola CRY Studio, vi el proyecto CRY.bo y quiero cotizar una página web con un estilo limpio similar para mi marca.'
     }
   };
 
