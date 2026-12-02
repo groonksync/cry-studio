@@ -225,29 +225,28 @@
   ];
 
   const BASIC_ITEMS = [
-    'El cliente envía sus tomas de video y el guion listo',
-    'Selección, recorte y unión limpia en DaVinci Resolve Studio',
-    'Música de fondo acorde al ritmo del video + efectos de sonido básicos',
+    'Envías tus tomas de video y el guion listo',
+    'Selección, recorte y montaje en DaVinci Resolve Studio',
+    'Música de fondo acorde al ritmo + efectos de sonido base',
     'Títulos limpios o subtítulos dinámicos para retención',
-    'Ajuste básico de exposición y balance de color',
-    'Incluye hasta 2 revisiones (ajustes sobre el mismo guion)'
+    'Balance de color y ajuste básico de exposición',
+    'Hasta 2 revisiones incluidas sobre el mismo guion'
   ];
 
   const ADVANCED_ITEMS = [
-    'El cliente envía sus tomas y el guion (o estructuramos el ritmo visual)',
-    'Edición dinámica con curvas de velocidad, archivos de color (.cube) y sonido Fairlight',
-    'Motion Graphics en DaVinci Resolve Fusion: señaladores y textos flotantes 3D',
-    'Incluye el marcado / trazado animado de 1 terreno o lote',
-    'Incluye hasta 2 videos generados con Inteligencia Artificial (IA)',
-    'Incluye 1 audio o locución comercial generada con IA',
-    'Incluye hasta 2 revisiones sin costo adicional'
+    'Envías tus tomas y guion (o estructuramos el ritmo visual)',
+    'Curvas de velocidad, color cinematográfico (.cube) y Fairlight',
+    'Motion Graphics 3D en Fusion: señaladores y textos flotantes',
+    'Marcado y trazado animado de 1 terreno o lote',
+    'Hasta 2 videos + 1 locución comercial generados con IA',
+    'Hasta 2 revisiones incluidas sin costo adicional'
   ];
 
   const EXTRAS = [
-    { tag: 'EXTRA IA', price: '+Bs. 50', desc: 'Video extra con IA (c/u)' },
-    { tag: 'TERRENO', price: '+Bs. 80', desc: 'Terreno adicional (c/u)' },
-    { tag: 'REVISIÓN', price: '+Bs. 30 / 60', desc: 'Ajuste extra (3ra rev+)' },
-    { tag: '+120 SEG', price: '+Bs. 60 / 100', desc: 'Cada +30 seg extras' }
+    { desc: 'Video extra con IA', price: '+Bs. 50' },
+    { desc: 'Terreno adicional', price: '+Bs. 80' },
+    { desc: 'Revisión extra (3ra+)', price: '+Bs. 30 / 60' },
+    { desc: 'Cada +30 seg extras', price: '+Bs. 60 / 100' }
   ];
 
   const ICON_MUTED =
@@ -658,12 +657,9 @@
   if (extrasGrid) {
     extrasGrid.innerHTML = EXTRAS.map(
       (ex) => `
-        <div class="extra-card">
-          <div class="extra-card__info">
-            <span class="mono-label extra-card__tag">${ex.tag}</span>
-            <div class="extra-card__desc">${ex.desc}</div>
-          </div>
-          <div class="extra-card__price">${ex.price}</div>
+        <div class="extras-bar__item">
+          <span class="extras-bar__desc">${ex.desc}</span>
+          <strong class="extras-bar__price">${ex.price}</strong>
         </div>
       `
     ).join('');
@@ -684,17 +680,18 @@
       activeDurationHint.textContent = `${plan.label} · ${plan.tag}`;
     }
     document.querySelectorAll('[data-duration-label]').forEach((el) => {
-      el.textContent = `${plan.label.toUpperCase()} / VIDEO`;
+      el.textContent = `/ video · ${plan.label}`;
     });
     if (basicPriceEl) basicPriceEl.textContent = plan.basicPrice;
     if (advancedPriceEl) advancedPriceEl.textContent = plan.advancedPrice;
 
     if (basicCta) {
       const basicLabel = basicCta.querySelector('.plan-cta__text');
+      const labelText = `Solicitar Básica · Bs. ${plan.basicPrice}`;
       if (basicLabel) {
-        basicLabel.textContent = `Solicitar Básica (${plan.label})`;
+        basicLabel.textContent = labelText;
       } else {
-        basicCta.textContent = `Solicitar Básica (${plan.label})`;
+        basicCta.textContent = labelText;
       }
       basicCta.href = waUrl(
         `Hola CRY Studio, quiero contratar *Edición Básica* (${plan.label} - Bs. ${plan.basicPrice}). Tengo mis tomas listas para empezar.`
@@ -704,10 +701,11 @@
     }
     if (advancedCta) {
       const advLabel = advancedCta.querySelector('.plan-cta__text');
+      const labelText = `Solicitar Avanzada · Bs. ${plan.advancedPrice}`;
       if (advLabel) {
-        advLabel.textContent = `Solicitar Avanzada (${plan.label})`;
+        advLabel.textContent = labelText;
       } else {
-        advancedCta.textContent = `Solicitar Avanzada (${plan.label})`;
+        advancedCta.textContent = labelText;
       }
       advancedCta.href = waUrl(
         `Hola CRY Studio, quiero contratar *Edición Avanzada* (${plan.label} - Bs. ${plan.advancedPrice}). Tengo mis tomas listas para empezar.`

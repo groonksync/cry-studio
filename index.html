@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="./media/imagenes/portadas/urbanizacion-laurita-poster.jpg" fetchpriority="high" />
-  <link rel="stylesheet" href="./src/styles.css?v=20261202c" />
+  <link rel="stylesheet" href="./src/styles.css?v=20261202d" />
 </head>
 <body>
 
@@ -176,7 +176,7 @@
     </section>
 
     <!-- ======================================================
-         4. PLANES DE EDICIÓN — BENTO COMPACTO EN 3 COLUMNAS
+         4. PLANES DE EDICIÓN — DISEÑO SENIOR UX/UI
          ====================================================== -->
     <section id="planes" class="section plans-section">
       <!-- Fondo negro con el video "Sport Fit" (cuadro-13) desenfocado igual que el hero -->
@@ -187,79 +187,88 @@
       </div>
 
       <div class="container">
+        <!-- Cabecera + señal de confianza + selector rápido de duración -->
         <div class="plans-topbar">
           <div class="plans-topbar__copy">
-            <span class="mono-label section-eyebrow">INVERSIÓN POR DURACIÓN</span>
             <h2 class="section-title">Planes de edición</h2>
-            <p class="plans-topbar__hint" id="activeDurationHint">Formato ideal para anuncios y ventas</p>
+            <p class="plans-topbar__trust">
+              <span>DaVinci Resolve Studio</span>
+              <span class="plans-dot" aria-hidden="true"></span>
+              <span>2 revisiones incluidas</span>
+              <span class="plans-dot" aria-hidden="true"></span>
+              <span id="activeDurationHint">31 a 60 seg · Ideal para anuncios y ventas</span>
+            </p>
           </div>
 
           <div class="duration-tabs" id="durationTabs" role="tablist" aria-label="Duración del video"></div>
         </div>
 
-        <div class="plans-bento">
-          <!-- Columna 1: Edición Básica -->
+        <!-- Comparativa limpia en 2 columnas equilibradas -->
+        <div class="plans-grid">
+          <!-- Edición Básica -->
           <article class="plan-card">
-            <div class="plan-card__top">
-              <div>
-                <span class="mono-label plan-card__level">NIVEL 01 · ESENCIAL</span>
+            <div class="plan-card__header">
+              <div class="plan-card__title-row">
                 <h3 class="plan-card__name">Edición Básica</h3>
               </div>
-              <div class="plan-card__price-col">
-                <div class="price"><span class="price__cur">Bs.</span><strong class="price__value" id="basicPrice">180</strong></div>
-                <span class="mono-label plan-card__duration" data-duration-label>31 A 60 SEG</span>
+              <p class="plan-card__tag">Montaje limpio, ágil y musicalizado con tus tomas y guion listos.</p>
+            </div>
+
+            <div class="plan-card__price-block">
+              <div class="price">
+                <span class="price__cur">Bs.</span>
+                <strong class="price__value" id="basicPrice">180</strong>
+                <span class="price__unit" data-duration-label>/ video · 31 a 60 seg</span>
               </div>
             </div>
-            <p class="plan-card__tag">Contenido ágil, claro y musicalizado con tus tomas y guion listos.</p>
+
             <ul class="plan-list" id="basicList"></ul>
+
             <a class="plan-cta plan-cta--glass" id="basicCta">
-              <span class="plan-cta__text">Solicitar Básica</span>
+              <span class="plan-cta__text">Solicitar Básica · Bs. 180</span>
               <span class="plan-cta__badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
               </span>
             </a>
           </article>
 
-          <!-- Columna 2: Edición Avanzada -->
-          <article class="plan-card plan-card--dark">
-            <div class="plan-card__top">
-              <div>
-                <div class="plan-card__badges">
-                  <span class="mono-label plan-card__level">NIVEL 02 · IA + 3D</span>
-                  <span class="mono-label plan-badge"><span class="plan-badge__dot" aria-hidden="true"></span>RECOMENDADO</span>
-                </div>
+          <!-- Edición Avanzada -->
+          <article class="plan-card plan-card--featured">
+            <div class="plan-card__header">
+              <div class="plan-card__title-row">
                 <h3 class="plan-card__name">Edición Avanzada</h3>
+                <span class="plan-badge"><span class="plan-badge__dot" aria-hidden="true"></span>Recomendado</span>
               </div>
-              <div class="plan-card__price-col">
-                <div class="price"><span class="price__cur">Bs.</span><strong class="price__value" id="advancedPrice">320</strong></div>
-                <span class="mono-label plan-card__duration" data-duration-label>31 A 60 SEG</span>
+              <p class="plan-card__tag">Motion Graphics 3D en Fusion, color cinematográfico, Fairlight e IA.</p>
+            </div>
+
+            <div class="plan-card__price-block">
+              <div class="price">
+                <span class="price__cur">Bs.</span>
+                <strong class="price__value" id="advancedPrice">320</strong>
+                <span class="price__unit" data-duration-label>/ video · 31 a 60 seg</span>
               </div>
             </div>
-            <p class="plan-card__tag">Motion Graphics 3D en Fusion, color cinematográfico e Inteligencia Artificial.</p>
+
             <ul class="plan-list" id="advancedList"></ul>
+
             <a class="plan-cta plan-cta--primary" id="advancedCta">
-              <span class="plan-cta__text">Solicitar Avanzada</span>
+              <span class="plan-cta__text">Solicitar Avanzada · Bs. 320</span>
               <span class="plan-cta__badge plan-cta__badge--wa" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.22-3.74.98 1-3.64-.24-.37a9.88 9.88 0 0 1-1.52-5.25c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7c0 5.47-4.45 9.87-9.92 9.87Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
               </span>
             </a>
           </article>
+        </div>
 
-          <!-- Columna 3: Adicionales a medida -->
-          <aside class="extras" aria-label="Adicionales opcionales">
-            <div class="extras__intro">
-              <span class="mono-label section-eyebrow">OPCIONALES</span>
-              <h3>Adicionales</h3>
-              <p>Suma extras solo cuando tu producción lo necesite.</p>
-            </div>
-            <div class="extras__grid" id="extrasGrid"></div>
-            <a class="plan-cta plan-cta--subtle extras__cta" data-wa="Hola CRY Studio, quiero cotizar un plan con adicionales a medida.">
-              <span class="plan-cta__text">Cotizar a medida</span>
-              <span class="plan-cta__badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-              </span>
-            </a>
-          </aside>
+        <!-- Barra horizontal limpia de adicionales opcionales -->
+        <div class="extras-bar" aria-label="Adicionales opcionales">
+          <span class="extras-bar__title">Adicionales</span>
+          <div class="extras-bar__list" id="extrasGrid"></div>
+          <a class="extras-bar__link" data-wa="Hola CRY Studio, quiero cotizar un plan con adicionales a medida.">
+            <span>Personalizar</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
         </div>
       </div>
     </section>
@@ -314,6 +323,6 @@
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.22-3.74.98 1-3.64-.24-.37a9.88 9.88 0 0 1-1.52-5.25c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7c0 5.47-4.45 9.87-9.92 9.87Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
   </a>
 
-  <script src="./src/app.js?v=20261202c"></script>
+  <script src="./src/app.js?v=20261202d"></script>
 </body>
 </html>
