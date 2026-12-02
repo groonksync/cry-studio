@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./src/styles.css?v=20261202n" />
+  <link rel="stylesheet" href="./src/styles.css?v=20261202o" />
 </head>
 <body class="studio-page">
 
@@ -50,15 +50,22 @@
   </header>
 
   <main>
-    <!-- Hero claro y directo con oferta Bs. 500 integrada en el texto -->
+    <!-- Hero claro y directo con énfasis protagonista en Bs. 500 -->
     <section class="studio-hero">
       <div class="container studio-hero__inner">
-        <span class="mono-label studio-eyebrow">DISEÑO WEB · PAGO ÚNICO SIN MENSUALIDADES</span>
+        <span class="mono-label studio-eyebrow">DISEÑO WEB · CRY STUDIO</span>
         <h1 class="studio-hero__title">
           Tu sitio web profesional, <span>listo para vender.</span>
         </h1>
+
+        <div class="studio-hero__price" aria-label="Precio único de 500 bolivianos">
+          <span class="studio-hero__price-pre">×</span>
+          <strong class="studio-hero__price-val">Bs. 500</strong>
+          <span class="studio-hero__price-note">Pago único · Sin mensualidades</span>
+        </div>
+
         <p class="studio-hero__desc">
-          Por <strong>Bs. 500</strong> creamos tu sitio web a medida, adaptado a celular, tablet y computadora, y publicado gratis en <strong>Vercel</strong> listo para compartir en redes sociales y Google. Si luego deseas comprar tu propio dominio (.com / .bo) o hosting dedicado, también lo implementamos aparte.
+          Creamos tu sitio web a medida, adaptado a celular, tablet y computadora, y publicado gratis en <strong>Vercel</strong> listo para compartir en redes sociales y Google. Si luego deseas comprar tu propio dominio (.com / .bo) o hosting dedicado, también lo implementamos aparte.
         </p>
 
         <div class="duration-tabs studio-tabs" id="webFilterTabs" role="tablist" aria-label="Filtrar proyectos web">
@@ -71,7 +78,19 @@
 
     <section class="studio-showcase">
       <div class="container">
-        <!-- Casos reales justo debajo del hero -->
+        <!-- Casos reales con controles izquierda / derecha preparados para más páginas -->
+        <div class="web-carousel-bar">
+          <span class="mono-label web-carousel-bar__label">CASOS REALES · DESLIZA O EXPLORA</span>
+          <div class="web-carousel-nav" aria-label="Navegar entre proyectos">
+            <button type="button" class="hero-ctrl-btn" id="webPrev" aria-label="Proyecto anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="hero-ctrl-btn" id="webNext" aria-label="Siguiente proyecto">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
         <div class="web-grid" id="webProjectGrid">
           <!-- 1. CRY Electronics -->
           <article class="web-card" data-category="catalogo">
@@ -165,8 +184,8 @@
           </div>
 
           <div class="solutions-grid">
-            <!-- 1. Páginas Web -->
-            <a class="solution-card" data-wa="Hola CRY Studio, me interesa una Página Web a medida para mi negocio.">
+            <!-- 1. Tu negocio -->
+            <a class="solution-card" data-wa="Hola CRY Studio, quiero una página web para mi negocio.">
               <div class="solution-card__top">
                 <span class="solution-card__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/><path d="M12 18v2"/><path d="M7 9h4"/><path d="M7 13h10"/></svg>
@@ -175,12 +194,12 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
                 </span>
               </div>
-              <h3 class="solution-card__title">Páginas Web</h3>
-              <p class="solution-card__desc">A medida, rápida y pensada para que quien entre entienda qué haces y te escriba listo para contratar.</p>
+              <h3 class="solution-card__title">Tu negocio</h3>
+              <p class="solution-card__desc">Muestra quién eres, qué ofreces, tu ubicación y contacto para que cualquier cliente confíe y te escriba al instante.</p>
             </a>
 
-            <!-- 2. Tiendas online (destacada) -->
-            <a class="solution-card solution-card--highlight" data-wa="Hola CRY Studio, quiero cotizar una Tienda Online para vender mis productos por internet.">
+            <!-- 2. Tienda online (destacada) -->
+            <a class="solution-card solution-card--highlight" data-wa="Hola CRY Studio, quiero crear una Tienda online para vender mis productos por internet.">
               <div class="solution-card__top">
                 <span class="solution-card__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 5 4h14l2 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg>
@@ -189,12 +208,12 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
                 </span>
               </div>
-              <h3 class="solution-card__title">Tiendas online</h3>
-              <p class="solution-card__desc">Para vender tus productos por internet con una vitrina limpia, precios claros y pedidos directos por WhatsApp o QR.</p>
+              <h3 class="solution-card__title">Tienda online</h3>
+              <p class="solution-card__desc">Vende tus productos por internet con una vitrina limpia, precios claros y pedidos directos por WhatsApp o QR.</p>
             </a>
 
-            <!-- 3. Catálogos amplios -->
-            <a class="solution-card" data-wa="Hola CRY Studio, necesito un Catálogo Amplio web para mostrar todos mis productos.">
+            <!-- 3. Tu catálogo -->
+            <a class="solution-card" data-wa="Hola CRY Studio, necesito un catálogo web para mostrar todos mis productos.">
               <div class="solution-card__top">
                 <span class="solution-card__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
@@ -203,12 +222,12 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
                 </span>
               </div>
-              <h3 class="solution-card__title">Catálogos amplios</h3>
-              <p class="solution-card__desc">Organiza decenas de productos por categorías, variantes, colores y garantías para que tus clientes elijan sin confusiones.</p>
+              <h3 class="solution-card__title">Tu catálogo</h3>
+              <p class="solution-card__desc">Ideal si tienes muchos productos: ordena fotos, colores, precios y garantías por categorías para que el cliente elija fácil.</p>
             </a>
 
-            <!-- 4. Web corporativa -->
-            <a class="solution-card" data-wa="Hola CRY Studio, quiero una Web Corporativa para presentar mi empresa y servicios.">
+            <!-- 4. Tu empresa -->
+            <a class="solution-card" data-wa="Hola CRY Studio, quiero una página web profesional para mi empresa.">
               <div class="solution-card__top">
                 <span class="solution-card__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 13v.01"/><path d="M9 17v.01"/></svg>
@@ -217,12 +236,12 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
                 </span>
               </div>
-              <h3 class="solution-card__title">Web corporativa</h3>
-              <p class="solution-card__desc">Presenta tu empresa, portafolio de trabajos y servicios con una imagen seria y profesional que respalda tus precios.</p>
+              <h3 class="solution-card__title">Tu empresa</h3>
+              <p class="solution-card__desc">Proyecta respaldo y seriedad para empresas, inmobiliarias, estudios o profesionales que quieren justificar mejor sus servicios.</p>
             </a>
 
-            <!-- 5. Páginas de ventas -->
-            <a class="solution-card" data-wa="Hola CRY Studio, quiero una Página de Ventas enfocada en una oferta específica.">
+            <!-- 5. Tu oferta o evento -->
+            <a class="solution-card" data-wa="Hola CRY Studio, quiero una página directa para promocionar una oferta o lanzamiento.">
               <div class="solution-card__top">
                 <span class="solution-card__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
@@ -231,8 +250,8 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
                 </span>
               </div>
-              <h3 class="solution-card__title">Páginas de ventas</h3>
-              <p class="solution-card__desc">Una sola página directa para lanzar un producto, inmueble, evento o servicio y llevar a cada visitante directo a WhatsApp.</p>
+              <h3 class="solution-card__title">Tu oferta o evento</h3>
+              <p class="solution-card__desc">Una página directa pensada para lanzar un producto estrella, curso, inmueble o evento y convertir visitas en mensajes.</p>
             </a>
 
             <!-- 6. Tarjeta destacada: ¿Buscas algo a medida? -->
@@ -283,9 +302,23 @@
       <div class="web-modal__stage is-desktop" id="webPreviewStage">
         <div class="web-modal__device-wrap">
           <div class="web-device-frame" id="webDeviceFrame">
-            <div class="web-device-notch" aria-hidden="true"><span></span></div>
-            <iframe id="webPreviewFrame" title="Vista previa interactiva de CRY Studio" loading="lazy"></iframe>
-            <div class="web-device-home" aria-hidden="true"><span></span></div>
+            <!-- Botones físicos laterales (visibles en iPhone y iPad) -->
+            <span class="device-btn device-btn--action" aria-hidden="true"></span>
+            <span class="device-btn device-btn--vol-up" aria-hidden="true"></span>
+            <span class="device-btn device-btn--vol-down" aria-hidden="true"></span>
+            <span class="device-btn device-btn--power" aria-hidden="true"></span>
+
+            <!-- Cámara frontal discreta en el bisel del iPad -->
+            <span class="device-ipad-cam" aria-hidden="true"></span>
+
+            <!-- Pantalla OLED edge-to-edge sin bordes blancos -->
+            <div class="web-device-screen">
+              <div class="web-device-island" aria-hidden="true">
+                <span class="web-device-island__lens"></span>
+              </div>
+              <iframe id="webPreviewFrame" title="Vista previa interactiva de CRY Studio" loading="lazy"></iframe>
+              <div class="web-device-home" aria-hidden="true"><span></span></div>
+            </div>
           </div>
         </div>
 
@@ -347,6 +380,6 @@
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.22-3.74.98 1-3.64-.24-.37a9.88 9.88 0 0 1-1.52-5.25c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7c0 5.47-4.45 9.87-9.92 9.87Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
   </a>
 
-  <script src="./src/studio-pages.js?v=20261202n"></script>
+  <script src="./src/studio-pages.js?v=20261202o"></script>
 </body>
 </html>

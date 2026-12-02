@@ -51,6 +51,36 @@
 
   const webFilterTabs = document.getElementById('webFilterTabs');
   const webProjectGrid = document.getElementById('webProjectGrid');
+  const webPrevBtn = document.getElementById('webPrev');
+  const webNextBtn = document.getElementById('webNext');
+
+  function updateWebCarouselControls() {
+    if (!webProjectGrid || !webPrevBtn || !webNextBtn) return;
+    const maxScroll = Math.max(0, webProjectGrid.scrollWidth - webProjectGrid.clientWidth);
+    const atStart = webProjectGrid.scrollLeft <= 4;
+    const atEnd = webProjectGrid.scrollLeft >= maxScroll - 4;
+    webPrevBtn.classList.toggle('is-dimmed', atStart);
+    webNextBtn.classList.toggle('is-dimmed', atEnd);
+  }
+
+  if (webProjectGrid && webPrevBtn && webNextBtn) {
+    const scrollStep = () => {
+      const firstCard = webProjectGrid.querySelector('.web-card:not([hidden])');
+      return firstCard ? firstCard.getBoundingClientRect().width + 24 : 560;
+    };
+
+    webPrevBtn.addEventListener('click', () => {
+      webProjectGrid.scrollBy({ left: -scrollStep(), behavior: 'smooth' });
+    });
+
+    webNextBtn.addEventListener('click', () => {
+      webProjectGrid.scrollBy({ left: scrollStep(), behavior: 'smooth' });
+    });
+
+    webProjectGrid.addEventListener('scroll', updateWebCarouselControls, { passive: true });
+    window.addEventListener('resize', updateWebCarouselControls, { passive: true });
+    updateWebCarouselControls();
+  }
 
   if (webFilterTabs && webProjectGrid) {
     webFilterTabs.addEventListener('click', (e) => {
@@ -68,6 +98,8 @@
         const match = filter === 'all' || card.dataset.category === filter;
         card.hidden = !match;
       });
+      webProjectGrid.scrollTo({ left: 0, behavior: 'smooth' });
+      requestAnimationFrame(updateWebCarouselControls);
     });
   }
 
