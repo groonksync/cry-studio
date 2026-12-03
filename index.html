@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="./media/imagenes/portadas/urbanizacion-laurita-poster.jpg?v=20261203a" fetchpriority="high" />
-  <link rel="stylesheet" href="./src/styles.css?v=20261203b" />
+  <link rel="stylesheet" href="./src/styles.css?v=20261203c" />
 </head>
 <body>
 
@@ -157,21 +157,12 @@
     </section>
 
     <!-- ======================================================
-         3. SHOWCASE HORIZONTAL 16:9 + ECOSISTEMA DAVINCI RESOLVE
+         3. PRODUCCIÓN PROFESIONAL 16:9 + DAVINCI RESOLVE (2 COLUMNAS EN UNA SOLA LÍNEA)
          ====================================================== -->
     <section id="enfoque" class="section davinci-section" aria-labelledby="davinciTitle">
-      <div class="container davinci-wrap">
-        <!-- BLOQUE 1: VIDEO HORIZONTAL 16:9 A TODO ANCHO (CON CARÁTULA Y PLAY DIRECTO) -->
-        <div class="cinema-block">
-          <div class="cinema-head">
-            <h2 class="cinema-head__title">
-              No solo Reels verticales. <span>También producimos en pantalla panorámica.</span>
-            </h2>
-            <p class="cinema-head__desc">
-              Videos institucionales, lanzamientos inmobiliarios y campañas en formato horizontal 16:9 de alta definición.
-            </p>
-          </div>
-
+      <div class="container davinci-grid">
+        <!-- Columna izquierda: Video horizontal 16:9 (carátula + Play) + sello DaVinci + flujo 3 pasos -->
+        <div class="davinci-left">
           <div class="cinema-player" id="cinemaPlayer">
             <video
               id="cinemaVideo"
@@ -193,128 +184,120 @@
               </span>
             </button>
           </div>
-        </div>
 
-        <div class="davinci-divider" aria-hidden="true"></div>
-
-        <!-- BLOQUE 2: DAVINCI RESOLVE + FLUJO EDITORIAL (IZQ) | LISTA DE ESPECIALIDADES (DER) -->
-        <div class="davinci-grid">
-          <!-- Columna izquierda: Ícono oficial DaVinci + contexto + flujo de trabajo profesional -->
-          <div class="davinci-left">
+          <!-- Respaldo DaVinci Resolve + Proceso profesional de 3 pasos -->
+          <div class="workflow-box">
             <div class="davinci-brand">
               <picture class="davinci-brand__icon">
                 <source srcset="./assets/iconos/davinci-resolve-web.webp?v=20261202w" type="image/webp" />
                 <img
                   src="./assets/iconos/davinci-resolve.png?v=20261202w"
                   alt="DaVinci Resolve Studio"
-                  width="76"
-                  height="76"
+                  width="54"
+                  height="54"
                   loading="lazy"
                 />
               </picture>
               <div class="davinci-brand__text">
                 <span class="mono-label davinci-brand__eyebrow">SOFTWARE OFICIAL DE ESTUDIO</span>
-                <h2 id="davinciTitle" class="davinci-brand__title">Trabajamos con DaVinci Resolve</h2>
+                <strong class="davinci-brand__sub">Trabajamos con DaVinci Resolve Studio</strong>
               </div>
             </div>
 
-            <p class="davinci-left__desc">
-              Todo el flujo —montaje, colorimetría, efectos visuales en 3D y mezcla de audio— se ejecuta de forma nativa en el estándar profesional de cine, logrando piezas nítidas, fluidas y coherentes de principio a fin.
+            <ol class="workflow-steps">
+              <li class="workflow-step">
+                <span class="workflow-step__num">01</span>
+                <div class="workflow-step__body">
+                  <h4>Recepción</h4>
+                  <p>Recibimos tus tomas y definimos el enfoque comercial.</p>
+                </div>
+              </li>
+              <li class="workflow-step">
+                <span class="workflow-step__num">02</span>
+                <div class="workflow-step__body">
+                  <h4>Postproducción</h4>
+                  <p>Edición, color cine, Fusion 3D y audio en DaVinci.</p>
+                </div>
+              </li>
+              <li class="workflow-step">
+                <span class="workflow-step__num">03</span>
+                <div class="workflow-step__body">
+                  <h4>Entrega lista</h4>
+                  <p>Máxima nitidez en vertical (9:16) y horizontal (16:9).</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Titular de autoridad profesional + Lista estructurada + CTA -->
+        <div class="davinci-right">
+          <div class="davinci-head">
+            <h2 id="davinciTitle" class="davinci-head__title">
+              Postproducción audiovisual <span>con estándar profesional.</span>
+            </h2>
+            <p class="davinci-head__desc">
+              Cada proyecto se edita, colorea y masteriza con precisión técnica para empresas, marcas y desarrollos que buscan proyectar autoridad desde el primer segundo.
             </p>
-
-            <!-- Proceso profesional de trabajo en línea de tiempo vertical -->
-            <div class="workflow-box">
-              <div class="workflow-box__head">
-                <span class="mono-label">CÓMO TRABAJAMOS CADA VIDEO</span>
-                <span class="workflow-box__tag">Flujo 100% ordenado</span>
-              </div>
-
-              <ol class="workflow-steps">
-                <li class="workflow-step">
-                  <span class="workflow-step__num">01</span>
-                  <div class="workflow-step__body">
-                    <h4>Recepción y enfoque</h4>
-                    <p>Envías tus tomas por Drive o Telegram y definimos el objetivo comercial del video.</p>
-                  </div>
-                </li>
-                <li class="workflow-step">
-                  <span class="workflow-step__num">02</span>
-                  <div class="workflow-step__body">
-                    <h4>Postproducción integral en DaVinci</h4>
-                    <p>Armamos el ritmo, color cinematográfico, gráficos 3D en Fusion y mezcla de audio.</p>
-                  </div>
-                </li>
-                <li class="workflow-step">
-                  <span class="workflow-step__num">03</span>
-                  <div class="workflow-step__body">
-                    <h4>Entrega lista para publicar</h4>
-                    <p>Exportación en máxima nitidez para formato vertical (9:16) y horizontal (16:9).</p>
-                  </div>
-                </li>
-              </ol>
-            </div>
           </div>
 
-          <!-- Columna derecha: Lista estructurada de especialidades + CTA -->
-          <div class="davinci-right">
-            <ul class="davinci-list">
-              <li class="davinci-list__item">
-                <span class="davinci-list__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Zm5.5 3.5v7l6-3.5-6-3.5Z"/></svg>
-                </span>
-                <div class="davinci-list__body">
-                  <div class="davinci-list__top">
-                    <h3>Edición profesional</h3>
-                    <span class="mono-label davinci-list__num">01</span>
-                  </div>
-                  <p>Montaje dinámico, narrativa comercial, speed ramps y ritmo preciso diseñado para sostener la atención desde el primer segundo.</p>
+          <ul class="davinci-list">
+            <li class="davinci-list__item">
+              <span class="davinci-list__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Zm5.5 3.5v7l6-3.5-6-3.5Z"/></svg>
+              </span>
+              <div class="davinci-list__body">
+                <div class="davinci-list__top">
+                  <h3>Edición profesional</h3>
+                  <span class="mono-label davinci-list__num">01</span>
                 </div>
-              </li>
+                <p>Montaje dinámico, narrativa comercial, speed ramps y ritmo exacto pensado para retener.</p>
+              </div>
+            </li>
 
-              <li class="davinci-list__item">
-                <span class="davinci-list__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><circle cx="7.8" cy="15.5" r="4"/><circle cx="16.2" cy="15.5" r="4"/></svg>
-                </span>
-                <div class="davinci-list__body">
-                  <div class="davinci-list__top">
-                    <h3>Colorimetría cinematográfica</h3>
-                    <span class="mono-label davinci-list__num">02</span>
-                  </div>
-                  <p>Corrección de exposición, balance natural de pieles y etalonaje profesional con consistencia visual para elevar el valor percibido de tu marca.</p>
+            <li class="davinci-list__item">
+              <span class="davinci-list__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><circle cx="7.8" cy="15.5" r="4"/><circle cx="16.2" cy="15.5" r="4"/></svg>
+              </span>
+              <div class="davinci-list__body">
+                <div class="davinci-list__top">
+                  <h3>Colorimetría cinematográfica</h3>
+                  <span class="mono-label davinci-list__num">02</span>
                 </div>
-              </li>
+                <p>Balance natural, corrección de exposición y etalonaje profesional fiel a tu identidad.</p>
+              </div>
+            </li>
 
-              <li class="davinci-list__item">
-                <span class="davinci-list__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 21 7v10l-9 5-9-5V7l9-5Zm0 2.3L5.5 7.9 12 11.5l6.5-3.6L12 4.3Z"/></svg>
-                </span>
-                <div class="davinci-list__body">
-                  <div class="davinci-list__top">
-                    <h3>Fusion &amp; 3D</h3>
-                    <span class="mono-label davinci-list__num">03</span>
-                  </div>
-                  <p>Composición avanzada por nodos, tracking en cámara, trazado aéreo de terrenos o urbanizaciones e integración de textos en espacio 3D.</p>
+            <li class="davinci-list__item">
+              <span class="davinci-list__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 21 7v10l-9 5-9-5V7l9-5Zm0 2.3L5.5 7.9 12 11.5l6.5-3.6L12 4.3Z"/></svg>
+              </span>
+              <div class="davinci-list__body">
+                <div class="davinci-list__top">
+                  <h3>Fusion &amp; 3D</h3>
+                  <span class="mono-label davinci-list__num">03</span>
                 </div>
-              </li>
+                <p>Composición por nodos, tracking de cámara, trazado aéreo de terrenos y elementos 3D.</p>
+              </div>
+            </li>
 
-              <li class="davinci-list__item">
-                <span class="davinci-list__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 10h3v4H3v-4Zm4.5-3h3v10h-3V7ZM12 4h3v16h-3V4Zm4.5 4h3v8h-3V8Z"/></svg>
-                </span>
-                <div class="davinci-list__body">
-                  <div class="davinci-list__top">
-                    <h3>Motion Graphics &amp; Diseño Sonoro</h3>
-                    <span class="mono-label davinci-list__num">04</span>
-                  </div>
-                  <p>Gráficos animados a medida, subtítulos modernos y mezcla profesional de sonido en Fairlight lista para redes sociales y pantallas.</p>
+            <li class="davinci-list__item">
+              <span class="davinci-list__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 10h3v4H3v-4Zm4.5-3h3v10h-3V7ZM12 4h3v16h-3V4Zm4.5 4h3v8h-3V8Z"/></svg>
+              </span>
+              <div class="davinci-list__body">
+                <div class="davinci-list__top">
+                  <h3>Motion Graphics &amp; Sonido</h3>
+                  <span class="mono-label davinci-list__num">04</span>
                 </div>
-              </li>
-            </ul>
+                <p>Gráficos animados a medida y mezcla profesional de audio en Fairlight.</p>
+              </div>
+            </li>
+          </ul>
 
-            <div class="davinci-actions">
-              <a href="#planes" class="btn btn--dark btn--pill">Ver planes y precios</a>
-              <a class="btn btn--outline btn--pill" data-wa="Hola CRY Studio, quiero cotizar un proyecto de video en DaVinci Resolve.">Cotizar proyecto</a>
-            </div>
+          <div class="davinci-actions">
+            <a href="#planes" class="btn btn--dark btn--pill">Ver planes y precios</a>
+            <a class="btn btn--outline btn--pill" data-wa="Hola CRY Studio, quiero cotizar un proyecto audiovisual profesional.">Cotizar proyecto</a>
           </div>
         </div>
       </div>
