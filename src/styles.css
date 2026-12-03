@@ -2074,12 +2074,11 @@ a {
 
 .web-ambient__media {
   position: absolute;
-  inset: -14%;
-  width: 128%;
-  height: 128%;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
   object-fit: cover;
-  filter: blur(38px) saturate(1.22);
-  transform: scale(1.16) translateZ(0);
+  transform: scale(1.04);
 }
 
 .web-ambient__video {
@@ -2134,42 +2133,64 @@ a {
   -webkit-backdrop-filter: blur(18px);
 }
 
-/* Tarjeta Glass protagonista de Bs. 500 en el hero */
+/* Tarjeta Glass horizontal: 500 gigante a la izquierda + info a la derecha (cero líneas GPU) */
 .hero-price-glass {
-  width: min(640px, 100%);
-  padding: 20px 28px 22px;
-  margin-top: 6px;
+  width: min(760px, 100%);
+  padding: 22px 30px;
+  margin-top: 8px;
   margin-bottom: 24px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.075);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  background: rgba(18, 18, 20, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.13);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 24px 54px -20px rgba(0, 0, 0, 0.72);
-  backdrop-filter: blur(28px) saturate(150%);
-  -webkit-backdrop-filter: blur(28px) saturate(150%);
-  display: flex;
-  flex-direction: column;
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 24px 54px -20px rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: grid;
+  grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 10px;
+  gap: 26px;
+  text-align: left;
 }
 
-.hero-price-glass__top {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px 14px;
+.hero-price-glass__left {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding-right: 26px;
+  border-right: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+.hero-price-glass__cur {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 700;
+  color: rgba(134, 239, 172, 0.85);
+  padding-top: 8px;
+  line-height: 1;
 }
 
 .hero-price-glass__amount {
   font-family: var(--font-display);
-  font-size: clamp(44px, 5vw, 62px);
+  font-size: clamp(68px, 7.2vw, 94px);
   font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 0.96;
-  color: #ffffff;
+  letter-spacing: -0.05em;
+  line-height: 0.86;
   font-variant-numeric: tabular-nums;
+  background: linear-gradient(135deg, #ffffff 0%, #86efac 42%, #22c55e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 24px rgba(74, 222, 128, 0.24));
+}
+
+.hero-price-glass__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
 }
 
 .hero-price-glass__badge {
@@ -2177,7 +2198,7 @@ a {
   font-size: 12px;
   font-weight: 600;
   color: #4ade80;
-  padding: 6px 13px;
+  padding: 5px 12px;
   border-radius: 999px;
   background: rgba(74, 222, 128, 0.12);
   border: 1px solid rgba(74, 222, 128, 0.24);
@@ -2186,9 +2207,8 @@ a {
 
 .hero-price-glass__desc {
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.72);
-  line-height: 1.55;
-  max-width: 560px;
+  color: rgba(255, 255, 255, 0.74);
+  line-height: 1.54;
 }
 
 .hero-price-glass__desc strong {
@@ -3806,6 +3826,25 @@ a {
 
   .studio-hero {
     padding-top: calc(var(--header-h) + 64px);
+  }
+
+  .hero-price-glass {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 20px 20px;
+    text-align: center;
+  }
+
+  .hero-price-glass__left {
+    justify-content: center;
+    padding-right: 0;
+    padding-bottom: 12px;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .hero-price-glass__right {
+    align-items: center;
   }
 
   .web-offer__list {
