@@ -24,10 +24,20 @@
       title: 'Urbanización Laurita',
       category: 'Inmobiliaria & Urbanizaciones',
       subtitle: 'Trazado aéreo 3D de manzanas y lotes con tipografía comercial',
-      poster: './media/imagenes/miniaturas/urbanizacion-laurita-poster-sm.jpg',
-      posterFull: './media/imagenes/portadas/urbanizacion-laurita-poster.jpg',
-      lite: './media/videos/lite/urbanizacion-laurita-lite.mp4',
-      full: './media/videos/hd/urbanizacion-laurita.mp4'
+      poster: './media/imagenes/miniaturas/urbanizacion-laurita-poster-sm.jpg?v=20261203a',
+      posterFull: './media/imagenes/portadas/urbanizacion-laurita-poster.jpg?v=20261203a',
+      lite: './media/videos/lite/urbanizacion-laurita-lite.mp4?v=20261203a',
+      full: './media/videos/hd/urbanizacion-laurita.mp4?v=20261203a'
+    },
+    {
+      id: 'urbanizacion-virginia',
+      title: 'Urbanización Virginia',
+      category: 'Inmobiliaria & Urbanizaciones',
+      subtitle: 'Recorrido aéreo con trazado de lotes, motion 3D y color cinematográfico',
+      poster: './media/imagenes/miniaturas/urbanizacion-virginia-poster-sm.jpg?v=20261203a',
+      posterFull: './media/imagenes/portadas/urbanizacion-virginia-poster.jpg?v=20261203a',
+      lite: './media/videos/lite/urbanizacion-virginia-lite.mp4?v=20261203a',
+      full: './media/videos/hd/urbanizacion-virginia.mp4?v=20261203a'
     },
     {
       id: 'cuadro-12',
@@ -138,16 +148,6 @@
       posterFull: './media/imagenes/portadas/cuadro-2-poster.jpg',
       lite: './media/videos/lite/cuadro-2-lite.mp4',
       full: './media/videos/hd/cuadro-2.mp4'
-    },
-    {
-      id: 'cuadro-5',
-      title: 'Yoja Hair Lounge',
-      category: 'Belleza & Estética',
-      subtitle: 'Acabado visual limpio y estética de marca',
-      poster: './media/imagenes/miniaturas/cuadro-5-poster-sm.jpg',
-      posterFull: './media/imagenes/portadas/cuadro-5-poster.jpg',
-      lite: './media/videos/lite/cuadro-5-lite.mp4',
-      full: './media/videos/hd/cuadro-5.mp4'
     }
   ];
 
