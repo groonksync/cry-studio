@@ -743,7 +743,7 @@
   renderDurationState();
 
   /* ============================================================
-     VIDEO AMBIENTAL DESENFOCADO EN PLANES (SPORT FIT / CUADRO 13)
+     VIDEO AMBIENTAL DESENFOCADO EN PLANES (YELLOW LAVA)
      ============================================================ */
   const plansSectionEl = document.getElementById('planes');
   const plansAmbientVideo = document.getElementById('plansAmbientVideo');
@@ -752,8 +752,8 @@
     const startPlansVideo = () => {
       if (!plansVideoLoaded) {
         plansVideoLoaded = true;
-        plansAmbientVideo.src = './media/videos/lite/cuadro-13-lite.mp4';
-        plansAmbientVideo.poster = './media/imagenes/portadas/cuadro-13-poster.jpg';
+        plansAmbientVideo.src = './media/videos/fondos/fondo-planes-lite.mp4?v=20261202v';
+        plansAmbientVideo.poster = './media/videos/fondos/fondo-planes-poster.jpg?v=20261202v';
         plansAmbientVideo.muted = true;
         plansAmbientVideo.loop = true;
         plansAmbientVideo.playsInline = true;

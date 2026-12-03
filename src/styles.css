@@ -1173,45 +1173,255 @@ a {
 }
 
 /* ============================================================
-   3. EDICIÓN PENSADA PARA VENDER
+   3. ECOSISTEMA DAVINCI RESOLVE STUDIO (MATRIZ 3x3 + TEXTO)
    ============================================================ */
-.pitch__grid {
+.davinci-section {
+  position: relative;
+  overflow: hidden;
+  background: #070707;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: clamp(68px, 7.5vw, 112px) 0;
+}
+
+.davinci-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(32px, 5vw, 64px);
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: clamp(40px, 5.5vw, 80px);
   align-items: center;
 }
 
-.pitch__eyebrow {
+/* Escenario visual izquierdo: cuadrícula 3x3 inspirada en bloques transparentes con luz central */
+.davinci-stage {
+  position: relative;
+  width: 100%;
+  max-width: 468px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Resplandor suave detrás del bloque central */
+.davinci-stage__glow {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 64% 34%, rgba(255, 255, 255, 0.22) 0%, rgba(56, 189, 248, 0.14) 28%, rgba(34, 197, 94, 0.06) 52%, rgba(7, 7, 7, 0) 74%);
+  filter: blur(26px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.davinci-matrix {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Los 8 cuadros periféricos transparentes con íconos minimalistas de edición */
+.davinci-tile {
+  position: relative;
+  border-radius: 26px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.048) 0%, rgba(255, 255, 255, 0.014) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.22);
+  transition:
+    background-color 280ms var(--ease),
+    border-color 280ms var(--ease),
+    color 280ms var(--ease),
+    transform 280ms var(--ease);
+}
+
+.davinci-tile svg {
+  width: clamp(34px, 3.4vw, 46px);
+  height: clamp(34px, 3.4vw, 46px);
+  transition: transform 280ms var(--ease), opacity 280ms var(--ease);
+}
+
+/* Desvanecimiento sutil hacia las esquinas exteriores como en la referencia */
+.davinci-tile:nth-child(1),
+.davinci-tile:nth-child(3),
+.davinci-tile:nth-child(7),
+.davinci-tile:nth-child(9) {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.028) 0%, rgba(255, 255, 255, 0.006) 100%);
+  border-color: rgba(255, 255, 255, 0.045);
+  color: rgba(255, 255, 255, 0.14);
+}
+
+.davinci-tile:not(.davinci-tile--hero):hover {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 100%);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.72);
+  transform: translateY(-2px);
+}
+
+.davinci-tile:not(.davinci-tile--hero):hover svg {
+  transform: scale(1.06);
+}
+
+/* Celda central: protagonista con el ícono hiperrealista de DaVinci Resolve */
+.davinci-tile--hero {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  z-index: 3;
+  overflow: visible;
+}
+
+.davinci-hero-rim {
+  position: absolute;
+  inset: -16%;
+  border-radius: 36px;
+  background: radial-gradient(circle at 78% 18%, rgba(255, 255, 255, 0.34) 0%, rgba(125, 211, 252, 0.14) 34%, rgba(7, 7, 7, 0) 68%);
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.davinci-tile--hero picture {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 118%;
+  height: 118%;
+}
+
+.davinci-hero-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter:
+    drop-shadow(-14px 26px 32px rgba(0, 0, 0, 0.94))
+    drop-shadow(0 0 24px rgba(255, 255, 255, 0.08));
+  transition: transform 360ms var(--ease), filter 360ms var(--ease);
+  animation: davinciFloat 6.5s ease-in-out infinite;
+}
+
+.davinci-stage:hover .davinci-hero-icon {
+  transform: scale(1.04) translateY(-3px);
+  filter:
+    drop-shadow(-16px 30px 38px rgba(0, 0, 0, 0.96))
+    drop-shadow(0 0 32px rgba(56, 189, 248, 0.16));
+}
+
+@keyframes davinciFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Columna derecha: texto editorial y 4 pilares clave */
+.davinci-copy {
+  min-width: 0;
+}
+
+.davinci-copy__eyebrow {
   display: inline-block;
-  padding: 6px 12px;
+  padding: 6px 13px;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.06);
-  border: none;
   color: rgba(255, 255, 255, 0.72);
   margin-bottom: 18px;
 }
 
-.pitch__title {
+.davinci-copy__title {
   font-family: var(--font-display);
-  font-size: clamp(30px, 3.8vw, 50px);
+  font-size: clamp(30px, 3.6vw, 48px);
   font-weight: 800;
   letter-spacing: -0.03em;
-  line-height: 1.07;
+  line-height: 1.08;
   color: #ffffff;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
-.pitch__title span {
+.davinci-copy__title span {
   color: rgba(255, 255, 255, 0.48);
 }
 
-.pitch__desc {
-  font-size: clamp(14.5px, 1.2vw, 16.5px);
+.davinci-copy__desc {
+  font-size: clamp(14.5px, 1.15vw, 16px);
   color: rgba(255, 255, 255, 0.64);
-  max-width: 520px;
-  margin-bottom: 28px;
+  max-width: 540px;
   line-height: 1.62;
+  margin-bottom: 28px;
+}
+
+.davinci-caps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.davinci-cap {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  transition: background-color 220ms var(--ease), border-color 220ms var(--ease), transform 220ms var(--ease);
+}
+
+.davinci-cap:hover {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(255, 255, 255, 0.13);
+  transform: translateY(-2px);
+}
+
+.davinci-cap__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+  background: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+}
+
+.davinci-cap:nth-child(2) .davinci-cap__dot {
+  background: #a3e635;
+  box-shadow: 0 0 10px rgba(163, 230, 53, 0.55);
+}
+
+.davinci-cap:nth-child(3) .davinci-cap__dot {
+  background: #fb7185;
+  box-shadow: 0 0 10px rgba(251, 113, 133, 0.55);
+}
+
+.davinci-cap:nth-child(4) .davinci-cap__dot {
+  background: #facc15;
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
+}
+
+.davinci-cap h3 {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+  line-height: 1.25;
+}
+
+.davinci-cap p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.48;
 }
 
 .pitch__actions {
@@ -1220,74 +1430,49 @@ a {
   gap: 10px;
 }
 
-.pitch__cards {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+@media (max-width: 960px) {
+  .davinci-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .davinci-stage {
+    max-width: 390px;
+  }
+
+  .davinci-copy {
+    text-align: center;
+  }
+
+  .davinci-copy__desc {
+    margin-inline: auto;
+  }
+
+  .davinci-caps {
+    text-align: left;
+  }
+
+  .pitch__actions {
+    justify-content: center;
+  }
 }
 
-.pitch-card {
-  background: #121212;
-  border: none;
-  border-radius: var(--radius-card);
-  padding: 22px 24px;
-  box-shadow: var(--shadow-soft);
-  transition: transform 240ms var(--ease), background-color 240ms var(--ease), box-shadow 240ms var(--ease);
-}
+@media (max-width: 560px) {
+  .davinci-stage {
+    max-width: 320px;
+  }
 
-.pitch-card:hover {
-  transform: translateY(-2px);
-  background: #181818;
-  box-shadow: var(--shadow-hover);
-}
+  .davinci-matrix {
+    gap: 11px;
+  }
 
-.pitch-card__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 10px;
-}
+  .davinci-tile {
+    border-radius: 18px;
+  }
 
-.pitch-card__tag {
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.pitch-card__check {
-  width: 16px;
-  height: 16px;
-  color: rgba(255, 255, 255, 0.72);
-  flex-shrink: 0;
-}
-
-.pitch-card h3 {
-  font-family: var(--font-display);
-  font-size: 16px;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 6px;
-}
-
-.pitch-card p {
-  font-size: 13.5px;
-  color: rgba(255, 255, 255, 0.64);
-  line-height: 1.55;
-  margin-bottom: 12px;
-}
-
-.pitch-card__ref {
-  display: block;
-  padding-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-  color: rgba(255, 255, 255, 0.42);
-  font-size: 9.5px;
+  .davinci-caps {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ============================================================
@@ -1307,7 +1492,7 @@ a {
   z-index: 2;
 }
 
-/* Fondo negro con video "Departamento de Lujo" al mismo desenfoque del hero (75%) */
+/* Fondo negro con video "Yellow Lava" (desenfoque 75% horneado para cero líneas GPU) */
 .plans-ambient {
   position: absolute;
   inset: 0;
@@ -1319,12 +1504,11 @@ a {
 
 .plans-ambient__media {
   position: absolute;
-  inset: -14%;
-  width: 128%;
-  height: 128%;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
   object-fit: cover;
-  filter: blur(36px) saturate(1.38) brightness(0.84);
-  transform: scale(1.12) translateZ(0);
+  transform: scale(1.04);
 }
 
 .plans-ambient__video {
