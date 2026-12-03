@@ -943,4 +943,25 @@
       if (searchInput) searchInput.blur();
     }
   });
+
+  /* ============================================================
+     REPRODUCTOR HORIZONTAL 16:9 (CARÁTULA + PLAY DIRECTO)
+     ============================================================ */
+  const cinemaPlayer = document.getElementById('cinemaPlayer');
+  const cinemaVideo = document.getElementById('cinemaVideo');
+  const cinemaPlayBtn = document.getElementById('cinemaPlayBtn');
+  if (cinemaPlayer && cinemaVideo && cinemaPlayBtn) {
+    const startCinemaVideo = () => {
+      cinemaPlayer.classList.add('is-playing');
+      cinemaVideo.controls = true;
+      cinemaVideo.play().catch(() => {});
+    };
+
+    cinemaPlayBtn.addEventListener('click', startCinemaVideo);
+    cinemaVideo.addEventListener('ended', () => {
+      cinemaPlayer.classList.remove('is-playing');
+      cinemaVideo.controls = false;
+      cinemaVideo.currentTime = 0;
+    });
+  }
 })();
