@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/styles.css?v=20261215a" />
-  <link rel="stylesheet" href="/areas/google-one/google-one.css?v=20261215e" />
+  <link rel="stylesheet" href="/areas/google-one/google-one.css?v=20261215f" />
 </head>
 <body class="studio-page g1-page">
 
@@ -54,86 +54,15 @@
 
   <main>
     <!-- ======================================================
-         1. HERO FLAGSHIP — GOOGLE ONE AI PRO 5 TB
+         1. HERO FLAGSHIP — MACBOOK 4K FULL-WIDTH + COPY LIMPIO
          ====================================================== -->
-    <section class="g1-hero" id="inicio">
-      <div class="g1-hero__ambient" aria-hidden="true">
-        <div class="g1-orb g1-orb--blue"></div>
-        <div class="g1-orb g1-orb--violet"></div>
-        <div class="g1-orb g1-orb--cyan"></div>
-        <div class="g1-hero__grid-overlay"></div>
-      </div>
+    <section class="g1-hero g1-hero--keynote" id="inicio">
+      <!-- Escena MacBook 4K de borde a borde con difuminado inferior suave -->
+      <div class="g1-depth-stage g1-depth-stage--hero" id="g1DepthStage" aria-label="Ecosistema Google One ingresando a tu MacBook">
+        <!-- Capa 1: Fotografía completa 4K de MacBook -->
+        <img class="g1-depth-layer g1-depth-layer--bg" src="/areas/google-one/media/macbook-bg.webp?v=20261215f" alt="" aria-hidden="true" fetchpriority="high" />
 
-      <div class="container g1-hero__layout">
-        <!-- Columna izquierda: Propuesta de valor y conversión -->
-        <div>
-          <h1 class="g1-hero__title">
-            5 TB en la nube
-            <span class="g1-hero__title-accent">y Gemini Pro.</span>
-          </h1>
-
-          <p class="g1-hero__lead">
-            Disfruta de <strong>5 TB en Google Drive</strong> para tus fotos, videos y respaldos, junto a la aplicación oficial de <strong>Gemini Pro en tu smartphone</strong> y computadora. Activado directamente en tu propio Gmail, sin contraseñas.
-          </p>
-
-          <div class="g1-hero-pricebar g1-hero-pricebar--featured" aria-label="Precio mensual y garantía">
-            <div class="g1-hero-pricebar__price">
-              <span class="g1-hero-pricebar__cur">Bs.</span>
-              <strong class="g1-hero-pricebar__num">30</strong>
-              <span class="g1-hero-pricebar__per">/ mes</span>
-            </div>
-            <div class="g1-hero-pricebar__trust">
-              <strong>¡Primero activamos, verificas y luego pagas!</strong>
-              <span>Pago rápido por Código QR · Directo en tu Gmail personal</span>
-            </div>
-          </div>
-
-          <div class="g1-hero__actions">
-            <a class="g1-btn g1-btn--primary" data-wa="Hola CRY Studio, quiero activar mi plan Google One 5 TB + Gemini Pro (Bs. 30/mes). Mi correo Gmail es: ">
-              <span>Activar mi cuenta ahora</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-            </a>
-            <a href="#planes-g1" class="g1-btn g1-btn--glass">
-              <span>Ver planes y ahorros</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Columna derecha: Imagen protagonista Google One 5 TB + Gemini Pro -->
-        <div class="g1-hero-visual" aria-label="Google One 5 TB y Gemini Pro en tu smartphone">
-          <div class="g1-hero-visual__glow" aria-hidden="true"></div>
-          <img
-            class="g1-hero-visual__img"
-            src="/areas/google-one/media/hero-google-one.webp?v=20261215c"
-            alt="Google One 5 TB en Google Drive y Gemini Pro en smartphone"
-            fetchpriority="high"
-          />
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================
-         2. SERVICIOS Y BENEFICIOS INCLUIDOS — ESCENA MACBOOK FULL-WIDTH + BENTO
-         ====================================================== -->
-    <section class="g1-section g1-section--benefits" id="servicios">
-      <div class="container">
-        <div class="g1-section-head g1-section-head--split">
-          <div>
-            <span class="g1-eyebrow">BENEFICIOS INCLUIDOS · TODO EN TU EQUIPO</span>
-            <h2 class="g1-section-title">Todo el ecosistema Pro de Google fluyendo directo a tu computadora.</h2>
-          </div>
-          <p class="g1-section-sub">
-            Olvídate de la bandeja de correo llena y de pagar suscripciones separadas. Un solo acceso oficial conecta 5 TB de nube, respaldo automático e Inteligencia Artificial de nivel profesional en tu propia cuenta Gmail.
-          </p>
-        </div>
-      </div>
-
-      <!-- ESCENA FULL-WIDTH DE BORDE A BORDE (MacBook completa -> Texto fijo e iconos entrando -> MacBook recortada PNG adelante) -->
-      <div class="g1-depth-stage" id="g1DepthStage" aria-label="Ecosistema Google One ingresando a tu MacBook">
-        <!-- Capa 1: Fotografía completa de MacBook a todo el ancho -->
-        <img class="g1-depth-layer g1-depth-layer--bg" src="/areas/google-one/media/macbook-bg.webp?v=20261215e" alt="" aria-hidden="true" />
-
-        <!-- Capa 2 (INTERMEDIA — DETRÁS DE LA MACBOOK): Texto fijo + 5 tarjetas negras con trazo sutil entrando -->
+        <!-- Capa 2 (INTERMEDIA — DETRÁS DE LA MACBOOK): Texto fijo + 5 tarjetas con curvas rápidas y trazo degradado -->
         <div class="g1-depth-mid" aria-hidden="true">
           <div class="g1-depth-typo">
             <span>GOOGLE ONE AI PRO</span>
@@ -166,11 +95,61 @@
           </div>
         </div>
 
-        <!-- Capa 3 (DELANTERA — RECORTE PNG TRANSPARENTE): La MacBook permanece siempre al frente -->
-        <img class="g1-depth-layer g1-depth-layer--fg" src="/areas/google-one/media/macbook-cutout.png?v=20261215e" alt="MacBook ejecutando Google One con Google Drive, Gemini Pro, Google Flow y Antigravity" />
+        <!-- Capa 3 (DELANTERA — RECORTE PNG 4K TRANSPARENTE): La MacBook permanece siempre al frente -->
+        <img class="g1-depth-layer g1-depth-layer--fg" src="/areas/google-one/media/macbook-cutout.png?v=20261215f" alt="MacBook ejecutando Google One con Google Drive, Gemini Pro, Google Flow y Antigravity" />
       </div>
 
+      <!-- Bloque editorial limpio centrado debajo del difuminado -->
+      <div class="container g1-hero-copy">
+        <h1 class="g1-hero__title g1-hero__title--center">
+          5 TB en la nube <span class="g1-hero__title-accent g1-hero__title-accent--inline">y Gemini Pro.</span>
+        </h1>
+
+        <p class="g1-hero__lead g1-hero__lead--short">
+          <strong>5 TB en Google Drive</strong> y la app de <strong>Gemini Pro</strong> en tu celular. Directo en tu Gmail, sin contraseñas.
+        </p>
+
+        <!-- Nuevo diseño minimalista de precio Bs. 30 / mes -->
+        <div class="g1-price-monument" aria-label="Precio mensual de 30 bolivianos">
+          <div class="g1-price-monument__figure">
+            <span class="g1-price-monument__cur">Bs.</span>
+            <strong class="g1-price-monument__num">30</strong>
+            <span class="g1-price-monument__per">/ mes</span>
+          </div>
+          <span class="g1-price-monument__sep" aria-hidden="true"></span>
+          <div class="g1-price-monument__meta">
+            <strong><i aria-hidden="true"></i>Primero activamos, verificas y luego pagas</strong>
+            <span>Pago por Código QR · Activación guiada en minutos</span>
+          </div>
+        </div>
+
+        <div class="g1-hero__actions g1-hero__actions--center">
+          <a class="g1-btn g1-btn--primary" data-wa="Hola CRY Studio, quiero activar mi plan Google One 5 TB + Gemini Pro (Bs. 30/mes). Mi correo Gmail es: ">
+            <span>Activar mi cuenta ahora</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+          <a href="#planes-g1" class="g1-btn g1-btn--glass">
+            <span>Ver planes de ahorros</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         2. SERVICIOS Y BENEFICIOS INCLUIDOS — BENTO GRID
+         ====================================================== -->
+    <section class="g1-section g1-section--benefits" id="servicios">
       <div class="container">
+        <div class="g1-section-head g1-section-head--split">
+          <div>
+            <span class="g1-eyebrow">BENEFICIOS INCLUIDOS · TODO EN TU CUENTA</span>
+            <h2 class="g1-section-title">Todo el ecosistema Pro de Google activado en tu Gmail personal.</h2>
+          </div>
+          <p class="g1-section-sub">
+            Olvídate de la bandeja de correo llena y de pagar suscripciones separadas. Un solo acceso oficial conecta 5 TB de nube, respaldo automático e Inteligencia Artificial de nivel profesional.
+          </p>
+        </div>
+
         <div class="g1-bento">
           <!-- 1. 5 TB Google Drive (Wide) -->
           <article class="g1-bento-card g1-bento-card--wide">
