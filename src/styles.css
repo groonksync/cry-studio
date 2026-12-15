@@ -436,7 +436,8 @@ a {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 24px;
+  white-space: nowrap;
 }
 
 .nav-link {
@@ -4097,20 +4098,28 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    padding: 0 14px 10px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    gap: 4px;
+    padding: 8px 12px 10px;
     border-top: 1px solid rgba(255, 255, 255, 0.06);
-    padding-top: 8px;
+  }
+
+  .mobile-pillar-bar::-webkit-scrollbar {
+    display: none;
   }
 
   .mobile-pillar-link {
     font-family: var(--font-display);
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
     color: rgba(255, 255, 255, 0.62);
-    padding: 5px 11px;
+    padding: 5px 9px;
     border-radius: 999px;
     white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .mobile-pillar-link.is-active {

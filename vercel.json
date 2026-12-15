@@ -1,6 +1,16 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    { "source": "/", "destination": "/areas/edicion-de-video/index.html" },
+    { "source": "/edicion-de-video", "destination": "/areas/edicion-de-video/index.html" },
+    { "source": "/web", "destination": "/areas/diseno-web/index.html" },
+    { "source": "/diseno-web", "destination": "/areas/diseno-web/index.html" },
+    { "source": "/sistemas", "destination": "/areas/desarrollo-de-sistemas/index.html" },
+    { "source": "/desarrollo-de-sistemas", "destination": "/areas/desarrollo-de-sistemas/index.html" },
+    { "source": "/google-one", "destination": "/areas/google-one/index.html" },
+    { "source": "/ia-pro", "destination": "/areas/google-one/index.html" }
+  ],
   "headers": [
     {
       "source": "/media/(.*)",
@@ -13,6 +23,15 @@
     },
     {
       "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/areas/google-one/iconos/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

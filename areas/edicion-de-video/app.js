@@ -24,130 +24,130 @@
       title: 'Urbanización Laurita',
       category: 'Inmobiliaria & Urbanizaciones',
       subtitle: 'Trazado aéreo 3D de manzanas y lotes con tipografía comercial',
-      poster: './media/imagenes/miniaturas/urbanizacion-laurita-poster-sm.jpg?v=20261203a',
-      posterFull: './media/imagenes/portadas/urbanizacion-laurita-poster.jpg?v=20261203a',
-      lite: './media/videos/lite/urbanizacion-laurita-lite.mp4?v=20261203a',
-      full: './media/videos/hd/urbanizacion-laurita.mp4?v=20261203a'
+      poster: '/media/imagenes/miniaturas/urbanizacion-laurita-poster-sm.jpg?v=20261203a',
+      posterFull: '/media/imagenes/portadas/urbanizacion-laurita-poster.jpg?v=20261203a',
+      lite: '/media/videos/lite/urbanizacion-laurita-lite.mp4?v=20261203a',
+      full: '/media/videos/hd/urbanizacion-laurita.mp4?v=20261203a'
     },
     {
       id: 'urbanizacion-virginia',
       title: 'Urbanización Virginia',
       category: 'Inmobiliaria & Urbanizaciones',
       subtitle: 'Recorrido aéreo con trazado de lotes, motion 3D y color cinematográfico',
-      poster: './media/imagenes/miniaturas/urbanizacion-virginia-poster-sm.jpg?v=20261203a',
-      posterFull: './media/imagenes/portadas/urbanizacion-virginia-poster.jpg?v=20261203a',
-      lite: './media/videos/lite/urbanizacion-virginia-lite.mp4?v=20261203a',
-      full: './media/videos/hd/urbanizacion-virginia.mp4?v=20261203a'
+      poster: '/media/imagenes/miniaturas/urbanizacion-virginia-poster-sm.jpg?v=20261203a',
+      posterFull: '/media/imagenes/portadas/urbanizacion-virginia-poster.jpg?v=20261203a',
+      lite: '/media/videos/lite/urbanizacion-virginia-lite.mp4?v=20261203a',
+      full: '/media/videos/hd/urbanizacion-virginia.mp4?v=20261203a'
     },
     {
       id: 'cuadro-12',
       title: 'Departamento de Lujo',
       category: 'Condominios & Torres',
       subtitle: 'Exclusividad 240 m², garajes y vista panorámica',
-      poster: './media/imagenes/miniaturas/cuadro-12-poster-sm.jpg',
-      posterFull: './media/imagenes/portadas/cuadro-12-poster.jpg',
-      lite: './media/videos/lite/cuadro-12-lite.mp4',
-      full: './media/videos/hd/cuadro-12.mp4'
+      poster: '/media/imagenes/miniaturas/cuadro-12-poster-sm.jpg',
+      posterFull: '/media/imagenes/portadas/cuadro-12-poster.jpg',
+      lite: '/media/videos/lite/cuadro-12-lite.mp4',
+      full: '/media/videos/hd/cuadro-12.mp4'
     },
     {
       id: 'cuadro-7',
       title: 'Terreno 13.000 m²',
       category: 'Inmobiliaria & Loteos',
       subtitle: 'Tracking 3D, delimitación de perímetro y visualización con dron',
-      poster: './media/imagenes/miniaturas/cuadro-7-poster-sm.jpg',
-      posterFull: './media/imagenes/portadas/cuadro-7-poster.jpg',
-      lite: './media/videos/lite/cuadro-7-lite.mp4',
-      full: './media/videos/hd/cuadro-7.mp4'
+      poster: '/media/imagenes/miniaturas/cuadro-7-poster-sm.jpg',
+      posterFull: '/media/imagenes/portadas/cuadro-7-poster.jpg',
+      lite: '/media/videos/lite/cuadro-7-lite.mp4',
+      full: '/media/videos/hd/cuadro-7.mp4'
     },
     {
       id: 'cuadro-9',
       title: 'Propiedad Comercial',
       category: 'Inversiones Inmobiliarias',
       subtitle: 'Motion graphics 3D, visualización de avenidas y plusvalía',
-      poster: './media/imagenes/miniaturas/cuadro-9-poster-sm.jpg',
-      posterFull: './media/imagenes/portadas/cuadro-9-poster.jpg',
-      lite: './media/videos/lite/cuadro-9-lite.mp4',
-      full: './media/videos/hd/cuadro-9.mp4'
+      poster: '/media/imagenes/miniaturas/cuadro-9-poster-sm.jpg',
+      posterFull: '/media/imagenes/portadas/cuadro-9-poster.jpg',
+      lite: '/media/videos/lite/cuadro-9-lite.mp4',
+      full: '/media/videos/hd/cuadro-9.mp4'
     },
     {
       id: 'cuadro-13',
       title: 'Sport Fit',
       category: 'Fitness & Humor Viral',
       subtitle: 'Edición ágil de alta retención, efectos sonoros y dinamismo',
-      poster: './media/imagenes/miniaturas/cuadro-13-poster-sm.jpg',
-      posterFull: './media/imagenes/portadas/cuadro-13-poster.jpg',
-      lite: './media/videos/lite/cuadro-13-lite.mp4',
-      full: './media/videos/hd/cuadro-13.mp4'
+      poster: '/media/imagenes/miniaturas/cuadro-13-poster-sm.jpg',
+      posterFull: '/media/imagenes/portadas/cuadro-13-poster.jpg',
+      lite: '/media/videos/lite/cuadro-13-lite.mp4',
+      full: '/media/videos/hd/cuadro-13.mp4'
     },
     {
       id: 'cuadro-6',
       title: 'Promo Comercial',
       category: 'Comercio & Retail',
       subtitle: 'Gancho directo, ritmo acelerado y llamado a la acción',
-      poster: './media/imagenes/miniaturas/cuadro-6-poster-sm.jpg',
-      posterFull: './media/imagenes/portadas/cuadro-6-poster.jpg',
-      lite: './media/videos/lite/cuadro-6-lite.mp4',
-      full: './media/videos/hd/cuadro-6.mp4'
+      poster: '/media/imagenes/miniaturas/cuadro-6-poster-sm.jpg',
+      posterFull: '/media/imagenes/portadas/cuadro-6-poster.jpg',
+      lite: '/media/videos/lite/cuadro-6-lite.mp4',
+      full: '/media/videos/hd/cuadro-6.mp4'
     },
     {
       id: 'cuadro-11',
       title: 'Casa en Venta',
       category: 'Inmobiliaria & Casas',
       subtitle: 'Recorrido dinámico de propiedad con agente en cámara',
-      poster: './media/imagenes/miniaturas/cuadro-11-poster-sm.jpg',
-      posterFull: './media/imagenes/portadas/cuadro-11-poster.jpg',
-      lite: './media/videos/lite/cuadro-11-lite.mp4',
-      full: './media/videos/hd/cuadro-11.mp4'
+      poster: '/media/imagenes/miniaturas/cuadro-11-poster-sm.jpg',
+      posterFull: '/media/imagenes/portadas/cuadro-11-poster.jpg',
+      lite: '/media/videos/lite/cuadro-11-lite.mp4',
+      full: '/media/videos/hd/cuadro-11.mp4'
     },
     {
       id: 'cuadro-10',
       title: 'Santa Cruz Inmobiliaria',
       category: 'Storytelling & Contenido',
       subtitle: 'Narrativa con orador, subtítulos dinámicos e identidad cruceña',
-      poster: './media/imagenes/miniaturas/cuadro-10-poster-sm.jpg',
-      posterFull: './media/imagenes/portadas/cuadro-10-poster.jpg',
-      lite: './media/videos/lite/cuadro-10-lite.mp4',
-      full: './media/videos/hd/cuadro-10.mp4'
+      poster: '/media/imagenes/miniaturas/cuadro-10-poster-sm.jpg',
+      posterFull: '/media/imagenes/portadas/cuadro-10-poster.jpg',
+      lite: '/media/videos/lite/cuadro-10-lite.mp4',
+      full: '/media/videos/hd/cuadro-10.mp4'
     },
     {
       id: 'cuadro-3',
       title: 'Chino Barber',
       category: 'Estilo & Lifestyle',
       subtitle: 'Cortes dinámicos, speed ramps y diseño sonoro',
-      poster: './media/imagenes/miniaturas/cuadro-3-poster-sm.jpg',
-      posterFull: './media/imagenes/portadas/cuadro-3-poster.jpg',
-      lite: './media/videos/lite/cuadro-3-lite.mp4',
-      full: './media/videos/hd/cuadro-3.mp4'
+      poster: '/media/imagenes/miniaturas/cuadro-3-poster-sm.jpg',
+      posterFull: '/media/imagenes/portadas/cuadro-3-poster.jpg',
+      lite: '/media/videos/lite/cuadro-3-lite.mp4',
+      full: '/media/videos/hd/cuadro-3.mp4'
     },
     {
       id: 'cuadro-8',
       title: 'Loteo Campestre',
       category: 'Desarrollo Inmobiliario',
       subtitle: 'Toma aérea cinematográfica, tipografía y escala de terreno',
-      poster: './media/imagenes/miniaturas/cuadro-8-poster-sm.jpg',
-      posterFull: './media/imagenes/portadas/cuadro-8-poster.jpg',
-      lite: './media/videos/lite/cuadro-8-lite.mp4',
-      full: './media/videos/hd/cuadro-8.mp4'
+      poster: '/media/imagenes/miniaturas/cuadro-8-poster-sm.jpg',
+      posterFull: '/media/imagenes/portadas/cuadro-8-poster.jpg',
+      lite: '/media/videos/lite/cuadro-8-lite.mp4',
+      full: '/media/videos/hd/cuadro-8.mp4'
     },
     {
       id: 'cuadro-4',
       title: 'NOVAFIT',
       category: 'Entrenamiento & Energía',
       subtitle: 'Colorización cinematográfica y ritmo publicitario',
-      poster: './media/imagenes/miniaturas/cuadro-4-poster-sm.jpg',
-      posterFull: './media/imagenes/portadas/cuadro-4-poster.jpg',
-      lite: './media/videos/lite/cuadro-4-lite.mp4',
-      full: './media/videos/hd/cuadro-4.mp4'
+      poster: '/media/imagenes/miniaturas/cuadro-4-poster-sm.jpg',
+      posterFull: '/media/imagenes/portadas/cuadro-4-poster.jpg',
+      lite: '/media/videos/lite/cuadro-4-lite.mp4',
+      full: '/media/videos/hd/cuadro-4.mp4'
     },
     {
       id: 'cuadro-2',
       title: 'Zambranos',
       category: 'Comercial & Marca',
       subtitle: 'Storytelling visual y retención para redes',
-      poster: './media/imagenes/miniaturas/cuadro-2-poster-sm.jpg',
-      posterFull: './media/imagenes/portadas/cuadro-2-poster.jpg',
-      lite: './media/videos/lite/cuadro-2-lite.mp4',
-      full: './media/videos/hd/cuadro-2.mp4'
+      poster: '/media/imagenes/miniaturas/cuadro-2-poster-sm.jpg',
+      posterFull: '/media/imagenes/portadas/cuadro-2-poster.jpg',
+      lite: '/media/videos/lite/cuadro-2-lite.mp4',
+      full: '/media/videos/hd/cuadro-2.mp4'
     }
   ];
 
@@ -155,14 +155,14 @@
      2. MARCAS
      ============================================================ */
   const BRANDS = [
-    { name: 'Century 21 Home', src: './media/logos/century21-home.png' },
-    { name: 'RE/MAX', src: './media/logos/remax.png', cls: 'brand-logo--remax' },
-    { name: 'Century 21', src: './media/logos/c21.png' },
-    { name: 'Urbanización Rosario', src: './media/logos/urbanizacion-rosario.png' },
-    { name: 'Sport Fit', src: './media/logos/sportfit.png' },
-    { name: 'NOVAFIT', src: './media/logos/novafit.png' },
-    { name: 'KORUM FIT', src: './media/logos/korum-fit.png' },
-    { name: 'Sync Creative', src: './media/logos/logo-degradado.png' }
+    { name: 'Century 21 Home', src: '/media/logos/century21-home.png' },
+    { name: 'RE/MAX', src: '/media/logos/remax.png', cls: 'brand-logo--remax' },
+    { name: 'Century 21', src: '/media/logos/c21.png' },
+    { name: 'Urbanización Rosario', src: '/media/logos/urbanizacion-rosario.png' },
+    { name: 'Sport Fit', src: '/media/logos/sportfit.png' },
+    { name: 'NOVAFIT', src: '/media/logos/novafit.png' },
+    { name: 'KORUM FIT', src: '/media/logos/korum-fit.png' },
+    { name: 'Sync Creative', src: '/media/logos/logo-degradado.png' }
   ];
 
   /* ============================================================
@@ -752,8 +752,8 @@
     const startPlansVideo = () => {
       if (!plansVideoLoaded) {
         plansVideoLoaded = true;
-        plansAmbientVideo.src = './media/videos/fondos/fondo-planes-lite.mp4?v=20261202v';
-        plansAmbientVideo.poster = './media/videos/fondos/fondo-planes-poster.jpg?v=20261202v';
+        plansAmbientVideo.src = '/media/videos/fondos/fondo-planes-lite.mp4?v=20261202v';
+        plansAmbientVideo.poster = '/media/videos/fondos/fondo-planes-poster.jpg?v=20261202v';
         plansAmbientVideo.muted = true;
         plansAmbientVideo.loop = true;
         plansAmbientVideo.playsInline = true;

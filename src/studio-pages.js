@@ -32,7 +32,7 @@
       title: 'CRY Electronics',
       subtitle: 'Elaborado por CRY Studio · Catálogo amplio',
       url: 'https://cryelectronics.vercel.app',
-      detailImg: './media/proyectos/web/cry-electronics-detalle.jpg',
+      detailImg: '/media/proyectos/web/cry-electronics-detalle.jpg',
       detailCaption: 'Sección real de catálogo diseñada para comparar productos y precios.',
       desc: 'Un sitio web pensado para negocios que venden varios productos y necesitan presentar precios, colores, garantías y detalles técnicos de forma simple y ordenada.',
       points: [
@@ -46,7 +46,7 @@
       title: 'CRY.bo',
       subtitle: 'Elaborado por CRY Studio · Tienda de marca',
       url: 'https://cry-bo.vercel.app',
-      detailImg: './media/proyectos/web/cry-bo-detalle.jpg',
+      detailImg: '/media/proyectos/web/cry-bo-detalle.jpg',
       detailCaption: 'Vitrina destacada creada para resaltar diseño, calidad y valor de marca.',
       desc: 'Un sitio web elaborado para marcas con colecciones seleccionadas que buscan verse profesionales, modernas y transmitir confianza desde el primer vistazo.',
       points: [
