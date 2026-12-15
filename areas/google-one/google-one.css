@@ -103,8 +103,8 @@
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
-  gap: 56px;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: 44px;
   align-items: center;
 }
 
@@ -171,64 +171,109 @@
   font-weight: 600;
 }
 
-/* Barra de precio y confianza en Hero */
+/* Barra de precio protagonista (Bs. 30 grande y claro) */
 .g1-hero-pricebar {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 18px;
-  padding: 14px 20px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  gap: 24px;
+  padding: 20px 26px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.055) 0%, rgba(59, 130, 246, 0.06) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  margin-bottom: 30px;
+  box-shadow: 0 20px 50px -22px rgba(0, 0, 0, 0.75);
+  margin-bottom: 32px;
 }
 
 .g1-hero-pricebar__price {
   display: flex;
   align-items: baseline;
-  gap: 5px;
-  padding-right: 18px;
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  gap: 6px;
+  padding-right: 24px;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .g1-hero-pricebar__cur {
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.6);
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .g1-hero-pricebar__num {
   font-family: var(--font-display);
-  font-size: 2.2rem;
+  font-size: clamp(3.3rem, 4.6vw, 4.35rem);
   font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
   color: #ffffff;
+  text-shadow: 0 0 36px rgba(96, 165, 250, 0.32);
 }
 
 .g1-hero-pricebar__per {
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.56);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.58);
 }
 
 .g1-hero-pricebar__trust {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .g1-hero-pricebar__trust strong {
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 0.98rem;
+  font-weight: 700;
   color: #6ee7b7;
 }
 
 .g1-hero-pricebar__trust span {
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.64);
+}
+
+/* Columna derecha: Imagen protagonista integrada sin bordes sobre negro */
+.g1-hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  isolation: isolate;
+}
+
+.g1-hero-visual__glow {
+  position: absolute;
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(66, 133, 244, 0.24) 0%, rgba(139, 92, 246, 0.14) 45%, rgba(5, 5, 5, 0) 75%);
+  filter: blur(54px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.g1-hero-visual__img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 700px;
+  height: auto;
+  display: block;
+  border-radius: 26px;
+  -webkit-mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000 58%, transparent 98%);
+  mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000 58%, transparent 98%);
+  animation: g1HeroFloat 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes g1HeroFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
 }
 
 /* Botones Hero */
