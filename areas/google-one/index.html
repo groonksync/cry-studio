@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/styles.css?v=20261215a" />
-  <link rel="stylesheet" href="/areas/google-one/google-one.css?v=20261215k" />
+  <link rel="stylesheet" href="/areas/google-one/google-one.css?v=20261215l" />
 </head>
 <body class="studio-page g1-page">
 
@@ -54,37 +54,42 @@
 
   <main>
     <!-- ======================================================
-         1. HERO FLAGSHIP — TÍTULO Y PRECIO ARRIBA · MACBOOK 4K · BOTONES ABAJO
+         1. HERO FLAGSHIP — COMPOSICIÓN KEYNOTE INTEGRADA + MACBOOK 4K
          ====================================================== -->
     <section class="g1-hero g1-hero--keynote" id="inicio">
-      <!-- Parte superior: Título + concepto a la izquierda, Precio glass sin bordes a la derecha -->
-      <div class="container g1-hero-top">
-        <div class="g1-hero-top__info">
-          <h1 class="g1-hero__title g1-hero__title--split">
-            <span class="g1-hero__title-main">5 TB en la nube</span>
-            <span class="g1-hero__title-sub">
-              <span class="g1-hero__amp" aria-hidden="true">+</span>
-              <span class="g1-hero__title-accent g1-hero__title-accent--inline">Gemini Pro.</span>
-            </span>
-          </h1>
-          <p class="g1-hero__lead g1-hero__lead--split">
-            <strong>5 TB en Google Drive</strong> y la app de <strong>Gemini Pro</strong> en tu celular. En tu Gmail, sin contraseñas.
-          </p>
-        </div>
+      <!-- Parte superior unificada: Título + descripción corta + nueva cápsula de precio -->
+      <div class="container g1-hero-header">
+        <h1 class="g1-hero__title g1-hero__title--keynote g1-anim g1-anim--1">
+          <span>5 TB en la nube</span>
+          <span class="g1-hero__conj">y</span>
+          <span class="g1-hero__title-accent g1-hero__title-accent--shimmer">Gemini Pro.</span>
+        </h1>
 
-        <div class="g1-price-glass" aria-label="Precio mensual de 30 bolivianos al mes">
-          <span class="g1-price-glass__cur">Bs.</span>
-          <strong class="g1-price-glass__num">30</strong>
-          <span class="g1-price-glass__per">/ mes</span>
+        <p class="g1-hero__lead g1-hero__lead--keynote g1-anim g1-anim--2">
+          <strong>5 TB en Google Drive</strong> y la app de <strong>Gemini Pro</strong> en tu celular. Directo en tu Gmail, sin contraseñas.
+        </p>
+
+        <!-- Nuevo diseño escultórico del precio Bs. 30 / mes -->
+        <div class="g1-price-capsule g1-anim g1-anim--3" aria-label="Precio mensual de 30 bolivianos al mes">
+          <div class="g1-price-capsule__value">
+            <span class="g1-price-capsule__cur">Bs.</span>
+            <strong class="g1-price-capsule__num">30</strong>
+            <span class="g1-price-capsule__per">/ mes</span>
+          </div>
+          <span class="g1-price-capsule__divider" aria-hidden="true"></span>
+          <div class="g1-price-capsule__trust">
+            <span class="g1-price-capsule__dot" aria-hidden="true"></span>
+            <strong>Primero activamos, verificas y luego pagas</strong>
+          </div>
         </div>
       </div>
 
-      <!-- Parte central: Escena MacBook 4K de borde a borde con difuminado inferior suave -->
+      <!-- Parte central: Escena MacBook 4K (tamaño exacto conservado) + CRY STUDIO elevado -->
       <div class="g1-depth-stage g1-depth-stage--hero" id="g1DepthStage" aria-label="Ecosistema Google One ingresando a tu MacBook">
         <!-- Capa 1: Fotografía completa 4K de MacBook -->
         <img class="g1-depth-layer g1-depth-layer--bg" src="/areas/google-one/media/macbook-bg.webp?v=20261215f" alt="" aria-hidden="true" fetchpriority="high" />
 
-        <!-- Capa 2 (INTERMEDIA — DETRÁS DE LA MACBOOK): Texto fijo CRY STUDIO + 5 tarjetas curvas -->
+        <!-- Capa 2 (INTERMEDIA — DETRÁS DE LA MACBOOK): CRY STUDIO más arriba + 5 iconos curvos -->
         <div class="g1-depth-mid" aria-hidden="true">
           <div class="g1-depth-typo">
             <span>GOOGLE ONE AI PRO</span>
@@ -121,8 +126,8 @@
         <img class="g1-depth-layer g1-depth-layer--fg" src="/areas/google-one/media/macbook-cutout.png?v=20261215f" alt="MacBook ejecutando Google One con Google Drive, Gemini Pro, Google Flow y Antigravity" />
       </div>
 
-      <!-- Parte inferior: Los 2 botones y el texto de confianza debajo de la MacBook -->
-      <div class="container g1-hero-footer">
+      <!-- Parte inferior: Los 2 botones debajo de la MacBook -->
+      <div class="container g1-hero-footer g1-anim g1-anim--4">
         <div class="g1-hero__actions g1-hero__actions--center">
           <a class="g1-btn g1-btn--primary" data-wa="Hola CRY Studio, quiero activar mi plan Google One 5 TB + Gemini Pro (Bs. 30/mes). Mi correo Gmail es: ">
             <span>Activar mi cuenta ahora</span>
@@ -132,7 +137,6 @@
             <span>Ver planes de ahorros</span>
           </a>
         </div>
-        <p class="g1-price-note g1-price-note--center">Primero activamos, verificas y luego pagas · Pago por Código QR</p>
       </div>
     </section>
 
