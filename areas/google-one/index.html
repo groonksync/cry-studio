@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/styles.css?v=20261215a" />
-  <link rel="stylesheet" href="/areas/google-one/google-one.css?v=20261215d" />
+  <link rel="stylesheet" href="/areas/google-one/google-one.css?v=20261215e" />
 </head>
 <body class="studio-page g1-page">
 
@@ -113,9 +113,9 @@
     </section>
 
     <!-- ======================================================
-         2. SERVICIOS Y BENEFICIOS INCLUIDOS — ESCENA 3D + BENTO
+         2. SERVICIOS Y BENEFICIOS INCLUIDOS — ESCENA MACBOOK FULL-WIDTH + BENTO
          ====================================================== -->
-    <section class="g1-section" id="servicios">
+    <section class="g1-section g1-section--benefits" id="servicios">
       <div class="container">
         <div class="g1-section-head g1-section-head--split">
           <div>
@@ -126,64 +126,57 @@
             Olvídate de la bandeja de correo llena y de pagar suscripciones separadas. Un solo acceso oficial conecta 5 TB de nube, respaldo automático e Inteligencia Artificial de nivel profesional en tu propia cuenta Gmail.
           </p>
         </div>
+      </div>
 
-        <!-- ESCENA INTERACTIVA DE PROFUNDIDAD (Fondo -> Tipografía e Iconos entrando -> Computadora recortada adelante) -->
-        <div class="g1-depth-stage" id="g1DepthStage" aria-label="Visualización interactiva del ecosistema Google One AI Pro ingresando a tu computadora">
-          <!-- Capa 1: Escena de estudio de fondo -->
-          <img class="g1-depth-layer g1-depth-layer--bg" src="/areas/google-one/media/studio-laptop-bg.png?v=20261215b" alt="" aria-hidden="true" />
+      <!-- ESCENA FULL-WIDTH DE BORDE A BORDE (MacBook completa -> Texto fijo e iconos entrando -> MacBook recortada PNG adelante) -->
+      <div class="g1-depth-stage" id="g1DepthStage" aria-label="Ecosistema Google One ingresando a tu MacBook">
+        <!-- Capa 1: Fotografía completa de MacBook a todo el ancho -->
+        <img class="g1-depth-layer g1-depth-layer--bg" src="/areas/google-one/media/macbook-bg.webp?v=20261215e" alt="" aria-hidden="true" />
 
-          <!-- Capa 2 (INTERMEDIA — DETRÁS DE LA COMPUTADORA): Tipografía gigante + Iconos ingresando -->
-          <div class="g1-depth-mid" aria-hidden="true">
-            <div class="g1-depth-typo">
-              <span>GOOGLE ONE AI PRO</span>
-              <strong>5 TB · GEMINI · FLOW</strong>
-            </div>
-
-            <!-- Iconos que viajan desde los costados hacia atrás y entran en la computadora -->
-            <div class="g1-stream-icon g1-stream-icon--1">
-              <img src="/areas/google-one/iconos/google-drive.png?v=20261215a" alt="" />
-              <span>5 TB Drive</span>
-            </div>
-            <div class="g1-stream-icon g1-stream-icon--2">
-              <img src="/areas/google-one/iconos/gemini.png?v=20261215a" alt="" />
-              <span>Gemini Pro</span>
-            </div>
-            <div class="g1-stream-icon g1-stream-icon--3">
-              <img src="/areas/google-one/iconos/google-one.png?v=20261215a" alt="" />
-              <span>Google One</span>
-            </div>
-            <div class="g1-stream-icon g1-stream-icon--4">
-              <img src="/areas/google-one/iconos/google-flow.png?v=20261215a" alt="" />
-              <span>Google Flow</span>
-            </div>
-            <div class="g1-stream-icon g1-stream-icon--5">
-              <img src="/areas/google-one/iconos/antigravity.png?v=20261215a" alt="" />
-              <span>Antigravity</span>
-            </div>
+        <!-- Capa 2 (INTERMEDIA — DETRÁS DE LA MACBOOK): Texto fijo + 5 tarjetas negras con trazo sutil entrando -->
+        <div class="g1-depth-mid" aria-hidden="true">
+          <div class="g1-depth-typo">
+            <span>GOOGLE ONE AI PRO</span>
+            <strong>5 TB · GEMINI · FLOW</strong>
           </div>
 
-          <!-- Capa 3 (DELANTERA — RECORTE PNG TRANSPARENTE): La computadora permanece siempre al frente -->
-          <img class="g1-depth-layer g1-depth-layer--fg" src="/areas/google-one/media/studio-laptop-cutout.png?v=20261215b" alt="Computadora ejecutando Google One AI Pro 5 TB, Gemini Pro, Google Flow y Antigravity" />
+          <div class="g1-stream-icon g1-stream-icon--drive">
+            <img src="/areas/google-one/iconos/drive-black.png?v=20261215e" alt="" />
+            <span>Google Drive 5 TB</span>
+          </div>
 
-          <!-- Capa 4: Etiquetas HUD minimalistas en las esquinas -->
-          <div class="g1-depth-hud g1-depth-hud--tl">
-            <i aria-hidden="true"></i>
-            <span>SINCRONIZACIÓN EN TU PROPIO GMAIL</span>
+          <div class="g1-stream-icon g1-stream-icon--gemini">
+            <img src="/areas/google-one/iconos/gemini-black.png?v=20261215e" alt="" />
+            <span>Gemini Pro</span>
           </div>
-          <div class="g1-depth-hud g1-depth-hud--tr">
-            <span>5 TB + IA PRO EN TIEMPO REAL</span>
+
+          <div class="g1-stream-icon g1-stream-icon--youtube">
+            <img src="/areas/google-one/iconos/youtube-black.png?v=20261215e" alt="" />
+            <span>YouTube</span>
           </div>
-          <div class="g1-depth-hud g1-depth-hud--bl">
-            <span>Mueve el cursor para efecto de profundidad</span>
+
+          <div class="g1-stream-icon g1-stream-icon--flow">
+            <img src="/areas/google-one/iconos/flow-black.png?v=20261215e" alt="" />
+            <span>Google Flow</span>
+          </div>
+
+          <div class="g1-stream-icon g1-stream-icon--antigravity">
+            <img src="/areas/google-one/iconos/antigravity-black.png?v=20261215e" alt="" />
+            <span>Antigravity</span>
           </div>
         </div>
 
+        <!-- Capa 3 (DELANTERA — RECORTE PNG TRANSPARENTE): La MacBook permanece siempre al frente -->
+        <img class="g1-depth-layer g1-depth-layer--fg" src="/areas/google-one/media/macbook-cutout.png?v=20261215e" alt="MacBook ejecutando Google One con Google Drive, Gemini Pro, Google Flow y Antigravity" />
+      </div>
+
+      <div class="container">
         <div class="g1-bento">
           <!-- 1. 5 TB Google Drive (Wide) -->
           <article class="g1-bento-card g1-bento-card--wide">
             <div class="g1-bento-card__top">
-              <div class="g1-bento-card__icon">
-                <img src="/areas/google-one/iconos/google-drive.png?v=20261215a" alt="Google Drive 5 TB" />
+              <div class="g1-bento-card__icon g1-bento-card__icon--black">
+                <img src="/areas/google-one/iconos/drive-black.png?v=20261215e" alt="Google Drive 5 TB" />
               </div>
               <span class="g1-bento-card__pill">ALMACENAMIENTO MASIVO</span>
             </div>
@@ -202,8 +195,8 @@
           <!-- 2. Gemini Pro -->
           <article class="g1-bento-card">
             <div class="g1-bento-card__top">
-              <div class="g1-bento-card__icon">
-                <img src="/areas/google-one/iconos/gemini.png?v=20261215a" alt="Gemini Pro" />
+              <div class="g1-bento-card__icon g1-bento-card__icon--black">
+                <img src="/areas/google-one/iconos/gemini-black.png?v=20261215e" alt="Gemini Pro" />
               </div>
               <span class="g1-bento-card__pill">IA INTEGRADA</span>
             </div>
@@ -230,8 +223,8 @@
           <!-- 4. Google Flow -->
           <article class="g1-bento-card">
             <div class="g1-bento-card__top">
-              <div class="g1-bento-card__icon">
-                <img src="/areas/google-one/iconos/google-flow.png?v=20261215a" alt="Google Flow" />
+              <div class="g1-bento-card__icon g1-bento-card__icon--black">
+                <img src="/areas/google-one/iconos/flow-black.png?v=20261215e" alt="Google Flow" />
               </div>
               <span class="g1-bento-card__pill g1-bento-card__pill--blue">500 O 1.000 CRÉDITOS</span>
             </div>
@@ -244,8 +237,8 @@
           <!-- 5. Antigravity -->
           <article class="g1-bento-card">
             <div class="g1-bento-card__top">
-              <div class="g1-bento-card__icon">
-                <img src="/areas/google-one/iconos/antigravity.png?v=20261215a" alt="Antigravity" />
+              <div class="g1-bento-card__icon g1-bento-card__icon--black">
+                <img src="/areas/google-one/iconos/antigravity-black.png?v=20261215e" alt="Antigravity" />
               </div>
               <span class="g1-bento-card__pill g1-bento-card__pill--violet">PLAN TOTAL · Bs. 150</span>
             </div>
@@ -603,6 +596,6 @@
   </a>
 
   <script src="/src/studio-pages.js?v=20261215a"></script>
-  <script src="/areas/google-one/google-one.js?v=20261215b"></script>
+  <script src="/areas/google-one/google-one.js?v=20261215e"></script>
 </body>
 </html>

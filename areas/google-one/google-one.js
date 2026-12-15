@@ -95,26 +95,7 @@
   }
 
   /* ------------------------------------------------------------
-     2. PARALLAX DE PROFUNDIDAD EN ESCENA DE COMPUTADORA (BENEFICIOS)
-     ------------------------------------------------------------ */
-  const depthStage = document.getElementById('g1DepthStage');
-  if (depthStage && window.matchMedia('(pointer: fine)').matches) {
-    depthStage.addEventListener('mousemove', (e) => {
-      const rect = depthStage.getBoundingClientRect();
-      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      depthStage.style.setProperty('--px', (nx * 18).toFixed(2) + 'px');
-      depthStage.style.setProperty('--py', (ny * 12).toFixed(2) + 'px');
-    });
-
-    depthStage.addEventListener('mouseleave', () => {
-      depthStage.style.setProperty('--px', '0px');
-      depthStage.style.setProperty('--py', '0px');
-    });
-  }
-
-  /* ------------------------------------------------------------
-     3. SELECTOR DE PLAZO PARA PLAN BASE 5 TB + GEMINI PRO
+     2. SELECTOR DE PLAZO PARA PLAN BASE 5 TB + GEMINI PRO
      ------------------------------------------------------------ */
   const BASE_TERMS = {
     '1m': {
