@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/styles.css?v=20261215a" />
-  <link rel="stylesheet" href="/areas/google-one/google-one.css?v=20261215g" />
+  <link rel="stylesheet" href="/areas/google-one/google-one.css?v=20261215h" />
 </head>
 <body class="studio-page g1-page">
 
@@ -99,35 +99,37 @@
         <img class="g1-depth-layer g1-depth-layer--fg" src="/areas/google-one/media/macbook-cutout.png?v=20261215f" alt="MacBook ejecutando Google One con Google Drive, Gemini Pro, Google Flow y Antigravity" />
       </div>
 
-      <!-- Bloque editorial en 2 columnas: texto + botones a la izquierda, precio glass plano sin bordes a la derecha -->
+      <!-- Bloque editorial reordenado (Z-Pattern limpio): Arriba título+descripción / Bs. 30 glass; Abajo garantía / botones -->
       <div class="container g1-hero-bottom">
-        <div class="g1-hero-bottom__left">
-          <h1 class="g1-hero__title g1-hero__title--split">
-            5 TB en la nube <span class="g1-hero__title-accent g1-hero__title-accent--inline">y Gemini Pro.</span>
-          </h1>
-
-          <p class="g1-hero__lead g1-hero__lead--split">
-            <strong>5 TB en Google Drive</strong> y la app de <strong>Gemini Pro</strong> en tu celular. En tu Gmail, sin contraseñas.
-          </p>
-
-          <div class="g1-hero__actions">
-            <a class="g1-btn g1-btn--primary" data-wa="Hola CRY Studio, quiero activar mi plan Google One 5 TB + Gemini Pro (Bs. 30/mes). Mi correo Gmail es: ">
-              <span>Activar mi cuenta ahora</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-            </a>
-            <a href="#planes-g1" class="g1-btn g1-btn--glass">
-              <span>Ver planes de ahorros</span>
-            </a>
+        <div class="g1-hero-bottom__top">
+          <div class="g1-hero-bottom__info">
+            <h1 class="g1-hero__title g1-hero__title--split">
+              5 TB en la nube <span class="g1-hero__title-accent g1-hero__title-accent--inline">y Gemini Pro.</span>
+            </h1>
+            <p class="g1-hero__lead g1-hero__lead--split">
+              <strong>5 TB en Google Drive</strong> y la app de <strong>Gemini Pro</strong> en tu celular. En tu Gmail, sin contraseñas.
+            </p>
           </div>
-        </div>
 
-        <div class="g1-hero-bottom__right">
           <div class="g1-price-glass" aria-label="Precio mensual de 30 bolivianos al mes">
             <span class="g1-price-glass__cur">Bs.</span>
             <strong class="g1-price-glass__num">30</strong>
             <span class="g1-price-glass__per">/ mes</span>
           </div>
-          <p class="g1-price-note">Primero activamos, verificas y luego pagas</p>
+        </div>
+
+        <div class="g1-hero-bottom__bar">
+          <p class="g1-price-note">Primero activamos, verificas y luego pagas · Pago por Código QR</p>
+
+          <div class="g1-hero__actions">
+            <a href="#planes-g1" class="g1-btn g1-btn--glass">
+              <span>Ver planes de ahorros</span>
+            </a>
+            <a class="g1-btn g1-btn--primary" data-wa="Hola CRY Studio, quiero activar mi plan Google One 5 TB + Gemini Pro (Bs. 30/mes). Mi correo Gmail es: ">
+              <span>Activar mi cuenta ahora</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </div>
         </div>
       </div>
     </section>
