@@ -5,13 +5,16 @@
   'use strict';
 
   /* ------------------------------------------------------------
-     1. VIDEO FLUIDO AMARILLO/ÁMBAR EN TODA LA PÁGINA (HERO + PLANES)
+     1. VIDEO FLUIDO AMARILLO/ÁMBAR SOLO EN ÁREA DE PLANES (LAZY + PAUSA)
      ------------------------------------------------------------ */
+  const belowHero = document.getElementById('g1BelowHero');
   const ambientVideo = document.getElementById('g1AmbientVideo');
-  if (ambientVideo) {
+  let belowVisible = false;
+
+  if (belowHero && ambientVideo) {
     let loaded = false;
     const syncVideo = () => {
-      if (!document.hidden) {
+      if (belowVisible && !document.hidden) {
         if (!loaded) {
           loaded = true;
           const src = ambientVideo.dataset.src;
@@ -29,8 +32,19 @@
       }
     };
 
-    // Cargar de forma diferida apenas pinta el Hero (0 bloqueo inicial)
-    setTimeout(syncVideo, 180);
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          belowVisible = entries.some((e) => e.isIntersecting);
+          syncVideo();
+        },
+        { rootMargin: '220px 0px' }
+      );
+      io.observe(belowHero);
+    } else {
+      belowVisible = true;
+      setTimeout(syncVideo, 1000);
+    }
     document.addEventListener('visibilitychange', syncVideo);
   }
 
@@ -99,7 +113,7 @@
         macScreen.classList.remove('is-ready');
         macScreen.classList.add('is-loading');
         if (phoneEl) phoneEl.classList.remove('is-active');
-        if (phoneSub) phoneSub.textContent = 'Sincronizando…';
+        if (phoneSub) phoneSub.textContent = '¿En qué te ayudo hoy?';
         seqIcons.forEach((el) => el.classList.remove('is-connecting', 'is-connected'));
         setProgress(0, 'Conectando servicios…', 0);
 
