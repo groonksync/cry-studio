@@ -317,17 +317,10 @@
   transform: translate3d(-50%, -50%, 0);
 }
 
-/* Fondo de estudio atenuado a negro puro cuando cerrada (la máscara vive SOLO en el fondo, nunca corta la MacBook) */
+/* Fondo real de la mesa y reflejo de la laptop (con desenfoque y difuminado suave integrado en el borde inferior) */
 .g1-stage-canvas--bg {
   z-index: 1;
-  opacity: 0;
-  -webkit-mask-image: radial-gradient(ellipse 44% 38% at 50% 74%, #000 10%, transparent 72%);
-  mask-image: radial-gradient(ellipse 44% 38% at 50% 74%, #000 10%, transparent 72%);
-  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.g1-depth-stage.is-opened .g1-stage-canvas--bg {
-  opacity: 0.62;
+  opacity: 1;
 }
 
 .g1-stage-canvas--fg {
