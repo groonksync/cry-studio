@@ -20,7 +20,7 @@
   <link rel="preload" as="image" href="/areas/google-one/media/iphone-pro-spaceblack.webp?v=20261216c" fetchpriority="high" />
   <link rel="preload" as="image" href="/areas/google-one/media/google-one-screen-logo.webp?v=20261215n" />
   <link rel="stylesheet" href="/src/styles.css?v=20261215a" />
-  <link rel="stylesheet" href="/areas/google-one/google-one.css?v=20261216c" />
+  <link rel="stylesheet" href="/areas/google-one/google-one.css?v=20261216d" />
 </head>
 <body class="studio-page g1-page">
 
@@ -41,10 +41,11 @@
       </nav>
 
       <div class="site-header__right">
-        <a class="header-icon-btn header-wa-btn" data-wa="Hola CRY Studio, quiero activar el plan Google One 5 TB + Gemini Pro (Bs. 30/mes)." aria-label="WhatsApp CRY Studio" title="Escribir por WhatsApp">
+        <a class="g1-wa-pill" data-wa="Hola CRY Studio, estoy interesado en el servicio de Google One AI Pro (5 TB + Gemini Pro) en Bolivia. ¿Me pueden brindar información?" aria-label="WhatsApp CRY Studio" title="Escribir por WhatsApp">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.22-3.74.98 1-3.64-.24-.37a9.88 9.88 0 0 1-1.52-5.25c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7c0 5.47-4.45 9.87-9.92 9.87Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
           </svg>
+          <span>WhatsApp</span>
         </a>
       </div>
     </div>
@@ -56,196 +57,199 @@
     </nav>
   </header>
 
+  <!-- Fondo fluido amarillo/ámbar continuo en toda la página (Hero + Planes) -->
+  <div class="g1-page-ambient" aria-hidden="true">
+    <img class="g1-ambient__media" src="/media/videos/fondos/fondo-planes-poster.jpg?v=20261202v" alt="" decoding="async" />
+    <video id="g1AmbientVideo" class="g1-ambient__media g1-ambient__video" data-src="/media/videos/fondos/fondo-planes-lite.mp4?v=20261202v" muted loop playsinline preload="none"></video>
+    <div class="g1-page-ambient__scrim"></div>
+  </div>
+
   <main>
     <!-- ======================================================
-         1. HERO PROPUESTA 5 — TEXTOS IZQ + MACBOOK 4K & CELULAR GEMINI PRO DER
+         1. HERO PROPUESTA 5 — TIPOGRAFÍA APPLE · MACBOOK PRO + IPHONE PRO
          ====================================================== -->
     <section class="g1-hero g1-hero--split" id="inicio">
-      <div class="container g1-hero-split">
-        <!-- COLUMNA IZQUIERDA: Titular + Descripción + Precio Bs. 30 + Botones -->
-        <div class="g1-hero-copy">
-          <h1 class="g1-hero__title g1-hero__title--split g1-anim g1-anim--1">
-            <span>5 TB en la nube</span>
-            <span class="g1-hero__title-line">
-              <span class="g1-hero__conj">y</span>
-              <span class="g1-hero__title-accent g1-hero__title-accent--shimmer">Gemini Pro.</span>
+      <div class="container g1-hero-wrap">
+        <div class="g1-hero-split">
+          <!-- COLUMNA IZQUIERDA: Badge Bolivia + Titular Apple + Botones + Cápsula Bs. 30 limpia -->
+          <div class="g1-hero-copy">
+            <span class="g1-bolivia-badge g1-anim g1-anim--1">
+              <i aria-hidden="true"></i>
+              <span>Servicio disponible solo para Bolivia</span>
             </span>
-          </h1>
 
-          <p class="g1-hero__lead g1-hero__lead--split g1-anim g1-anim--2">
-            <strong>5 TB en Google Drive</strong> y la app de <strong>Gemini Pro</strong> en tu celular. Directo en tu Gmail, sin contraseñas.
-          </p>
+            <h1 class="g1-hero__title g1-hero__title--split g1-anim g1-anim--1">
+              <span>5 TB en la nube</span>
+              <span class="g1-hero__title-line">
+                <span class="g1-hero__conj">y</span>
+                <span class="g1-hero__title-accent g1-hero__title-accent--shimmer">Gemini Pro.</span>
+              </span>
+            </h1>
 
-          <!-- Cápsula compacta con precio Bs. 30 destacado + degradado giratorio Google One -->
-          <div class="g1-price-capsule g1-anim g1-anim--3" aria-label="Precio mensual de 30 bolivianos al mes">
-            <div class="g1-price-capsule__value">
-              <span class="g1-price-capsule__cur">Bs.</span>
-              <strong class="g1-price-capsule__num">30</strong>
-              <span class="g1-price-capsule__per">/ mes</span>
+            <p class="g1-hero__lead g1-hero__lead--split g1-anim g1-anim--2">
+              <strong>5 TB en Google Drive</strong> y la app de <strong>Gemini Pro</strong> en tu celular. Directo en tu Gmail, sin contraseñas.
+            </p>
+
+            <div class="g1-hero__actions g1-hero__actions--left g1-anim g1-anim--3">
+              <a class="g1-btn g1-btn--google" data-wa="Hola CRY Studio, quiero activar mi cuenta de Gmail en la suscripción de Google One AI Pro (5 TB + Gemini Pro · Bs. 30/mes en Bolivia). Mi correo Gmail es: ">
+                <span>Activar mi cuenta ahora</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+              <a href="#planes-g1" class="g1-btn g1-btn--glass">
+                <span>Ver planes de ahorros</span>
+              </a>
             </div>
-            <span class="g1-price-capsule__divider" aria-hidden="true"></span>
-            <div class="g1-price-capsule__trust">
-              <span class="g1-price-capsule__dot" aria-hidden="true"></span>
-              <div class="g1-price-capsule__copy">
-                <strong>Primero activamos y verificas</strong>
-                <span>Luego pagas por QR</span>
+
+            <!-- Cápsula compacta de precio reubicada debajo de los botones (limpia y sin ruido visual) -->
+            <div class="g1-price-capsule g1-price-capsule--minimal g1-anim g1-anim--4" aria-label="Precio mensual de 30 bolivianos al mes">
+              <div class="g1-price-capsule__value">
+                <span class="g1-price-capsule__cur">Bs.</span>
+                <strong class="g1-price-capsule__num">30</strong>
+                <span class="g1-price-capsule__per">/ mes</span>
+              </div>
+              <span class="g1-price-capsule__divider" aria-hidden="true"></span>
+              <div class="g1-price-capsule__trust">
+                <span class="g1-price-capsule__dot" aria-hidden="true"></span>
+                <div class="g1-price-capsule__copy">
+                  <strong>Primero activamos y verificas</strong>
+                  <span>Luego pagas por QR · Solo Bolivia</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="g1-hero__actions g1-hero__actions--left g1-anim g1-anim--4">
-            <a class="g1-btn g1-btn--google" data-wa="Hola CRY Studio, quiero activar mi plan Google One 5 TB + Gemini Pro (Bs. 30/mes). Mi correo Gmail es: ">
-              <span>Activar mi cuenta ahora</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-            </a>
-            <a href="#planes-g1" class="g1-btn g1-btn--glass">
-              <span>Ver planes de ahorros</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- COLUMNA DERECHA: Escena MacBook 4K 3D + Iconos entrando desde la derecha + Celular Gemini Pro -->
-        <div class="g1-hero-visual">
-          <div class="g1-depth-stage g1-depth-stage--split" id="g1DepthStage" aria-label="MacBook 4K y celular activando Google One AI Pro y Gemini Pro">
-            <!-- Fondo orgánico de estudio sin bordes recortados -->
-            <div class="g1-studio-backdrop" aria-hidden="true">
-              <div class="g1-studio-backdrop__halo"></div>
-              <div class="g1-studio-backdrop__surface"></div>
-              <div class="g1-studio-backdrop__contact"></div>
-            </div>
-
-            <!-- Capa intermedia: 5 servicios que aparecen y se conectan desde la derecha hacia la MacBook -->
-            <div class="g1-depth-mid" id="g1DepthMid" aria-hidden="true">
-              <div class="g1-stream-icon g1-stream-icon--drive" data-seq="0" data-label="Google Drive 5 TB">
-                <img src="/areas/google-one/iconos/drive-black.webp?v=20261215n" alt="" width="34" height="34" decoding="async" />
-                <span>Google Drive 5 TB</span>
-              </div>
-
-              <div class="g1-stream-icon g1-stream-icon--gemini" data-seq="1" data-label="Gemini Pro">
-                <img src="/areas/google-one/iconos/gemini-black.webp?v=20261215n" alt="" width="34" height="34" decoding="async" />
-                <span>Gemini Pro</span>
-              </div>
-
-              <div class="g1-stream-icon g1-stream-icon--flow" data-seq="2" data-label="Google Flow">
-                <img src="/areas/google-one/iconos/flow-black.webp?v=20261215n" alt="" width="34" height="34" decoding="async" />
-                <span>Google Flow</span>
-              </div>
-
-              <div class="g1-stream-icon g1-stream-icon--antigravity" data-seq="3" data-label="Antigravity">
-                <img src="/areas/google-one/iconos/antigravity-black.webp?v=20261215n" alt="" width="34" height="34" decoding="async" />
-                <span>Antigravity</span>
-              </div>
-
-              <div class="g1-stream-icon g1-stream-icon--youtube" data-seq="4" data-label="YouTube">
-                <img src="/areas/google-one/iconos/youtube-black.webp?v=20261215n" alt="" width="34" height="34" decoding="async" />
-                <span>YouTube</span>
-              </div>
-            </div>
-
-            <!-- Capa delantera 3D: MacBook Pro frontal exacta en Space Black + tapa articulada 16:10 -->
-            <div class="g1-mac-rig g1-pullback">
-              <img class="g1-mac-base-4k" src="/areas/google-one/media/macbook-frontal-base.webp?v=20261216c" alt="MacBook Pro Space Black activando Google One AI Pro" fetchpriority="high" decoding="sync" />
-
-              <div class="g1-lid-pivot" id="g1LidPivot">
-                <div class="g1-lid-back" aria-hidden="true">
-                  <div class="g1-lid-back__sheen"></div>
+          <!-- COLUMNA DERECHA: MacBook Pro más grande + Iconos desde la derecha + iPhone Pro compacto negro puro -->
+          <div class="g1-hero-visual">
+            <div class="g1-depth-stage g1-depth-stage--split" id="g1DepthStage" aria-label="MacBook Pro y iPhone activando Google One AI Pro y Gemini Pro">
+              <!-- Capa intermedia: 5 servicios entrando desde la derecha hacia la MacBook -->
+              <div class="g1-depth-mid" id="g1DepthMid" aria-hidden="true">
+                <div class="g1-stream-icon g1-stream-icon--drive" data-seq="0" data-label="Google Drive 5 TB">
+                  <img src="/areas/google-one/iconos/drive-black.webp?v=20261215n" alt="" width="34" height="34" decoding="async" />
+                  <span>Google Drive 5 TB</span>
                 </div>
 
-                <div class="g1-lid-front">
-                  <img class="g1-lid-img" src="/areas/google-one/media/macbook-frontal-lid.webp?v=20261216c" alt="" fetchpriority="high" decoding="sync" />
+                <div class="g1-stream-icon g1-stream-icon--gemini" data-seq="1" data-label="Gemini Pro">
+                  <img src="/areas/google-one/iconos/gemini-black.webp?v=20261215n" alt="" width="34" height="34" decoding="async" />
+                  <span>Gemini Pro</span>
+                </div>
 
-                  <!-- Pantalla OLED viva con carga 0%..100% y Google One Listo -->
-                  <div class="g1-mac-screen is-loading" id="g1MacScreen" aria-live="off">
-                    <div class="g1-mac-screen__pulse" id="g1MacPulse" aria-hidden="true"></div>
+                <div class="g1-stream-icon g1-stream-icon--flow" data-seq="2" data-label="Google Flow">
+                  <img src="/areas/google-one/iconos/flow-black.webp?v=20261215n" alt="" width="34" height="34" decoding="async" />
+                  <span>Google Flow</span>
+                </div>
 
-                    <div class="g1-mac-progress" id="g1MacProgressView">
-                      <div class="g1-mac-progress__head">
-                        <span class="g1-mac-progress__status" id="g1MacStatus">Conectando servicios…</span>
-                        <strong class="g1-mac-progress__pct" id="g1MacPct">0%</strong>
+                <div class="g1-stream-icon g1-stream-icon--antigravity" data-seq="3" data-label="Antigravity">
+                  <img src="/areas/google-one/iconos/antigravity-black.webp?v=20261215n" alt="" width="34" height="34" decoding="async" />
+                  <span>Antigravity</span>
+                </div>
+
+                <div class="g1-stream-icon g1-stream-icon--youtube" data-seq="4" data-label="YouTube">
+                  <img src="/areas/google-one/iconos/youtube-black.webp?v=20261215n" alt="" width="34" height="34" decoding="async" />
+                  <span>YouTube</span>
+                </div>
+              </div>
+
+              <!-- Capa delantera 3D: MacBook Pro frontal en Space Black (sin suelo ni reflejo artificial) -->
+              <div class="g1-mac-rig g1-pullback">
+                <img class="g1-mac-base-4k" src="/areas/google-one/media/macbook-frontal-base.webp?v=20261216c" alt="MacBook Pro Space Black activando Google One AI Pro" fetchpriority="high" decoding="sync" />
+
+                <div class="g1-lid-pivot" id="g1LidPivot">
+                  <div class="g1-lid-back" aria-hidden="true">
+                    <div class="g1-lid-back__sheen"></div>
+                  </div>
+
+                  <div class="g1-lid-front">
+                    <img class="g1-lid-img" src="/areas/google-one/media/macbook-frontal-lid.webp?v=20261216c" alt="" fetchpriority="high" decoding="sync" />
+
+                    <!-- Pantalla OLED limpia estilo Apple con brillo muy sutil -->
+                    <div class="g1-mac-screen is-loading" id="g1MacScreen" aria-live="off">
+                      <div class="g1-mac-screen__pulse" id="g1MacPulse" aria-hidden="true"></div>
+
+                      <div class="g1-mac-progress" id="g1MacProgressView">
+                        <div class="g1-mac-progress__head">
+                          <span class="g1-mac-progress__status" id="g1MacStatus">Conectando servicios…</span>
+                          <strong class="g1-mac-progress__pct" id="g1MacPct">0%</strong>
+                        </div>
+                        <div class="g1-mac-progress__track">
+                          <div class="g1-mac-progress__fill" id="g1MacBarFill"></div>
+                        </div>
+                        <div class="g1-mac-progress__dots" id="g1MacDots" aria-hidden="true">
+                          <i></i><i></i><i></i><i></i><i></i>
+                        </div>
                       </div>
-                      <div class="g1-mac-progress__track">
-                        <div class="g1-mac-progress__fill" id="g1MacBarFill"></div>
+
+                      <div class="g1-mac-ready" id="g1MacReadyView">
+                        <div class="g1-mac-ready__aura" aria-hidden="true"></div>
+                        <img class="g1-mac-ready__logo" src="/areas/google-one/media/google-one-screen-logo.webp?v=20261215n" alt="Google One" decoding="sync" />
+                        <div class="g1-mac-ready__badge">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 6 9 17l-5-5" />
+                          </svg>
+                          <span>Listo · Activo en tu Gmail</span>
+                        </div>
                       </div>
-                      <div class="g1-mac-progress__dots" id="g1MacDots" aria-hidden="true">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- iPhone Pro compacto en Space Black con interfaz Gemini Pro minimalista en negro puro -->
+              <div class="g1-phone" id="g1Phone" aria-label="App Gemini Pro activa en tu smartphone">
+                <div class="g1-phone__frame">
+                  <img class="g1-phone__chassis" src="/areas/google-one/media/iphone-pro-spaceblack.webp?v=20261216c" alt="" fetchpriority="high" decoding="sync" />
+                  <div class="g1-phone__island" aria-hidden="true"></div>
+                  <div class="g1-phone__screen">
+                    <div class="g1-phone__status" aria-hidden="true">
+                      <span>9:41</span>
+                      <span class="g1-phone__signals"><i></i><i></i><i></i></span>
+                    </div>
+
+                    <div class="g1-phone__body">
+                      <div class="g1-phone__spark" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none">
+                          <defs>
+                            <linearGradient id="g1GemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                              <stop offset="0%" stop-color="#93c5fd" />
+                              <stop offset="52%" stop-color="#a78bfa" />
+                              <stop offset="100%" stop-color="#38bdf8" />
+                            </linearGradient>
+                          </defs>
+                          <path d="M24 5C24 15.5 32.5 24 43 24C32.5 24 24 32.5 24 43C24 32.5 15.5 24 5 24C15.5 24 24 15.5 24 5Z" fill="url(#g1GemGrad)" />
+                        </svg>
+                      </div>
+                      <strong class="g1-phone__title">Gemini Pro</strong>
+                      <span class="g1-phone__sub" id="g1PhoneSub">Sincronizando…</span>
+
+                      <div class="g1-phone__waves" aria-hidden="true">
                         <i></i><i></i><i></i><i></i><i></i>
                       </div>
                     </div>
 
-                    <div class="g1-mac-ready" id="g1MacReadyView">
-                      <div class="g1-mac-ready__aura" aria-hidden="true"></div>
-                      <img class="g1-mac-ready__logo" src="/areas/google-one/media/google-one-screen-logo.webp?v=20261215n" alt="Google One" decoding="sync" />
-                      <div class="g1-mac-ready__badge">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <path d="M20 6 9 17l-5-5" />
-                        </svg>
-                        <span>Listo · Activo en tu Gmail</span>
-                      </div>
+                    <div class="g1-phone__prompt">
+                      <span class="g1-phone__prompt-dot" aria-hidden="true"></span>
+                      <span>Pregunta a Gemini</span>
                     </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Smartphone iPhone Pro real en Space Black a la derecha con animación viva de Gemini Pro -->
-            <div class="g1-phone" id="g1Phone" aria-label="App Gemini Pro activa en tu smartphone">
-              <div class="g1-phone__frame">
-                <img class="g1-phone__chassis" src="/areas/google-one/media/iphone-pro-spaceblack.webp?v=20261216c" alt="" fetchpriority="high" decoding="sync" />
-                <div class="g1-phone__island" aria-hidden="true"></div>
-                <div class="g1-phone__screen">
-                  <div class="g1-phone__status" aria-hidden="true">
-                    <span>9:41</span>
-                    <span class="g1-phone__signals"><i></i><i></i><i></i></span>
-                  </div>
-
-                  <div class="g1-phone__body">
-                    <div class="g1-phone__orb" aria-hidden="true"></div>
-                    <div class="g1-phone__spark" aria-hidden="true">
-                      <svg viewBox="0 0 48 48" fill="none">
-                        <defs>
-                          <linearGradient id="g1GemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#60a5fa" />
-                            <stop offset="50%" stop-color="#a78bfa" />
-                            <stop offset="100%" stop-color="#38bdf8" />
-                          </linearGradient>
-                        </defs>
-                        <path d="M24 4C24 15.05 32.95 24 44 24C32.95 24 24 32.95 24 44C24 32.95 15.05 24 4 24C15.05 24 24 15.05 24 4Z" fill="url(#g1GemGrad)" />
-                      </svg>
-                    </div>
-                    <strong class="g1-phone__title">Gemini Pro</strong>
-                    <span class="g1-phone__sub" id="g1PhoneSub">Sincronizando IA…</span>
-
-                    <div class="g1-phone__waves" aria-hidden="true">
-                      <i></i><i></i><i></i><i></i><i></i>
-                    </div>
-                  </div>
-
-                  <div class="g1-phone__prompt">
-                    <span class="g1-phone__prompt-dot" aria-hidden="true"></span>
-                    <span>Pregunta a Gemini Pro</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
+
+        <!-- Franja animada de escritura: problemas de almacenamiento -> solución -> desliza a los planes -->
+        <a href="#planes-g1" class="g1-pain-banner g1-anim g1-anim--4" id="g1PainBanner" aria-label="Ver planes de almacenamiento">
+          <span class="g1-pain-banner__dot" aria-hidden="true"></span>
+          <span class="g1-pain-banner__text" id="g1PainText">¿Te quedaste sin almacenamiento en tu correo?</span>
+          <span class="g1-pain-banner__caret" aria-hidden="true"></span>
+          <svg class="g1-pain-banner__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+        </a>
       </div>
     </section>
 
     <!-- ======================================================
-         ÁREA INFERIOR CON FONDO FLUIDO NARANJA/AMARILLO (YELLOW LAVA)
+         2. PLANES MENSUALES & PAGOS ANTICIPADOS (SOLO BOLIVIA)
          ====================================================== -->
     <div class="g1-below-hero" id="g1BelowHero">
-      <div class="g1-ambient" aria-hidden="true">
-        <div class="g1-ambient__sticky">
-          <img class="g1-ambient__media" src="/media/videos/fondos/fondo-planes-poster.jpg?v=20261202v" alt="" loading="lazy" decoding="async" />
-          <video id="g1AmbientVideo" class="g1-ambient__media g1-ambient__video" data-src="/media/videos/fondos/fondo-planes-lite.mp4?v=20261202v" muted loop playsinline preload="none"></video>
-          <div class="g1-ambient__overlay"></div>
-        </div>
-      </div>
-
-      <!-- ======================================================
-           2. PLANES GLASS SIN BORDES + PAGOS ANTICIPADOS
-           ====================================================== -->
       <section class="g1-section" id="planes-g1">
         <div class="container">
           <div class="g1-eco-strip" aria-label="Servicios incluidos en el ecosistema">
@@ -258,9 +262,9 @@
           </div>
 
           <div class="g1-section-head g1-section-head--center">
-            <span class="g1-eyebrow">PLANES MENSUALES · BOLIVIANOS</span>
+            <span class="g1-eyebrow">PLANES MENSUALES · SOLO DISPONIBLE PARA BOLIVIA</span>
             <h2 class="g1-section-title">Elige tu plan ideal.</h2>
-            <p class="g1-section-sub">Selecciona un nivel para activar hoy en tu propio correo Gmail.</p>
+            <p class="g1-section-sub">Servicio exclusivo para Bolivia. Selecciona tu plan mensual y actívalo hoy en tu propio Gmail.</p>
           </div>
 
           <div class="g1-tiers-grid" id="g1SelectablePlans">
@@ -461,6 +465,7 @@
             </div>
 
             <div class="g1-summary-notes">
+              <span><strong>Solo Bolivia:</strong> Servicio disponible exclusivamente para Bolivia (pagos por QR en Bs.).</span>
               <span><strong>Requisito Google:</strong> No estar en un grupo familiar ni haber salido en los últimos 12 meses.</span>
               <span><strong>Bandeja Gmail:</strong> Ten espacio libre para recibir la invitación oficial.</span>
               <span><strong>100% Privado:</strong> Tus archivos y fotos solo son visibles para ti.</span>
@@ -494,7 +499,7 @@
       <div>
         <span class="mono-label footer-heading">CONTACTO DIRECTO</span>
         <ul class="footer-links">
-          <li><a data-wa="Hola CRY Studio, quiero información sobre Google One AI Pro 5 TB.">WhatsApp +591 691 09766</a></li>
+          <li><a data-wa="Hola CRY Studio, quiero información sobre los planes de Google One AI Pro (5 TB + Gemini Pro) en Bolivia.">WhatsApp +591 691 09766</a></li>
           <li><span>Santa Cruz de la Sierra · Bolivia</span></li>
         </ul>
       </div>
@@ -505,12 +510,13 @@
     </div>
   </footer>
 
-  <!-- WhatsApp flotante bien a la derecha -->
-  <a class="wa-float g1-wa-right" data-wa="Hola CRY Studio, quiero activar mi plan Google One 5 TB + Gemini Pro." aria-label="Escribir por WhatsApp">
+  <!-- WhatsApp flotante con trazo animado Google y etiqueta WhatsApp -->
+  <a class="g1-wa-pill g1-wa-float-pill" data-wa="Hola CRY Studio, deseo el servicio de Google One AI Pro (5 TB + Gemini Pro) en Bolivia. ¿Me pueden dar información para activarlo?" aria-label="Escribir por WhatsApp">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.22-3.74.98 1-3.64-.24-.37a9.88 9.88 0 0 1-1.52-5.25c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7c0 5.47-4.45 9.87-9.92 9.87Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+    <span>WhatsApp</span>
   </a>
 
   <script src="/src/studio-pages.js?v=20261215v" defer></script>
-  <script src="/areas/google-one/google-one.js?v=20261216a" defer></script>
+  <script src="/areas/google-one/google-one.js?v=20261216d" defer></script>
 </body>
 </html>

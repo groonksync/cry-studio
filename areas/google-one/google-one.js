@@ -1,20 +1,17 @@
 /* ============================================================
-   CRY STUDIO — Google One AI Pro: Apertura 3D Apple + Secuencia Rápida sin Parpadeo
+   CRY STUDIO — Google One AI Pro: Video Global + Secuencia Apple + Escritura Viva
    ============================================================ */
 (() => {
   'use strict';
 
   /* ------------------------------------------------------------
-     1. VIDEO FLUIDO NARANJA/AMARILLO (LAZY LOAD + PAUSA AUTOMÁTICA)
+     1. VIDEO FLUIDO AMARILLO/ÁMBAR EN TODA LA PÁGINA (HERO + PLANES)
      ------------------------------------------------------------ */
-  const belowHero = document.getElementById('g1BelowHero');
   const ambientVideo = document.getElementById('g1AmbientVideo');
-  let belowVisible = false;
-
-  if (belowHero && ambientVideo) {
+  if (ambientVideo) {
     let loaded = false;
     const syncVideo = () => {
-      if (belowVisible && !document.hidden) {
+      if (!document.hidden) {
         if (!loaded) {
           loaded = true;
           const src = ambientVideo.dataset.src;
@@ -32,20 +29,8 @@
       }
     };
 
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(
-        (entries) => {
-          belowVisible = entries.some((e) => e.isIntersecting);
-          syncVideo();
-        },
-        { rootMargin: '220px 0px' }
-      );
-      io.observe(belowHero);
-    } else {
-      belowVisible = true;
-      setTimeout(syncVideo, 1000);
-    }
-
+    // Cargar de forma diferida apenas pinta el Hero (0 bloqueo inicial)
+    setTimeout(syncVideo, 180);
     document.addEventListener('visibilitychange', syncVideo);
   }
 
@@ -68,7 +53,7 @@
   });
 
   /* ------------------------------------------------------------
-     3. APERTURA 3D MACBOOK + SECUENCIA RÁPIDA (0%..100%) SIN FOTOGRAMAS FANTASMA
+     3. APERTURA 3D MACBOOK + SECUENCIA DESDE LA DERECHA + IPHONE GEMINI PRO
      ------------------------------------------------------------ */
   const heroSection = document.getElementById('inicio');
   const depthStage = document.getElementById('g1DepthStage');
@@ -114,14 +99,13 @@
         macScreen.classList.remove('is-ready');
         macScreen.classList.add('is-loading');
         if (phoneEl) phoneEl.classList.remove('is-active');
-        if (phoneSub) phoneSub.textContent = 'Sincronizando IA…';
+        if (phoneSub) phoneSub.textContent = 'Sincronizando…';
         seqIcons.forEach((el) => el.classList.remove('is-connecting', 'is-connected'));
         setProgress(0, 'Conectando servicios…', 0);
 
         await sleep(520);
         if (!alive()) return;
 
-        // Disparo fluido (~20% más pausado que la versión anterior: stagger 295ms, vuelo 650ms)
         const staggerMs = 295;
         const impactDelayMs = 365;
         const finishDelayMs = 650;
@@ -142,7 +126,6 @@
 
           setTimeout(() => {
             if (!alive()) return;
-            // Agregar is-connected ANTES de quitar is-connecting elimina cualquier parpadeo
             icon.classList.add('is-connected');
             icon.classList.remove('is-connecting');
           }, finishDelayMs);
@@ -169,13 +152,65 @@
     })();
   }
 
+  /* ------------------------------------------------------------
+     4. ANIMACIÓN DE ESCRITURA (AVISOS DE ALMACENAMIENTO -> PLANES)
+     ------------------------------------------------------------ */
+  const painText = document.getElementById('g1PainText');
+  const PAIN_PHRASES = [
+    { text: '¿Te quedaste sin almacenamiento en tu correo?', solution: false },
+    { text: '¿Sin espacio en tu Google Fotos?', solution: false },
+    { text: '¿Te quedaste sin almacenamiento de copia de seguridad de WhatsApp?', solution: false },
+    { text: 'Tenemos la solución · Desliza hacia abajo para ver los planes', solution: true }
+  ];
+  let typeRunId = 0;
+
+  function startTypewriterLoop() {
+    if (!painText) return;
+    const myRun = ++typeRunId;
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const alive = () => myRun === typeRunId && heroInView && !document.hidden;
+
+    (async () => {
+      let idx = 0;
+      while (alive()) {
+        const item = PAIN_PHRASES[idx];
+        painText.classList.toggle('is-solution', item.solution);
+
+        // Escribir carácter por carácter de forma fluida
+        for (let c = 1; c <= item.text.length; c++) {
+          if (!alive()) return;
+          painText.textContent = item.text.slice(0, c);
+          await sleep(item.solution ? 28 : 32);
+        }
+
+        // Pausa de lectura cómoda
+        await sleep(item.solution ? 2400 : 1550);
+        if (!alive()) return;
+
+        // Borrar rápido y pasar al siguiente mensaje
+        for (let c = item.text.length - 1; c >= 0; c--) {
+          if (!alive()) return;
+          painText.textContent = item.text.slice(0, c);
+          await sleep(14);
+        }
+
+        await sleep(160);
+        idx = (idx + 1) % PAIN_PHRASES.length;
+      }
+    })();
+  }
+
   function syncHeroActive() {
     const active = heroInView && !document.hidden;
     if (heroSection) heroSection.classList.toggle('is-offscreen', !active);
     if (!active) {
       seqRunId++;
-    } else if (depthStage && depthStage.classList.contains('is-opened')) {
-      startSequenceLoop();
+      typeRunId++;
+    } else {
+      if (depthStage && depthStage.classList.contains('is-opened')) {
+        startSequenceLoop();
+      }
+      startTypewriterLoop();
     }
   }
 
@@ -192,7 +227,6 @@
   document.addEventListener('visibilitychange', syncHeroActive);
 
   if (depthStage && macScreen && seqIcons.length === 5) {
-    // Revelar texto de fondo CRY STUDIO, botones y pantalla OLED enseguida al abrir la tapa (~580ms, sin pausa en negro)
     setTimeout(() => {
       depthStage.classList.add('is-opened');
       if (heroInView && !document.hidden) {
@@ -200,4 +234,5 @@
       }
     }, 580);
   }
+  startTypewriterLoop();
 })();

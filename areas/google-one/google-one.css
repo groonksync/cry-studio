@@ -13,9 +13,37 @@
 }
 
 .g1-page {
+  --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
   background: #000000;
   color: #f4f4f6;
+  font-family: var(--font-apple);
+  -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+/* Fondo fluido amarillo/ámbar continuo en TODA la página (Hero + Planes) */
+.g1-page-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #000000;
+  transform: translateZ(0);
+}
+
+.g1-page-ambient__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 68% 42%, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.82) 72%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.7) 48%, rgba(0, 0, 0, 0.72) 88%, rgba(0, 0, 0, 0.92) 100%);
+}
+
+.g1-page main,
+.g1-page footer {
+  position: relative;
+  z-index: 2;
 }
 
 .g1-page .container {
@@ -36,24 +64,74 @@
   bottom: 18px;
 }
 
+/* Botón WhatsApp con el mismo estilo de trazo animado Google que la cápsula de precio */
+.g1-wa-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(16, 18, 24, 0.94), rgba(6, 7, 10, 0.98)) padding-box,
+    conic-gradient(from var(--g1-angle), #4285f4 0deg, #ea4335 90deg, #fbbc04 180deg, #34a853 270deg, #4285f4 360deg) border-box;
+  border: 1.5px solid transparent;
+  color: #ffffff;
+  font-family: var(--font-apple);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  animation: g1RotateGrad 5.5s linear infinite;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.g1-wa-pill svg {
+  width: 17px;
+  height: 17px;
+  color: #25d366;
+  flex-shrink: 0;
+}
+
+.g1-wa-pill:hover {
+  transform: translateY(-2px);
+}
+
+.g1-wa-float-pill {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  padding: 11px 18px;
+  font-size: 0.88rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 14px 32px rgba(0, 0, 0, 0.65);
+}
+
 /* ============================================================
-   1. HERO PROPUESTA 5 — TEXTOS IZQ + MACBOOK 4K & CELULAR DER
+   1. HERO PROPUESTA 5 — TIPOGRAFÍA APPLE · MACBOOK PRO + IPHONE PRO
    ============================================================ */
 .g1-hero {
   position: relative;
   z-index: 2;
-  min-height: min(900px, calc(100vh - 10px));
-  padding: 108px 0 64px;
+  min-height: min(920px, calc(100vh - 10px));
+  padding: 102px 0 36px;
   display: flex;
   align-items: center;
-  background: #000000;
+  background: transparent;
   overflow-x: clip;
+}
+
+.g1-hero-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
 }
 
 .g1-hero-split {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
-  gap: clamp(28px, 4vw, 56px);
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.26fr);
+  gap: clamp(24px, 3.6vw, 48px);
   align-items: center;
 }
 
@@ -66,12 +144,35 @@
   text-align: left;
 }
 
+.g1-bolivia-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  font-family: var(--font-apple);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.g1-bolivia-badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+}
+
 .g1-hero-visual {
   position: relative;
   z-index: 4;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: flex-end;
 }
 
 @keyframes g1RevealUp {
@@ -102,11 +203,11 @@
 .g1-anim--4 { animation-delay: 0.14s; }
 
 .g1-hero__title--split {
-  font-family: var(--font-display);
-  font-size: clamp(2.65rem, 4.35vw, 4.3rem);
-  font-weight: 700;
+  font-family: var(--font-apple);
+  font-size: clamp(2.7rem, 4.35vw, 4.35rem);
+  font-weight: 600;
   line-height: 1.04;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.045em;
   color: #ffffff;
   margin-bottom: 16px;
   display: flex;
@@ -138,10 +239,12 @@
 }
 
 .g1-hero__lead--split {
-  font-size: clamp(0.98rem, 1.15vw, 1.08rem);
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.68);
-  max-width: 490px;
+  font-family: var(--font-apple);
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 470px;
   margin: 0 0 26px;
   text-align: left;
 }
@@ -151,21 +254,25 @@
   font-weight: 600;
 }
 
-/* Cápsula compacta con Bs. 30 + degradado giratorio Google One */
+/* Cápsula compacta con Bs. 30 + degradado giratorio Google One (reubicada limpia debajo de los botones) */
 .g1-price-capsule {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 18px;
-  padding: 13px 24px;
-  margin-bottom: 26px;
+  gap: 16px;
+  padding: 11px 22px;
   border-radius: 999px;
   background:
-    linear-gradient(180deg, rgba(16, 18, 24, 0.94), rgba(6, 7, 10, 0.98)) padding-box,
+    linear-gradient(180deg, rgba(16, 18, 24, 0.92), rgba(6, 7, 10, 0.96)) padding-box,
     conic-gradient(from var(--g1-angle), #4285f4 0deg, #ea4335 90deg, #fbbc04 180deg, #34a853 270deg, #4285f4 360deg) border-box;
-  border: 1.75px solid transparent;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 20px 52px -18px rgba(66, 133, 244, 0.34);
-  animation: g1RevealUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both, g1RotateGrad 5.5s linear infinite;
+  border: 1.5px solid transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  animation: g1RevealUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both, g1RotateGrad 5.5s linear infinite;
+}
+
+.g1-price-capsule--minimal {
+  margin-top: 24px;
+  margin-bottom: 0;
 }
 
 .g1-price-capsule__value {
@@ -316,74 +423,22 @@
 .g1-btn--glass:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.12); }
 
 /* ============================================================
-   2. ESCENA 3D MACBOOK PRO FRONTAL SPACE BLACK + IPHONE PRO
+   2. ESCENA 3D MACBOOK PRO MÁS GRANDE + IPHONE PRO COMPACTO (SIN SUELO)
    ============================================================ */
 .g1-depth-stage--split {
   position: relative;
   width: 100%;
-  max-width: 780px;
+  max-width: 860px;
   aspect-ratio: 1660 / 1016;
   overflow: visible;
   background: transparent;
   isolation: isolate;
 }
 
-/* Escenario orgánico de estudio estilo Apple (amplitud real sin bordes ni cortes horizontales) */
-.g1-studio-backdrop {
-  position: absolute;
-  inset: -110px -80px -120px -60px;
-  z-index: 1;
-  pointer-events: none;
-  overflow: visible;
-}
-
-.g1-studio-backdrop__halo {
-  position: absolute;
-  left: 48%;
-  top: 48%;
-  width: 112%;
-  height: 98%;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(
-    ellipse 52% 48% at 50% 50%,
-    rgba(96, 165, 250, 0.12) 0%,
-    rgba(167, 139, 250, 0.06) 36%,
-    rgba(255, 255, 255, 0.022) 58%,
-    rgba(0, 0, 0, 0) 78%
-  );
-}
-
-.g1-studio-backdrop__surface {
-  position: absolute;
-  left: 48%;
-  top: 76%;
-  width: 124%;
-  height: 48%;
-  transform: translate(-50%, -25%);
-  background: radial-gradient(
-    ellipse 52% 46% at 50% 34%,
-    rgba(255, 255, 255, 0.065) 0%,
-    rgba(190, 204, 232, 0.032) 32%,
-    rgba(120, 134, 160, 0.012) 56%,
-    rgba(0, 0, 0, 0) 78%
-  );
-}
-
-.g1-studio-backdrop__contact {
-  position: absolute;
-  left: 45%;
-  top: 86%;
-  width: 82%;
-  height: 20%;
-  transform: translate(-50%, -50%);
-  background:
-    radial-gradient(ellipse 46% 24% at 50% 42%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.45) 58%, rgba(0, 0, 0, 0) 86%);
-}
-
-/* Contenedor 3D de la MacBook Pro frontal en Space Black (88% del ancho para el iPhone a la derecha) */
+/* Contenedor 3D de la MacBook Pro frontal en Space Black (protagonista más grande) */
 .g1-mac-rig {
   position: relative;
-  width: 88%;
+  width: 92%;
   aspect-ratio: 1660 / 1016;
   z-index: 3;
   perspective: 1600px;
@@ -544,19 +599,21 @@
 }
 
 .g1-mac-progress__status {
-  font-family: var(--font-mono);
-  font-size: clamp(0.56rem, 0.72vw, 0.72rem);
-  letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-apple);
+  font-size: clamp(0.68rem, 0.85vw, 0.84rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.78);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .g1-mac-progress__pct {
-  font-family: var(--font-display);
-  font-size: clamp(0.95rem, 1.35vw, 1.35rem);
-  font-weight: 800;
+  font-family: var(--font-apple);
+  font-size: clamp(1rem, 1.35vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   color: #ffffff;
 }
@@ -635,27 +692,28 @@
   transform: scale(1);
 }
 
+/* Brillo muy sutil y suave detrás de Google One */
 .g1-mac-ready__aura {
   position: absolute;
-  width: 78%;
-  height: 62%;
+  width: 64%;
+  height: 46%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(66, 133, 244, 0.22) 0%, rgba(52, 168, 83, 0.14) 55%, transparent 80%);
-  filter: blur(18px);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.09) 0%, rgba(96, 165, 250, 0.07) 44%, transparent 76%);
+  filter: blur(22px);
   pointer-events: none;
 }
 
 .g1-mac-ready__logo {
   position: relative;
   z-index: 2;
-  width: 60%;
-  max-width: 215px;
+  width: 56%;
+  max-width: 225px;
   height: auto;
   display: block;
   mix-blend-mode: lighten;
 }
 
-/* Badge "Listo · Activo en tu Gmail" — diseño ultra limpio SIN trazo */
+/* Badge "Listo · Activo en tu Gmail" — tipografía Apple limpia SIN trazo */
 .g1-mac-ready__badge {
   position: relative;
   z-index: 2;
@@ -664,16 +722,16 @@
   gap: 6px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.085);
+  background: rgba(255, 255, 255, 0.075);
   border: none;
-  color: #a7f3d0;
-  font-family: var(--font-display);
-  font-size: clamp(0.6rem, 0.72vw, 0.74rem);
-  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-apple);
+  font-size: clamp(0.64rem, 0.76vw, 0.78rem);
+  font-weight: 500;
   letter-spacing: -0.01em;
-  transform: translateY(8px);
+  transform: translateY(6px);
   opacity: 0;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, opacity 0.45s ease 0.18s;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.16s, opacity 0.45s ease 0.16s;
 }
 
 .g1-mac-screen.is-ready .g1-mac-ready__badge {
@@ -745,20 +803,20 @@
 }
 
 /* ============================================================
-   2B. IPHONE PRO REAL EN SPACE BLACK CON ANIMACIÓN GEMINI PRO
+   2B. IPHONE PRO COMPACTO EN SPACE BLACK — INTERFAZ GEMINI NEGRO PURO
    ============================================================ */
 .g1-phone {
   position: absolute;
-  right: 0.5%;
-  bottom: 1.5%;
-  width: 22.5%;
+  right: -1%;
+  bottom: 1%;
+  width: 18%;
   aspect-ratio: 430 / 864;
   z-index: 5;
   opacity: 0;
-  transform: translate3d(20px, 16px, 0) scale(0.94);
+  transform: translate3d(18px, 14px, 0) scale(0.95);
   transition:
-    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.16s,
-    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.16s;
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.16s,
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.16s;
 }
 
 .g1-depth-stage.is-opened .g1-phone {
@@ -770,7 +828,7 @@
   position: relative;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(-14px 20px 30px rgba(0, 0, 0, 0.9));
+  filter: drop-shadow(-12px 18px 26px rgba(0, 0, 0, 0.85));
 }
 
 .g1-phone__chassis {
@@ -789,23 +847,24 @@
   top: 6.4%;
   left: 50%;
   width: 28%;
-  height: 3.4%;
+  height: 3.3%;
   transform: translateX(-50%);
   border-radius: 999px;
   background: #000000;
   z-index: 4;
 }
 
+/* Pantalla negro puro ultra limpia y minimalista */
 .g1-phone__screen {
   position: absolute;
   inset: 3.8% 6.6%;
-  border-radius: 22px;
-  background: radial-gradient(circle at 50% 42%, #0d1324 0%, #05070c 58%, #020305 100%);
+  border-radius: 20px;
+  background: #000000;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 9% 9% 8%;
+  padding: 10% 9% 9%;
   z-index: 2;
 }
 
@@ -813,9 +872,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: clamp(0.46rem, 0.56vw, 0.56rem);
-  color: rgba(255, 255, 255, 0.65);
+  font-family: var(--font-apple);
+  font-size: clamp(0.44rem, 0.52vw, 0.52rem);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.62);
   z-index: 3;
 }
 
@@ -827,14 +887,14 @@
 
 .g1-phone__signals i {
   display: block;
-  width: 2.5px;
+  width: 2px;
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.65);
 }
 
-.g1-phone__signals i:nth-child(1) { height: 4px; }
-.g1-phone__signals i:nth-child(2) { height: 6px; }
-.g1-phone__signals i:nth-child(3) { height: 8px; }
+.g1-phone__signals i:nth-child(1) { height: 3.5px; }
+.g1-phone__signals i:nth-child(2) { height: 5.5px; }
+.g1-phone__signals i:nth-child(3) { height: 7.5px; }
 
 .g1-phone__body {
   position: relative;
@@ -846,60 +906,42 @@
   z-index: 2;
 }
 
-.g1-phone__orb {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 120%;
-  aspect-ratio: 1;
-  transform: translate(-50%, -56%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(96, 165, 250, 0.3) 0%, rgba(167, 139, 250, 0.16) 44%, transparent 72%);
-  animation: g1PhoneOrbPulse 3.6s ease-in-out infinite;
-  pointer-events: none;
-}
-
-@keyframes g1PhoneOrbPulse {
-  0%, 100% { transform: translate(-50%, -56%) scale(0.92); opacity: 0.7; }
-  50% { transform: translate(-50%, -56%) scale(1.1); opacity: 1; }
-}
-
 .g1-phone__spark {
   position: relative;
-  width: 34%;
+  width: 28%;
   aspect-ratio: 1;
   z-index: 2;
-  animation: g1GemFloat 3.4s ease-in-out infinite;
+  animation: g1GemFloat 3.8s ease-in-out infinite;
 }
 
 .g1-phone__spark svg {
   width: 100%;
   height: 100%;
   display: block;
-  filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.65));
 }
 
 @keyframes g1GemFloat {
-  0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
-  50% { transform: translateY(-4px) scale(1.08) rotate(8deg); }
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-3px) scale(1.06); }
 }
 
 .g1-phone__title {
   position: relative;
   z-index: 2;
-  font-family: var(--font-display);
-  font-size: clamp(0.66rem, 0.86vw, 0.88rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-family: var(--font-apple);
+  font-size: clamp(0.64rem, 0.8vw, 0.82rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
   color: #ffffff;
 }
 
 .g1-phone__sub {
   position: relative;
   z-index: 2;
-  font-family: var(--font-mono);
-  font-size: clamp(0.46rem, 0.56vw, 0.56rem);
-  color: #93c5fd;
+  font-family: var(--font-apple);
+  font-size: clamp(0.45rem, 0.54vw, 0.56rem);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.58);
   transition: color 0.35s ease;
 }
 
@@ -913,28 +955,28 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  height: 18px;
-  margin-top: 4px;
+  gap: 3px;
+  height: 14px;
+  margin-top: 2px;
 }
 
 .g1-phone__waves i {
   display: block;
-  width: 3px;
-  height: 6px;
+  width: 2px;
+  height: 4px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #60a5fa, #a78bfa);
-  animation: g1WaveBar 1.25s ease-in-out infinite;
+  background: rgba(255, 255, 255, 0.62);
+  animation: g1WaveBar 1.4s ease-in-out infinite;
 }
 
 .g1-phone__waves i:nth-child(2) { animation-delay: 0.16s; }
-.g1-phone__waves i:nth-child(3) { animation-delay: 0.32s; background: linear-gradient(180deg, #38bdf8, #34d399); }
+.g1-phone__waves i:nth-child(3) { animation-delay: 0.32s; background: #93c5fd; }
 .g1-phone__waves i:nth-child(4) { animation-delay: 0.48s; }
 .g1-phone__waves i:nth-child(5) { animation-delay: 0.64s; }
 
 @keyframes g1WaveBar {
-  0%, 100% { height: 5px; opacity: 0.55; }
-  50% { height: 16px; opacity: 1; }
+  0%, 100% { height: 4px; opacity: 0.45; }
+  50% { height: 12px; opacity: 0.95; }
 }
 
 .g1-phone__prompt {
@@ -943,21 +985,81 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  padding: 6px 8px;
+  padding: 5px 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  font-family: var(--font-display);
-  font-size: clamp(0.44rem, 0.52vw, 0.52rem);
-  color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.07);
+  font-family: var(--font-apple);
+  font-size: clamp(0.42rem, 0.5vw, 0.5rem);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.66);
   white-space: nowrap;
   overflow: hidden;
 }
 
 .g1-phone__prompt-dot {
-  width: 5px;
-  height: 5px;
+  width: 4px;
+  height: 4px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #4285f4, #34a853);
+  background: #60a5fa;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   2D. FRANJA DE ESCRITURA ANIMADA (AVISOS DE ALMACENAMIENTO)
+   ============================================================ */
+.g1-pain-banner {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(16, 15, 14, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-apple);
+  font-size: clamp(0.84rem, 1vw, 0.95rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.g1-pain-banner:hover {
+  background: rgba(26, 24, 22, 0.78);
+  border-color: rgba(251, 191, 36, 0.35);
+  transform: translateY(-2px);
+}
+
+.g1-pain-banner__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fbbf24;
+  flex-shrink: 0;
+}
+
+.g1-pain-banner__text.is-solution {
+  color: #fcd34d;
+  font-weight: 600;
+}
+
+.g1-pain-banner__caret {
+  width: 1.5px;
+  height: 1.05em;
+  background: rgba(255, 255, 255, 0.8);
+  animation: g1CaretBlink 0.85s steps(1) infinite;
+  margin-left: -6px;
+}
+
+@keyframes g1CaretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.g1-pain-banner__arrow {
+  width: 15px;
+  height: 15px;
+  color: rgba(255, 255, 255, 0.6);
   flex-shrink: 0;
 }
 
@@ -1110,10 +1212,12 @@
 /* ============================================================
    3. FONDO DE VIDEO NARANJA/AMARILLO (YELLOW LAVA · LAZY 60FPS)
    ============================================================ */
-/* SIN content-visibility:auto para evitar cortes/parpadeos con sticky + video + glass */
+/* ============================================================
+   3. ÁREA INFERIOR TRANSPARENTE SOBRE EL VIDEO AMBIENTAL GLOBAL
+   ============================================================ */
 .g1-below-hero {
   position: relative;
-  background: #000000;
+  background: transparent;
   overflow: clip;
 }
 
