@@ -1,21 +1,47 @@
 /* ============================================================
-   CRY STUDIO — Google One AI Pro Interactividad & Secuencia OLED
+   CRY STUDIO — Google One AI Pro: Apertura 3D Apple + Secuencia OLED
    ============================================================ */
 (() => {
   'use strict';
 
   /* ------------------------------------------------------------
-     1. VIDEO DE FONDO FLUIDO DEBAJO DEL HERO
+     1. VIDEO FLUIDO NARANJA/AMARILLO (LAZY LOAD POR INTERSECTION)
      ------------------------------------------------------------ */
+  const belowHero = document.getElementById('g1BelowHero');
   const ambientVideo = document.getElementById('g1AmbientVideo');
-  if (ambientVideo) {
-    const showVideo = () => ambientVideo.classList.add('is-ready');
-    if (ambientVideo.readyState >= 2) {
-      showVideo();
+  if (belowHero && ambientVideo) {
+    let loaded = false;
+    const loadAmbient = () => {
+      if (loaded) return;
+      loaded = true;
+      const src = ambientVideo.dataset.src;
+      if (src) {
+        ambientVideo.src = src;
+        ambientVideo.load();
+      }
+      const showVideo = () => ambientVideo.classList.add('is-ready');
+      if (ambientVideo.readyState >= 2) {
+        showVideo();
+      } else {
+        ambientVideo.addEventListener('canplay', showVideo, { once: true });
+      }
+      ambientVideo.play().catch(() => {});
+    };
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            loadAmbient();
+            io.disconnect();
+          }
+        },
+        { rootMargin: '250px 0px' }
+      );
+      io.observe(belowHero);
     } else {
-      ambientVideo.addEventListener('canplay', showVideo, { once: true });
+      setTimeout(loadAmbient, 1200);
     }
-    ambientVideo.play().catch(() => {});
   }
 
   /* ------------------------------------------------------------
@@ -34,8 +60,9 @@
   });
 
   /* ------------------------------------------------------------
-     3. SECUENCIA DE CONEXIÓN 1 A 1 -> PROGRESO 0%..100% -> GOOGLE ONE LISTO
+     3. APERTURA 3D MACBOOK (CERRADA->ABIERTA) -> SECUENCIA 0%..100% -> LISTO
      ------------------------------------------------------------ */
+  const depthStage = document.getElementById('g1DepthStage');
   const macScreen = document.getElementById('g1MacScreen');
   const macPulse = document.getElementById('g1MacPulse');
   const macStatus = document.getElementById('g1MacStatus');
@@ -46,7 +73,7 @@
     (a, b) => Number(a.dataset.seq) - Number(b.dataset.seq)
   );
 
-  if (macScreen && seqIcons.length === 5) {
+  if (depthStage && macScreen && seqIcons.length === 5) {
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
     function flashPulse() {
@@ -65,7 +92,12 @@
       });
     }
 
-    async function runConnectionCycle() {
+    async function startAfterLidOpens() {
+      // Esperar a que termine la apertura 3D de la tapa y alejamiento (~1.55s)
+      await sleep(1550);
+      depthStage.classList.add('is-opened');
+      await sleep(450);
+
       while (true) {
         macScreen.classList.remove('is-ready');
         macScreen.classList.add('is-loading');
@@ -73,7 +105,7 @@
           el.classList.remove('is-connecting', 'is-connected');
         });
         setProgress(0, 'Conectando servicios…', 0);
-        await sleep(800);
+        await sleep(750);
 
         for (let i = 0; i < seqIcons.length; i++) {
           const icon = seqIcons[i];
@@ -87,15 +119,15 @@
           flashPulse();
           setProgress(targetPct, `${label} conectado`, i + 1);
 
-          await sleep(420);
+          await sleep(400);
           icon.classList.remove('is-connecting');
           icon.classList.add('is-connected');
-          await sleep(140);
+          await sleep(130);
         }
 
         setProgress(100, '¡100% Completado!', 5);
         flashPulse();
-        await sleep(700);
+        await sleep(680);
 
         macScreen.classList.remove('is-loading');
         macScreen.classList.add('is-ready');
@@ -103,6 +135,6 @@
       }
     }
 
-    runConnectionCycle();
+    startAfterLidOpens();
   }
 })();
