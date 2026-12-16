@@ -1,5 +1,5 @@
 /* ============================================================
-   CRY STUDIO — GOOGLE ONE AI PRO (Scroll 3D Apple · OLED Glass · 60fps)
+   CRY STUDIO — GOOGLE ONE AI PRO (Apertura 3D Apple · 60fps · Glass)
    ============================================================ */
 
 @property --g1-angle {
@@ -15,7 +15,7 @@
 .g1-page {
   background: #000000;
   color: #f4f4f6;
-  overflow-x: clip;
+  overflow-x: hidden;
 }
 
 .g1-page .container {
@@ -23,7 +23,7 @@
   max-width: 1480px;
 }
 
-/* Header ancho completo con WhatsApp bien a la derecha */
+/* Header de ancho completo para ubicar el botón de WhatsApp bien a la derecha */
 .g1-page .g1-header-wide {
   width: 100%;
   max-width: none;
@@ -37,32 +37,17 @@
 }
 
 /* ============================================================
-   1. HERO KEYNOTE CON SCROLL CONTROLADO (STICKY RUNWAY 200VH)
+   1. HERO KEYNOTE — TÍTULO + CÁPSULA DE PRECIO + MACBOOK 3D
    ============================================================ */
-.g1-hero-scroll {
+.g1-hero {
   position: relative;
-  height: 195vh;
-  background: #000000;
-}
-
-.g1-hero--sticky {
-  position: sticky;
-  top: 0;
-  min-height: 100vh;
   z-index: 2;
-  padding: 96px 0 42px;
+  padding: 102px 0 64px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   background: #000000;
-  overflow: clip;
-}
-
-/* Pausar animaciones del Hero cuando sale de pantalla (0% GPU desperdiciado) */
-.g1-hero--sticky.is-offscreen *,
-.g1-hero--sticky.is-offscreen *::before {
-  animation-play-state: paused !important;
+  overflow-x: clip;
 }
 
 @keyframes g1RevealUp {
@@ -77,13 +62,13 @@
 }
 
 .g1-anim {
-  animation: g1RevealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: g1RevealUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.g1-anim--1 { animation-delay: 0.03s; }
-.g1-anim--2 { animation-delay: 0.1s; }
-.g1-anim--3 { animation-delay: 0.16s; }
-.g1-anim--4 { animation-delay: 0.24s; }
+.g1-anim--1 { animation-delay: 0.04s; }
+.g1-anim--2 { animation-delay: 0.12s; }
+.g1-anim--3 { animation-delay: 0.2s; }
+.g1-anim--4 { animation-delay: 0.3s; }
 
 .g1-hero-header {
   position: relative;
@@ -92,7 +77,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-bottom: 44px;
+  margin-bottom: 52px;
 }
 
 .g1-hero__title--keynote {
@@ -110,20 +95,9 @@
   gap: 0 13px;
 }
 
-/* "Drive" con el degradado oficial de colores de Google */
-.g1-hero__drive-grad {
-  display: inline;
-  background: linear-gradient(110deg, #34a853 0%, #fbbc04 34%, #ea4335 66%, #4285f4 100%);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: g1TextShimmer 7s ease-in-out infinite;
-}
-
 .g1-hero__conj {
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.62);
 }
 
 .g1-hero__title-accent--shimmer {
@@ -136,17 +110,20 @@
   animation: g1TextShimmer 7s ease-in-out infinite;
 }
 
-/* Subtítulo 100% blanco limpio */
-.g1-hero__lead--white {
+.g1-hero__lead--keynote {
   font-size: clamp(0.98rem, 1.18vw, 1.1rem);
   line-height: 1.5;
-  color: #ffffff;
-  font-weight: 400;
-  max-width: 640px;
-  margin: 0 auto 20px;
+  color: rgba(255, 255, 255, 0.62);
+  max-width: 620px;
+  margin: 0 auto 22px;
 }
 
-/* Cápsula compacta con Bs. 30 + degradado giratorio Google One (sin backdrop-filter pesado sobre negro) */
+.g1-hero__lead--keynote strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Cápsula compacta con Bs. 30 + degradado giratorio Google One */
 .g1-price-capsule {
   position: relative;
   display: inline-flex;
@@ -155,11 +132,11 @@
   padding: 13px 26px;
   border-radius: 999px;
   background:
-    linear-gradient(180deg, #101218, #06070a) padding-box,
+    linear-gradient(180deg, rgba(16, 18, 24, 0.94), rgba(6, 7, 10, 0.98)) padding-box,
     conic-gradient(from var(--g1-angle), #4285f4 0deg, #ea4335 90deg, #fbbc04 180deg, #34a853 270deg, #4285f4 360deg) border-box;
   border: 1.75px solid transparent;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 46px -18px rgba(66, 133, 244, 0.34);
-  animation: g1RevealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both, g1RotateGrad 5.5s linear infinite;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 20px 52px -18px rgba(66, 133, 244, 0.34);
+  animation: g1RevealUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both, g1RotateGrad 5.5s linear infinite;
 }
 
 .g1-price-capsule__value {
@@ -222,8 +199,17 @@
   line-height: 1.22;
 }
 
-.g1-price-capsule__copy strong { font-size: 0.86rem; font-weight: 600; color: rgba(255, 255, 255, 0.95); }
-.g1-price-capsule__copy span { font-size: 0.76rem; color: #6ee7b7; font-weight: 500; }
+.g1-price-capsule__copy strong {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.g1-price-capsule__copy span {
+  font-size: 0.76rem;
+  color: #6ee7b7;
+  font-weight: 500;
+}
 
 .g1-hero__actions {
   display: flex;
@@ -240,22 +226,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  margin-top: 8px;
-}
-
-.g1-scroll-cue {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.52);
-  transition: opacity 0.4s ease;
-}
-
-.g1-scroll-cue.is-hidden {
-  opacity: 0;
-  pointer-events: none;
+  margin-top: -12px;
 }
 
 .g1-btn {
@@ -284,7 +255,7 @@
 
 .g1-btn--primary:hover { transform: translateY(-2px); background: #f1f5f9; }
 
-/* Botón principal con degradado oficial de Google en movimiento y leve glow */
+/* Botón principal con degradado oficial de Google en movimiento (sin glow) */
 @keyframes g1GoogleBtnFlow {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -292,61 +263,37 @@
 }
 
 .g1-btn--google {
-  position: relative;
-  z-index: 1;
   color: #ffffff;
   font-weight: 700;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.34);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
   background: linear-gradient(115deg, #4285f4 0%, #ea4335 28%, #fbbc04 54%, #34a853 78%, #4285f4 100%);
   background-size: 280% 280%;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 10px 28px -10px rgba(66, 133, 244, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   animation: g1GoogleBtnFlow 5.5s ease-in-out infinite;
-}
-
-.g1-btn--google::before {
-  content: '';
-  position: absolute;
-  inset: -3px;
-  border-radius: inherit;
-  z-index: -1;
-  background: inherit;
-  background-size: 280% 280%;
-  filter: blur(15px);
-  opacity: 0.42;
-  pointer-events: none;
-  animation: g1GoogleBtnFlow 5.5s ease-in-out infinite;
-  transition: opacity 0.25s ease;
 }
 
 .g1-btn--google:hover {
   transform: translateY(-2px);
 }
 
-.g1-btn--google:hover::before {
-  opacity: 0.62;
-}
-
 .g1-btn--glass {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.06);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.g1-btn--glass:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.13); }
+.g1-btn--glass:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.12); }
 
 /* ============================================================
-   2. ESCENA 3D MACBOOK CONTROLADA POR SCROLL (CERO LÍNEAS SUBPÍXEL)
+   2. ESCENA 3D MACBOOK — APERTURA CERRADA→ABIERTA + ALEJAMIENTO APPLE
    ============================================================ */
 .g1-depth-stage {
-  --open: 0;
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 1;
-  min-height: 390px;
-  max-height: 515px;
+  min-height: 410px;
+  max-height: 540px;
   overflow: visible;
   background: #000000;
   isolation: isolate;
@@ -370,22 +317,41 @@
   aspect-ratio: 4 / 1;
   min-width: 100%;
   pointer-events: none;
-  will-change: transform;
-  transform: translate3d(-50%, -50%, 0);
+  transform: translate(-50%, -50%);
 }
 
-/* Fondo de estudio completamente atenuado a negro puro cuando cerrada */
+/* Fondo de estudio completamente atenuado a negro puro cuando la MacBook está cerrada */
 .g1-stage-canvas--bg {
   z-index: 1;
   opacity: 0;
   -webkit-mask-image: radial-gradient(ellipse 46% 42% at 50% 80%, #000 15%, transparent 76%);
   mask-image: radial-gradient(ellipse 46% 42% at 50% 80%, #000 15%, transparent 76%);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.g1-depth-stage.is-opened .g1-stage-canvas--bg {
+  opacity: 0.68;
 }
 
 .g1-stage-canvas--fg {
   z-index: 3;
   perspective: 1450px;
   perspective-origin: 50% 66.8%;
+}
+
+/* Alejamiento suave de cámara estilo Apple (inicia grande cerca y retrocede a su posición final) */
+.g1-pullback {
+  animation: g1CameraPullback 1.75s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+  will-change: transform;
+}
+
+@keyframes g1CameraPullback {
+  0% {
+    transform: translate(-50%, -50%) scale(1.34) translateY(30px);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1) translateY(0);
+  }
 }
 
 .g1-depth-layer {
@@ -401,64 +367,56 @@
 
 .g1-mac-base { z-index: 2; }
 
-/* Tapa articulada en 3D controlada por scroll (con +0.35% solape en bisagra para evitar línea subpíxel) */
+/* Tapa articulada en 3D real desde la bisagra exacta de Macbook.jpg */
 .g1-lid-pivot {
   position: absolute;
   left: 39.404%;
   top: 13.086%;
   width: 21.167%;
-  height: 54.05%;
+  height: 53.711%;
   z-index: 3;
-  transform-origin: 50% 99.4%;
+  transform-origin: 50% 100%;
   transform-style: preserve-3d;
-  transform: rotateX(-114deg);
+  animation: g1LidOpen 1.7s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
   will-change: transform;
 }
 
-/* Cara exterior metálica Space Black cuando está cerrada (cubre por completo el teclado) */
+@keyframes g1LidOpen {
+  0% { transform: rotateX(-86deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+/* Cara trasera metálica Space Black visible mientras inicia cerrada */
 .g1-lid-back {
   position: absolute;
   inset: 0;
-  border-radius: 14px 14px 4px 4px;
+  border-radius: 12px 12px 2px 2px;
   transform: rotateX(180deg);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  background: linear-gradient(175deg, #2d3340 0%, #171a22 36%, #0c0e13 76%, #1f2430 100%);
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.34),
-    inset 0 -3px 10px rgba(0, 0, 0, 0.85),
-    0 12px 28px rgba(0, 0, 0, 0.75);
+  background: linear-gradient(160deg, #323846 0%, #171a23 44%, #0d0f15 78%, #222734 100%);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.38), inset 0 -2px 6px rgba(0, 0, 0, 0.8);
   overflow: hidden;
-  outline: 1px solid transparent;
-}
-
-.g1-lid-back::after {
-  content: '';
-  position: absolute;
-  bottom: 10px;
-  left: 50%;
-  width: 24%;
-  height: 3px;
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
 }
 
 .g1-lid-back__sheen {
   position: absolute;
   inset: -20%;
-  background: linear-gradient(125deg, transparent 28%, rgba(255, 255, 255, 0.14) 48%, rgba(66, 133, 244, 0.08) 56%, transparent 72%);
+  background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.16) 50%, transparent 68%);
+  animation: g1LidSheen 1.5s ease-out 0.1s forwards;
 }
 
-/* Cara delantera de la tapa: bisel real + pantalla OLED glass */
+@keyframes g1LidSheen {
+  0% { transform: translateX(-60%); opacity: 0.9; }
+  100% { transform: translateX(60%); opacity: 0; }
+}
+
+/* Cara delantera de la tapa: bisel real + pantalla OLED viva */
 .g1-lid-front {
   position: absolute;
   inset: 0;
-  background: #000000;
-  border-radius: 12px 12px 2px 2px;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  outline: 1px solid transparent;
 }
 
 .g1-lid-img {
@@ -470,71 +428,53 @@
   display: block;
 }
 
-/* Pantalla OLED interna con tarjeta glass limpia sin bordes (igual estilo que los planes) */
+/* Pantalla OLED montada DENTRO de la tapa articulada */
 .g1-mac-screen {
   position: absolute;
-  left: 2.8%;
-  top: 4%;
-  width: 94.4%;
-  height: 92%;
+  left: 2.5%;
+  top: 3.6%;
+  width: 95%;
+  height: 92.8%;
   z-index: 4;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 7%;
   overflow: hidden;
   border-radius: 6px;
-}
-
-.g1-mac-screen__glass {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 14px;
-  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.03) 60%, rgba(255, 255, 255, 0.015) 100%);
-  border: none;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  opacity: 0;
-  transform: scale(0.95);
-  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.g1-depth-stage.is-opened .g1-mac-screen__glass {
-  opacity: 1;
-  transform: scale(1);
 }
 
 .g1-mac-screen__pulse {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 50%, rgba(66, 133, 244, 0.3), rgba(52, 168, 83, 0.1) 50%, transparent 74%);
+  background: radial-gradient(circle at 50% 50%, rgba(66, 133, 244, 0.34), rgba(52, 168, 83, 0.12) 48%, transparent 74%);
   opacity: 0;
   transform: scale(0.8);
   pointer-events: none;
 }
 
 .g1-mac-screen__pulse.is-flash {
-  animation: g1ScreenFlash 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: g1ScreenFlash 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes g1ScreenFlash {
   0% { opacity: 0; transform: scale(0.75); }
   30% { opacity: 1; transform: scale(1.04); }
-  100% { opacity: 0; transform: scale(1.16); }
+  100% { opacity: 0; transform: scale(1.18); }
 }
 
 .g1-mac-progress {
   position: relative;
   z-index: 2;
-  width: 82%;
+  width: 78%;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.g1-depth-stage.is-opened .g1-mac-screen.is-loading .g1-mac-progress {
+  opacity: 1;
 }
 
 .g1-mac-screen.is-ready .g1-mac-progress {
@@ -552,9 +492,9 @@
 
 .g1-mac-progress__status {
   font-family: var(--font-mono);
-  font-size: clamp(0.54rem, 0.68vw, 0.7rem);
-  letter-spacing: 0.03em;
-  color: rgba(255, 255, 255, 0.78);
+  font-size: clamp(0.56rem, 0.72vw, 0.72rem);
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.72);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -562,7 +502,7 @@
 
 .g1-mac-progress__pct {
   font-family: var(--font-display);
-  font-size: clamp(0.92rem, 1.3vw, 1.3rem);
+  font-size: clamp(0.95rem, 1.35vw, 1.35rem);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   color: #ffffff;
@@ -576,30 +516,13 @@
   overflow: hidden;
 }
 
-@keyframes g1BarSheen {
-  0% { transform: translateX(-110%); }
-  100% { transform: translateX(220%); }
-}
-
 .g1-mac-progress__fill {
-  position: relative;
   width: 0%;
   height: 100%;
   border-radius: 999px;
   background: linear-gradient(90deg, #4285f4 0%, #ea4335 32%, #fbbc04 64%, #34a853 100%);
-  background-size: 200% 100%;
-  animation: g1TextShimmer 2.6s linear infinite;
-  transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-  overflow: hidden;
-}
-
-.g1-mac-progress__fill::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  width: 48%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-  animation: g1BarSheen 1.05s linear infinite;
+  box-shadow: 0 0 16px rgba(66, 133, 244, 0.65);
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .g1-mac-progress__dots {
@@ -615,12 +538,13 @@
   height: 6px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.16);
-  transition: background 0.3s ease, transform 0.3s ease;
+  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .g1-mac-progress__dots i.is-done {
   background: #34d399;
   transform: scale(1.25);
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.85);
 }
 
 .g1-mac-ready {
@@ -633,8 +557,8 @@
   justify-content: center;
   gap: 14px;
   opacity: 0;
-  transform: scale(0.9);
-  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(0.88);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
@@ -645,25 +569,26 @@
 
 .g1-mac-ready__aura {
   position: absolute;
-  width: 76%;
-  height: 60%;
+  width: 78%;
+  height: 62%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(66, 133, 244, 0.22) 0%, rgba(52, 168, 83, 0.14) 55%, transparent 80%);
-  filter: blur(22px);
+  background: conic-gradient(from var(--g1-angle), rgba(66, 133, 244, 0.28), rgba(234, 67, 53, 0.2), rgba(251, 188, 4, 0.2), rgba(52, 168, 83, 0.28), rgba(66, 133, 244, 0.28));
+  filter: blur(26px);
+  animation: g1RotateGrad 6s linear infinite;
   pointer-events: none;
 }
 
 .g1-mac-ready__logo {
   position: relative;
   z-index: 2;
-  width: 62%;
-  max-width: 210px;
+  width: 60%;
+  max-width: 215px;
   height: auto;
   display: block;
   mix-blend-mode: lighten;
 }
 
-/* Badge "Listo · Activo en tu Gmail" — glass limpio SIN trazo */
+/* Badge "Listo · Activo en tu Gmail" — diseño ultra limpio SIN trazo */
 .g1-mac-ready__badge {
   position: relative;
   z-index: 2;
@@ -676,11 +601,12 @@
   border: none;
   color: #a7f3d0;
   font-family: var(--font-display);
-  font-size: clamp(0.58rem, 0.7vw, 0.72rem);
+  font-size: clamp(0.6rem, 0.72vw, 0.74rem);
   font-weight: 600;
-  transform: translateY(6px);
+  letter-spacing: -0.01em;
+  transform: translateY(8px);
   opacity: 0;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.14s, opacity 0.4s ease 0.14s;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, opacity 0.45s ease 0.18s;
 }
 
 .g1-mac-screen.is-ready .g1-mac-ready__badge {
@@ -694,7 +620,7 @@
   color: #34d399;
 }
 
-/* Capa intermedia (oculta mientras está cerrada; se revela con el scroll al abrirse) */
+/* Capa intermedia (oculta mientras la laptop está cerrada, aparece al abrirse!) */
 .g1-depth-mid {
   position: absolute;
   inset: 0;
@@ -702,18 +628,18 @@
   pointer-events: none;
   overflow: visible;
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(16px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .g1-depth-stage.is-opened .g1-depth-mid {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: translateY(0);
 }
 
 .g1-depth-typo {
   position: absolute;
-  top: -48px;
+  top: -50px;
   left: 50%;
   width: 100%;
   text-align: center;
@@ -754,21 +680,8 @@
   border: 1.6px solid transparent;
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.2);
   will-change: transform, opacity;
-  opacity: 0;
-  scale: 0.8;
-  transition: opacity 0.32s ease, scale 0.38s cubic-bezier(0.22, 1.28, 0.36, 1);
+  transition: opacity 0.45s ease;
 }
-
-.g1-depth-stage.is-opened .g1-stream-icon {
-  opacity: 1;
-  scale: 1;
-}
-
-.g1-depth-stage.is-opened .g1-stream-icon--drive { transition-delay: 0.02s; }
-.g1-depth-stage.is-opened .g1-stream-icon--gemini { transition-delay: 0.07s; }
-.g1-depth-stage.is-opened .g1-stream-icon--flow { transition-delay: 0.12s; }
-.g1-depth-stage.is-opened .g1-stream-icon--antigravity { transition-delay: 0.17s; }
-.g1-depth-stage.is-opened .g1-stream-icon--youtube { transition-delay: 0.22s; }
 
 .g1-stream-icon img {
   width: 36px;
@@ -827,19 +740,13 @@
   50% { transform: translate3d(0, 8px, 0) rotate(-1.5deg); }
 }
 
-.g1-stream-icon--drive.is-connecting { animation: g1RotateGrad 1.8s linear infinite, g1SeqLeftTop 0.54s cubic-bezier(0.32, 0.04, 0.18, 1) forwards; }
-.g1-stream-icon--gemini.is-connecting { animation: g1RotateGrad 1.8s linear infinite, g1SeqLeftBot 0.54s cubic-bezier(0.32, 0.04, 0.18, 1) forwards; }
-.g1-stream-icon--flow.is-connecting { animation: g1RotateGrad 1.8s linear infinite, g1SeqRightTop 0.54s cubic-bezier(0.32, 0.04, 0.18, 1) forwards; }
-.g1-stream-icon--antigravity.is-connecting { animation: g1RotateGrad 1.8s linear infinite, g1SeqRightBot 0.54s cubic-bezier(0.32, 0.04, 0.18, 1) forwards; }
-.g1-stream-icon--youtube.is-connecting { animation: g1RotateGrad 1.8s linear infinite, g1SeqLeftMid 0.54s cubic-bezier(0.32, 0.04, 0.18, 1) forwards; }
+.g1-stream-icon--drive.is-connecting { animation: g1RotateGrad 2.4s linear infinite, g1SeqLeftTop 1.05s cubic-bezier(0.36, 0.04, 0.22, 1) forwards; }
+.g1-stream-icon--gemini.is-connecting { animation: g1RotateGrad 2.4s linear infinite, g1SeqLeftBot 1.05s cubic-bezier(0.36, 0.04, 0.22, 1) forwards; }
+.g1-stream-icon--flow.is-connecting { animation: g1RotateGrad 2.4s linear infinite, g1SeqRightTop 1.05s cubic-bezier(0.36, 0.04, 0.22, 1) forwards; }
+.g1-stream-icon--antigravity.is-connecting { animation: g1RotateGrad 2.4s linear infinite, g1SeqRightBot 1.05s cubic-bezier(0.36, 0.04, 0.22, 1) forwards; }
+.g1-stream-icon--youtube.is-connecting { animation: g1RotateGrad 2.4s linear infinite, g1SeqLeftMid 1.05s cubic-bezier(0.36, 0.04, 0.22, 1) forwards; }
 
-.g1-depth-stage.is-opened .g1-stream-icon.is-connected,
-.g1-stream-icon.is-connected {
-  opacity: 0;
-  scale: 0.82;
-  transition: none;
-  pointer-events: none;
-}
+.g1-stream-icon.is-connected { opacity: 0; pointer-events: none; }
 
 @keyframes g1SeqLeftTop {
   0%   { transform: translate3d(0, 0, 0) rotate(-2deg) scale(1); opacity: 1; }
@@ -927,7 +834,7 @@
 }
 
 /* ============================================================
-   4. PLANES GLASS SIN BORDES (ULTRA LIGEROS 60FPS, SIN LÍNEAS)
+   4. PLANES GLASS SIN BORDES (OPTIMIZADO GPU 60FPS)
    ============================================================ */
 .g1-section {
   position: relative;
@@ -949,7 +856,9 @@
   gap: 8px;
   padding: 9px 16px;
   border-radius: 999px;
-  background: rgba(18, 16, 14, 0.68);
+  background: rgba(18, 16, 14, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   font-family: var(--font-display);
   font-size: 0.84rem;
   font-weight: 600;
@@ -992,6 +901,7 @@
 }
 
 .g1-section-title--sub { font-size: clamp(1.7rem, 2.6vw, 2.35rem); }
+
 .g1-section-sub { font-size: 1rem; color: rgba(255, 255, 255, 0.64); }
 
 .g1-tiers-grid,
@@ -1002,22 +912,21 @@
   align-items: stretch;
 }
 
-/* Tarjeta Glass limpia SIN trazo visible por defecto (blur ligero 8px = 60fps sin artefactos) */
+/* Tarjeta Glass limpia SIN trazo visible por defecto (GPU optimizado blur 12px) */
 .g1-glass-card {
   position: relative;
   border-radius: 26px;
   padding: 34px 30px 30px;
   display: flex;
   flex-direction: column;
-  background: rgba(16, 15, 14, 0.58);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(16, 15, 14, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: none;
   box-shadow: 0 24px 56px -28px rgba(0, 0, 0, 0.7);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease;
   cursor: pointer;
   outline: none;
-  transform: translateZ(0);
 }
 
 .g1-glass-card::before {
@@ -1037,8 +946,8 @@
 
 .g1-glass-card:hover,
 .g1-glass-card.is-selected {
-  transform: translate3d(0, -4px, 0);
-  background: rgba(24, 22, 20, 0.7);
+  transform: translateY(-4px);
+  background: rgba(24, 22, 20, 0.68);
 }
 
 .g1-glass-card:hover::before,
@@ -1055,7 +964,12 @@
   margin-bottom: 18px;
 }
 
-.g1-glass-card__name { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; color: #ffffff; }
+.g1-glass-card__name {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #ffffff;
+}
 
 .g1-pill {
   font-family: var(--font-mono);
@@ -1073,24 +987,104 @@
 .g1-pill--gold { background: rgba(251, 191, 36, 0.18); color: #fcd34d; }
 .g1-pill--emerald { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
 
-.g1-glass-card__price { display: flex; align-items: baseline; gap: 6px; margin-bottom: 10px; }
-.g1-glass-card__price span { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: rgba(255, 255, 255, 0.68); }
-.g1-glass-card__price strong { font-family: var(--font-display); font-size: clamp(3rem, 3.8vw, 3.8rem); font-weight: 800; line-height: 0.9; letter-spacing: -0.05em; color: #ffffff; }
-.g1-glass-card__price em { font-style: normal; font-size: 0.96rem; color: rgba(255, 255, 255, 0.56); }
+.g1-glass-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.g1-glass-card__price span {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.g1-glass-card__price strong {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 3.8vw, 3.8rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: #ffffff;
+}
+
+.g1-glass-card__price em {
+  font-style: normal;
+  font-size: 0.96rem;
+  color: rgba(255, 255, 255, 0.56);
+}
+
 .g1-glass-card__price--lg strong { font-size: clamp(3.3rem, 4.2vw, 4.25rem); }
 
-.g1-glass-card__desc { font-size: 0.92rem; line-height: 1.5; color: rgba(255, 255, 255, 0.68); margin-bottom: 20px; }
+.g1-glass-card__desc {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.68);
+  margin-bottom: 20px;
+}
 
-.g1-credit-meter { padding: 12px 14px; border-radius: 14px; background: rgba(0, 0, 0, 0.42); margin-bottom: 18px; }
-.g1-credit-meter__top { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 0.72rem; margin-bottom: 8px; }
+/* Barra de créditos con degradado oficial 4 colores de Google (500 y 1.000 créditos) */
+.g1-credit-meter {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.42);
+  margin-bottom: 18px;
+}
+
+.g1-credit-meter__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  margin-bottom: 8px;
+}
+
 .g1-credit-meter__top span { color: rgba(255, 255, 255, 0.62); }
 .g1-credit-meter__top strong { color: #ffffff; }
-.g1-credit-meter__bar { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
-.g1-credit-meter__bar--google i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #4285f4 0%, #ea4335 34%, #fbbc04 68%, #34a853 100%); }
 
-.g1-glass-card__list { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-bottom: 26px; flex: 1; }
-.g1-glass-card__list li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.9rem; line-height: 1.45; color: rgba(255, 255, 255, 0.85); }
-.g1-glass-card__list svg { width: 17px; height: 17px; color: #34d399; flex-shrink: 0; margin-top: 2px; }
+.g1-credit-meter__bar {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.g1-credit-meter__bar--google i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4285f4 0%, #ea4335 34%, #fbbc04 68%, #34a853 100%);
+  box-shadow: 0 0 14px rgba(66, 133, 244, 0.45);
+}
+
+.g1-glass-card__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-bottom: 26px;
+  flex: 1;
+}
+
+.g1-glass-card__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.g1-glass-card__list svg {
+  width: 17px;
+  height: 17px;
+  color: #34d399;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
 
 .g1-card-cta {
   margin-top: auto;
@@ -1111,23 +1105,40 @@
 
 .g1-card-cta:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-1px); }
 .g1-card-cta svg { width: 16px; height: 16px; }
+
 .g1-card-cta--primary { background: #ffffff; color: #050505; }
 .g1-card-cta--primary:hover { background: #e2e8f0; }
 
 .g1-prepaid-block { margin-top: 76px; }
 .g1-glass-card--prepaid { padding: 38px 34px 32px; }
-.g1-prepaid-old { font-family: var(--font-mono); font-size: 1rem; color: rgba(255, 255, 255, 0.38); text-decoration: line-through; margin-bottom: 4px; }
-.g1-prepaid-highlight { font-family: var(--font-display); font-size: 0.96rem; font-weight: 600; color: #6ee7b7; margin-bottom: 8px; }
 
+.g1-prepaid-old {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.38);
+  text-decoration: line-through;
+  margin-bottom: 4px;
+}
+
+.g1-prepaid-highlight {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #6ee7b7;
+  margin-bottom: 8px;
+}
+
+/* ============================================================
+   5. BLOQUE ÚNICO RESUMIDO
+   ============================================================ */
 .g1-summary-glass {
   margin-top: 72px;
   border-radius: 28px;
   padding: 40px 42px;
-  background: rgba(16, 15, 14, 0.6);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(16, 15, 14, 0.58);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 28px 66px -30px rgba(0, 0, 0, 0.72);
-  transform: translateZ(0);
 }
 
 .g1-summary-glass__head {
@@ -1140,12 +1151,52 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.g1-summary-glass__head h3 { font-family: var(--font-display); font-size: clamp(1.45rem, 2.2vw, 2rem); font-weight: 700; letter-spacing: -0.03em; color: #ffffff; }
-.g1-summary-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin-bottom: 26px; }
-.g1-summary-step { display: flex; align-items: flex-start; gap: 14px; }
-.g1-summary-step span { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #fcd34d; padding: 6px 9px; border-radius: 10px; background: rgba(251, 191, 36, 0.14); flex-shrink: 0; }
-.g1-summary-step strong { display: block; font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: #ffffff; margin-bottom: 4px; }
-.g1-summary-step p { font-size: 0.88rem; line-height: 1.5; color: rgba(255, 255, 255, 0.66); }
+.g1-summary-glass__head h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.2vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.g1-summary-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+  margin-bottom: 26px;
+}
+
+.g1-summary-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.g1-summary-step span {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fcd34d;
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: rgba(251, 191, 36, 0.14);
+  flex-shrink: 0;
+}
+
+.g1-summary-step strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.g1-summary-step p {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.66);
+}
 
 .g1-summary-notes {
   display: flex;
@@ -1165,20 +1216,35 @@
 @media (max-width: 1080px) {
   .g1-tiers-grid,
   .g1-prepaid-grid,
-  .g1-summary-steps { grid-template-columns: 1fr; }
-  .g1-summary-glass__head { flex-direction: column; align-items: flex-start; }
+  .g1-summary-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .g1-summary-glass__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 @media (max-width: 820px) {
-  .g1-hero-scroll { height: 165vh; }
-  .g1-hero--sticky { padding: 112px 0 36px; }
-  .g1-hero-header { margin-bottom: 28px; }
+  .g1-hero { padding: 112px 0 54px; }
+  .g1-hero-header { margin-bottom: 34px; }
 
-  .g1-price-capsule { flex-direction: column; border-radius: 22px; gap: 10px; padding: 16px 22px; }
+  .g1-price-capsule {
+    flex-direction: column;
+    border-radius: 22px;
+    gap: 10px;
+    padding: 16px 22px;
+  }
+
   .g1-price-capsule__divider { width: 100%; height: 1px; }
 
-  .g1-depth-stage { aspect-ratio: 16 / 9; min-height: 250px; }
-  .g1-depth-typo { top: -24px; }
+  .g1-depth-stage {
+    aspect-ratio: 16 / 9;
+    min-height: 260px;
+  }
+
+  .g1-depth-typo { top: -26px; }
   .g1-stream-icon { padding: 6px 10px 6px 6px; }
   .g1-stream-icon img { width: 24px; height: 24px; }
   .g1-stream-icon span { font-size: 0.72rem; }
