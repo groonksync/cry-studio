@@ -98,11 +98,11 @@
 
   function applyPose(p) {
     const e = easeOutCubic(p);
-    // Ángulo de tapa: -86deg (cerrada) -> 0deg (abierta)
-    const angle = -86 * (1 - e);
-    // Cámara: 1.32x cerca (+26px abajo) -> 1.00x (0px)
-    const scale = 1.32 - 0.32 * e;
-    const ty = 26 * (1 - e);
+    // Ángulo de tapa: -114deg (cerrada cubriendo todo el teclado) -> 0deg (abierta)
+    const angle = -114 * (1 - e);
+    // Cámara: 1.22x cerca (-22px arriba centrada) -> 1.00x (0px)
+    const scale = 1.22 - 0.22 * e;
+    const ty = -22 * (1 - e);
     // Fondo de mesa atenuado a negro puro mientras está cerrada
     const bgOpacity = p > 0.35 ? clamp01((p - 0.35) / 0.55) * 0.68 : 0;
 
