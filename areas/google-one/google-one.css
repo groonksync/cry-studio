@@ -1008,33 +1008,33 @@
   white-space: nowrap;
 }
 
-/* Todos posicionados a la DERECHA de la MacBook (sobre y al costado derecho) */
+/* Todos posicionados en arco superior-derecho de la MacBook, 100% libres sobre el celular */
 .g1-stream-icon--drive {
-  top: -7%; right: 6%;
+  top: -11%; right: 14%;
   background: linear-gradient(145deg, #070a08, #030405) padding-box, conic-gradient(from var(--g1-angle), #34a853, #fbbc04, #4285f4, #34a853) border-box;
   animation: g1RotateGrad 4.2s linear infinite, g1IdleFloatA 3.6s ease-in-out infinite;
 }
 
 .g1-stream-icon--gemini {
-  top: 6%; right: -4%;
+  top: 2%; right: -4%;
   background: linear-gradient(145deg, #070911, #030405) padding-box, conic-gradient(from var(--g1-angle), #4285f4, #a78bfa, #ea4335, #fbbc04, #4285f4) border-box;
   animation: g1RotateGrad 4.5s linear infinite, g1IdleFloatB 3.9s ease-in-out infinite;
 }
 
 .g1-stream-icon--flow {
-  top: 19%; right: -1%;
+  top: 14%; right: -6%;
   background: linear-gradient(145deg, #060b10, #030405) padding-box, conic-gradient(from var(--g1-angle), #38bdf8, #34d399, #fb923c, #4285f4, #38bdf8) border-box;
   animation: g1RotateGrad 4.3s linear infinite, g1IdleFloatA 3.7s ease-in-out infinite;
 }
 
 .g1-stream-icon--antigravity {
-  top: 31%; right: -5%;
+  top: 26%; right: -3%;
   background: linear-gradient(145deg, #090812, #030405) padding-box, conic-gradient(from var(--g1-angle), #4285f4, #fbbc04, #ea4335, #34a853, #4285f4) border-box;
   animation: g1RotateGrad 4.6s linear infinite, g1IdleFloatB 4.1s ease-in-out infinite;
 }
 
 .g1-stream-icon--youtube {
-  top: -6%; right: 34%;
+  top: -11%; right: 48%;
   background: linear-gradient(145deg, #100606, #030405) padding-box, conic-gradient(from var(--g1-angle), #ef4444, #fb7185, #ffffff, #ef4444) border-box;
   animation: g1RotateGrad 4.4s linear infinite, g1IdleFloatA 3.5s ease-in-out infinite;
 }
