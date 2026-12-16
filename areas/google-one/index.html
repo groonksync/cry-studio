@@ -17,8 +17,10 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="/areas/google-one/media/macbook-base.webp?v=20261215p" fetchpriority="high" />
   <link rel="preload" as="image" href="/areas/google-one/media/macbook-lid.webp?v=20261215p" fetchpriority="high" />
+  <link rel="preload" as="image" href="/areas/google-one/media/macbook-desk-bg.webp?v=20261215p" />
+  <link rel="preload" as="image" href="/areas/google-one/media/google-one-screen-logo.webp?v=20261215n" />
   <link rel="stylesheet" href="/src/styles.css?v=20261215a" />
-  <link rel="stylesheet" href="/areas/google-one/google-one.css?v=20261215u" />
+  <link rel="stylesheet" href="/areas/google-one/google-one.css?v=20261215v" />
 </head>
 <body class="studio-page g1-page">
 
@@ -92,7 +94,7 @@
       <div class="g1-depth-stage g1-depth-stage--hero" id="g1DepthStage" aria-label="MacBook abriéndose y activando Google One AI Pro">
         <!-- Capa 1 (FONDO): Mesa de estudio sin tapa abierta fantasma -->
         <div class="g1-stage-canvas g1-stage-canvas--bg g1-pullback" aria-hidden="true">
-          <img class="g1-depth-layer" src="/areas/google-one/media/macbook-desk-bg.webp?v=20261215p" alt="" fetchpriority="high" decoding="async" />
+          <img class="g1-depth-layer" src="/areas/google-one/media/macbook-desk-bg.webp?v=20261215p" alt="" fetchpriority="high" decoding="sync" />
         </div>
 
         <!-- Capa 2 (INTERMEDIA — DETRÁS DE LA MACBOOK): aparece justo al abrirse la tapa -->
@@ -131,7 +133,7 @@
         <!-- Capa 3 (DELANTERA 3D): Base real + Tapa articulada 3D (cerrada -> abierta) con pantalla OLED viva -->
         <div class="g1-stage-canvas g1-stage-canvas--fg g1-pullback">
           <!-- Base de aluminio Space Black real -->
-          <img class="g1-depth-layer g1-mac-base" src="/areas/google-one/media/macbook-base.webp?v=20261215p" alt="MacBook activando Google One AI Pro" fetchpriority="high" decoding="async" />
+          <img class="g1-depth-layer g1-mac-base" src="/areas/google-one/media/macbook-base.webp?v=20261215p" alt="MacBook activando Google One AI Pro" fetchpriority="high" decoding="sync" />
 
           <!-- Tapa articulada en 3D real desde la bisagra -->
           <div class="g1-lid-pivot" id="g1LidPivot">
@@ -142,7 +144,7 @@
 
             <!-- Cara interior real (marco + pantalla OLED viva) -->
             <div class="g1-lid-front">
-              <img class="g1-lid-img" src="/areas/google-one/media/macbook-lid.webp?v=20261215p" alt="" fetchpriority="high" decoding="async" />
+              <img class="g1-lid-img" src="/areas/google-one/media/macbook-lid.webp?v=20261215p" alt="" fetchpriority="high" decoding="sync" />
 
               <div class="g1-mac-screen is-loading" id="g1MacScreen" aria-live="off">
                 <div class="g1-mac-screen__pulse" id="g1MacPulse" aria-hidden="true"></div>
@@ -162,7 +164,7 @@
 
                 <div class="g1-mac-ready" id="g1MacReadyView">
                   <div class="g1-mac-ready__aura" aria-hidden="true"></div>
-                  <img class="g1-mac-ready__logo" src="/areas/google-one/media/google-one-screen-logo.webp?v=20261215n" alt="Google One" decoding="async" />
+                  <img class="g1-mac-ready__logo" src="/areas/google-one/media/google-one-screen-logo.webp?v=20261215n" alt="Google One" decoding="sync" />
                   <!-- Diseño limpio SIN trazo -->
                   <div class="g1-mac-ready__badge">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -469,7 +471,7 @@
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.22-3.74.98 1-3.64-.24-.37a9.88 9.88 0 0 1-1.52-5.25c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7c0 5.47-4.45 9.87-9.92 9.87Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
   </a>
 
-  <script src="/src/studio-pages.js?v=20261215a" defer></script>
-  <script src="/areas/google-one/google-one.js?v=20261215u" defer></script>
+  <script src="/src/studio-pages.js?v=20261215v" defer></script>
+  <script src="/areas/google-one/google-one.js?v=20261215v" defer></script>
 </body>
 </html>

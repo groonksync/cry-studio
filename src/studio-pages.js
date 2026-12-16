@@ -5,9 +5,10 @@
   const WA_PHONE = '59169109766';
   const waUrl = (msg) => `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`;
 
-  // Enlaces WhatsApp globales
+  // Enlaces WhatsApp globales (con validación segura)
   document.querySelectorAll('[data-wa]').forEach((el) => {
-    el.setAttribute('href', waUrl(el.getAttribute('data-wa')));
+    const msg = el.getAttribute('data-wa') || 'Hola CRY Studio, quiero información.';
+    el.setAttribute('href', waUrl(msg));
     el.setAttribute('target', '_blank');
     el.setAttribute('rel', 'noopener noreferrer');
   });
@@ -158,9 +159,15 @@
     }
     if (asideImgCaption) asideImgCaption.textContent = project.detailCaption;
     if (asidePoints) {
-      asidePoints.innerHTML = project.points
-        .map((pt) => `<li>${ICON_CHECK}<span>${pt}</span></li>`)
-        .join('');
+      asidePoints.textContent = '';
+      project.points.forEach((pt) => {
+        const li = document.createElement('li');
+        li.insertAdjacentHTML('afterbegin', ICON_CHECK);
+        const span = document.createElement('span');
+        span.textContent = pt;
+        li.appendChild(span);
+        asidePoints.appendChild(li);
+      });
     }
     if (asideCta) asideCta.href = waUrl(project.waMsg);
 

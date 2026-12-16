@@ -1,47 +1,52 @@
 /* ============================================================
-   CRY STUDIO — Google One AI Pro: Apertura 3D Apple + Secuencia OLED
+   CRY STUDIO — Google One AI Pro: Apertura 3D Apple + Secuencia Rápida sin Parpadeo
    ============================================================ */
 (() => {
   'use strict';
 
   /* ------------------------------------------------------------
-     1. VIDEO FLUIDO NARANJA/AMARILLO (LAZY LOAD POR INTERSECTION)
+     1. VIDEO FLUIDO NARANJA/AMARILLO (LAZY LOAD + PAUSA AUTOMÁTICA)
      ------------------------------------------------------------ */
   const belowHero = document.getElementById('g1BelowHero');
   const ambientVideo = document.getElementById('g1AmbientVideo');
+  let belowVisible = false;
+
   if (belowHero && ambientVideo) {
     let loaded = false;
-    const loadAmbient = () => {
-      if (loaded) return;
-      loaded = true;
-      const src = ambientVideo.dataset.src;
-      if (src) {
-        ambientVideo.src = src;
-        ambientVideo.load();
+    const syncVideo = () => {
+      if (belowVisible && !document.hidden) {
+        if (!loaded) {
+          loaded = true;
+          const src = ambientVideo.dataset.src;
+          if (src) {
+            ambientVideo.src = src;
+            ambientVideo.load();
+          }
+          const showVideo = () => ambientVideo.classList.add('is-ready');
+          if (ambientVideo.readyState >= 2) showVideo();
+          else ambientVideo.addEventListener('canplay', showVideo, { once: true });
+        }
+        ambientVideo.play().catch(() => {});
+      } else if (loaded) {
+        ambientVideo.pause();
       }
-      const showVideo = () => ambientVideo.classList.add('is-ready');
-      if (ambientVideo.readyState >= 2) {
-        showVideo();
-      } else {
-        ambientVideo.addEventListener('canplay', showVideo, { once: true });
-      }
-      ambientVideo.play().catch(() => {});
     };
 
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(
         (entries) => {
-          if (entries.some((e) => e.isIntersecting)) {
-            loadAmbient();
-            io.disconnect();
-          }
+          belowVisible = entries.some((e) => e.isIntersecting);
+          syncVideo();
         },
-        { rootMargin: '250px 0px' }
+        { rootMargin: '220px 0px' }
       );
       io.observe(belowHero);
     } else {
-      setTimeout(loadAmbient, 1200);
+      belowVisible = true;
+      setTimeout(syncVideo, 1000);
     }
+
+    document.addEventListener('visibilitychange', syncVideo);
   }
 
   /* ------------------------------------------------------------
@@ -55,13 +60,17 @@
     };
     card.addEventListener('click', activate);
     card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') activate();
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activate();
+      }
     });
   });
 
   /* ------------------------------------------------------------
-     3. APERTURA 3D MACBOOK (CERRADA->ABIERTA) -> SECUENCIA 0%..100% -> LISTO
+     3. APERTURA 3D MACBOOK + SECUENCIA RÁPIDA (0%..100%) SIN FOTOGRAMAS FANTASMA
      ------------------------------------------------------------ */
+  const heroSection = document.getElementById('inicio');
   const depthStage = document.getElementById('g1DepthStage');
   const macScreen = document.getElementById('g1MacScreen');
   const macPulse = document.getElementById('g1MacPulse');
@@ -73,68 +82,116 @@
     (a, b) => Number(a.dataset.seq) - Number(b.dataset.seq)
   );
 
-  if (depthStage && macScreen && seqIcons.length === 5) {
+  let heroInView = true;
+  let seqRunId = 0;
+
+  function flashPulse() {
+    if (!macPulse) return;
+    macPulse.classList.remove('is-flash');
+    void macPulse.offsetWidth;
+    macPulse.classList.add('is-flash');
+  }
+
+  function setProgress(pct, label, doneCount) {
+    if (macPct) macPct.textContent = `${pct}%`;
+    if (macStatus) macStatus.textContent = label;
+    if (macBarFill) macBarFill.style.width = `${pct}%`;
+    macDots.forEach((dot, idx) => {
+      dot.classList.toggle('is-done', idx < doneCount);
+    });
+  }
+
+  function startSequenceLoop() {
+    if (!macScreen || seqIcons.length !== 5) return;
+    const myRun = ++seqRunId;
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const alive = () => myRun === seqRunId && heroInView && !document.hidden;
 
-    function flashPulse() {
-      if (!macPulse) return;
-      macPulse.classList.remove('is-flash');
-      void macPulse.offsetWidth;
-      macPulse.classList.add('is-flash');
-    }
-
-    function setProgress(pct, label, doneCount) {
-      if (macPct) macPct.textContent = `${pct}%`;
-      if (macStatus) macStatus.textContent = label;
-      if (macBarFill) macBarFill.style.width = `${pct}%`;
-      macDots.forEach((dot, idx) => {
-        dot.classList.toggle('is-done', idx < doneCount);
-      });
-    }
-
-    async function startAfterLidOpens() {
-      // Esperar a que termine la apertura 3D de la tapa y alejamiento (~1.55s)
-      await sleep(1550);
-      depthStage.classList.add('is-opened');
-      await sleep(450);
-
-      while (true) {
+    (async () => {
+      while (alive()) {
         macScreen.classList.remove('is-ready');
         macScreen.classList.add('is-loading');
-        seqIcons.forEach((el) => {
-          el.classList.remove('is-connecting', 'is-connected');
-        });
+        seqIcons.forEach((el) => el.classList.remove('is-connecting', 'is-connected'));
         setProgress(0, 'Conectando servicios…', 0);
-        await sleep(750);
+
+        await sleep(340);
+        if (!alive()) return;
+
+        // Disparo ágil secuencial (stagger rápido 235ms, vuelo 520ms -> 0%..100% en ~1.7s)
+        const staggerMs = 235;
+        const impactDelayMs = 290;
+        const finishDelayMs = 520;
 
         for (let i = 0; i < seqIcons.length; i++) {
+          if (!alive()) return;
           const icon = seqIcons[i];
           const label = icon.dataset.label || 'Servicio';
           const targetPct = (i + 1) * 20;
 
-          if (macStatus) macStatus.textContent = `Conectando ${label}…`;
           icon.classList.add('is-connecting');
 
-          await sleep(660);
-          flashPulse();
-          setProgress(targetPct, `${label} conectado`, i + 1);
+          setTimeout(() => {
+            if (!alive()) return;
+            flashPulse();
+            setProgress(targetPct, `${label} conectado`, i + 1);
+          }, impactDelayMs);
 
-          await sleep(400);
-          icon.classList.remove('is-connecting');
-          icon.classList.add('is-connected');
-          await sleep(130);
+          setTimeout(() => {
+            if (!alive()) return;
+            // Agregar is-connected ANTES de quitar is-connecting elimina cualquier parpadeo
+            icon.classList.add('is-connected');
+            icon.classList.remove('is-connecting');
+          }, finishDelayMs);
+
+          if (i < seqIcons.length - 1) {
+            await sleep(staggerMs);
+          }
         }
+
+        await sleep(finishDelayMs + 70);
+        if (!alive()) return;
 
         setProgress(100, '¡100% Completado!', 5);
         flashPulse();
-        await sleep(680);
+        await sleep(320);
+        if (!alive()) return;
 
         macScreen.classList.remove('is-loading');
         macScreen.classList.add('is-ready');
-        await sleep(4200);
+        await sleep(3400);
       }
-    }
+    })();
+  }
 
-    startAfterLidOpens();
+  function syncHeroActive() {
+    const active = heroInView && !document.hidden;
+    if (heroSection) heroSection.classList.toggle('is-offscreen', !active);
+    if (!active) {
+      seqRunId++;
+    } else if (depthStage && depthStage.classList.contains('is-opened')) {
+      startSequenceLoop();
+    }
+  }
+
+  if (heroSection && 'IntersectionObserver' in window) {
+    const heroIo = new IntersectionObserver(
+      (entries) => {
+        heroInView = entries.some((e) => e.isIntersecting);
+        syncHeroActive();
+      },
+      { threshold: 0.05 }
+    );
+    heroIo.observe(heroSection);
+  }
+  document.addEventListener('visibilitychange', syncHeroActive);
+
+  if (depthStage && macScreen && seqIcons.length === 5) {
+    // Abrir secuencia justo cuando concluye la apertura 3D de la tapa (~1.15s)
+    setTimeout(() => {
+      depthStage.classList.add('is-opened');
+      if (heroInView && !document.hidden) {
+        startSequenceLoop();
+      }
+    }, 1150);
   }
 })();
