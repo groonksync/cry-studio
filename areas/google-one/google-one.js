@@ -114,13 +114,13 @@
         seqIcons.forEach((el) => el.classList.remove('is-connecting', 'is-connected'));
         setProgress(0, 'Conectando servicios…', 0);
 
-        await sleep(340);
+        await sleep(520);
         if (!alive()) return;
 
-        // Disparo ágil secuencial (stagger rápido 235ms, vuelo 520ms -> 0%..100% en ~1.7s)
-        const staggerMs = 235;
-        const impactDelayMs = 290;
-        const finishDelayMs = 520;
+        // Disparo fluido (~20% más pausado que la versión anterior: stagger 295ms, vuelo 650ms)
+        const staggerMs = 295;
+        const impactDelayMs = 365;
+        const finishDelayMs = 650;
 
         for (let i = 0; i < seqIcons.length; i++) {
           if (!alive()) return;
@@ -186,12 +186,12 @@
   document.addEventListener('visibilitychange', syncHeroActive);
 
   if (depthStage && macScreen && seqIcons.length === 5) {
-    // Abrir secuencia justo cuando concluye la apertura 3D de la tapa (~1.15s)
+    // Revelar texto de fondo CRY STUDIO, botones y pantalla OLED enseguida al abrir la tapa (~580ms, sin pausa en negro)
     setTimeout(() => {
       depthStage.classList.add('is-opened');
       if (heroInView && !document.hidden) {
         startSequenceLoop();
       }
-    }, 1150);
+    }, 580);
   }
 })();
