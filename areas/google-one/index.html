@@ -20,7 +20,7 @@
   <link rel="preload" as="image" href="/areas/google-one/media/iphone-pro-spaceblack.webp?v=20261216c" fetchpriority="high" />
   <link rel="preload" as="image" href="/areas/google-one/media/google-one-screen-logo.webp?v=20261215n" />
   <link rel="stylesheet" href="/src/styles.css?v=20261215a" />
-  <link rel="stylesheet" href="/areas/google-one/google-one.css?v=20261216e" />
+  <link rel="stylesheet" href="/areas/google-one/google-one.css?v=20261216f" />
 </head>
 <body class="studio-page g1-page">
 
@@ -196,6 +196,10 @@
                       </div>
                       <strong class="g1-phone__greet">Hola</strong>
                       <span class="g1-phone__sub" id="g1PhoneSub">¿En qué te ayudo hoy?</span>
+                      <div class="g1-phone__chips" aria-hidden="true">
+                        <span>Crear idea</span>
+                        <span>Resumir PDF</span>
+                      </div>
                     </div>
 
                     <!-- Barra original "Pregunta a Gemini" de la app -->
@@ -314,17 +318,18 @@
             <h2 class="g1-section-title">Elige tu plan ideal.</h2>
             <p class="g1-section-sub">Servicio exclusivo para Bolivia. Selecciona tu plan mensual y actívalo hoy en tu propio Gmail.</p>
 
-            <!-- Precio destacado reubicado en Planes: "Desde Bs. 30 / mes" -->
+            <!-- Precio destacado más grande: "Desde" arriba de Bs. 30 / mes y sin puntito -->
             <div class="g1-price-capsule g1-price-capsule--plans" aria-label="Desde 30 bolivianos al mes">
-              <div class="g1-price-capsule__value">
+              <div class="g1-price-capsule__stack">
                 <span class="g1-price-capsule__from">Desde</span>
-                <span class="g1-price-capsule__cur">Bs.</span>
-                <strong class="g1-price-capsule__num">30</strong>
-                <span class="g1-price-capsule__per">/ mes</span>
+                <div class="g1-price-capsule__value">
+                  <span class="g1-price-capsule__cur">Bs.</span>
+                  <strong class="g1-price-capsule__num">30</strong>
+                  <span class="g1-price-capsule__per">/ mes</span>
+                </div>
               </div>
               <span class="g1-price-capsule__divider" aria-hidden="true"></span>
               <div class="g1-price-capsule__trust">
-                <span class="g1-price-capsule__dot" aria-hidden="true"></span>
                 <div class="g1-price-capsule__copy">
                   <strong>Primero activamos y verificas</strong>
                   <span>Luego pagas por QR · Solo Bolivia</span>
@@ -493,41 +498,46 @@
             </div>
           </div>
 
-          <!-- BLOQUE ÚNICO RESUMIDO -->
+          <!-- BLOQUE INTERACTIVO DE ACTIVACIÓN EN 3 PASOS CON ICONOS 3D NANO BANANA 3 -->
           <div class="g1-summary-glass" id="activacion">
             <div class="g1-summary-glass__head">
               <div>
                 <span class="g1-eyebrow">ACTIVACIÓN EN 3 PASOS · GARANTÍA TOTAL</span>
                 <h3>Primero activamos, verificas y recién pagas por QR.</h3>
               </div>
-              <a class="g1-btn g1-btn--primary" data-wa="Hola CRY Studio, quiero activar mi cuenta de Google One 5 TB + Gemini Pro ahora mismo.">
+              <a class="g1-btn g1-btn--google-blue" data-wa="Hola CRY Studio, quiero activar mi cuenta de Google One 5 TB + Gemini Pro en Bolivia ahora mismo.">
                 <span>Activar por WhatsApp</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
               </a>
             </div>
 
-            <div class="g1-summary-steps">
-              <div class="g1-summary-step">
-                <span>01</span>
-                <div>
-                  <strong>Envíanos tu Gmail</strong>
-                  <p>Solo tu correo @gmail.com por WhatsApp. Nunca pedimos contraseñas.</p>
+            <div class="g1-steps-showcase" id="g1InteractiveSteps">
+              <article class="g1-step-card is-active" data-step-card tabindex="0">
+                <div class="g1-step-card__media">
+                  <img src="/areas/google-one/iconos/step-01-gmail.webp?v=20261216f" alt="Envíanos tu correo Gmail por WhatsApp" width="96" height="96" loading="lazy" decoding="async" />
                 </div>
-              </div>
-              <div class="g1-summary-step">
-                <span>02</span>
-                <div>
-                  <strong>Acepta la invitación</strong>
-                  <p>Abre el correo oficial de Google y toca “Aceptar invitación”.</p>
+                <span class="g1-step-card__num">PASO 01</span>
+                <h4 class="g1-step-card__title">Envíanos tu Gmail</h4>
+                <p class="g1-step-card__desc">Solo tu correo <strong>@gmail.com</strong> por WhatsApp. Nunca pedimos contraseñas ni acceso a tu cuenta.</p>
+              </article>
+
+              <article class="g1-step-card" data-step-card tabindex="0">
+                <div class="g1-step-card__media">
+                  <img src="/areas/google-one/iconos/step-02-invite.webp?v=20261216f" alt="Acepta la invitación oficial de Google" width="96" height="96" loading="lazy" decoding="async" />
                 </div>
-              </div>
-              <div class="g1-summary-step">
-                <span>03</span>
-                <div>
-                  <strong>Verifica y paga por QR</strong>
-                  <p>Comprueba tus 5 TB y Gemini Pro activos y pagas con cualquier banco.</p>
+                <span class="g1-step-card__num">PASO 02</span>
+                <h4 class="g1-step-card__title">Acepta la invitación oficial</h4>
+                <p class="g1-step-card__desc">Recibirás un correo oficial de Google One. Toca <strong>“Aceptar invitación”</strong> en menos de 1 minuto.</p>
+              </article>
+
+              <article class="g1-step-card" data-step-card tabindex="0">
+                <div class="g1-step-card__media">
+                  <img src="/areas/google-one/iconos/step-03-qr.webp?v=20261216f" alt="Verifica tus 5 TB y paga por QR" width="96" height="96" loading="lazy" decoding="async" />
                 </div>
-              </div>
+                <span class="g1-step-card__num">PASO 03</span>
+                <h4 class="g1-step-card__title">Verifica y paga por QR</h4>
+                <p class="g1-step-card__desc">Comprueba tus <strong>5 TB y Gemini Pro</strong> activos en tu celular y recién realizas el pago por QR.</p>
+              </article>
             </div>
 
             <div class="g1-summary-notes">
@@ -583,6 +593,6 @@
   </a>
 
   <script src="/src/studio-pages.js?v=20261215v" defer></script>
-  <script src="/areas/google-one/google-one.js?v=20261216e" defer></script>
+  <script src="/areas/google-one/google-one.js?v=20261216f" defer></script>
 </body>
 </html>

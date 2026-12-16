@@ -49,7 +49,7 @@
   }
 
   /* ------------------------------------------------------------
-     2. SELECCIÓN INTERACTIVA DE PLANES (TRAZO GOOGLE ANIMADO)
+     2. SELECCIÓN INTERACTIVA DE PLANES Y PASOS DE ACTIVACIÓN
      ------------------------------------------------------------ */
   const planCards = Array.from(document.querySelectorAll('[data-selectable-plan]'));
   planCards.forEach((card) => {
@@ -65,6 +65,35 @@
       }
     });
   });
+
+  const stepCards = Array.from(document.querySelectorAll('[data-step-card]'));
+  stepCards.forEach((card) => {
+    const selectStep = () => {
+      stepCards.forEach((c) => c.classList.remove('is-active'));
+      card.classList.add('is-active');
+    };
+    card.addEventListener('click', selectStep);
+    card.addEventListener('mouseenter', selectStep);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectStep();
+      }
+    });
+  });
+
+  // Pausar cinta deslizante cuando sale de pantalla (0% GPU desperdiciado)
+  const marqueeEl = document.querySelector('.g1-marquee');
+  if (marqueeEl && 'IntersectionObserver' in window) {
+    const mqIo = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((e) => e.isIntersecting);
+        marqueeEl.classList.toggle('is-paused', !visible);
+      },
+      { threshold: 0.01 }
+    );
+    mqIo.observe(marqueeEl);
+  }
 
   /* ------------------------------------------------------------
      3. APERTURA 3D MACBOOK + SECUENCIA DESDE LA DERECHA + IPHONE GEMINI PRO
