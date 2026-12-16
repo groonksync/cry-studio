@@ -78,6 +78,8 @@
   const macPct = document.getElementById('g1MacPct');
   const macBarFill = document.getElementById('g1MacBarFill');
   const macDots = Array.from(document.querySelectorAll('#g1MacDots i'));
+  const phoneEl = document.getElementById('g1Phone');
+  const phoneSub = document.getElementById('g1PhoneSub');
   const seqIcons = Array.from(document.querySelectorAll('[data-seq]')).sort(
     (a, b) => Number(a.dataset.seq) - Number(b.dataset.seq)
   );
@@ -111,6 +113,8 @@
       while (alive()) {
         macScreen.classList.remove('is-ready');
         macScreen.classList.add('is-loading');
+        if (phoneEl) phoneEl.classList.remove('is-active');
+        if (phoneSub) phoneSub.textContent = 'Sincronizando IA…';
         seqIcons.forEach((el) => el.classList.remove('is-connecting', 'is-connected'));
         setProgress(0, 'Conectando servicios…', 0);
 
@@ -158,6 +162,8 @@
 
         macScreen.classList.remove('is-loading');
         macScreen.classList.add('is-ready');
+        if (phoneEl) phoneEl.classList.add('is-active');
+        if (phoneSub) phoneSub.textContent = '✓ Activo en tu Gmail';
         await sleep(3400);
       }
     })();
