@@ -2,6 +2,16 @@
    CRY STUDIO — GOOGLE ONE AI PRO (Diseño Senior Obsidian Luxury)
    ============================================================ */
 
+@property --g1-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes g1RotateGrad {
+  to { --g1-angle: 360deg; }
+}
+
 .g1-page {
   background: #050505;
   color: #f4f4f6;
@@ -105,33 +115,24 @@
   margin: 0 auto 22px;
 }
 
-/* Nuevo diseño escultórico de precio: cápsula de cristal flotante con luz ambiental sutil */
+/* Cápsula compacta con precio Bs. 30 más protagonista + trazo degradado giratorio Google One */
 .g1-price-capsule {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 20px;
-  padding: 12px 26px;
+  gap: 18px;
+  padding: 13px 26px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.048);
+  background:
+    linear-gradient(180deg, rgba(16, 18, 24, 0.94), rgba(6, 7, 10, 0.98)) padding-box,
+    conic-gradient(from var(--g1-angle), #4285f4 0deg, #ea4335 90deg, #fbbc04 180deg, #34a853 270deg, #4285f4 360deg) border-box;
+  border: 1.75px solid transparent;
   backdrop-filter: blur(26px) saturate(150%);
   -webkit-backdrop-filter: blur(26px) saturate(150%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 18px 48px -18px rgba(59, 130, 246, 0.34);
-}
-
-.g1-price-capsule::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: 999px;
-  padding: 1px;
-  background: linear-gradient(95deg, rgba(147, 197, 253, 0.36), rgba(255, 255, 255, 0.06) 45%, rgba(52, 211, 153, 0.38));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 20px 52px -18px rgba(66, 133, 244, 0.38);
+  animation: g1RevealUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both, g1RotateGrad 5.5s linear infinite;
 }
 
 .g1-price-capsule__value {
@@ -143,31 +144,32 @@
 
 .g1-price-capsule__cur {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.32rem;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .g1-price-capsule__num {
   font-family: var(--font-display);
-  font-size: clamp(2.35rem, 3.2vw, 2.95rem);
+  font-size: clamp(2.95rem, 3.9vw, 3.65rem);
   font-weight: 800;
-  line-height: 0.9;
+  line-height: 0.86;
   letter-spacing: -0.05em;
   color: #ffffff;
+  text-shadow: 0 0 32px rgba(255, 255, 255, 0.24);
 }
 
 .g1-price-capsule__per {
   font-family: var(--font-display);
-  font-size: 0.92rem;
+  font-size: 0.96rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.54);
+  color: rgba(255, 255, 255, 0.56);
 }
 
 .g1-price-capsule__divider {
   width: 1px;
-  height: 28px;
-  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  height: 34px;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.24), transparent);
   flex-shrink: 0;
 }
 
@@ -186,11 +188,25 @@
   flex-shrink: 0;
 }
 
-.g1-price-capsule__trust strong {
-  font-size: 0.9rem;
+.g1-price-capsule__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  line-height: 1.22;
+}
+
+.g1-price-capsule__copy strong {
+  font-size: 0.86rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.94);
   letter-spacing: -0.01em;
+}
+
+.g1-price-capsule__copy span {
+  font-size: 0.76rem;
+  color: #6ee7b7;
+  font-weight: 500;
 }
 
 /* Botones centrados debajo de la MacBook */
@@ -827,7 +843,7 @@
 }
 
 /* ============================================================
-   2B. ESCENA FULL-WIDTH 4K — MACBOOK + DIFUMINADO INFERIOR + CURVAS FLUIDAS
+   2B. ESCENA 4K MACBOOK + SECUENCIA 0%→100%→GOOGLE ONE LISTO
    ============================================================ */
 .g1-section--benefits {
   background: #050505;
@@ -849,10 +865,30 @@
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 4;
+  z-index: 5;
   pointer-events: none;
   background:
     linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.62) 88%, #000000 100%);
+}
+
+/* Lienzos 4:1 exactos para fondo (z=1) y delantero MacBook+OLED (z=3), dejando texto e iconos en z=2 */
+.g1-stage-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 100%;
+  aspect-ratio: 4 / 1;
+  min-width: 100%;
+  pointer-events: none;
+}
+
+.g1-stage-canvas--bg {
+  z-index: 1;
+}
+
+.g1-stage-canvas--fg {
+  z-index: 3;
 }
 
 .g1-depth-layer {
@@ -866,12 +902,195 @@
   user-select: none;
 }
 
-.g1-depth-layer--bg {
-  z-index: 1;
+/* Pantalla OLED viva dentro del marco de la MacBook (coordenadas exactas 4096×1024) */
+.g1-mac-screen {
+  position: absolute;
+  left: 39.94%;
+  top: 15.04%;
+  width: 20.12%;
+  height: 49.8%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 6px;
 }
 
-.g1-depth-layer--fg {
+.g1-mac-screen__pulse {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(66, 133, 244, 0.34), rgba(52, 168, 83, 0.12) 48%, transparent 74%);
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+}
+
+.g1-mac-screen__pulse.is-flash {
+  animation: g1ScreenFlash 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes g1ScreenFlash {
+  0% { opacity: 0; transform: scale(0.75); }
+  30% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 0; transform: scale(1.18); }
+}
+
+/* Estado A: Progreso 0% -> 100% */
+.g1-mac-progress {
+  position: relative;
+  z-index: 2;
+  width: 78%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.g1-mac-screen.is-ready .g1-mac-progress {
+  opacity: 0;
+  transform: scale(0.92);
+  pointer-events: none;
+}
+
+.g1-mac-progress__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.g1-mac-progress__status {
+  font-family: var(--font-mono);
+  font-size: clamp(0.56rem, 0.72vw, 0.72rem);
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.g1-mac-progress__pct {
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.35vw, 1.35rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+}
+
+.g1-mac-progress__track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.11);
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.g1-mac-progress__fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4285f4 0%, #ea4335 32%, #fbbc04 64%, #34a853 100%);
+  box-shadow: 0 0 16px rgba(66, 133, 244, 0.65);
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.g1-mac-progress__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 2px;
+}
+
+.g1-mac-progress__dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.g1-mac-progress__dots i.is-done {
+  background: #34d399;
+  transform: scale(1.25);
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.85);
+}
+
+/* Estado B: Capa independiente Google One + Acción Listo */
+.g1-mac-ready {
+  position: absolute;
+  inset: 0;
   z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  opacity: 0;
+  transform: scale(0.88);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.g1-mac-screen.is-ready .g1-mac-ready {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.g1-mac-ready__aura {
+  position: absolute;
+  width: 78%;
+  height: 62%;
+  border-radius: 50%;
+  background: conic-gradient(from var(--g1-angle), rgba(66, 133, 244, 0.28), rgba(234, 67, 53, 0.2), rgba(251, 188, 4, 0.2), rgba(52, 168, 83, 0.28), rgba(66, 133, 244, 0.28));
+  filter: blur(28px);
+  animation: g1RotateGrad 6s linear infinite;
+  pointer-events: none;
+}
+
+.g1-mac-ready__logo {
+  position: relative;
+  z-index: 2;
+  width: 58%;
+  max-width: 210px;
+  height: auto;
+  display: block;
+  mix-blend-mode: lighten;
+  filter: drop-shadow(0 6px 20px rgba(66, 133, 244, 0.25));
+}
+
+.g1-mac-ready__badge {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
+  font-family: var(--font-mono);
+  font-size: clamp(0.55rem, 0.68vw, 0.68rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transform: translateY(8px);
+  opacity: 0;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, opacity 0.45s ease 0.18s;
+}
+
+.g1-mac-screen.is-ready .g1-mac-ready__badge {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.g1-mac-ready__badge svg {
+  width: 12px;
+  height: 12px;
+  color: #34d399;
 }
 
 /* Capa intermedia (z-index: 2) — DETRÁS del recorte PNG 4K de la MacBook */
@@ -917,7 +1136,7 @@
   white-space: nowrap;
 }
 
-/* Contenedores modernos con trazo degradado luminoso + reflejo superior */
+/* Contenedores con trazo degradado animado en rotación continua estilo Google One */
 .g1-stream-icon {
   position: absolute;
   display: inline-flex;
@@ -925,11 +1144,12 @@
   gap: 11px;
   padding: 9px 18px 9px 9px;
   border-radius: 999px;
-  border: 1.5px solid transparent;
+  border: 1.6px solid transparent;
   box-shadow:
     0 18px 42px rgba(0, 0, 0, 0.9),
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
   will-change: transform, opacity;
+  transition: opacity 0.45s ease;
 }
 
 .g1-stream-icon img {
@@ -950,105 +1170,126 @@
   white-space: nowrap;
 }
 
-/* Trazos degradados combinados + animaciones curvas más rápidas y fluidas */
+/* Posiciones en espera con leve flotación viva + trazo degradado giratorio */
 .g1-stream-icon--drive {
-  top: 22%;
-  left: 2%;
+  top: 18%;
+  left: 9%;
   background:
     linear-gradient(145deg, #070a08, #030405) padding-box,
-    linear-gradient(125deg, #34a853 0%, rgba(251, 188, 4, 0.72) 48%, rgba(66, 133, 244, 0.8) 100%) border-box;
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.88), 0 0 26px rgba(52, 168, 83, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  animation: g1CurveLeftTop 4.2s cubic-bezier(0.36, 0.04, 0.24, 1) infinite;
+    conic-gradient(from var(--g1-angle), #34a853, #fbbc04, #4285f4, #34a853) border-box;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.88), 0 0 26px rgba(52, 168, 83, 0.22);
+  animation: g1RotateGrad 4.2s linear infinite, g1IdleFloatA 3.6s ease-in-out infinite;
 }
 
 .g1-stream-icon--gemini {
-  top: 62%;
-  left: 3%;
+  top: 56%;
+  left: 11%;
   background:
     linear-gradient(145deg, #070911, #030405) padding-box,
-    linear-gradient(125deg, #60a5fa 0%, rgba(167, 139, 250, 0.82) 52%, rgba(248, 113, 113, 0.75) 100%) border-box;
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.88), 0 0 26px rgba(96, 165, 250, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  animation: g1CurveLeftBot 4.6s cubic-bezier(0.36, 0.04, 0.24, 1) infinite;
-  animation-delay: -1.5s;
-}
-
-.g1-stream-icon--youtube {
-  top: 42%;
-  left: 1%;
-  background:
-    linear-gradient(145deg, #100606, #030405) padding-box,
-    linear-gradient(125deg, #ef4444 0%, rgba(251, 113, 133, 0.78) 55%, rgba(255, 255, 255, 0.22) 100%) border-box;
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.88), 0 0 26px rgba(239, 68, 68, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  animation: g1CurveLeftMid 4.9s cubic-bezier(0.36, 0.04, 0.24, 1) infinite;
-  animation-delay: -3.1s;
+    conic-gradient(from var(--g1-angle), #4285f4, #a78bfa, #ea4335, #fbbc04, #4285f4) border-box;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.88), 0 0 26px rgba(96, 165, 250, 0.24);
+  animation: g1RotateGrad 4.5s linear infinite, g1IdleFloatB 3.9s ease-in-out infinite;
 }
 
 .g1-stream-icon--flow {
-  top: 22%;
-  right: 2%;
+  top: 18%;
+  right: 9%;
   background:
     linear-gradient(145deg, #060b10, #030405) padding-box,
-    linear-gradient(125deg, #38bdf8 0%, rgba(52, 211, 153, 0.76) 52%, rgba(251, 146, 60, 0.78) 100%) border-box;
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.88), 0 0 26px rgba(56, 189, 248, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  animation: g1CurveRightTop 4.3s cubic-bezier(0.36, 0.04, 0.24, 1) infinite;
-  animation-delay: -0.8s;
+    conic-gradient(from var(--g1-angle), #38bdf8, #34d399, #fb923c, #4285f4, #38bdf8) border-box;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.88), 0 0 26px rgba(56, 189, 248, 0.24);
+  animation: g1RotateGrad 4.3s linear infinite, g1IdleFloatB 3.7s ease-in-out infinite;
 }
 
 .g1-stream-icon--antigravity {
-  top: 62%;
-  right: 3%;
+  top: 56%;
+  right: 11%;
   background:
     linear-gradient(145deg, #090812, #030405) padding-box,
-    linear-gradient(125deg, #60a5fa 0%, rgba(251, 191, 36, 0.78) 52%, rgba(244, 63, 94, 0.78) 100%) border-box;
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.88), 0 0 26px rgba(129, 140, 248, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  animation: g1CurveRightBot 4.7s cubic-bezier(0.36, 0.04, 0.24, 1) infinite;
-  animation-delay: -2.4s;
+    conic-gradient(from var(--g1-angle), #4285f4, #fbbc04, #ea4335, #34a853, #4285f4) border-box;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.88), 0 0 26px rgba(129, 140, 248, 0.24);
+  animation: g1RotateGrad 4.6s linear infinite, g1IdleFloatA 4.1s ease-in-out infinite;
 }
 
-/* Curvas dinámicas parabólicas entrando detrás de la MacBook */
-@keyframes g1CurveLeftTop {
-  0%   { transform: translate3d(-48px, -22px, 0) rotate(-6deg) scale(0.86); opacity: 0; }
-  14%  { opacity: 1; }
-  36%  { transform: translate3d(14vw, -38px, 0) rotate(-2deg) scale(1.03); opacity: 1; }
-  66%  { transform: translate3d(31vw, 18px, 0) rotate(3deg) scale(0.92); opacity: 0.96; }
-  88%  { transform: translate3d(43vw, 68px, 0) rotate(6deg) scale(0.68); opacity: 0.55; }
-  100% { transform: translate3d(47vw, 82px, 0) rotate(7deg) scale(0.52); opacity: 0; }
+.g1-stream-icon--youtube {
+  top: 37%;
+  left: 4%;
+  background:
+    linear-gradient(145deg, #100606, #030405) padding-box,
+    conic-gradient(from var(--g1-angle), #ef4444, #fb7185, #ffffff, #ef4444) border-box;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.88), 0 0 26px rgba(239, 68, 68, 0.22);
+  animation: g1RotateGrad 4.4s linear infinite, g1IdleFloatA 3.5s ease-in-out infinite;
 }
 
-@keyframes g1CurveLeftBot {
-  0%   { transform: translate3d(-48px, 28px, 0) rotate(6deg) scale(0.86); opacity: 0; }
-  14%  { opacity: 1; }
-  36%  { transform: translate3d(14vw, 44px, 0) rotate(2deg) scale(1.03); opacity: 1; }
-  66%  { transform: translate3d(31vw, -16px, 0) rotate(-3deg) scale(0.92); opacity: 0.96; }
-  88%  { transform: translate3d(43vw, -64px, 0) rotate(-6deg) scale(0.68); opacity: 0.55; }
-  100% { transform: translate3d(47vw, -76px, 0) rotate(-7deg) scale(0.52); opacity: 0; }
+@keyframes g1IdleFloatA {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.5deg); }
+  50% { transform: translate3d(0, -8px, 0) rotate(1.5deg); }
 }
 
-@keyframes g1CurveLeftMid {
-  0%   { transform: translate3d(-52px, 4px, 0) rotate(-4deg) scale(0.84); opacity: 0; }
-  14%  { opacity: 1; }
-  38%  { transform: translate3d(15vw, -26px, 0) rotate(2deg) scale(1.02); opacity: 1; }
-  68%  { transform: translate3d(33vw, 14px, 0) rotate(-2deg) scale(0.88); opacity: 0.92; }
-  88%  { transform: translate3d(44vw, 6px, 0) rotate(0deg) scale(0.64); opacity: 0.5; }
-  100% { transform: translate3d(48vw, 4px, 0) rotate(0deg) scale(0.48); opacity: 0; }
+@keyframes g1IdleFloatB {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(1.5deg); }
+  50% { transform: translate3d(0, 8px, 0) rotate(-1.5deg); }
 }
 
-@keyframes g1CurveRightTop {
-  0%   { transform: translate3d(48px, -22px, 0) rotate(6deg) scale(0.86); opacity: 0; }
-  14%  { opacity: 1; }
-  36%  { transform: translate3d(-14vw, -38px, 0) rotate(2deg) scale(1.03); opacity: 1; }
-  66%  { transform: translate3d(-31vw, 18px, 0) rotate(-3deg) scale(0.92); opacity: 0.96; }
-  88%  { transform: translate3d(-43vw, 68px, 0) rotate(-6deg) scale(0.68); opacity: 0.55; }
-  100% { transform: translate3d(-47vw, 82px, 0) rotate(-7deg) scale(0.52); opacity: 0; }
+/* Animaciones de conexión secuencial 1 a 1 entrando en curva detrás de la MacBook */
+.g1-stream-icon--drive.is-connecting {
+  animation: g1RotateGrad 2.4s linear infinite, g1SeqLeftTop 1.05s cubic-bezier(0.36, 0.04, 0.22, 1) forwards;
 }
 
-@keyframes g1CurveRightBot {
-  0%   { transform: translate3d(48px, 28px, 0) rotate(-6deg) scale(0.86); opacity: 0; }
-  14%  { opacity: 1; }
-  36%  { transform: translate3d(-14vw, 44px, 0) rotate(-2deg) scale(1.03); opacity: 1; }
-  66%  { transform: translate3d(-31vw, -16px, 0) rotate(3deg) scale(0.92); opacity: 0.96; }
-  88%  { transform: translate3d(-43vw, -64px, 0) rotate(6deg) scale(0.68); opacity: 0.55; }
-  100% { transform: translate3d(-47vw, -76px, 0) rotate(7deg) scale(0.52); opacity: 0; }
+.g1-stream-icon--gemini.is-connecting {
+  animation: g1RotateGrad 2.4s linear infinite, g1SeqLeftBot 1.05s cubic-bezier(0.36, 0.04, 0.22, 1) forwards;
+}
+
+.g1-stream-icon--flow.is-connecting {
+  animation: g1RotateGrad 2.4s linear infinite, g1SeqRightTop 1.05s cubic-bezier(0.36, 0.04, 0.22, 1) forwards;
+}
+
+.g1-stream-icon--antigravity.is-connecting {
+  animation: g1RotateGrad 2.4s linear infinite, g1SeqRightBot 1.05s cubic-bezier(0.36, 0.04, 0.22, 1) forwards;
+}
+
+.g1-stream-icon--youtube.is-connecting {
+  animation: g1RotateGrad 2.4s linear infinite, g1SeqLeftMid 1.05s cubic-bezier(0.36, 0.04, 0.22, 1) forwards;
+}
+
+.g1-stream-icon.is-connected {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes g1SeqLeftTop {
+  0%   { transform: translate3d(0, 0, 0) rotate(-2deg) scale(1); opacity: 1; }
+  38%  { transform: translate3d(14vw, -36px, 0) rotate(2deg) scale(1.06); opacity: 1; }
+  78%  { transform: translate3d(34vw, 48px, 0) rotate(6deg) scale(0.74); opacity: 0.88; }
+  100% { transform: translate3d(39vw, 68px, 0) rotate(8deg) scale(0.5); opacity: 0; }
+}
+
+@keyframes g1SeqLeftBot {
+  0%   { transform: translate3d(0, 0, 0) rotate(2deg) scale(1); opacity: 1; }
+  38%  { transform: translate3d(13vw, 34px, 0) rotate(-2deg) scale(1.06); opacity: 1; }
+  78%  { transform: translate3d(33vw, -54px, 0) rotate(-6deg) scale(0.74); opacity: 0.88; }
+  100% { transform: translate3d(38vw, -72px, 0) rotate(-8deg) scale(0.5); opacity: 0; }
+}
+
+@keyframes g1SeqRightTop {
+  0%   { transform: translate3d(0, 0, 0) rotate(2deg) scale(1); opacity: 1; }
+  38%  { transform: translate3d(-14vw, -36px, 0) rotate(-2deg) scale(1.06); opacity: 1; }
+  78%  { transform: translate3d(-34vw, 48px, 0) rotate(-6deg) scale(0.74); opacity: 0.88; }
+  100% { transform: translate3d(-39vw, 68px, 0) rotate(-8deg) scale(0.5); opacity: 0; }
+}
+
+@keyframes g1SeqRightBot {
+  0%   { transform: translate3d(0, 0, 0) rotate(-2deg) scale(1); opacity: 1; }
+  38%  { transform: translate3d(-13vw, 34px, 0) rotate(2deg) scale(1.06); opacity: 1; }
+  78%  { transform: translate3d(-33vw, -54px, 0) rotate(6deg) scale(0.74); opacity: 0.88; }
+  100% { transform: translate3d(-38vw, -72px, 0) rotate(8deg) scale(0.5); opacity: 0; }
+}
+
+@keyframes g1SeqLeftMid {
+  0%   { transform: translate3d(0, 0, 0) rotate(-2deg) scale(1); opacity: 1; }
+  40%  { transform: translate3d(17vw, -28px, 0) rotate(3deg) scale(1.06); opacity: 1; }
+  80%  { transform: translate3d(38vw, 6px, 0) rotate(0deg) scale(0.74); opacity: 0.88; }
+  100% { transform: translate3d(43vw, 10px, 0) rotate(0deg) scale(0.5); opacity: 0; }
 }
 
 .g1-bento-card__icon--black {

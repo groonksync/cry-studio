@@ -1,5 +1,5 @@
 /* ============================================================
-   CRY STUDIO — Google One AI Pro Interactividad
+   CRY STUDIO — Google One AI Pro Interactividad & Secuencia OLED
    ============================================================ */
 (() => {
   'use strict';
@@ -8,90 +8,81 @@
   const waUrl = (msg) => `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`;
 
   /* ------------------------------------------------------------
-     1. ÓRBITA INTERACTIVA EN HERO
+     1. SECUENCIA DE CONEXIÓN 1 A 1 -> PROGRESO 0%..100% -> GOOGLE ONE LISTO
      ------------------------------------------------------------ */
-  const ECOSYSTEM = {
-    'google-one': {
-      title: 'Google One AI Pro · Plan 5 TB',
-      badge: 'DESDE Bs. 30 / MES',
-      desc: 'Activa 5 TB en la nube + Gemini Pro desde Bs. 30/mes, suma 500 créditos de Google Flow por Bs. 80/mes o lleva todo el ecosistema con Antigravity por Bs. 150/mes.',
-      fill: '86%'
-    },
-    gemini: {
-      title: 'Gemini Pro + Nano Banana Pro',
-      badge: 'INCLUIDO EN TODOS LOS PLANES',
-      desc: 'Accede a la IA avanzada de Google y al generador de imágenes Nano Banana Pro directamente desde tu propia cuenta Gmail.',
-      fill: '92%'
-    },
-    drive: {
-      title: '5 TB de Google Drive + Copias',
-      badge: '5.000 GB DISPONIBLES',
-      desc: 'Espacio masivo para fotos en calidad original, videos 4K, archivos pesados y copias de seguridad automáticas de WhatsApp y Google Fotos.',
-      fill: '100%'
-    },
-    flow: {
-      title: 'Google Flow · 500 o 1.000 Créditos',
-      badge: 'Bs. 80 (500) · Bs. 150 (1.000)',
-      desc: 'Divide el cupo 500×500 pagando solo Bs. 80/mes con 500 créditos, o utiliza los 1.000 créditos completos solo para ti en el Plan Total de Bs. 150/mes.',
-      fill: '90%'
-    },
-    antigravity: {
-      title: 'Antigravity · Plan Total Exclusivo',
-      badge: 'PLAN TOTAL · Bs. 150 / MES',
-      desc: 'Trabaja con el ecosistema completo para ti solo: Antigravity + 1.000 créditos de Google Flow + 5 TB + Gemini Pro sin compartir créditos.',
-      fill: '96%'
+  const macScreen = document.getElementById('g1MacScreen');
+  const macPulse = document.getElementById('g1MacPulse');
+  const macStatus = document.getElementById('g1MacStatus');
+  const macPct = document.getElementById('g1MacPct');
+  const macBarFill = document.getElementById('g1MacBarFill');
+  const macDots = Array.from(document.querySelectorAll('#g1MacDots i'));
+  const seqIcons = Array.from(document.querySelectorAll('[data-seq]')).sort(
+    (a, b) => Number(a.dataset.seq) - Number(b.dataset.seq)
+  );
+
+  if (macScreen && seqIcons.length === 5) {
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    function flashPulse() {
+      if (!macPulse) return;
+      macPulse.classList.remove('is-flash');
+      void macPulse.offsetWidth;
+      macPulse.classList.add('is-flash');
     }
-  };
 
-  const titleEl = document.getElementById('g1TelemetryTitle');
-  const badgeEl = document.getElementById('g1TelemetryBadge');
-  const descEl = document.getElementById('g1TelemetryDesc');
-  const fillEl = document.getElementById('g1StorageFill');
-  const triggers = Array.from(document.querySelectorAll('[data-g1-item]'));
+    function setProgress(pct, label, doneCount) {
+      if (macPct) macPct.textContent = `${pct}%`;
+      if (macStatus) macStatus.textContent = label;
+      if (macBarFill) macBarFill.style.width = `${pct}%`;
+      macDots.forEach((dot, idx) => {
+        dot.classList.toggle('is-done', idx < doneCount);
+      });
+    }
 
-  let activeIndex = 0;
-  let autoTimer = null;
+    async function runConnectionCycle() {
+      while (true) {
+        // 1. Resetear al estado 0% con los 5 servicios flotando en los costados
+        macScreen.classList.remove('is-ready');
+        macScreen.classList.add('is-loading');
+        seqIcons.forEach((el) => {
+          el.classList.remove('is-connecting', 'is-connected');
+        });
+        setProgress(0, 'Conectando servicios…', 0);
+        await sleep(850);
 
-  function selectItem(key) {
-    const info = ECOSYSTEM[key];
-    if (!info) return;
+        // 2. Conectar uno por uno (20% por cada servicio)
+        for (let i = 0; i < seqIcons.length; i++) {
+          const icon = seqIcons[i];
+          const label = icon.dataset.label || 'Servicio';
+          const targetPct = (i + 1) * 20;
 
-    triggers.forEach((el, idx) => {
-      const match = el.dataset.g1Item === key;
-      el.classList.toggle('is-active', match);
-      el.setAttribute('aria-pressed', String(match));
-      if (match) activeIndex = idx;
-    });
+          if (macStatus) macStatus.textContent = `Conectando ${label}…`;
+          icon.classList.add('is-connecting');
 
-    if (titleEl) titleEl.textContent = info.title;
-    if (badgeEl) badgeEl.textContent = info.badge;
-    if (descEl) descEl.textContent = info.desc;
-    if (fillEl) fillEl.style.width = info.fill;
-  }
+          // Justo cuando la tarjeta cruza detrás de la MacBook, sube la barra + pulso OLED
+          await sleep(660);
+          flashPulse();
+          setProgress(targetPct, `${label} conectado`, i + 1);
 
-  triggers.forEach((el) => {
-    el.addEventListener('click', () => {
-      selectItem(el.dataset.g1Item);
-      restartCycle();
-    });
-    el.addEventListener('mouseenter', () => {
-      selectItem(el.dataset.g1Item);
-      restartCycle();
-    });
-  });
+          await sleep(420);
+          icon.classList.remove('is-connecting');
+          icon.classList.add('is-connected');
+          await sleep(160);
+        }
 
-  function restartCycle() {
-    if (autoTimer) clearInterval(autoTimer);
-    if (!triggers.length) return;
-    autoTimer = setInterval(() => {
-      activeIndex = (activeIndex + 1) % triggers.length;
-      selectItem(triggers[activeIndex].dataset.g1Item);
-    }, 4500);
-  }
+        // 3. Estado 100% Completado brevemente
+        setProgress(100, '¡100% Completado!', 5);
+        flashPulse();
+        await sleep(750);
 
-  if (triggers.length) {
-    selectItem('google-one');
-    restartCycle();
+        // 4. Transición a la capa independiente de Google One + acción "Listo"
+        macScreen.classList.remove('is-loading');
+        macScreen.classList.add('is-ready');
+        await sleep(4200);
+      }
+    }
+
+    runConnectionCycle();
   }
 
   /* ------------------------------------------------------------

@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/styles.css?v=20261215a" />
-  <link rel="stylesheet" href="/areas/google-one/google-one.css?v=20261215l" />
+  <link rel="stylesheet" href="/areas/google-one/google-one.css?v=20261215m" />
 </head>
 <body class="studio-page g1-page">
 
@@ -69,7 +69,7 @@
           <strong>5 TB en Google Drive</strong> y la app de <strong>Gemini Pro</strong> en tu celular. Directo en tu Gmail, sin contraseñas.
         </p>
 
-        <!-- Nuevo diseño escultórico del precio Bs. 30 / mes -->
+        <!-- Nuevo diseño compacto y destacado de Bs. 30 con trazo degradado animado estilo Google One -->
         <div class="g1-price-capsule g1-anim g1-anim--3" aria-label="Precio mensual de 30 bolivianos al mes">
           <div class="g1-price-capsule__value">
             <span class="g1-price-capsule__cur">Bs.</span>
@@ -79,51 +79,88 @@
           <span class="g1-price-capsule__divider" aria-hidden="true"></span>
           <div class="g1-price-capsule__trust">
             <span class="g1-price-capsule__dot" aria-hidden="true"></span>
-            <strong>Primero activamos, verificas y luego pagas</strong>
+            <div class="g1-price-capsule__copy">
+              <strong>Primero activamos y verificas</strong>
+              <span>Luego pagas por QR</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Parte central: Escena MacBook 4K (tamaño exacto conservado) + CRY STUDIO elevado -->
-      <div class="g1-depth-stage g1-depth-stage--hero" id="g1DepthStage" aria-label="Ecosistema Google One ingresando a tu MacBook">
-        <!-- Capa 1: Fotografía completa 4K de MacBook -->
-        <img class="g1-depth-layer g1-depth-layer--bg" src="/areas/google-one/media/macbook-bg.webp?v=20261215f" alt="" aria-hidden="true" fetchpriority="high" />
+      <!-- Parte central: Escena MacBook 4K + conexión secuencial 1 a 1 -> barra 0%..100% -> Google One Listo -->
+      <div class="g1-depth-stage g1-depth-stage--hero" id="g1DepthStage" aria-label="Ecosistema Google One conectándose secuencialmente en tu MacBook">
+        <!-- Capa 1 (FONDO): Fotografía completa 4K de MacBook -->
+        <div class="g1-stage-canvas g1-stage-canvas--bg" aria-hidden="true">
+          <img class="g1-depth-layer" src="/areas/google-one/media/macbook-bg.webp?v=20261215m" alt="" fetchpriority="high" />
+        </div>
 
-        <!-- Capa 2 (INTERMEDIA — DETRÁS DE LA MACBOOK): CRY STUDIO más arriba + 5 iconos curvos -->
+        <!-- Capa 2 (INTERMEDIA — DETRÁS DE LA MACBOOK): CRY STUDIO elevado + 5 servicios conectando 1 a 1 -->
         <div class="g1-depth-mid" aria-hidden="true">
           <div class="g1-depth-typo">
             <span>GOOGLE ONE AI PRO</span>
             <strong>CRY STUDIO</strong>
           </div>
 
-          <div class="g1-stream-icon g1-stream-icon--drive">
+          <div class="g1-stream-icon g1-stream-icon--drive" data-seq="0" data-label="Google Drive 5 TB">
             <img src="/areas/google-one/iconos/drive-black.png?v=20261215e" alt="" />
             <span>Google Drive 5 TB</span>
           </div>
 
-          <div class="g1-stream-icon g1-stream-icon--gemini">
+          <div class="g1-stream-icon g1-stream-icon--gemini" data-seq="1" data-label="Gemini Pro">
             <img src="/areas/google-one/iconos/gemini-black.png?v=20261215e" alt="" />
             <span>Gemini Pro</span>
           </div>
 
-          <div class="g1-stream-icon g1-stream-icon--youtube">
-            <img src="/areas/google-one/iconos/youtube-black.png?v=20261215e" alt="" />
-            <span>YouTube</span>
-          </div>
-
-          <div class="g1-stream-icon g1-stream-icon--flow">
+          <div class="g1-stream-icon g1-stream-icon--flow" data-seq="2" data-label="Google Flow">
             <img src="/areas/google-one/iconos/flow-black.png?v=20261215e" alt="" />
             <span>Google Flow</span>
           </div>
 
-          <div class="g1-stream-icon g1-stream-icon--antigravity">
+          <div class="g1-stream-icon g1-stream-icon--antigravity" data-seq="3" data-label="Antigravity">
             <img src="/areas/google-one/iconos/antigravity-black.png?v=20261215e" alt="" />
             <span>Antigravity</span>
           </div>
+
+          <div class="g1-stream-icon g1-stream-icon--youtube" data-seq="4" data-label="YouTube">
+            <img src="/areas/google-one/iconos/youtube-black.png?v=20261215e" alt="" />
+            <span>YouTube</span>
+          </div>
         </div>
 
-        <!-- Capa 3 (DELANTERA — RECORTE PNG 4K TRANSPARENTE): La MacBook permanece siempre al frente -->
-        <img class="g1-depth-layer g1-depth-layer--fg" src="/areas/google-one/media/macbook-cutout.png?v=20261215f" alt="MacBook ejecutando Google One con Google Drive, Gemini Pro, Google Flow y Antigravity" />
+        <!-- Capa 3 y 4 (DELANTERA): Recorte PNG 4K de la MacBook + Pantalla OLED viva 0%->100%->Google One Listo -->
+        <div class="g1-stage-canvas g1-stage-canvas--fg">
+          <img class="g1-depth-layer" src="/areas/google-one/media/macbook-cutout.png?v=20261215m" alt="MacBook activando Google One AI Pro" />
+
+          <div class="g1-mac-screen is-loading" id="g1MacScreen" aria-live="off">
+            <div class="g1-mac-screen__pulse" id="g1MacPulse" aria-hidden="true"></div>
+
+            <!-- Estado A: Barra de progreso secuencial 0% -> 100% -->
+            <div class="g1-mac-progress" id="g1MacProgressView">
+              <div class="g1-mac-progress__head">
+                <span class="g1-mac-progress__status" id="g1MacStatus">Conectando servicios…</span>
+                <strong class="g1-mac-progress__pct" id="g1MacPct">0%</strong>
+              </div>
+              <div class="g1-mac-progress__track">
+                <div class="g1-mac-progress__fill" id="g1MacBarFill"></div>
+              </div>
+              <div class="g1-mac-progress__dots" id="g1MacDots" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+
+            <!-- Estado B: Completado 100% -> Logo Google One en capa independiente + acción Listo -->
+            <div class="g1-mac-ready" id="g1MacReadyView">
+              <div class="g1-mac-ready__aura" aria-hidden="true"></div>
+              <img class="g1-mac-ready__logo" src="/areas/google-one/media/google-one-screen-logo.png?v=20261215m" alt="Google One" />
+              <div class="g1-mac-ready__badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span>Listo · Activo en tu Gmail</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Parte inferior: Los 2 botones debajo de la MacBook -->
@@ -580,6 +617,6 @@
   </a>
 
   <script src="/src/studio-pages.js?v=20261215a"></script>
-  <script src="/areas/google-one/google-one.js?v=20261215e"></script>
+  <script src="/areas/google-one/google-one.js?v=20261215m"></script>
 </body>
 </html>
