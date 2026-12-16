@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CRY Studio — Google One AI Pro 5 TB + Gemini Pro en Bolivia</title>
-  <meta name="description" content="Activa Google One AI Pro en Bolivia: 5 TB en Google Drive + Gemini Pro desde Bs. 30/mes, Google Flow 500 créditos a Bs. 80/mes o Plan Total con Antigravity a Bs. 150/mes." />
+  <meta name="description" content="Activa Google One AI Pro en Bolivia: 5 TB en Drive + Gemini Pro desde Bs. 30/mes, Google Flow 500 créditos a Bs. 80/mes o Plan Total con Antigravity a Bs. 150/mes." />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="CRY Studio — Google One 5 TB y Gemini Pro desde Bs. 30/mes" />
+  <meta property="og:title" content="CRY Studio — 5 TB en Drive y Gemini Pro desde Bs. 30/mes" />
   <meta property="og:description" content="5 TB en Google Drive, Gemini Pro, Nano Banana Pro, Google Flow y Antigravity en tu propio Gmail. Primero activamos, verificas y luego pagas." />
   <meta property="og:image" content="/areas/google-one/iconos/google-one.png" />
 
@@ -17,12 +17,13 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="/areas/google-one/media/macbook-base.webp?v=20261215p" fetchpriority="high" />
   <link rel="preload" as="image" href="/areas/google-one/media/macbook-lid.webp?v=20261215p" fetchpriority="high" />
+  <link rel="preload" as="image" href="/areas/google-one/media/google-one-screen-logo.webp?v=20261215n" />
   <link rel="stylesheet" href="/src/styles.css?v=20261215a" />
-  <link rel="stylesheet" href="/areas/google-one/google-one.css?v=20261215q" />
+  <link rel="stylesheet" href="/areas/google-one/google-one.css?v=20261215s" />
 </head>
 <body class="studio-page g1-page">
 
-  <!-- Cabecera de ancho completo con WhatsApp bien alineado a la derecha -->
+  <!-- Cabecera de ancho completo con WhatsApp bien a la derecha -->
   <header id="siteHeader" class="site-header site-header--hero is-scrolled">
     <div class="container header-inner g1-header-wide">
       <a href="/" class="brand-logo" aria-label="CRY Studio inicio">
@@ -56,136 +57,139 @@
 
   <main>
     <!-- ======================================================
-         1. HERO KEYNOTE — APERTURA 3D MACBOOK (CERRADA→ABIERTA) + 0%→100%→LISTO
+         1. HERO KEYNOTE CONTROLADO POR SCROLL (CERRADA → ABIERTA)
          ====================================================== -->
-    <section class="g1-hero g1-hero--keynote" id="inicio">
-      <div class="container g1-hero-header">
-        <h1 class="g1-hero__title g1-hero__title--keynote g1-anim g1-anim--1">
-          <span>5 TB en la nube</span>
-          <span class="g1-hero__conj">y</span>
-          <span class="g1-hero__title-accent g1-hero__title-accent--shimmer">Gemini Pro.</span>
-        </h1>
+    <section class="g1-hero-scroll" id="inicio">
+      <div class="g1-hero g1-hero--sticky" id="g1HeroSticky">
+        <div class="container g1-hero-header">
+          <h1 class="g1-hero__title g1-hero__title--keynote g1-anim g1-anim--1">
+            <span>5 TB en</span>
+            <span class="g1-hero__drive-grad">Drive</span>
+            <span class="g1-hero__conj">y</span>
+            <span class="g1-hero__title-accent g1-hero__title-accent--shimmer">Gemini Pro.</span>
+          </h1>
 
-        <p class="g1-hero__lead g1-hero__lead--keynote g1-anim g1-anim--2">
-          <strong>5 TB en Google Drive</strong> y la app de <strong>Gemini Pro</strong> en tu celular. Directo en tu Gmail, sin contraseñas.
-        </p>
+          <p class="g1-hero__lead g1-hero__lead--white g1-anim g1-anim--2">
+            5 TB en Google Drive y la app de Gemini Pro en tu celular. Directo en tu Gmail, sin contraseñas.
+          </p>
 
-        <!-- Cápsula compacta con precio Bs. 30 destacado + degradado giratorio Google One -->
-        <div class="g1-price-capsule g1-anim g1-anim--3" aria-label="Precio mensual de 30 bolivianos al mes">
-          <div class="g1-price-capsule__value">
-            <span class="g1-price-capsule__cur">Bs.</span>
-            <strong class="g1-price-capsule__num">30</strong>
-            <span class="g1-price-capsule__per">/ mes</span>
-          </div>
-          <span class="g1-price-capsule__divider" aria-hidden="true"></span>
-          <div class="g1-price-capsule__trust">
-            <span class="g1-price-capsule__dot" aria-hidden="true"></span>
-            <div class="g1-price-capsule__copy">
-              <strong>Primero activamos y verificas</strong>
-              <span>Luego pagas por QR</span>
+          <!-- Cápsula compacta con Bs. 30 + degradado giratorio Google One -->
+          <div class="g1-price-capsule g1-anim g1-anim--3" aria-label="Precio mensual de 30 bolivianos al mes">
+            <div class="g1-price-capsule__value">
+              <span class="g1-price-capsule__cur">Bs.</span>
+              <strong class="g1-price-capsule__num">30</strong>
+              <span class="g1-price-capsule__per">/ mes</span>
+            </div>
+            <span class="g1-price-capsule__divider" aria-hidden="true"></span>
+            <div class="g1-price-capsule__trust">
+              <span class="g1-price-capsule__dot" aria-hidden="true"></span>
+              <div class="g1-price-capsule__copy">
+                <strong>Primero activamos y verificas</strong>
+                <span>Luego pagas por QR</span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Escena MacBook 3D: inicia cerrada y grande, se aleja mientras se abre y dispara la secuencia -->
-      <div class="g1-depth-stage g1-depth-stage--hero" id="g1DepthStage" aria-label="MacBook abriéndose y activando Google One AI Pro">
-        <!-- Capa 1 (FONDO): Mesa de estudio sin tapa abierta fantasma -->
-        <div class="g1-stage-canvas g1-stage-canvas--bg g1-pullback" aria-hidden="true">
-          <img class="g1-depth-layer" src="/areas/google-one/media/macbook-desk-bg.webp?v=20261215p" alt="" fetchpriority="high" decoding="async" />
-        </div>
-
-        <!-- Capa 2 (INTERMEDIA — DETRÁS DE LA MACBOOK): aparece justo al abrirse la tapa -->
-        <div class="g1-depth-mid" id="g1DepthMid" aria-hidden="true">
-          <div class="g1-depth-typo">
-            <span>GOOGLE ONE AI PRO</span>
-            <strong>CRY STUDIO</strong>
+        <!-- Escena MacBook 3D vinculada al scroll (p = 0 cerrada grande → p = 1 abierta + secuencia glass OLED) -->
+        <div class="g1-depth-stage g1-depth-stage--hero" id="g1DepthStage" aria-label="MacBook abriéndose con el scroll y activando Google One AI Pro">
+          <!-- Capa 1 (FONDO): Mesa de estudio atenuada a negro cuando cerrada -->
+          <div class="g1-stage-canvas g1-stage-canvas--bg" id="g1BgCanvas" aria-hidden="true">
+            <img class="g1-depth-layer" src="/areas/google-one/media/macbook-desk-bg.webp?v=20261215p" alt="" fetchpriority="high" decoding="async" />
           </div>
 
-          <div class="g1-stream-icon g1-stream-icon--drive" data-seq="0" data-label="Google Drive 5 TB">
-            <img src="/areas/google-one/iconos/drive-black.webp?v=20261215n" alt="" width="36" height="36" decoding="async" />
-            <span>Google Drive 5 TB</span>
-          </div>
-
-          <div class="g1-stream-icon g1-stream-icon--gemini" data-seq="1" data-label="Gemini Pro">
-            <img src="/areas/google-one/iconos/gemini-black.webp?v=20261215n" alt="" width="36" height="36" decoding="async" />
-            <span>Gemini Pro</span>
-          </div>
-
-          <div class="g1-stream-icon g1-stream-icon--flow" data-seq="2" data-label="Google Flow">
-            <img src="/areas/google-one/iconos/flow-black.webp?v=20261215n" alt="" width="36" height="36" decoding="async" />
-            <span>Google Flow</span>
-          </div>
-
-          <div class="g1-stream-icon g1-stream-icon--antigravity" data-seq="3" data-label="Antigravity">
-            <img src="/areas/google-one/iconos/antigravity-black.webp?v=20261215n" alt="" width="36" height="36" decoding="async" />
-            <span>Antigravity</span>
-          </div>
-
-          <div class="g1-stream-icon g1-stream-icon--youtube" data-seq="4" data-label="YouTube">
-            <img src="/areas/google-one/iconos/youtube-black.webp?v=20261215n" alt="" width="36" height="36" decoding="async" />
-            <span>YouTube</span>
-          </div>
-        </div>
-
-        <!-- Capa 3 (DELANTERA 3D): Base real + Tapa articulada 3D (cerrada -> abierta) con pantalla OLED viva -->
-        <div class="g1-stage-canvas g1-stage-canvas--fg g1-pullback">
-          <!-- Base de aluminio Space Black real -->
-          <img class="g1-depth-layer g1-mac-base" src="/areas/google-one/media/macbook-base.webp?v=20261215p" alt="MacBook activando Google One AI Pro" fetchpriority="high" decoding="async" />
-
-          <!-- Tapa articulada en 3D real desde la bisagra -->
-          <div class="g1-lid-pivot" id="g1LidPivot">
-            <!-- Cara exterior metálica visible cuando inicia cerrada -->
-            <div class="g1-lid-back" aria-hidden="true">
-              <div class="g1-lid-back__sheen"></div>
+          <!-- Capa 2 (INTERMEDIA — DETRÁS DE LA MACBOOK): CRY STUDIO + 5 servicios -->
+          <div class="g1-depth-mid" id="g1DepthMid" aria-hidden="true">
+            <div class="g1-depth-typo">
+              <span>GOOGLE ONE AI PRO</span>
+              <strong>CRY STUDIO</strong>
             </div>
 
-            <!-- Cara interior real (marco + pantalla OLED viva) -->
-            <div class="g1-lid-front">
-              <img class="g1-lid-img" src="/areas/google-one/media/macbook-lid.webp?v=20261215p" alt="" fetchpriority="high" decoding="async" />
+            <div class="g1-stream-icon g1-stream-icon--drive" data-seq="0" data-label="Google Drive 5 TB">
+              <img src="/areas/google-one/iconos/drive-black.webp?v=20261215n" alt="" width="36" height="36" decoding="async" />
+              <span>Google Drive 5 TB</span>
+            </div>
 
-              <div class="g1-mac-screen is-loading" id="g1MacScreen" aria-live="off">
-                <div class="g1-mac-screen__pulse" id="g1MacPulse" aria-hidden="true"></div>
+            <div class="g1-stream-icon g1-stream-icon--gemini" data-seq="1" data-label="Gemini Pro">
+              <img src="/areas/google-one/iconos/gemini-black.webp?v=20261215n" alt="" width="36" height="36" decoding="async" />
+              <span>Gemini Pro</span>
+            </div>
 
-                <div class="g1-mac-progress" id="g1MacProgressView">
-                  <div class="g1-mac-progress__head">
-                    <span class="g1-mac-progress__status" id="g1MacStatus">Conectando servicios…</span>
-                    <strong class="g1-mac-progress__pct" id="g1MacPct">0%</strong>
-                  </div>
-                  <div class="g1-mac-progress__track">
-                    <div class="g1-mac-progress__fill" id="g1MacBarFill"></div>
-                  </div>
-                  <div class="g1-mac-progress__dots" id="g1MacDots" aria-hidden="true">
-                    <i></i><i></i><i></i><i></i><i></i>
-                  </div>
-                </div>
+            <div class="g1-stream-icon g1-stream-icon--flow" data-seq="2" data-label="Google Flow">
+              <img src="/areas/google-one/iconos/flow-black.webp?v=20261215n" alt="" width="36" height="36" decoding="async" />
+              <span>Google Flow</span>
+            </div>
 
-                <div class="g1-mac-ready" id="g1MacReadyView">
-                  <div class="g1-mac-ready__aura" aria-hidden="true"></div>
-                  <img class="g1-mac-ready__logo" src="/areas/google-one/media/google-one-screen-logo.webp?v=20261215n" alt="Google One" decoding="async" />
-                  <!-- Diseño limpio SIN trazo -->
-                  <div class="g1-mac-ready__badge">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M20 6 9 17l-5-5" />
-                    </svg>
-                    <span>Listo · Activo en tu Gmail</span>
+            <div class="g1-stream-icon g1-stream-icon--antigravity" data-seq="3" data-label="Antigravity">
+              <img src="/areas/google-one/iconos/antigravity-black.webp?v=20261215n" alt="" width="36" height="36" decoding="async" />
+              <span>Antigravity</span>
+            </div>
+
+            <div class="g1-stream-icon g1-stream-icon--youtube" data-seq="4" data-label="YouTube">
+              <img src="/areas/google-one/iconos/youtube-black.webp?v=20261215n" alt="" width="36" height="36" decoding="async" />
+              <span>YouTube</span>
+            </div>
+          </div>
+
+          <!-- Capa 3 (DELANTERA 3D): Base real + Tapa articulada controlada por scroll -->
+          <div class="g1-stage-canvas g1-stage-canvas--fg" id="g1FgCanvas">
+            <img class="g1-depth-layer g1-mac-base" src="/areas/google-one/media/macbook-base.webp?v=20261215p" alt="MacBook activando Google One AI Pro" fetchpriority="high" decoding="async" />
+
+            <div class="g1-lid-pivot" id="g1LidPivot">
+              <div class="g1-lid-back" aria-hidden="true">
+                <div class="g1-lid-back__sheen"></div>
+              </div>
+
+              <div class="g1-lid-front">
+                <img class="g1-lid-img" src="/areas/google-one/media/macbook-lid.webp?v=20261215p" alt="" fetchpriority="high" decoding="async" />
+
+                <!-- Pantalla OLED con diseño limpio tipo glass sin bordes -->
+                <div class="g1-mac-screen is-loading" id="g1MacScreen" aria-live="off">
+                  <div class="g1-mac-screen__glass">
+                    <div class="g1-mac-screen__pulse" id="g1MacPulse" aria-hidden="true"></div>
+
+                    <div class="g1-mac-progress" id="g1MacProgressView">
+                      <div class="g1-mac-progress__head">
+                        <span class="g1-mac-progress__status" id="g1MacStatus">Conectando servicios…</span>
+                        <strong class="g1-mac-progress__pct" id="g1MacPct">0%</strong>
+                      </div>
+                      <div class="g1-mac-progress__track">
+                        <div class="g1-mac-progress__fill" id="g1MacBarFill"></div>
+                      </div>
+                      <div class="g1-mac-progress__dots" id="g1MacDots" aria-hidden="true">
+                        <i></i><i></i><i></i><i></i><i></i>
+                      </div>
+                    </div>
+
+                    <div class="g1-mac-ready" id="g1MacReadyView">
+                      <div class="g1-mac-ready__aura" aria-hidden="true"></div>
+                      <img class="g1-mac-ready__logo" src="/areas/google-one/media/google-one-screen-logo.webp?v=20261215n" alt="Google One" decoding="async" />
+                      <div class="g1-mac-ready__badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M20 6 9 17l-5-5" />
+                        </svg>
+                        <span>Listo · Activo en tu Gmail</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="container g1-hero-footer g1-anim g1-anim--4">
-        <div class="g1-hero__actions g1-hero__actions--center">
-          <a class="g1-btn g1-btn--primary" data-wa="Hola CRY Studio, quiero activar mi plan Google One 5 TB + Gemini Pro (Bs. 30/mes). Mi correo Gmail es: ">
-            <span>Activar mi cuenta ahora</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </a>
-          <a href="#planes-g1" class="g1-btn g1-btn--glass">
-            <span>Ver planes de ahorros</span>
-          </a>
+        <!-- Botones + indicador sutil de scroll (desaparece apenas se abre la MacBook) -->
+        <div class="container g1-hero-footer g1-anim g1-anim--4">
+          <div class="g1-hero__actions g1-hero__actions--center">
+            <a class="g1-btn g1-btn--google" data-wa="Hola CRY Studio, quiero activar mi plan Google One 5 TB + Gemini Pro (Bs. 30/mes). Mi correo Gmail es: ">
+              <span>Activar mi cuenta ahora</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <a href="#planes-g1" class="g1-btn g1-btn--glass">
+              <span>Ver planes de ahorros</span>
+            </a>
+          </div>
+          <span class="g1-scroll-cue" id="g1ScrollCue" aria-hidden="true">Desliza hacia abajo para abrir ↓</span>
         </div>
       </div>
     </section>
@@ -208,10 +212,10 @@
       <section class="g1-section" id="planes-g1">
         <div class="container">
           <div class="g1-eco-strip" aria-label="Servicios incluidos en el ecosistema">
-            <span class="g1-eco-chip"><img src="/areas/google-one/iconos/drive-black.webp?v=20261215n" alt="" width="22" height="22" loading="lazy" />5 TB Google Drive</span>
-            <span class="g1-eco-chip"><img src="/areas/google-one/iconos/gemini-black.webp?v=20261215n" alt="" width="22" height="22" loading="lazy" />Gemini Pro</span>
-            <span class="g1-eco-chip"><img src="/areas/google-one/iconos/flow-black.webp?v=20261215n" alt="" width="22" height="22" loading="lazy" />Google Flow</span>
-            <span class="g1-eco-chip"><img src="/areas/google-one/iconos/antigravity-black.webp?v=20261215n" alt="" width="22" height="22" loading="lazy" />Antigravity</span>
+            <span class="g1-eco-chip"><img src="/areas/google-one/iconos/drive-black.webp?v=20261215n" alt="" width="20" height="20" loading="lazy" />5 TB Google Drive</span>
+            <span class="g1-eco-chip"><img src="/areas/google-one/iconos/gemini-black.webp?v=20261215n" alt="" width="20" height="20" loading="lazy" />Gemini Pro</span>
+            <span class="g1-eco-chip"><img src="/areas/google-one/iconos/flow-black.webp?v=20261215n" alt="" width="20" height="20" loading="lazy" />Google Flow</span>
+            <span class="g1-eco-chip"><img src="/areas/google-one/iconos/antigravity-black.webp?v=20261215n" alt="" width="20" height="20" loading="lazy" />Antigravity</span>
             <span class="g1-eco-chip">Nano Banana Pro</span>
             <span class="g1-eco-chip">Copias WhatsApp &amp; Fotos</span>
           </div>
@@ -223,7 +227,6 @@
           </div>
 
           <div class="g1-tiers-grid" id="g1SelectablePlans">
-            <!-- Plan 1: 5 TB + Gemini Pro -->
             <article class="g1-glass-card" data-selectable-plan tabindex="0">
               <div class="g1-glass-card__top">
                 <h3 class="g1-glass-card__name">Plan 5 TB + Gemini Pro</h3>
@@ -249,7 +252,6 @@
               </a>
             </article>
 
-            <!-- Plan 2: Google Flow 500 créditos (barra color Google) -->
             <article class="g1-glass-card" data-selectable-plan tabindex="0">
               <div class="g1-glass-card__top">
                 <h3 class="g1-glass-card__name">Plan Google Flow 500</h3>
@@ -283,7 +285,6 @@
               </a>
             </article>
 
-            <!-- Plan 3: Total Exclusivo + Antigravity (barra color completo de Google) -->
             <article class="g1-glass-card is-selected" data-selectable-plan tabindex="0">
               <div class="g1-glass-card__top">
                 <h3 class="g1-glass-card__name">Plan Total + Antigravity</h3>
@@ -318,7 +319,6 @@
             </article>
           </div>
 
-          <!-- PAGOS ANTICIPADOS (TARJETAS GLASS GRANDES) -->
           <div class="g1-prepaid-block" id="ahorros-g1">
             <div class="g1-section-head g1-section-head--center g1-section-head--compact">
               <span class="g1-eyebrow">PAGOS ANTICIPADOS · PLAN 5 TB + GEMINI PRO</span>
@@ -382,7 +382,6 @@
             </div>
           </div>
 
-          <!-- BLOQUE ÚNICO RESUMIDO -->
           <div class="g1-summary-glass" id="activacion">
             <div class="g1-summary-glass__head">
               <div>
@@ -470,6 +469,6 @@
   </a>
 
   <script src="/src/studio-pages.js?v=20261215a" defer></script>
-  <script src="/areas/google-one/google-one.js?v=20261215p" defer></script>
+  <script src="/areas/google-one/google-one.js?v=20261215s" defer></script>
 </body>
 </html>
