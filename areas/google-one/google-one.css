@@ -674,7 +674,7 @@
 .g1-depth-typo strong {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(3.4rem, 10.8vw, 11.4rem);
+  font-size: clamp(2.9rem, 9.2vw, 10rem);
   font-weight: 800;
   line-height: 0.88;
   letter-spacing: -0.025em;
