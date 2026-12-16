@@ -84,7 +84,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-bottom: 52px;
+  margin-bottom: 34px;
 }
 
 .g1-hero__title--keynote {
@@ -299,8 +299,8 @@
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 1;
-  min-height: 410px;
-  max-height: 540px;
+  min-height: 432px;
+  max-height: 560px;
   overflow: visible;
   background: #000000;
   isolation: isolate;
@@ -317,10 +317,60 @@
   transform: translate3d(-50%, -50%, 0);
 }
 
-/* Fondo real de la mesa y reflejo de la laptop (con desenfoque y difuminado suave integrado en el borde inferior) */
-.g1-stage-canvas--bg {
+/* Escenario orgánico de estudio estilo Apple (amplitud real sin bordes ni cortes horizontales) */
+.g1-studio-backdrop {
+  position: absolute;
+  inset: -140px -12vw -180px;
   z-index: 1;
-  opacity: 1;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Halo atmosférico sutil detrás de la MacBook */
+.g1-studio-backdrop__halo {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: min(1120px, 94vw);
+  height: 540px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse 52% 46% at 50% 52%,
+    rgba(96, 165, 250, 0.11) 0%,
+    rgba(167, 139, 250, 0.055) 34%,
+    rgba(255, 255, 255, 0.024) 56%,
+    rgba(0, 0, 0, 0) 78%
+  );
+}
+
+/* Superficie de estudio orgánica ultra amplia que se disuelve naturalmente en negro puro */
+.g1-studio-backdrop__surface {
+  position: absolute;
+  left: 50%;
+  top: 66%;
+  width: min(1680px, 120vw);
+  height: 420px;
+  transform: translate(-50%, -18%);
+  background: radial-gradient(
+    ellipse 54% 48% at 50% 24%,
+    rgba(255, 255, 255, 0.068) 0%,
+    rgba(190, 204, 232, 0.036) 28%,
+    rgba(120, 134, 160, 0.014) 54%,
+    rgba(0, 0, 0, 0) 78%
+  );
+}
+
+/* Sombra natural de apoyo + reflejo difuso orgánico justo bajo el chasis de la MacBook */
+.g1-studio-backdrop__contact {
+  position: absolute;
+  left: 50%;
+  top: 73.5%;
+  width: min(640px, 68vw);
+  height: 150px;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(ellipse 42% 16% at 50% 42%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.52) 56%, rgba(0, 0, 0, 0) 84%),
+    radial-gradient(ellipse 46% 42% at 50% 54%, rgba(255, 255, 255, 0.055) 0%, rgba(148, 163, 184, 0.022) 44%, rgba(0, 0, 0, 0) 78%);
 }
 
 .g1-stage-canvas--fg {
@@ -337,10 +387,10 @@
 
 @keyframes g1CameraPullback {
   0% {
-    transform: translate3d(-50%, calc(-50% - 10px), 0) scale(1.18);
+    transform: translate3d(-50%, calc(-50% - 10px), 0) scale(1.22);
   }
   100% {
-    transform: translate3d(-50%, -50%, 0) scale(1);
+    transform: translate3d(-50%, -50%, 0) scale(1.05);
   }
 }
 

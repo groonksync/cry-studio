@@ -17,10 +17,9 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="/areas/google-one/media/macbook-base.webp?v=20261215p" fetchpriority="high" />
   <link rel="preload" as="image" href="/areas/google-one/media/macbook-lid.webp?v=20261215p" fetchpriority="high" />
-  <link rel="preload" as="image" href="/areas/google-one/media/macbook-desk-bg.webp?v=20261215z" fetchpriority="high" />
   <link rel="preload" as="image" href="/areas/google-one/media/google-one-screen-logo.webp?v=20261215n" />
   <link rel="stylesheet" href="/src/styles.css?v=20261215a" />
-  <link rel="stylesheet" href="/areas/google-one/google-one.css?v=20261215za" />
+  <link rel="stylesheet" href="/areas/google-one/google-one.css?v=20261215zb" />
 </head>
 <body class="studio-page g1-page">
 
@@ -90,19 +89,17 @@
         </div>
       </div>
 
-      <!-- Escena MacBook 3D: inicia cerrada y grande, se aleja mientras se abre y dispara la secuencia -->
+      <!-- Escena MacBook 3D sobre escenario orgánico sin cortes + secuencia interactiva -->
       <div class="g1-depth-stage g1-depth-stage--hero" id="g1DepthStage" aria-label="MacBook abriéndose y activando Google One AI Pro">
-        <!-- Capa 1 (FONDO): Mesa de estudio sin tapa abierta fantasma -->
-        <div class="g1-stage-canvas g1-stage-canvas--bg g1-pullback" aria-hidden="true">
-          <img class="g1-depth-layer" src="/areas/google-one/media/macbook-desk-bg.webp?v=20261215z" alt="" fetchpriority="high" decoding="sync" />
+        <!-- Capa 1 (FONDO ORGÁNICO DE ESTUDIO): Luz ambiental amplia + superficie natural sin bordes recortados -->
+        <div class="g1-studio-backdrop" aria-hidden="true">
+          <div class="g1-studio-backdrop__halo"></div>
+          <div class="g1-studio-backdrop__surface"></div>
+          <div class="g1-studio-backdrop__contact"></div>
         </div>
 
-        <!-- Capa 2 (INTERMEDIA — DETRÁS DE LA MACBOOK): aparece justo al abrirse la tapa -->
+        <!-- Capa 2 (INTERMEDIA — DETRÁS DE LA MACBOOK): solo los 5 servicios en cascada (sin texto de fondo) -->
         <div class="g1-depth-mid" id="g1DepthMid" aria-hidden="true">
-          <div class="g1-depth-typo">
-            <span>GOOGLE ONE AI PRO</span>
-            <strong>ESPACIO TOTAL</strong>
-          </div>
 
           <div class="g1-stream-icon g1-stream-icon--drive" data-seq="0" data-label="Google Drive 5 TB">
             <img src="/areas/google-one/iconos/drive-black.webp?v=20261215n" alt="" width="36" height="36" decoding="async" />
