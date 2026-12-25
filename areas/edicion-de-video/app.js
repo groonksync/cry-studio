@@ -424,9 +424,6 @@
       card.innerHTML = `
         <img class="cf-card__poster" src="${item.poster}" alt="${item.title}" decoding="async" />
         <div class="cf-card__scrim"></div>
-        <span class="cf-card__play" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-        </span>
         <div class="cf-card__label">
           <span>${item.category}</span>
           <strong>${item.title}</strong>
