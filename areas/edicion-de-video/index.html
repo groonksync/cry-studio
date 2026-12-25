@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="/media/imagenes/portadas/urbanizacion-laurita-poster.jpg?v=20261203a" fetchpriority="high" />
   <link rel="stylesheet" href="/src/styles.css?v=20261225l" />
-  <link rel="stylesheet" href="/areas/edicion-de-video/coverflow.css?v=20261225k" />
+  <link rel="stylesheet" href="/areas/edicion-de-video/coverflow.css?v=20261225m" />
 </head>
 <body>
 
@@ -157,125 +157,51 @@
     </section>
 
     <!-- ======================================================
-         3. ENFOQUE & POSTPRODUCCIÓN EN DAVINCI RESOLVE STUDIO (BENTO SIN VIDEO)
+         3. ENFOQUE & POSTPRODUCCIÓN EN DAVINCI RESOLVE STUDIO (SPLIT + CONSOLA)
          ====================================================== -->
     <section id="enfoque" class="section dv-studio" aria-labelledby="davinciTitle">
-      <div class="container dv-studio__wrap">
-        <!-- Cabecera editorial + Insignia DaVinci Resolve Studio -->
-        <div class="dv-top">
-          <div class="dv-top__copy">
-            <p class="dv-kicker">ESTÁNDAR DE POSTPRODUCCIÓN</p>
-            <h2 id="davinciTitle" class="dv-title">
-              Postproducción audiovisual <span>con estándar profesional.</span>
-            </h2>
-            <p class="dv-lead">
-              Cada proyecto se edita, colorea y masteriza con precisión técnica para empresas, marcas y desarrollos que buscan proyectar autoridad desde el primer segundo.
-            </p>
-          </div>
-
-          <div class="dv-badge-card">
-            <picture class="dv-badge-card__icon">
+      <div class="container dv-studio__grid">
+        <!-- Columna izquierda: Sello DaVinci + Autoridad + Flujo 3 pasos + CTAs -->
+        <div class="dv-editorial">
+          <div class="dv-emblem">
+            <picture class="dv-emblem__icon">
               <source srcset="/assets/iconos/davinci-resolve-web.webp?v=20261202w" type="image/webp" />
               <img
                 src="/assets/iconos/davinci-resolve.png?v=20261202w"
                 alt="DaVinci Resolve Studio"
-                width="38"
-                height="38"
+                width="19"
+                height="19"
                 loading="lazy"
               />
             </picture>
-            <div class="dv-badge-card__body">
-              <span class="dv-badge-card__eyebrow">SOFTWARE OFICIAL DE ESTUDIO</span>
-              <strong class="dv-badge-card__name">Trabajamos con DaVinci Resolve Studio</strong>
-              <div class="dv-badge-card__specs">
-                <span>4K 60fps</span>
-                <span>ACEScct</span>
-                <span>Fusion 3D</span>
-                <span>Fairlight</span>
-              </div>
-            </div>
+            <span class="dv-emblem__text">DaVinci Resolve Studio · Software oficial</span>
           </div>
-        </div>
 
-        <!-- Bento de 4 especialidades -->
-        <div class="dv-bento">
-          <article class="dv-card dv-card--edit">
-            <div class="dv-card__head">
-              <span class="dv-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Zm5.5 3.5v7l6-3.5-6-3.5Z"/></svg>
-              </span>
-              <span class="dv-card__num">01</span>
-            </div>
-            <div class="dv-card__body">
-              <h3>Edición profesional</h3>
-              <p>Montaje dinámico, narrativa comercial, speed ramps y ritmo exacto pensado para retener.</p>
-            </div>
-            <span class="dv-card__tag">Montaje &amp; Ritmo</span>
-          </article>
+          <h2 id="davinciTitle" class="dv-title">
+            Postproducción audiovisual <span>con estándar profesional.</span>
+          </h2>
+          <p class="dv-lead">
+            Cada proyecto se edita, colorea y masteriza con precisión técnica para empresas, marcas y desarrollos que buscan proyectar autoridad desde el primer segundo.
+          </p>
 
-          <article class="dv-card dv-card--color">
-            <div class="dv-card__head">
-              <span class="dv-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><circle cx="7.8" cy="15.5" r="4"/><circle cx="16.2" cy="15.5" r="4"/></svg>
-              </span>
-              <span class="dv-card__num">02</span>
-            </div>
-            <div class="dv-card__body">
-              <h3>Colorimetría cinematográfica</h3>
-              <p>Balance natural, corrección de exposición y etalonaje profesional fiel a tu identidad.</p>
-            </div>
-            <span class="dv-card__tag">Color Grading</span>
-          </article>
-
-          <article class="dv-card dv-card--fusion">
-            <div class="dv-card__head">
-              <span class="dv-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 21 7v10l-9 5-9-5V7l9-5Zm0 2.3L5.5 7.9 12 11.5l6.5-3.6L12 4.3Z"/></svg>
-              </span>
-              <span class="dv-card__num">03</span>
-            </div>
-            <div class="dv-card__body">
-              <h3>Fusion &amp; 3D</h3>
-              <p>Composición por nodos, tracking de cámara, trazado aéreo de terrenos y elementos 3D.</p>
-            </div>
-            <span class="dv-card__tag">Tracking &amp; VFX 3D</span>
-          </article>
-
-          <article class="dv-card dv-card--audio">
-            <div class="dv-card__head">
-              <span class="dv-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 10h3v4H3v-4Zm4.5-3h3v10h-3V7ZM12 4h3v16h-3V4Zm4.5 4h3v8h-3V8Z"/></svg>
-              </span>
-              <span class="dv-card__num">04</span>
-            </div>
-            <div class="dv-card__body">
-              <h3>Motion Graphics &amp; Sonido</h3>
-              <p>Gráficos animados a medida y mezcla profesional de audio en Fairlight.</p>
-            </div>
-            <span class="dv-card__tag">Fairlight &amp; SFX</span>
-          </article>
-        </div>
-
-        <!-- Flujo de trabajo horizontal en 3 pasos + Acciones -->
-        <div class="dv-pipeline">
-          <ol class="dv-steps">
-            <li class="dv-step">
-              <span class="dv-step__num">01</span>
-              <div class="dv-step__body">
+          <ol class="dv-timeline">
+            <li class="dv-timeline__item">
+              <span class="dv-timeline__num">01</span>
+              <div class="dv-timeline__body">
                 <h4>Recepción</h4>
                 <p>Recibimos tus tomas y definimos el enfoque comercial.</p>
               </div>
             </li>
-            <li class="dv-step">
-              <span class="dv-step__num">02</span>
-              <div class="dv-step__body">
+            <li class="dv-timeline__item">
+              <span class="dv-timeline__num">02</span>
+              <div class="dv-timeline__body">
                 <h4>Postproducción</h4>
                 <p>Edición, color cine, Fusion 3D y audio en DaVinci.</p>
               </div>
             </li>
-            <li class="dv-step">
-              <span class="dv-step__num">03</span>
-              <div class="dv-step__body">
+            <li class="dv-timeline__item">
+              <span class="dv-timeline__num">03</span>
+              <div class="dv-timeline__body">
                 <h4>Entrega lista</h4>
                 <p>Máxima nitidez en vertical (9:16) y horizontal (16:9).</p>
               </div>
@@ -285,6 +211,93 @@
           <div class="dv-actions">
             <a href="#planes" class="dv-btn dv-btn--primary">Ver planes y precios</a>
             <a class="dv-btn dv-btn--ghost" data-wa="Hola CRY Studio, deseo el servicio de edición audiovisual profesional en DaVinci Resolve. ¿Me pueden enviar información?">Cotizar proyecto</a>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Consola Visual DaVinci Studio + Matriz 2×2 limpia -->
+        <div class="dv-console">
+          <div class="dv-console__bar">
+            <span class="dv-console__label">
+              <span class="dv-console__wheels" aria-hidden="true"><i></i><i></i><i></i></span>
+              CRY STUDIO · PIPELINE
+            </span>
+            <div class="dv-console__specs">
+              <span>4K 60fps</span>
+              <span>ACEScct</span>
+              <span>-14 LUFS</span>
+            </div>
+          </div>
+
+          <div class="dv-tracks" aria-hidden="true">
+            <div class="dv-playhead"></div>
+            <div class="dv-track-row">
+              <span>V2</span>
+              <div class="dv-track-lane">
+                <i class="dv-clip dv-clip--violet" style="width: 28%; margin-left: 14%;"></i>
+                <i class="dv-clip dv-clip--violet" style="width: 34%; margin-left: 10%;"></i>
+              </div>
+            </div>
+            <div class="dv-track-row">
+              <span>V1</span>
+              <div class="dv-track-lane">
+                <i class="dv-clip dv-clip--blue" style="width: 38%;"></i>
+                <i class="dv-clip dv-clip--blue" style="width: 32%;"></i>
+                <i class="dv-clip dv-clip--blue" style="width: 26%;"></i>
+              </div>
+            </div>
+            <div class="dv-track-row">
+              <span>A1</span>
+              <div class="dv-track-lane">
+                <i class="dv-clip dv-clip--green" style="width: 58%;"></i>
+                <i class="dv-clip dv-clip--green" style="width: 38%;"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="dv-matrix">
+            <article class="dv-cell dv-cell--edit">
+              <div class="dv-cell__top">
+                <span class="dv-cell__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Zm5.5 3.5v7l6-3.5-6-3.5Z"/></svg>
+                </span>
+                <span class="dv-cell__num">01</span>
+              </div>
+              <h3>Edición profesional</h3>
+              <p>Montaje dinámico, narrativa comercial, speed ramps y ritmo exacto pensado para retener.</p>
+            </article>
+
+            <article class="dv-cell dv-cell--color">
+              <div class="dv-cell__top">
+                <span class="dv-cell__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><circle cx="7.8" cy="15.5" r="4"/><circle cx="16.2" cy="15.5" r="4"/></svg>
+                </span>
+                <span class="dv-cell__num">02</span>
+              </div>
+              <h3>Colorimetría cinematográfica</h3>
+              <p>Balance natural, corrección de exposición y etalonaje profesional fiel a tu identidad.</p>
+            </article>
+
+            <article class="dv-cell dv-cell--fusion">
+              <div class="dv-cell__top">
+                <span class="dv-cell__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 21 7v10l-9 5-9-5V7l9-5Zm0 2.3L5.5 7.9 12 11.5l6.5-3.6L12 4.3Z"/></svg>
+                </span>
+                <span class="dv-cell__num">03</span>
+              </div>
+              <h3>Fusion &amp; 3D</h3>
+              <p>Composición por nodos, tracking de cámara, trazado aéreo de terrenos y elementos 3D.</p>
+            </article>
+
+            <article class="dv-cell dv-cell--audio">
+              <div class="dv-cell__top">
+                <span class="dv-cell__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 10h3v4H3v-4Zm4.5-3h3v10h-3V7ZM12 4h3v16h-3V4Zm4.5 4h3v8h-3V8Z"/></svg>
+                </span>
+                <span class="dv-cell__num">04</span>
+              </div>
+              <h3>Motion Graphics &amp; Sonido</h3>
+              <p>Gráficos animados a medida y mezcla profesional de audio en Fairlight.</p>
+            </article>
           </div>
         </div>
       </div>
