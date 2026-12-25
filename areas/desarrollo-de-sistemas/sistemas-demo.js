@@ -1237,6 +1237,69 @@
     });
   }
 
+  // Carga perezosa del video ambiental (estilo Google One 60fps) + pausa marquee fuera de pantalla
+  const ambientVideo = document.getElementById('sdAmbientVideo');
+  if (ambientVideo && ambientVideo.dataset.src) {
+    const loadAmbient = () => {
+      if (ambientVideo.src) return;
+      ambientVideo.src = ambientVideo.dataset.src;
+      ambientVideo.addEventListener('canplay', () => ambientVideo.classList.add('is-ready'), { once: true });
+      ambientVideo.play().catch(() => {});
+    };
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            if (!ambientVideo.src) loadAmbient();
+            else ambientVideo.play().catch(() => {});
+          } else if (ambientVideo.src) {
+            ambientVideo.pause();
+          }
+        });
+      }, { rootMargin: '220px' });
+      obs.observe(ambientVideo);
+    } else {
+      loadAmbient();
+    }
+  }
+
+  const marqueeEl = document.getElementById('sdMarquee');
+  if (marqueeEl && 'IntersectionObserver' in window) {
+    const mObs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => marqueeEl.classList.toggle('is-paused', !en.isIntersecting));
+    });
+    mObs.observe(marqueeEl);
+  }
+
+  // Tarjetas interactivas de Modalidades y Pasos (selección suave estilo Google One)
+  document.querySelectorAll('.sd-glass-card').forEach((card) => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      document.querySelectorAll('.sd-glass-card').forEach((c) => c.classList.remove('is-selected'));
+      card.classList.add('is-selected');
+    });
+  });
+
+  document.querySelectorAll('.sd-step-card').forEach((card) => {
+    const activate = () => {
+      document.querySelectorAll('.sd-step-card').forEach((c) => c.classList.remove('is-active'));
+      card.classList.add('is-active');
+    };
+    card.addEventListener('mouseenter', activate);
+    card.addEventListener('click', activate);
+    card.addEventListener('focus', activate);
+  });
+
+  // Accesibilidad teclado para tarjetas de hardware en el Hero
+  document.querySelectorAll('[data-jump-demo]').forEach((el) => {
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        el.click();
+      }
+    });
+  });
+
   // Centrar pestaña activa en barra móvil sin desplazar la página verticalmente
   const mobileBar = document.querySelector('.mobile-pillar-bar');
   const activeMobileLink = mobileBar ? mobileBar.querySelector('.mobile-pillar-link.is-active') : null;
