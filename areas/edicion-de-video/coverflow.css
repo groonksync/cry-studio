@@ -261,13 +261,16 @@
   cursor: pointer;
 }
 
-/* Posición 0: Reel protagonista central con trazo glass plano y limpio (sin relieve) */
+/* Posición 0: Reel protagonista con marco glass exterior transparente y borde interior limpio sin línea ni relieve */
 .cf-card[data-pos="0"] {
   z-index: 5;
   opacity: 1;
   filter: brightness(1);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 34px 80px -20px rgba(0, 0, 0, 0.92);
+  border: 0 solid transparent;
+  box-shadow:
+    0 0 0 6px rgba(255, 255, 255, 0.11),
+    0 0 0 7px rgba(255, 255, 255, 0.2),
+    0 36px 84px -18px rgba(0, 0, 0, 0.94);
   transform: translate3d(-50%, -50%, 0) scale(1) rotateY(0deg);
 }
 
