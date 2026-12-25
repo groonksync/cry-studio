@@ -4688,21 +4688,31 @@ a {
     text-align: left;
   }
 
-  .studio-tabs {
+  /* Respiro de anclas bajo la cabecera fija móvil */
+  section[id] {
+    scroll-margin-top: 112px;
+  }
+
+  .duration-tabs.studio-tabs {
+    display: flex;
     width: 100%;
     overflow-x: auto;
     flex-wrap: nowrap;
     justify-content: flex-start;
+    border-radius: 999px;
     scrollbar-width: none;
     padding: 4px;
+    gap: 4px;
   }
 
-  .studio-tabs::-webkit-scrollbar {
+  .duration-tabs.studio-tabs::-webkit-scrollbar {
     display: none;
   }
 
-  .studio-tabs .duration-tab {
-    min-height: 40px;
+  .duration-tabs.studio-tabs .duration-tab {
+    min-height: 38px;
+    padding: 0 13px;
+    font-size: 12px;
     white-space: nowrap;
     flex-shrink: 0;
   }
