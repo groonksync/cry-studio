@@ -66,22 +66,30 @@
 
 .hero--coverflow .hero-title {
   font-family: var(--font-condensed);
-  font-size: clamp(2.15rem, 4.1vw, 3.55rem);
+  font-size: clamp(2.05rem, 4.1vw, 3.55rem);
   font-weight: 700;
   line-height: 0.98;
   letter-spacing: 0.015em;
   text-transform: uppercase;
   color: #ffffff;
   margin: 0;
+  white-space: normal;
+  text-align: center;
   text-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
 }
 
 .hero--coverflow .hero-desc {
-  font-size: clamp(0.88rem, 1.05vw, 0.98rem);
+  font-size: clamp(0.86rem, 1.05vw, 0.98rem);
   color: rgba(255, 255, 255, 0.78);
   max-width: 560px;
+  width: 100%;
   margin: 2px 0 0;
-  line-height: 1.4;
+  padding: 0 12px;
+  line-height: 1.42;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  text-align: center;
 }
 
 /* ============================================================

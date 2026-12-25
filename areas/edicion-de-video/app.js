@@ -422,7 +422,7 @@
       card.setAttribute('tabindex', idx === 0 ? '0' : '-1');
       card.setAttribute('aria-label', `${item.title} — ${item.category}`);
       card.innerHTML = `
-        <img class="cf-card__poster" src="${item.posterFull || item.poster}" alt="${item.title}" ${idx <= 2 || idx >= VIDEOS.length - 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />
+        <img class="cf-card__poster" src="${item.poster}" alt="${item.title}" decoding="async" />
         <div class="cf-card__scrim"></div>
         <span class="cf-card__play" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
@@ -514,12 +514,12 @@
 
     const vid = document.createElement('video');
     vid.className = 'cf-card__video';
-    vid.src = slowNet ? item.lite : item.full;
-    vid.poster = item.posterFull || item.poster;
+    vid.src = item.lite;
+    vid.poster = item.poster;
     vid.muted = !featuredUnmuted;
     vid.loop = false;
     vid.playsInline = true;
-    vid.preload = 'metadata';
+    vid.preload = 'auto';
 
     vid.addEventListener('canplay', () => vid.classList.add('is-ready'), { once: true });
     vid.addEventListener('timeupdate', () => {
@@ -684,6 +684,9 @@
     }, { threshold: 0.08 });
     heroVisObs.observe(heroEl);
   }
+
+  const mobileBar = document.querySelector('.mobile-pillar-bar');
+  if (mobileBar) mobileBar.scrollLeft = 0;
 
   buildCoverflow();
   setActiveVideo(0);
