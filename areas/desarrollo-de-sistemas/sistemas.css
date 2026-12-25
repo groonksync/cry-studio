@@ -243,12 +243,12 @@
   isolation: isolate;
 }
 
-/* Haz luminoso animado que conecta la MacBook con el iPhone */
+/* Haz luminoso animado que conecta el borde de la MacBook con el iPhone */
 .sd-sync-beam {
   position: absolute;
-  left: 62%;
-  top: 56%;
-  width: 24%;
+  left: 73%;
+  top: 58%;
+  width: 11%;
   height: 2px;
   z-index: 4;
   pointer-events: none;
@@ -1169,6 +1169,7 @@
   flex-direction: column;
   gap: 14px;
   min-width: 0;
+  overflow: hidden;
 }
 
 .sn-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -1335,6 +1336,17 @@
 .sn-row {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   padding: 9px 10px; border-radius: 13px; background: var(--sn-surface-2); border: 1px solid var(--sn-border);
+  min-width: 0;
+}
+.sn-mid-row .sn-row {
+  padding: 8px 9px;
+  gap: 6px;
+}
+.sn-mid-row .sn-row .sn-badge {
+  display: none;
+}
+.sn-mid-row .sn-row .sn-wa-circle {
+  display: none;
 }
 .sn-row__left { display: flex; align-items: center; gap: 9px; min-width: 0; }
 .sn-avatar {
