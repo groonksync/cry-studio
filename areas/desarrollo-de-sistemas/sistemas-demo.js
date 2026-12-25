@@ -1237,5 +1237,12 @@
     });
   }
 
+  // Centrar pestaña activa en barra móvil sin desplazar la página verticalmente
+  const mobileBar = document.querySelector('.mobile-pillar-bar');
+  const activeMobileLink = mobileBar ? mobileBar.querySelector('.mobile-pillar-link.is-active') : null;
+  if (mobileBar && activeMobileLink) {
+    mobileBar.scrollLeft = Math.max(0, activeMobileLink.offsetLeft - (mobileBar.clientWidth - activeMobileLink.offsetWidth) / 2);
+  }
+
   render();
 })();

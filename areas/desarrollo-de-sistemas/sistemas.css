@@ -232,16 +232,16 @@
 .sd-hero-stack {
   position: relative;
   width: 100%;
-  max-width: 500px;
-  min-height: 365px;
-  padding: 10px 0 34px;
+  max-width: 530px;
+  min-height: 418px;
+  padding: 6px 0 46px;
 }
 
 .sd-float-card {
   width: 100%;
   text-align: left;
   border-radius: 20px;
-  background: rgba(17, 17, 20, 0.9);
+  background: rgba(17, 17, 20, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 30px 64px -26px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   padding: 20px;
@@ -257,7 +257,7 @@
 .sd-float-card--main {
   position: relative;
   z-index: 1;
-  max-width: 400px;
+  max-width: 396px;
 }
 
 .sd-float-card--main:hover {
@@ -267,11 +267,11 @@
 .sd-float-card--sub {
   position: absolute;
   right: 0;
-  bottom: 24px;
-  width: 268px;
+  bottom: 0;
+  width: 262px;
   z-index: 2;
-  background: rgba(20, 20, 24, 0.96);
-  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(18, 18, 22, 0.97);
+  border-color: rgba(255, 255, 255, 0.15);
 }
 
 .sd-float-card--sub:hover {
@@ -459,8 +459,8 @@
 
 .sd-hero-chip {
   position: absolute;
-  left: 16px;
-  bottom: 0;
+  left: 6px;
+  bottom: 4px;
   z-index: 3;
   display: inline-flex;
   align-items: center;
@@ -491,13 +491,13 @@
    2. CABECERAS DE SECCIÓN Y TOOLBAR DE DEMOS
    ============================================================ */
 .sd-demos-section {
-  padding: 84px 0 88px;
+  padding: 58px 0 84px;
   position: relative;
 }
 
 .sd-section-head {
   max-width: 720px;
-  margin-bottom: 34px;
+  margin-bottom: 26px;
 }
 
 .sd-section-head--center {
@@ -776,22 +776,22 @@
   position: relative;
   background: #080809;
   overflow: hidden;
-  min-height: 600px;
+  min-height: 520px;
 }
 
 .sd-device-frame.is-desktop .sd-viewport {
-  height: 640px;
+  height: 576px;
 }
 
 .sd-device-frame.is-tablet .sd-viewport {
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  height: 620px;
+  height: 556px;
 }
 
 .sd-device-frame.is-mobile .sd-viewport {
   border-radius: 0 0 34px 34px;
-  height: 610px;
+  height: 540px;
 }
 
 .sd-home-bar {
