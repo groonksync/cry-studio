@@ -2909,13 +2909,11 @@ a {
 @keyframes webHeroPricePop {
   0% {
     opacity: 0;
-    transform: translate3d(0, 14px, 0) scale(0.92);
-    filter: blur(5px);
+    transform: translate3d(0, 10px, 0) scale(0.96);
   }
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
-    filter: blur(0);
   }
 }
 
@@ -2927,7 +2925,7 @@ a {
 @keyframes webHeroListIn {
   from {
     opacity: 0;
-    transform: translate3d(-10px, 0, 0);
+    transform: translate3d(-8px, 0, 0);
   }
   to {
     opacity: 1;
@@ -2936,38 +2934,38 @@ a {
 }
 
 .studio-hero .studio-eyebrow {
-  animation: webHeroRise 520ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+  animation: webHeroRise 420ms cubic-bezier(0.16, 1, 0.3, 1) 20ms both;
 }
 
 .studio-hero .studio-hero__title {
-  animation: webHeroRise 620ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+  animation: webHeroRise 460ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
 }
 
 .studio-hero .studio-hero__title span {
-  animation: webHeroRise 620ms cubic-bezier(0.16, 1, 0.3, 1) 210ms both;
+  animation: webHeroRise 460ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both;
 }
 
 .studio-hero .hero-price-glass {
-  animation: webHeroCardReveal 720ms cubic-bezier(0.16, 1, 0.3, 1) 280ms both;
+  animation: webHeroCardReveal 500ms cubic-bezier(0.16, 1, 0.3, 1) 130ms both;
 }
 
 .studio-hero .hero-price-glass__amount {
   animation:
-    webHeroPricePop 760ms cubic-bezier(0.16, 1, 0.3, 1) 360ms both,
-    webHeroGlowPulse 4.5s ease-in-out 1.15s infinite;
+    webHeroPricePop 480ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both,
+    webHeroGlowPulse 4.5s ease-in-out 0.9s infinite;
 }
 
 .studio-hero .hero-price-glass__badge {
-  animation: webHeroRise 520ms cubic-bezier(0.16, 1, 0.3, 1) 430ms both;
+  animation: webHeroRise 400ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
 }
 
-.studio-hero .hero-price-glass__list li:nth-child(1) { animation: webHeroListIn 480ms cubic-bezier(0.16, 1, 0.3, 1) 500ms both; }
-.studio-hero .hero-price-glass__list li:nth-child(2) { animation: webHeroListIn 480ms cubic-bezier(0.16, 1, 0.3, 1) 570ms both; }
-.studio-hero .hero-price-glass__list li:nth-child(3) { animation: webHeroListIn 480ms cubic-bezier(0.16, 1, 0.3, 1) 640ms both; }
-.studio-hero .hero-price-glass__list li:nth-child(4) { animation: webHeroListIn 480ms cubic-bezier(0.16, 1, 0.3, 1) 710ms both; }
+.studio-hero .hero-price-glass__list li:nth-child(1) { animation: webHeroListIn 360ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both; }
+.studio-hero .hero-price-glass__list li:nth-child(2) { animation: webHeroListIn 360ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both; }
+.studio-hero .hero-price-glass__list li:nth-child(3) { animation: webHeroListIn 360ms cubic-bezier(0.16, 1, 0.3, 1) 280ms both; }
+.studio-hero .hero-price-glass__list li:nth-child(4) { animation: webHeroListIn 360ms cubic-bezier(0.16, 1, 0.3, 1) 320ms both; }
 
 .studio-hero .studio-tabs {
-  animation: webHeroRise 560ms cubic-bezier(0.16, 1, 0.3, 1) 780ms both;
+  animation: webHeroRise 400ms cubic-bezier(0.16, 1, 0.3, 1) 340ms both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4531,6 +4529,12 @@ a {
 }
 
 @media (max-width: 720px) {
+  /* Tactilidad nativa global sin delay de 300ms ni destello gris */
+  a, button, input, textarea {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   .mobile-pillar-bar {
     display: flex;
     align-items: center;
@@ -4539,9 +4543,10 @@ a {
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
-    gap: 4px;
-    padding: 8px 14px 10px;
+    gap: 6px;
+    padding: 7px 14px 9px;
     border-top: 1px solid rgba(255, 255, 255, 0.06);
+    scroll-padding-inline: 14px;
   }
 
   .mobile-pillar-bar::-webkit-scrollbar {
@@ -4549,30 +4554,108 @@ a {
   }
 
   .mobile-pillar-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
     font-family: var(--font-display);
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.62);
-    padding: 5px 9px;
+    color: rgba(255, 255, 255, 0.66);
+    padding: 0 12px;
     border-radius: 999px;
     white-space: nowrap;
     flex-shrink: 0;
   }
 
   .mobile-pillar-link.is-active {
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.15);
     color: #ffffff;
   }
 
+  /* Botón flotante de WhatsApp ergonómico + Safe-area (compacto en los 5 módulos) */
+  .wa-float,
+  .g1-wa-float-pill,
+  .sd-wa-float-pill {
+    right: 14px !important;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+    width: 50px !important;
+    height: 50px !important;
+    padding: 0 !important;
+    border-radius: 999px !important;
+    justify-content: center !important;
+    gap: 0 !important;
+  }
+
+  .g1-wa-float-pill > span:not(.wa-float__badge),
+  .sd-wa-float-pill > span:not(.wa-float__badge) {
+    display: none !important;
+  }
+
+  .g1-wa-float-pill svg,
+  .sd-wa-float-pill svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Cuadro de mensaje WhatsApp convertido a Bottom Sheet móvil ergonómico */
+  .cry-wa-box {
+    left: 10px;
+    right: 10px;
+    width: auto;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    border-radius: 22px;
+    transform-origin: bottom center;
+  }
+
+  .cry-wa-box__input {
+    font-size: 16px;
+  }
+
+  .cry-wa-box__close {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cry-wa-box__send {
+    min-height: 46px;
+  }
+
+  /* Footer con respiro inferior seguro para el FAB */
+  .site-footer {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Planes de edición (#planes): tabs 2x2 táctiles de 42px */
+  #planes .duration-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 360px;
+    border-radius: 18px;
+    padding: 5px;
+    gap: 5px;
+  }
+
+  #planes .duration-tab {
+    min-height: 42px;
+    justify-content: center;
+    padding: 0 10px;
+    font-size: 12.5px;
+    border-radius: 13px;
+  }
+
+  /* Diseño Web (/web): Hero móvil nítido, alineado y compacto */
   .studio-hero {
     padding-top: calc(var(--header-h) + 64px);
+    padding-bottom: 18px;
   }
 
   .hero-price-glass {
     grid-template-columns: 1fr;
     gap: 14px;
-    padding: 20px 20px;
-    text-align: center;
+    padding: 20px 18px;
+    text-align: left;
+    margin-bottom: 18px;
   }
 
   .hero-price-glass__left {
@@ -4583,8 +4666,55 @@ a {
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
 
+  .hero-price-glass__amount {
+    font-size: 64px;
+  }
+
   .hero-price-glass__right {
-    align-items: center;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .hero-price-glass__badge {
+    align-self: center;
+  }
+
+  .hero-price-glass__list {
+    gap: 9px;
+  }
+
+  .hero-price-glass__list li {
+    font-size: 13px;
+    text-align: left;
+  }
+
+  .studio-tabs {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    scrollbar-width: none;
+    padding: 4px;
+  }
+
+  .studio-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .studio-tabs .duration-tab {
+    min-height: 40px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .web-carousel-bar {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .web-carousel-bar .hero-ctrl-btn {
+    width: 40px;
+    height: 40px;
   }
 
   .web-offer__list {
@@ -4593,9 +4723,26 @@ a {
 
   .web-preview-btn {
     flex-direction: column;
+    min-height: 46px;
     height: auto;
     padding: 12px 16px;
     gap: 2px;
+  }
+
+  .web-modal {
+    padding: 0;
+  }
+
+  .web-modal__shell {
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: none;
+  }
+
+  .web-modal__close {
+    width: 42px;
+    height: 42px;
   }
 
   .web-modal__quote {

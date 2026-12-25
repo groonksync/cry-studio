@@ -556,12 +556,12 @@
 
   .hero.hero--coverflow {
     min-height: auto;
-    padding-top: 126px;
-    padding-bottom: 28px;
+    padding-top: 124px;
+    padding-bottom: 24px;
   }
 
   .cf-stage {
-    height: 392px;
+    height: clamp(355px, 47svh, 412px);
   }
 
   .cf-card {
@@ -585,9 +585,9 @@
     pointer-events: none;
   }
 
-  .cf-arrow { width: 36px; height: 36px; }
-  .cf-arrow--prev { left: 4px; }
-  .cf-arrow--next { right: 4px; }
+  .cf-arrow { width: 42px; height: 42px; }
+  .cf-arrow--prev { left: 6px; }
+  .cf-arrow--next { right: 6px; }
 
   .cf-footer {
     grid-template-columns: 1fr;
@@ -595,10 +595,38 @@
     gap: 14px;
   }
 
+  .cf-dots {
+    gap: 8px;
+    padding: 6px 0;
+  }
+
+  .cf-dot {
+    position: relative;
+  }
+
+  .cf-dot::before {
+    content: "";
+    position: absolute;
+    inset: -12px -4px;
+  }
+
   .cf-controls { order: 2; }
+  .cf-ctrl-icon { width: 42px; height: 42px; }
   .cf-dots { order: 1; }
-  .cf-right-actions { order: 3; justify-content: center; }
-  .cf-progress { width: 78px; }
+  .cf-right-actions {
+    order: 3;
+    justify-content: center;
+    width: 100%;
+    max-width: 340px;
+    gap: 10px;
+  }
+  .cf-hd-btn,
+  .cf-wa-btn {
+    min-height: 44px;
+    flex: 1;
+    justify-content: center;
+  }
+  .cf-progress { width: 92px; }
 }
 
 /* Pausa de GPU para carrusel de marcas fuera de pantalla */
@@ -1342,6 +1370,15 @@
 
   .dv-suite__content {
     padding: 18px 18px 20px;
+  }
+
+  .dv-suite__title-row {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+
+  .dv-suite__title-row h3 {
+    font-size: 1.02rem;
   }
 
   .dv-pro__pipeline {

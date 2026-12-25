@@ -41,6 +41,17 @@
 
   const ctx = CONTEXTS.find((c) => c.match(path)) || CONTEXTS[CONTEXTS.length - 1];
 
+  // Auto-centrar la pestaña activa en la barra móvil en los 5 módulos
+  const mobileBar = document.querySelector('.mobile-pillar-bar');
+  const activeMobilePill = mobileBar ? mobileBar.querySelector('.mobile-pillar-link.is-active') : null;
+  if (mobileBar && activeMobilePill) {
+    requestAnimationFrame(() => {
+      const targetLeft =
+        activeMobilePill.offsetLeft - (mobileBar.clientWidth - activeMobilePill.offsetWidth) / 2;
+      mobileBar.scrollLeft = Math.max(0, targetLeft);
+    });
+  }
+
   const floatBtn = document.querySelector('.wa-float, .g1-wa-float-pill, .sd-wa-float-pill');
   if (!floatBtn) return;
 
