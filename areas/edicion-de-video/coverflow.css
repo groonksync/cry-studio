@@ -111,7 +111,7 @@
 .hero--coverflow .hero-title {
   position: relative;
   font-family: var(--font-condensed);
-  font-size: clamp(2.05rem, 4.1vw, 3.6rem);
+  font-size: clamp(1.75rem, 3.65vw, 3.25rem);
   font-weight: 700;
   line-height: 0.96;
   letter-spacing: 0.03em;
@@ -257,15 +257,15 @@
   cursor: pointer;
 }
 
-/* Posición 0: Reel protagonista con marco glass exterior transparente y borde interior limpio sin línea ni relieve */
+/* Posición 0: Reel protagonista con marco glass ahumado oscuro y borde interior limpio sin línea ni relieve */
 .cf-card[data-pos="0"] {
   z-index: 5;
   opacity: 1;
   filter: brightness(1);
   border: 0 solid transparent;
   box-shadow:
-    0 0 0 6px rgba(255, 255, 255, 0.11),
-    0 0 0 7px rgba(255, 255, 255, 0.2),
+    0 0 0 6px rgba(10, 10, 14, 0.58),
+    0 0 0 7px rgba(255, 255, 255, 0.11),
     0 36px 84px -18px rgba(0, 0, 0, 0.94);
   transform: translate3d(-50%, -50%, 0) scale(1) rotateY(0deg);
 }
