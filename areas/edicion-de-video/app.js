@@ -741,6 +741,61 @@
   }
 
   /* ============================================================
+     SECCIÓN DAVINCI PRO STUDIO: SCROLL REVEAL + PAUSA GPU + SPOTLIGHT
+     ============================================================ */
+  const dvSection = document.getElementById('enfoque');
+  if (dvSection) {
+    let dvVisible = false;
+    const syncDvMotion = () => {
+      const active = dvVisible && !document.hidden;
+      dvSection.classList.toggle('is-offscreen', !active);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const dvIo = new IntersectionObserver(
+        (entries) => {
+          dvVisible = entries.some((e) => e.isIntersecting);
+          if (dvVisible) dvSection.classList.add('is-revealed');
+          syncDvMotion();
+        },
+        { threshold: 0.08 }
+      );
+      dvIo.observe(dvSection);
+    } else {
+      dvVisible = true;
+      dvSection.classList.add('is-revealed');
+      syncDvMotion();
+    }
+    document.addEventListener('visibilitychange', syncDvMotion);
+
+    // Spotlight radial interactivo en tarjetas solo en dispositivos con puntero fino
+    if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const cards = dvSection.querySelectorAll('.dv-suite');
+      cards.forEach((card) => {
+        let raf = 0;
+        let lastX = 0;
+        let lastY = 0;
+        card.addEventListener(
+          'pointermove',
+          (e) => {
+            const rect = card.getBoundingClientRect();
+            lastX = e.clientX - rect.left;
+            lastY = e.clientY - rect.top;
+            if (!raf) {
+              raf = requestAnimationFrame(() => {
+                card.style.setProperty('--mx', `${Math.round(lastX)}px`);
+                card.style.setProperty('--my', `${Math.round(lastY)}px`);
+                raf = 0;
+              });
+            }
+          },
+          { passive: true }
+        );
+      });
+    }
+  }
+
+  /* ============================================================
      RENDER PLANES DE EDICIÓN + ADICIONALES
      ============================================================ */
   const durationTabs = document.getElementById('durationTabs');
