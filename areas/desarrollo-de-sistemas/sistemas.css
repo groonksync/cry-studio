@@ -303,6 +303,10 @@
 }
 
 .sd-pullback {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
   animation: sdPullback 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both;
   will-change: transform;
 }
@@ -1673,7 +1677,8 @@
   .sd-hero { padding: 112px 0 42px; }
   .sd-hero-split { grid-template-columns: 1fr; gap: 40px; }
   .sd-hero-copy { align-items: center; text-align: center; }
-  .sd-hero__title { align-items: center; }
+  .sd-hero__title { align-items: center; text-align: center; }
+  .sd-hero__title-line { justify-content: center; }
   .sd-hero__lead { text-align: center; }
   .sd-hero__actions { justify-content: center; }
   .sd-hero-visual { justify-content: center; }
