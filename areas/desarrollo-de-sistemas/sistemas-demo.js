@@ -178,9 +178,21 @@
   }
 
   const heroSection = document.getElementById('escena');
+  const heroAmbientVid = document.getElementById('sdHeroAmbientVideo');
+  if (heroAmbientVid) {
+    const markHeroVidReady = () => heroAmbientVid.classList.add('is-ready');
+    if (heroAmbientVid.readyState >= 2) markHeroVidReady();
+    else heroAmbientVid.addEventListener('canplay', markHeroVidReady, { once: true });
+  }
   const syncSdHeroCycle = () => {
-    if (heroVisible && !document.hidden) runHeroCycle();
-    else clearHeroTimers();
+    const active = heroVisible && !document.hidden;
+    if (active) {
+      runHeroCycle();
+      if (heroAmbientVid) heroAmbientVid.play().catch(() => {});
+    } else {
+      clearHeroTimers();
+      if (heroAmbientVid) heroAmbientVid.pause();
+    }
   };
   if (heroSection && 'IntersectionObserver' in window) {
     const hObs = new IntersectionObserver((entries) => {

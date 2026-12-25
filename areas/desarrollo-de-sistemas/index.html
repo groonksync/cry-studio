@@ -19,7 +19,7 @@
   <link rel="preload" as="image" href="/areas/google-one/media/macbook-frontal-lid.webp?v=20261216c" fetchpriority="high" />
   <link rel="preload" as="image" href="/areas/google-one/media/iphone-pro-spaceblack.webp?v=20261216c" fetchpriority="high" />
   <link rel="stylesheet" href="/src/styles.css?v=20261225opt" />
-  <link rel="stylesheet" href="/areas/desarrollo-de-sistemas/sistemas.css?v=20261225f" />
+  <link rel="stylesheet" href="/areas/desarrollo-de-sistemas/sistemas.css?v=20261225g" />
 </head>
 <body class="studio-page sd-page">
 
@@ -57,6 +57,13 @@
             CON EJECUCIÓN Y VERIFICACIÓN SINCRONIZADA EN TIEMPO REAL
          ====================================================== -->
     <section class="sd-hero" id="escena">
+      <!-- Video de fondo amarillo/ámbar fluido y desenfocado con fundido negro sin cortes -->
+      <div class="sd-hero-ambient" aria-hidden="true">
+        <img class="sd-hero-ambient__media" src="/media/videos/fondos/fondo-planes-poster.jpg?v=20261202v" width="960" height="540" alt="" decoding="async" />
+        <video id="sdHeroAmbientVideo" class="sd-hero-ambient__media sd-hero-ambient__video" src="/media/videos/fondos/fondo-planes-lite.mp4?v=20261202v" autoplay muted loop playsinline preload="metadata"></video>
+        <div class="sd-hero-ambient__overlay"></div>
+      </div>
+
       <div class="container sd-hero-center">
         <!-- Parte superior: título y acciones en composición centrada diferenciada -->
         <div class="sd-hero-head">
@@ -508,7 +515,7 @@
   </a>
 
   <script src="/src/studio-pages.js?v=20261225opt" defer></script>
-  <script src="/areas/desarrollo-de-sistemas/sistemas-demo.js?v=20261225opt" defer></script>
+  <script src="/areas/desarrollo-de-sistemas/sistemas-demo.js?v=20261225opt2" defer></script>
   <script src="/src/wa-widget.js?v=20261225opt" defer></script>
 </body>
 </html>

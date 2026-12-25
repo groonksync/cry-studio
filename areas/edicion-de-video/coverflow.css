@@ -607,159 +607,309 @@
 }
 
 /* ============================================================
-   SECCIÓN ENFOQUE / DAVINCI RESOLVE STUDIO (SPLIT EDITORIAL + CONSOLA STUDIO)
+   SECCIÓN ENFOQUE / DAVINCI RESOLVE STUDIO — BENTO PRO STUDIO
    ============================================================ */
-.section.dv-studio {
+.section.dv-pro {
   position: relative;
   background: #000000;
   color: #ffffff;
-  padding: clamp(72px, 8.5vw, 114px) 0 clamp(68px, 7.5vw, 96px);
+  padding: clamp(76px, 8.5vw, 118px) 0 clamp(68px, 7.5vw, 100px);
   overflow: hidden;
   content-visibility: auto;
-  contain-intrinsic-size: 1px 640px;
+  contain-intrinsic-size: 1px 760px;
 }
 
-.dv-studio__grid {
+.dv-pro__wrap {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.12fr);
-  align-items: center;
-  gap: clamp(32px, 4.5vw, 64px);
-}
-
-/* Columna izquierda: Sello DaVinci + Titular editorial + Flujo minimalista + CTAs */
-.dv-editorial {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  min-width: 0;
+  gap: clamp(32px, 3.8vw, 46px);
 }
 
-.dv-emblem {
+/* 1. Cabecera centrada monumental con insignia DaVinci Resolve Studio */
+.dv-pro__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.dv-pro__badge {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 14px 6px 8px;
+  gap: 13px;
+  padding: 8px 18px 8px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  margin-bottom: 20px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.025) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 18px 40px -18px rgba(0, 0, 0, 0.85);
+  margin-bottom: 22px;
 }
 
-.dv-emblem__icon {
-  width: 26px;
-  height: 26px;
+.dv-pro__logo {
+  width: 40px;
+  height: 40px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(10, 10, 14, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  box-shadow: 0 0 22px -4px rgba(168, 85, 247, 0.35);
 }
 
-.dv-emblem__icon img {
-  width: 19px;
-  height: 19px;
+.dv-pro__logo img {
+  width: 28px;
+  height: 28px;
   object-fit: contain;
   display: block;
 }
 
-.dv-emblem__text {
-  font-family: var(--font-display);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.88);
-  letter-spacing: -0.005em;
+.dv-pro__badge-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 1px;
 }
 
-.dv-title {
-  margin: 0;
+.dv-pro__badge-text span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.dv-pro__badge-text strong {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.4vw, 2.95rem);
+  font-size: 0.88rem;
   font-weight: 700;
-  line-height: 1.07;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
   color: #ffffff;
 }
 
-.dv-title span {
-  display: block;
-  color: rgba(255, 255, 255, 0.44);
+.dv-pro__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.05rem, 3.7vw, 3.15rem);
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+  color: #ffffff;
 }
 
-.dv-lead {
+.dv-pro__title span {
+  display: block;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.dv-pro__lead {
   margin: 16px 0 0;
-  max-width: 470px;
-  font-size: 0.95rem;
+  max-width: 610px;
+  font-size: clamp(0.92rem, 1.04vw, 1rem);
   line-height: 1.62;
   color: rgba(255, 255, 255, 0.64);
 }
 
-/* Flujo limpio vertical de 3 pasos sin cajas pesadas */
-.dv-timeline {
-  list-style: none;
-  margin: 28px 0 0;
-  padding: 0;
+/* 2. Bento 2×2 con micro-visualizaciones técnicas estilo Apple Pro / Linear */
+.dv-pro__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.dv-suite {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  width: 100%;
-  max-width: 460px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(12, 12, 15, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
 }
 
-.dv-timeline__item {
-  position: relative;
-  display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
-  gap: 14px;
-  align-items: start;
-}
-
-.dv-timeline__item:not(:last-child)::before {
+.dv-suite::before {
   content: "";
   position: absolute;
-  left: 15px;
-  top: 30px;
-  bottom: -14px;
-  width: 1px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 8%, var(--suite-glow, rgba(255, 255, 255, 0.26)) 50%, transparent 92%);
+  opacity: 0.7;
+  pointer-events: none;
 }
 
-.dv-timeline__num {
-  width: 30px;
-  height: 30px;
+.dv-suite:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.dv-suite--edit { --suite-glow: rgba(96, 165, 250, 0.55); }
+.dv-suite--color { --suite-glow: rgba(244, 114, 182, 0.55); }
+.dv-suite--fusion { --suite-glow: rgba(167, 139, 250, 0.55); }
+.dv-suite--audio { --suite-glow: rgba(74, 222, 128, 0.55); }
+
+.dv-suite__visual {
+  position: relative;
+  padding: 16px 22px 12px;
+  background:
+    radial-gradient(ellipse 75% 90% at 50% 0%, rgba(255, 255, 255, 0.035) 0%, transparent 75%),
+    rgba(4, 4, 6, 0.58);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+}
+
+.dv-vis-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.dv-vis-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.dv-vis-spec {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: rgba(255, 255, 255, 0.48);
+  padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dv-vis-svg {
+  width: 100%;
+  height: 74px;
+  display: block;
+}
+
+.dv-suite__content {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dv-suite__title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dv-suite__title-row h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+
+.dv-suite__num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.32);
+}
+
+.dv-suite__content p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* 3. Dock Glass inferior: Flujo de 3 pasos + CTAs */
+.dv-pro__dock {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 28px;
+  padding: 22px 26px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.095);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.dv-pro__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dv-pro__step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-right: 14px;
+}
+
+.dv-pro__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 12%;
+  right: 0;
+  bottom: 12%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dv-pro__step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.065);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   display: grid;
   place-items: center;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.68rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.86);
+  color: #ffffff;
+  flex-shrink: 0;
 }
 
-.dv-timeline__body h4 {
+.dv-pro__step h4 {
   margin: 0 0 2px;
   font-family: var(--font-display);
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: #ffffff;
 }
 
-.dv-timeline__body p {
+.dv-pro__step p {
   margin: 0;
-  font-size: 0.83rem;
-  line-height: 1.48;
+  font-size: 0.8rem;
+  line-height: 1.46;
   color: rgba(255, 255, 255, 0.56);
 }
 
-.dv-actions {
-  margin-top: 30px;
+.dv-pro__actions {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .dv-btn {
@@ -797,225 +947,6 @@
   transform: translateY(-1px);
 }
 
-/* Columna derecha: Consola Visual DaVinci Resolve Studio + Matriz 2×2 Hairline */
-.dv-console {
-  position: relative;
-  border-radius: 26px;
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.048) 0%, rgba(12, 12, 16, 0.9) 55%, rgba(8, 8, 11, 0.96) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 34px 80px -28px rgba(0, 0, 0, 0.95);
-  overflow: hidden;
-}
-
-.dv-console::before {
-  content: "";
-  position: absolute;
-  inset: -40px -20px auto -20px;
-  height: 180px;
-  background: radial-gradient(
-    ellipse 60% 70% at 70% 10%,
-    rgba(96, 165, 250, 0.14) 0%,
-    rgba(168, 85, 247, 0.09) 42%,
-    rgba(34, 197, 94, 0.05) 70%,
-    transparent 100%
-  );
-  pointer-events: none;
-}
-
-/* Barra superior técnica de la consola */
-.dv-console__bar {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  background: rgba(255, 255, 255, 0.02);
-}
-
-.dv-console__label {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.66rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.62);
-}
-
-.dv-console__wheels {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.dv-console__wheels i {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  display: block;
-}
-
-.dv-console__wheels i:nth-child(1) { background: #38bdf8; }
-.dv-console__wheels i:nth-child(2) { background: #f472b6; }
-.dv-console__wheels i:nth-child(3) { background: #4ade80; }
-
-.dv-console__specs {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.dv-console__specs span {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.62rem;
-  color: rgba(255, 255, 255, 0.56);
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-/* Franja visual de línea de tiempo multipista (DaVinci Timeline preview) */
-.dv-tracks {
-  position: relative;
-  z-index: 1;
-  padding: 16px 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  background: rgba(0, 0, 0, 0.32);
-}
-
-.dv-track-row {
-  display: grid;
-  grid-template-columns: 36px minmax(0, 1fr);
-  align-items: center;
-  gap: 10px;
-}
-
-.dv-track-row > span {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.62rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.4);
-}
-
-.dv-track-lane {
-  position: relative;
-  height: 16px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.03);
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px;
-}
-
-.dv-clip {
-  height: 100%;
-  border-radius: 4px;
-  display: block;
-}
-
-.dv-clip--blue { background: linear-gradient(90deg, rgba(56, 189, 248, 0.55), rgba(59, 130, 246, 0.28)); border: 1px solid rgba(96, 165, 250, 0.45); }
-.dv-clip--violet { background: linear-gradient(90deg, rgba(168, 85, 247, 0.55), rgba(236, 72, 153, 0.3)); border: 1px solid rgba(192, 132, 252, 0.45); }
-.dv-clip--green { background: linear-gradient(90deg, rgba(34, 197, 94, 0.48), rgba(16, 185, 129, 0.22)); border: 1px solid rgba(74, 222, 128, 0.42); }
-
-.dv-playhead {
-  position: absolute;
-  top: 10px;
-  bottom: 10px;
-  left: 42%;
-  width: 1.5px;
-  background: rgba(255, 255, 255, 0.72);
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
-  pointer-events: none;
-  animation: dvPlayheadScan 7s ease-in-out infinite alternate;
-}
-
-@keyframes dvPlayheadScan {
-  0% { left: 22%; }
-  100% { left: 82%; }
-}
-
-/* Matriz 2×2 limpia separada por líneas finas (sin tarjetas repetitivas) */
-.dv-matrix {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.dv-cell {
-  padding: 24px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  border-right: 1px solid rgba(255, 255, 255, 0.07);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  transition: background 0.25s ease;
-}
-
-.dv-cell:nth-child(2n) { border-right: none; }
-.dv-cell:nth-child(n + 3) { border-bottom: none; }
-
-.dv-cell:hover {
-  background: rgba(255, 255, 255, 0.032);
-}
-
-.dv-cell__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.dv-cell__icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  display: grid;
-  place-items: center;
-  color: var(--dv-accent, #ffffff);
-}
-
-.dv-cell__icon svg { width: 17px; height: 17px; }
-.dv-cell--edit { --dv-accent: #60a5fa; }
-.dv-cell--color { --dv-accent: #f472b6; }
-.dv-cell--fusion { --dv-accent: #a78bfa; }
-.dv-cell--audio { --dv-accent: #4ade80; }
-
-.dv-cell__num {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  color: rgba(255, 255, 255, 0.3);
-}
-
-.dv-cell h3 {
-  margin: 2px 0 0;
-  font-family: var(--font-display);
-  font-size: 0.98rem;
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: -0.01em;
-}
-
-.dv-cell p {
-  margin: 0;
-  font-size: 0.83rem;
-  line-height: 1.54;
-  color: rgba(255, 255, 255, 0.58);
-}
-
 /* ============================================================
    FUNDIDO ORGÁNICO SIN CORTE EN EL VIDEO DE FONDO DE PLANES (#planes)
    ============================================================ */
@@ -1035,38 +966,45 @@
     linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0.72) 12%, rgba(0, 0, 0, 0.16) 36%, rgba(0, 0, 0, 0.24) 72%, #000000 100%);
 }
 
-@media (max-width: 1024px) {
-  .dv-studio__grid {
+@media (max-width: 1060px) {
+  .dv-pro__dock {
     grid-template-columns: 1fr;
-    gap: 34px;
+    gap: 22px;
   }
 }
 
-@media (max-width: 640px) {
-  .dv-console__bar {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .dv-matrix {
+@media (max-width: 760px) {
+  .dv-pro__grid {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
 
-  .dv-cell {
-    border-right: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  .dv-suite__visual {
+    padding: 14px 18px 10px;
+  }
+
+  .dv-suite__content {
+    padding: 18px 18px 20px;
+  }
+
+  .dv-pro__dock {
     padding: 20px 18px;
   }
 
-  .dv-cell:nth-child(n + 3) {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  .dv-pro__steps {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 
-  .dv-cell:last-child {
-    border-bottom: none;
+  .dv-pro__step {
+    padding-right: 0;
   }
 
-  .dv-actions {
+  .dv-pro__step:not(:last-child)::after {
+    display: none;
+  }
+
+  .dv-pro__actions {
     width: 100%;
     flex-direction: column;
   }
