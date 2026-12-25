@@ -486,6 +486,12 @@
 }
 
 @media (max-width: 780px) {
+  .mobile-pillar-bar {
+    justify-content: flex-start;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
   .hero.hero--coverflow {
     min-height: auto;
     padding-top: 126px;
