@@ -2,12 +2,11 @@
   'use strict';
 
   const WHATSAPP_NUMBER = '59169109766';
-
   const waUrl = (message) =>
     `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
   /* ============================================================
-     DETECCIÓN ADAPTATIVA (teléfonos modestos / internet lento)
+     DETECCIÓN ADAPTATIVA (teléfonos modestos / ahorro de datos)
      ============================================================ */
   const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   const effType = (conn && conn.effectiveType) || '';
@@ -26,7 +25,7 @@
       subtitle: 'Trazado aéreo 3D de manzanas y lotes con tipografía comercial',
       poster: '/media/imagenes/miniaturas/urbanizacion-laurita-poster-sm.jpg?v=20261203a',
       posterFull: '/media/imagenes/portadas/urbanizacion-laurita-poster.jpg?v=20261203a',
-      lite: '/media/videos/lite/urbanizacion-laurita-lite.mp4?v=20261203a',
+      lite: '/media/videos/lite/urbanizacion-laurita-lite.mp4?v=20261225opt',
       full: '/media/videos/hd/urbanizacion-laurita.mp4?v=20261203a'
     },
     {
@@ -36,7 +35,7 @@
       subtitle: 'Recorrido aéreo con trazado de lotes, motion 3D y color cinematográfico',
       poster: '/media/imagenes/miniaturas/urbanizacion-virginia-poster-sm.jpg?v=20261203a',
       posterFull: '/media/imagenes/portadas/urbanizacion-virginia-poster.jpg?v=20261203a',
-      lite: '/media/videos/lite/urbanizacion-virginia-lite.mp4?v=20261203a',
+      lite: '/media/videos/lite/urbanizacion-virginia-lite.mp4?v=20261225opt',
       full: '/media/videos/hd/urbanizacion-virginia.mp4?v=20261203a'
     },
     {
@@ -46,7 +45,7 @@
       subtitle: 'Exclusividad 240 m², garajes y vista panorámica',
       poster: '/media/imagenes/miniaturas/cuadro-12-poster-sm.jpg',
       posterFull: '/media/imagenes/portadas/cuadro-12-poster.jpg',
-      lite: '/media/videos/lite/cuadro-12-lite.mp4',
+      lite: '/media/videos/lite/cuadro-12-lite.mp4?v=20261225opt',
       full: '/media/videos/hd/cuadro-12.mp4'
     },
     {
@@ -66,7 +65,7 @@
       subtitle: 'Motion graphics 3D, visualización de avenidas y plusvalía',
       poster: '/media/imagenes/miniaturas/cuadro-9-poster-sm.jpg',
       posterFull: '/media/imagenes/portadas/cuadro-9-poster.jpg',
-      lite: '/media/videos/lite/cuadro-9-lite.mp4',
+      lite: '/media/videos/lite/cuadro-9-lite.mp4?v=20261225opt',
       full: '/media/videos/hd/cuadro-9.mp4'
     },
     {
@@ -96,7 +95,7 @@
       subtitle: 'Recorrido dinámico de propiedad con agente en cámara',
       poster: '/media/imagenes/miniaturas/cuadro-11-poster-sm.jpg',
       posterFull: '/media/imagenes/portadas/cuadro-11-poster.jpg',
-      lite: '/media/videos/lite/cuadro-11-lite.mp4',
+      lite: '/media/videos/lite/cuadro-11-lite.mp4?v=20261225opt',
       full: '/media/videos/hd/cuadro-11.mp4'
     },
     {
@@ -166,31 +165,7 @@
   ];
 
   /* ============================================================
-     3. TARJETAS DE ENFOQUE POR RUBRO
-     ============================================================ */
-  const PITCH_CARDS = [
-    {
-      metric: 'PLANAR 3D + DRON',
-      sector: 'Desarrollo Inmobiliario & Loteos',
-      quote: 'Delimitación aérea en 3D y planos de hectáreas listos para pauta en Meta Ads sin depender de renders lentos.',
-      ref: 'RUBRO BIENES RAÍCES · ZONA NORTE'
-    },
-    {
-      metric: 'ACESCCT · ROTOSCOPÍA',
-      sector: 'Torre de Departamentos & Lujo',
-      quote: 'Rotoscopía limpia detrás del orador, amenidades integradas en cámara y color fiel que proyecta el valor real del m².',
-      ref: 'TICKET RESIDENCIAL EXCLUSIVO'
-    },
-    {
-      metric: 'FAIRLIGHT -14 LUFS',
-      sector: 'Marcas Fitness, Estilo & Retail',
-      quote: 'Ritmo ágil de retención, audio limpio sin ruido de ambiente y entregas ordenadas para no frenar campañas.',
-      ref: 'CONTENIDO COMERCIAL RECURRENTE'
-    }
-  ];
-
-  /* ============================================================
-     4. PLANES DE EDICIÓN Y ADICIONALES (PRECIOS REALES EN Bs.)
+     3. PLANES DE EDICIÓN Y ADICIONALES (PRECIOS REALES EN Bs.)
      ============================================================ */
   const DURATION_PLANS = [
     {
@@ -271,17 +246,28 @@
   const siteHeader = document.getElementById('siteHeader');
   const heroEl = document.getElementById('inicio');
   const marcasEl = document.getElementById('marcas');
+  let scrollTicking = false;
   const syncHeader = () => {
+    scrollTicking = false;
     if (!siteHeader || !heroEl) return;
     const darkSpan = heroEl.offsetHeight + (marcasEl ? marcasEl.offsetHeight : 0);
     const threshold = Math.max(240, darkSpan - 72);
     siteHeader.classList.toggle('is-scrolled', window.scrollY > threshold);
   };
-  window.addEventListener('scroll', syncHeader, { passive: true });
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(syncHeader);
+      }
+    },
+    { passive: true }
+  );
   syncHeader();
 
   /* ============================================================
-     LIGHTBOX HD CON AUDIO
+     LIGHTBOX HD CON AUDIO (PAUSA EL HERO PARA CERO CONTENCIÓN)
      ============================================================ */
   const lightbox = document.getElementById('lightbox');
   const lightboxVideo = document.getElementById('lightboxVideo');
@@ -289,52 +275,27 @@
   const lightboxMeta = document.getElementById('lightboxMeta');
   const lightboxClose = document.getElementById('lightboxClose');
 
-  /* ============================================================
-     CARRUSEL DE VIDEOS + CARGA PEREZOSA ADAPTATIVA
-     ============================================================ */
-  const reelTrack = document.getElementById('reelTrack');
-  const reelPrev = document.getElementById('reelPrev');
-  const reelNext = document.getElementById('reelNext');
-  let activeAudioCard = null;
+  let activeIdx = 0;
+  let featuredUnmuted = false;
   let paused = false;
+  let heroInView = true;
   let isPointerDown = false;
   let startX = 0;
-  let startScroll = 0;
   let didDrag = false;
-
-  const stopAllReelAudio = () => {
-    if (!activeAudioCard) return;
-    const vid = activeAudioCard.querySelector('video');
-    const btn = activeAudioCard.querySelector('.reel__mute');
-    if (vid) vid.muted = true;
-    if (btn) {
-      btn.classList.remove('is-unmuted');
-      btn.innerHTML = ICON_MUTED;
-      btn.setAttribute('aria-label', 'Activar audio');
-    }
-    activeAudioCard = null;
-  };
-
-  function ensureVideoMounted(card, item) {
-    const media = card.querySelector('.reel__media');
-    let vid = media.querySelector('video');
-    if (!vid) {
-      vid = document.createElement('video');
-      vid.className = 'reel__video';
-      vid.src = item.lite;
-      vid.poster = item.poster;
-      vid.muted = true;
-      vid.loop = true;
-      vid.playsInline = true;
-      vid.preload = 'metadata';
-      vid.addEventListener('canplay', () => vid.classList.add('is-ready'), { once: true });
-      media.insertBefore(vid, media.querySelector('.reel__scrim'));
-    }
-    return vid;
-  }
+  let lastPosterSrc = '';
+  let hasMountedInitial = false;
+  let activeCardVideo = null;
+  let ambientRafId = 0;
+  let lastAmbientDraw = 0;
+  const cfCards = [];
 
   function openLightbox(item) {
-    stopAllReelAudio();
+    if (activeCardVideo) {
+      featuredUnmuted = false;
+      activeCardVideo.muted = true;
+      activeCardVideo.pause();
+      syncFeaturedMuteUi();
+    }
     lightboxMeta.textContent = `${item.category} · DAVINCI RESOLVE STUDIO`;
     lightboxTitle.textContent = item.title;
     lightboxVideo.poster = item.posterFull || item.poster;
@@ -351,6 +312,9 @@
     lightboxVideo.removeAttribute('src');
     lightboxVideo.load();
     document.body.style.overflow = '';
+    if (heroInView && !document.hidden && activeCardVideo) {
+      activeCardVideo.play().catch(() => {});
+    }
   }
 
   if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
@@ -364,10 +328,12 @@
   });
 
   /* ============================================================
-     HERO COVERFLOW 3D CINEMATOGRÁFICO + VIDEO DESENFOCADO DE FONDO
+     HERO COVERFLOW 3D + MOTOR AMBIENTAL CANVAS GPU (1 SOLO DECODIFICADOR)
      ============================================================ */
   const coverflowStage = document.getElementById('coverflowStage');
   const coverflowTrack = document.getElementById('coverflowTrack');
+  const reelPrev = document.getElementById('reelPrev');
+  const reelNext = document.getElementById('reelNext');
   const cfDots = document.getElementById('cfDots');
   const cfProgressFill = document.getElementById('cfProgressFill');
   const cfTimeLabel = document.getElementById('cfTimeLabel');
@@ -376,18 +342,16 @@
   const heroFeaturedMute = document.getElementById('heroFeaturedMute');
   const heroAmbientGhost = document.getElementById('heroAmbientGhost');
   const heroAmbientPoster = document.getElementById('heroAmbientPoster');
-  const heroAmbientVideo = document.getElementById('heroAmbientVideo');
+  const heroAmbientCanvas = document.getElementById('heroAmbientCanvas');
+  const ambientCtx = heroAmbientCanvas
+    ? heroAmbientCanvas.getContext('2d', { alpha: false })
+    : null;
   const heroInfo = document.getElementById('heroInfo');
   const heroCategory = document.getElementById('heroCategory');
   const heroTitle = document.getElementById('heroTitle');
   const heroDesc = document.getElementById('heroDesc');
-
-  let activeIdx = 0;
-  let featuredUnmuted = false;
-  let lastPosterSrc = '';
-  let hasMountedInitial = false;
-  let activeCardVideo = null;
-  const cfCards = [];
+  const reduceMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const fmtTime = (sec) => {
     const s = Math.max(0, Math.floor(sec || 0));
@@ -410,6 +374,52 @@
     return diff;
   }
 
+  function stopAmbientLoop() {
+    if (ambientRafId) {
+      cancelAnimationFrame(ambientRafId);
+      ambientRafId = 0;
+    }
+  }
+
+  function drawAmbientFrame() {
+    if (!ambientCtx || !heroAmbientCanvas || !activeCardVideo) return;
+    if (activeCardVideo.readyState >= 2) {
+      try {
+        ambientCtx.drawImage(
+          activeCardVideo,
+          0,
+          0,
+          heroAmbientCanvas.width,
+          heroAmbientCanvas.height
+        );
+        heroAmbientCanvas.classList.add('is-ready');
+      } catch (_) {}
+    }
+  }
+
+  function startAmbientLoop() {
+    stopAmbientLoop();
+    if (!ambientCtx || !activeCardVideo || verySlow) return;
+    const tick = (now) => {
+      if (
+        !activeCardVideo ||
+        activeCardVideo.paused ||
+        activeCardVideo.ended ||
+        !heroInView ||
+        document.hidden
+      ) {
+        ambientRafId = 0;
+        return;
+      }
+      if (now - lastAmbientDraw >= 55) {
+        lastAmbientDraw = now;
+        drawAmbientFrame();
+      }
+      ambientRafId = requestAnimationFrame(tick);
+    };
+    ambientRafId = requestAnimationFrame(tick);
+  }
+
   function buildCoverflow() {
     if (!coverflowTrack) return;
     const frag = document.createDocumentFragment();
@@ -421,10 +431,9 @@
       card.setAttribute('role', 'button');
       card.setAttribute('tabindex', idx === 0 ? '0' : '-1');
       card.setAttribute('aria-label', `${item.title} — ${item.category}`);
-      const isInitiallyVisible =
-        idx <= 2 || idx >= VIDEOS.length - 2;
+      const isInitiallyVisible = idx <= 2 || idx >= VIDEOS.length - 2;
       card.innerHTML = `
-        <img class="cf-card__poster" src="${item.poster}" alt="${item.title}" decoding="async" ${isInitiallyVisible ? 'fetchpriority="high"' : 'loading="lazy"'} />
+        <img class="cf-card__poster" src="${item.poster}" alt="${item.title}" width="360" height="640" decoding="async" ${isInitiallyVisible ? 'fetchpriority="high"' : 'loading="lazy"'} />
         <div class="cf-card__scrim"></div>
         <div class="cf-card__label">
           <span>${item.category}</span>
@@ -435,11 +444,6 @@
       card.addEventListener('click', () => {
         if (didDrag) return;
         if (idx === activeIdx) {
-          if (activeCardVideo) {
-            featuredUnmuted = false;
-            activeCardVideo.muted = true;
-            syncFeaturedMuteUi();
-          }
           openLightbox(VIDEOS[activeIdx]);
         } else {
           setActiveVideo(idx);
@@ -462,7 +466,8 @@
 
     if (cfDots) {
       cfDots.innerHTML = VIDEOS.map(
-        (v, idx) => `<button type="button" class="cf-dot ${idx === 0 ? 'is-active' : ''}" data-dot="${idx}" aria-label="Ver ${v.title}"></button>`
+        (v, idx) =>
+          `<button type="button" class="cf-dot ${idx === 0 ? 'is-active' : ''}" data-dot="${idx}" aria-label="Ver ${v.title}"></button>`
       ).join('');
       cfDots.addEventListener('click', (e) => {
         const dot = e.target.closest('.cf-dot');
@@ -473,7 +478,8 @@
   }
 
   function mountAmbientBackground(item) {
-    const posterSrc = item.posterFull || item.poster;
+    // Reutilizamos item.poster (88 KB ya en caché del Coverflow) en lugar de descargar 459 KB extra
+    const posterSrc = item.poster;
     const animateTransition = hasMountedInitial && lastPosterSrc && lastPosterSrc !== posterSrc;
 
     if (heroAmbientGhost) heroAmbientGhost.src = animateTransition ? lastPosterSrc : posterSrc;
@@ -485,25 +491,17 @@
         heroAmbientPoster.classList.add('is-fading');
       }
     }
+    if (heroAmbientCanvas) heroAmbientCanvas.classList.remove('is-ready');
 
     lastPosterSrc = posterSrc;
     hasMountedInitial = true;
-
-    if (!heroAmbientVideo || verySlow) return;
-    heroAmbientVideo.classList.remove('is-ready');
-    heroAmbientVideo.src = item.lite;
-    heroAmbientVideo.poster = posterSrc;
-    heroAmbientVideo.muted = true;
-    heroAmbientVideo.loop = true;
-    heroAmbientVideo.playsInline = true;
-    heroAmbientVideo.addEventListener('canplay', () => heroAmbientVideo.classList.add('is-ready'), { once: true });
-    heroAmbientVideo.load();
-    heroAmbientVideo.play().catch(() => {});
   }
 
   function mountActiveCardVideo(card, item) {
+    stopAmbientLoop();
     if (activeCardVideo) {
       activeCardVideo.pause();
+      activeCardVideo.removeAttribute('src');
       activeCardVideo.remove();
       activeCardVideo = null;
     }
@@ -520,7 +518,29 @@
     vid.playsInline = true;
     vid.preload = 'auto';
 
-    vid.addEventListener('canplay', () => vid.classList.add('is-ready'), { once: true });
+    vid.addEventListener(
+      'loadeddata',
+      () => {
+        if (vid !== activeCardVideo) return;
+        drawAmbientFrame();
+      },
+      { once: true }
+    );
+    vid.addEventListener(
+      'canplay',
+      () => {
+        if (vid !== activeCardVideo) return;
+        vid.classList.add('is-ready');
+        drawAmbientFrame();
+      },
+      { once: true }
+    );
+    vid.addEventListener('play', () => {
+      if (vid === activeCardVideo) startAmbientLoop();
+    });
+    vid.addEventListener('pause', () => {
+      if (vid === activeCardVideo) stopAmbientLoop();
+    });
     vid.addEventListener('timeupdate', () => {
       if (vid !== activeCardVideo) return;
       if (vid.duration && isFinite(vid.duration)) {
@@ -531,13 +551,15 @@
     });
     vid.addEventListener('ended', () => {
       if (vid !== activeCardVideo) return;
-      const searchOpen = document.getElementById('searchDropdown') && !document.getElementById('searchDropdown').hidden;
+      stopAmbientLoop();
+      const searchDropdownEl = document.getElementById('searchDropdown');
+      const searchOpen = Boolean(searchDropdownEl && !searchDropdownEl.hidden);
       const canAdvance =
         !reduceMotion &&
         !paused &&
         !featuredUnmuted &&
         !document.hidden &&
-        lightbox.hidden &&
+        (!lightbox || lightbox.hidden) &&
         !searchOpen &&
         window.scrollY < 420;
       if (canAdvance) {
@@ -551,7 +573,9 @@
     card.insertBefore(vid, card.querySelector('.cf-card__scrim'));
     activeCardVideo = vid;
     vid.load();
-    vid.play().catch(() => {});
+    if (heroInView && !document.hidden) {
+      vid.play().catch(() => {});
+    }
   }
 
   function renderKineticTitle(el, text) {
@@ -606,11 +630,11 @@
     if (heroTitle) renderKineticTitle(heroTitle, item.title);
     if (heroDesc) heroDesc.textContent = item.subtitle;
     if (heroWaCta) {
-      heroWaCta.href = waUrl(`Hola CRY Studio, vi el video "${item.title}" en su portafolio y deseo cotizar una edición similar.`);
+      heroWaCta.href = waUrl(
+        `Hola CRY Studio, vi el video "${item.title}" en su portafolio y deseo cotizar una edición similar.`
+      );
     }
   }
-
-  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (heroFeaturedMute) {
     syncFeaturedMuteUi();
@@ -625,14 +649,7 @@
   }
 
   if (cfExpandBtn) {
-    cfExpandBtn.addEventListener('click', () => {
-      if (activeCardVideo) {
-        featuredUnmuted = false;
-        activeCardVideo.muted = true;
-        syncFeaturedMuteUi();
-      }
-      openLightbox(VIDEOS[activeIdx]);
-    });
+    cfExpandBtn.addEventListener('click', () => openLightbox(VIDEOS[activeIdx]));
   }
 
   if (reelPrev) reelPrev.addEventListener('click', () => setActiveVideo(activeIdx - 1));
@@ -662,27 +679,34 @@
   }
 
   window.addEventListener('keydown', (e) => {
-    const searchOpen = document.getElementById('searchDropdown') && !document.getElementById('searchDropdown').hidden;
+    const searchDropdownEl = document.getElementById('searchDropdown');
+    const searchOpen = Boolean(searchDropdownEl && !searchDropdownEl.hidden);
     if ((lightbox && !lightbox.hidden) || searchOpen || window.scrollY > 420) return;
     if (e.key === 'ArrowRight') setActiveVideo(activeIdx + 1);
     if (e.key === 'ArrowLeft') setActiveVideo(activeIdx - 1);
   });
 
-  // Pausar video de fondo y reel activo cuando el Hero sale de pantalla
+  function syncHeroPlayback() {
+    const shouldPlay = heroInView && !document.hidden && (!lightbox || lightbox.hidden);
+    if (shouldPlay) {
+      if (activeCardVideo) activeCardVideo.play().catch(() => {});
+    } else {
+      stopAmbientLoop();
+      if (activeCardVideo) activeCardVideo.pause();
+    }
+  }
+
   if (heroEl && 'IntersectionObserver' in window) {
-    const heroVisObs = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) {
-          if (heroAmbientVideo && heroAmbientVideo.src) heroAmbientVideo.play().catch(() => {});
-          if (activeCardVideo) activeCardVideo.play().catch(() => {});
-        } else {
-          if (heroAmbientVideo) heroAmbientVideo.pause();
-          if (activeCardVideo) activeCardVideo.pause();
-        }
-      });
-    }, { threshold: 0.08 });
+    const heroVisObs = new IntersectionObserver(
+      (entries) => {
+        heroInView = entries.some((en) => en.isIntersecting);
+        syncHeroPlayback();
+      },
+      { threshold: 0.08 }
+    );
     heroVisObs.observe(heroEl);
   }
+  document.addEventListener('visibilitychange', syncHeroPlayback);
 
   const mobileBar = document.querySelector('.mobile-pillar-bar');
   if (mobileBar) mobileBar.scrollLeft = 0;
@@ -691,38 +715,29 @@
   setActiveVideo(0);
 
   /* ============================================================
-     RENDER MARCAS (LOOP INFINITO CONTINUO SIN HUECOS EN ULTRAWIDE)
+     RENDER MARCAS (LOOP INFINITO CON PAUSA FUERA DE PANTALLA)
      ============================================================ */
   const brandTrack = document.getElementById('brandTrack');
   if (brandTrack) {
-    const half = [...BRANDS, ...BRANDS, ...BRANDS];
+    const half = [...BRANDS, ...BRANDS];
     const items = [...half, ...half];
     brandTrack.innerHTML = items
       .map(
         (b) =>
-          `<div class="brand-tile"><img class="${b.cls || ''}" src="${b.src}" alt="${b.name}" loading="lazy" decoding="async" /></div>`
+          `<div class="brand-tile"><img class="${b.cls || ''}" src="${b.src}" alt="${b.name}" width="120" height="32" loading="lazy" decoding="async" /></div>`
       )
       .join('');
-  }
 
-  /* ============================================================
-     RENDER ENFOQUE / AUTORIDAD POR RUBRO
-     ============================================================ */
-  const pitchCards = document.getElementById('pitchCards');
-  if (pitchCards) {
-    pitchCards.innerHTML = PITCH_CARDS.map(
-      (c) => `
-        <article class="pitch-card">
-          <div class="pitch-card__top">
-            <span class="pitch-card__tag">${c.metric}</span>
-            <span class="pitch-card__check">${ICON_CHECK}</span>
-          </div>
-          <h3>${c.sector}</h3>
-          <p>${c.quote}</p>
-          <span class="mono-label pitch-card__ref">${c.ref}</span>
-        </article>
-      `
-    ).join('');
+    if (marcasEl && 'IntersectionObserver' in window) {
+      const brandIo = new IntersectionObserver(
+        (entries) => {
+          const vis = entries.some((e) => e.isIntersecting);
+          marcasEl.classList.toggle('is-paused', !vis);
+        },
+        { threshold: 0.01 }
+      );
+      brandIo.observe(marcasEl);
+    }
   }
 
   /* ============================================================
@@ -785,11 +800,8 @@
     if (basicCta) {
       const basicLabel = basicCta.querySelector('.plan-cta__text');
       const labelText = `Solicitar Básica · Bs. ${plan.basicPrice}`;
-      if (basicLabel) {
-        basicLabel.textContent = labelText;
-      } else {
-        basicCta.textContent = labelText;
-      }
+      if (basicLabel) basicLabel.textContent = labelText;
+      else basicCta.textContent = labelText;
       basicCta.href = waUrl(
         `Hola CRY Studio, quiero contratar *Edición Básica* (${plan.label} - Bs. ${plan.basicPrice}). Tengo mis tomas listas para empezar.`
       );
@@ -799,11 +811,8 @@
     if (advancedCta) {
       const advLabel = advancedCta.querySelector('.plan-cta__text');
       const labelText = `Solicitar Avanzada · Bs. ${plan.advancedPrice}`;
-      if (advLabel) {
-        advLabel.textContent = labelText;
-      } else {
-        advancedCta.textContent = labelText;
-      }
+      if (advLabel) advLabel.textContent = labelText;
+      else advancedCta.textContent = labelText;
       advancedCta.href = waUrl(
         `Hola CRY Studio, quiero contratar *Edición Avanzada* (${plan.label} - Bs. ${plan.advancedPrice}). Tengo mis tomas listas para empezar.`
       );
@@ -833,51 +842,54 @@
   renderDurationState();
 
   /* ============================================================
-     VIDEO AMBIENTAL DESENFOCADO EN PLANES (YELLOW LAVA)
+     VIDEO AMBIENTAL DESENFOCADO EN PLANES (LAZY + PAUSA EN BACKGROUND)
      ============================================================ */
   const plansSectionEl = document.getElementById('planes');
   const plansAmbientVideo = document.getElementById('plansAmbientVideo');
   if (plansSectionEl && plansAmbientVideo && !verySlow) {
     let plansVideoLoaded = false;
-    const startPlansVideo = () => {
-      if (!plansVideoLoaded) {
-        plansVideoLoaded = true;
-        plansAmbientVideo.src = '/media/videos/fondos/fondo-planes-lite.mp4?v=20261202v';
-        plansAmbientVideo.poster = '/media/videos/fondos/fondo-planes-poster.jpg?v=20261202v';
-        plansAmbientVideo.muted = true;
-        plansAmbientVideo.loop = true;
-        plansAmbientVideo.playsInline = true;
-        plansAmbientVideo.addEventListener(
-          'canplay',
-          () => plansAmbientVideo.classList.add('is-ready'),
-          { once: true }
-        );
-        plansAmbientVideo.load();
+    let plansVisible = false;
+
+    const syncPlansVideo = () => {
+      if (plansVisible && !document.hidden) {
+        if (!plansVideoLoaded) {
+          plansVideoLoaded = true;
+          plansAmbientVideo.src = '/media/videos/fondos/fondo-planes-lite.mp4?v=20261202v';
+          plansAmbientVideo.poster = '/media/videos/fondos/fondo-planes-poster.jpg?v=20261202v';
+          plansAmbientVideo.muted = true;
+          plansAmbientVideo.loop = true;
+          plansAmbientVideo.playsInline = true;
+          plansAmbientVideo.addEventListener(
+            'canplay',
+            () => plansAmbientVideo.classList.add('is-ready'),
+            { once: true }
+          );
+          plansAmbientVideo.load();
+        }
+        plansAmbientVideo.play().catch(() => {});
+      } else if (plansVideoLoaded) {
+        plansAmbientVideo.pause();
       }
-      plansAmbientVideo.play().catch(() => {});
     };
 
     if ('IntersectionObserver' in window) {
       const plansIo = new IntersectionObserver(
         (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              startPlansVideo();
-            } else if (plansVideoLoaded) {
-              plansAmbientVideo.pause();
-            }
-          });
+          plansVisible = entries.some((e) => e.isIntersecting);
+          syncPlansVideo();
         },
         { rootMargin: '160px 0px' }
       );
       plansIo.observe(plansSectionEl);
     } else {
-      startPlansVideo();
+      plansVisible = true;
+      syncPlansVideo();
     }
+    document.addEventListener('visibilitychange', syncPlansVideo);
   }
 
   /* ============================================================
-     BUSCADOR INSTANTÁNEO ESTILO CARRY (VIDEOS + PLANES)
+     BUSCADOR INSTANTÁNEO (VIDEOS + PLANES)
      ============================================================ */
   const searchShell = document.getElementById('searchShell');
   const searchToggleBtn = document.getElementById('searchToggleBtn');
@@ -924,7 +936,7 @@
       .map(
         (v) => `
           <button type="button" class="search-item" data-search-video="${v.id}">
-            <img class="search-item__img" src="${v.poster}" alt="${v.title}" loading="lazy" />
+            <img class="search-item__img" src="${v.poster}" alt="${v.title}" width="44" height="56" loading="lazy" decoding="async" />
             <div>
               <div class="search-item__name">${v.title}</div>
               <div class="search-item__meta">${v.category.toUpperCase()}</div>
@@ -995,9 +1007,7 @@
   }
 
   if (searchSeeAllBtn) {
-    searchSeeAllBtn.addEventListener('click', () => {
-      closeSearchDropdown();
-    });
+    searchSeeAllBtn.addEventListener('click', closeSearchDropdown);
   }
 
   if (searchResultsList) {
@@ -1015,8 +1025,7 @@
         selectedDurationIdx = Number(planBtn.dataset.searchPlan);
         renderDurationState();
         closeSearchDropdown();
-        const planesEl = document.getElementById('planes');
-        if (planesEl) planesEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (planesSectionEl) planesSectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
   }
@@ -1033,25 +1042,4 @@
       if (searchInput) searchInput.blur();
     }
   });
-
-  /* ============================================================
-     REPRODUCTOR HORIZONTAL 16:9 (CARÁTULA + PLAY DIRECTO)
-     ============================================================ */
-  const cinemaPlayer = document.getElementById('cinemaPlayer');
-  const cinemaVideo = document.getElementById('cinemaVideo');
-  const cinemaPlayBtn = document.getElementById('cinemaPlayBtn');
-  if (cinemaPlayer && cinemaVideo && cinemaPlayBtn) {
-    const startCinemaVideo = () => {
-      cinemaPlayer.classList.add('is-playing');
-      cinemaVideo.controls = true;
-      cinemaVideo.play().catch(() => {});
-    };
-
-    cinemaPlayBtn.addEventListener('click', startCinemaVideo);
-    cinemaVideo.addEventListener('ended', () => {
-      cinemaPlayer.classList.remove('is-playing');
-      cinemaVideo.controls = false;
-      cinemaVideo.currentTime = 0;
-    });
-  }
 })();

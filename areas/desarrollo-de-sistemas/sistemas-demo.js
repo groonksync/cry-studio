@@ -178,18 +178,22 @@
   }
 
   const heroSection = document.getElementById('escena');
+  const syncSdHeroCycle = () => {
+    if (heroVisible && !document.hidden) runHeroCycle();
+    else clearHeroTimers();
+  };
   if (heroSection && 'IntersectionObserver' in window) {
     const hObs = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         heroVisible = en.isIntersecting;
-        if (heroVisible) runHeroCycle();
-        else clearHeroTimers();
+        syncSdHeroCycle();
       });
     }, { threshold: 0.15 });
     hObs.observe(heroSection);
   } else {
-    runHeroCycle();
+    syncSdHeroCycle();
   }
+  document.addEventListener('visibilitychange', syncSdHeroCycle);
 
   /* ============================================================
      2. ESTADO 100% FICTICIO PARA AMBAS DEMOS FIELES
@@ -1287,26 +1291,32 @@
     });
   }
 
-  // Video ambiental lazy + pausa marquee
+  // Video ambiental lazy + pausa marquee + pausa en pestaña oculta
   const ambientVideo = document.getElementById('sdAmbientVideo');
   if (ambientVideo && ambientVideo.dataset.src) {
-    const loadAmbient = () => {
-      if (ambientVideo.src) return;
-      ambientVideo.src = ambientVideo.dataset.src;
-      ambientVideo.addEventListener('canplay', () => ambientVideo.classList.add('is-ready'), { once: true });
-      ambientVideo.play().catch(() => {});
+    let ambVisible = false;
+    const syncAmb = () => {
+      if (ambVisible && !document.hidden) {
+        if (!ambientVideo.src) {
+          ambientVideo.src = ambientVideo.dataset.src;
+          ambientVideo.addEventListener('canplay', () => ambientVideo.classList.add('is-ready'), { once: true });
+        }
+        ambientVideo.play().catch(() => {});
+      } else if (ambientVideo.src) {
+        ambientVideo.pause();
+      }
     };
     if ('IntersectionObserver' in window) {
       const obs = new IntersectionObserver((entries) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting) {
-            if (!ambientVideo.src) loadAmbient();
-            else ambientVideo.play().catch(() => {});
-          } else if (ambientVideo.src) ambientVideo.pause();
-        });
+        ambVisible = entries.some((en) => en.isIntersecting);
+        syncAmb();
       }, { rootMargin: '220px' });
       obs.observe(ambientVideo);
-    } else loadAmbient();
+    } else {
+      ambVisible = true;
+      syncAmb();
+    }
+    document.addEventListener('visibilitychange', syncAmb);
   }
 
   const marqueeEl = document.getElementById('sdMarquee');

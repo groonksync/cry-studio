@@ -13,7 +13,7 @@
     el.setAttribute('rel', 'noopener noreferrer');
   });
 
-  // Video ambiental fluido de fondo en Diseño Web
+  // Video ambiental fluido de fondo en Diseño Web (con ahorro en pestaña inactiva)
   const webAmbientVideo = document.getElementById('webAmbientVideo');
   if (webAmbientVideo) {
     const markReady = () => webAmbientVideo.classList.add('is-ready');
@@ -22,7 +22,12 @@
     } else {
       webAmbientVideo.addEventListener('canplay', markReady, { once: true });
     }
-    webAmbientVideo.play().catch(() => {});
+    const syncWebVideo = () => {
+      if (document.hidden) webAmbientVideo.pause();
+      else webAmbientVideo.play().catch(() => {});
+    };
+    document.addEventListener('visibilitychange', syncWebVideo);
+    syncWebVideo();
   }
 
   /* ------------------------------------------------------------

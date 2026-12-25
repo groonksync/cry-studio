@@ -6,6 +6,8 @@
     { "source": "/edicion-de-video", "destination": "/areas/edicion-de-video" },
     { "source": "/web", "destination": "/areas/diseno-web" },
     { "source": "/diseno-web", "destination": "/areas/diseno-web" },
+    { "source": "/invitaciones", "destination": "/areas/invitaciones" },
+    { "source": "/invitaciones-digitales", "destination": "/areas/invitaciones" },
     { "source": "/sistemas", "destination": "/areas/desarrollo-de-sistemas" },
     { "source": "/desarrollo-de-sistemas", "destination": "/areas/desarrollo-de-sistemas" },
     { "source": "/google-one", "destination": "/areas/google-one" },

@@ -17,14 +17,27 @@
   justify-content: center;
 }
 
-/* Fondo de video activo reproduciéndose con desenfoque cinematográfico */
+/* Fondo de video activo sincronizado con desenfoque cinematográfico de bajo consumo GPU */
 .hero--coverflow .hero-ambient__media {
   inset: -16%;
   width: 132%;
   height: 132%;
   object-fit: cover;
-  filter: blur(44px) saturate(1.42) brightness(0.76);
+  filter: blur(26px) saturate(1.42) brightness(0.76);
   transform: scale(1.14) translateZ(0);
+}
+
+.hero--coverflow .hero-ambient__canvas {
+  position: absolute;
+  z-index: 3;
+  opacity: 0;
+  filter: blur(18px) saturate(1.42) brightness(0.76);
+  transition: opacity 0.55s ease;
+  pointer-events: none;
+}
+
+.hero--coverflow .hero-ambient__canvas.is-ready {
+  opacity: 0.96;
 }
 
 .hero--coverflow .hero-ambient__overlay {
@@ -588,6 +601,11 @@
   .cf-progress { width: 78px; }
 }
 
+/* Pausa de GPU para carrusel de marcas fuera de pantalla */
+.brands.is-paused .brands__track {
+  animation-play-state: paused !important;
+}
+
 /* ============================================================
    SECCIÓN ENFOQUE / DAVINCI RESOLVE STUDIO (SPLIT EDITORIAL + CONSOLA STUDIO)
    ============================================================ */
@@ -597,6 +615,8 @@
   color: #ffffff;
   padding: clamp(72px, 8.5vw, 114px) 0 clamp(68px, 7.5vw, 96px);
   overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 640px;
 }
 
 .dv-studio__grid {
