@@ -421,8 +421,10 @@
       card.setAttribute('role', 'button');
       card.setAttribute('tabindex', idx === 0 ? '0' : '-1');
       card.setAttribute('aria-label', `${item.title} — ${item.category}`);
+      const isInitiallyVisible =
+        idx <= 2 || idx >= VIDEOS.length - 2;
       card.innerHTML = `
-        <img class="cf-card__poster" src="${item.poster}" alt="${item.title}" decoding="async" />
+        <img class="cf-card__poster" src="${item.poster}" alt="${item.title}" decoding="async" ${isInitiallyVisible ? 'fetchpriority="high"' : 'loading="lazy"'} />
         <div class="cf-card__scrim"></div>
         <div class="cf-card__label">
           <span>${item.category}</span>
