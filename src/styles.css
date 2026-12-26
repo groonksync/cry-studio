@@ -4100,7 +4100,6 @@ a {
   overflow: hidden;
   background: #000000;
   isolation: isolate;
-  transform: translateZ(0);
 }
 
 .web-device-screen iframe {
