@@ -148,18 +148,18 @@
               const sealBtn = doc.querySelector('.seal-button, #sobre-sello button');
               if (sealBtn) sealBtn.click();
               silenceDocumentAudio(doc);
-            }, 1500));
+            }, 1100));
 
             const scrollStops = [420, 980, 1620, 2280, 2940];
             scrollStops.forEach((y, i) => {
               autoTimers.push(setTimeout(() => {
                 try { win.scrollTo({ top: y, behavior: 'smooth' }); } catch {}
-              }, 4400 + i * 2400));
+              }, 3600 + i * 2300));
             });
 
             autoTimers.push(setTimeout(() => {
               if (heroInView && !document.hidden && (!viewer || viewer.hidden)) mountIframeTour();
-            }, 4400 + scrollStops.length * 2400 + 1800));
+            }, 3600 + scrollStops.length * 2300 + 1800));
           } else {
             // Estela Libro 3D: esperar carga -> tocar portada -> pasar 5 páginas suavemente -> reiniciar
             autoTimers.push(setTimeout(() => {
@@ -167,7 +167,7 @@
               const cover = doc.getElementById('libroTapa');
               if (cover) cover.click();
               silenceDocumentAudio(doc);
-            }, 1900));
+            }, 1300));
 
             for (let p = 0; p < 5; p++) {
               autoTimers.push(setTimeout(() => {
@@ -175,12 +175,12 @@
                 const next = doc.getElementById('btnNext');
                 if (next) next.click();
                 silenceDocumentAudio(doc);
-              }, 4300 + p * 2600));
+              }, 3500 + p * 2500));
             }
 
             autoTimers.push(setTimeout(() => {
               if (heroInView && !document.hidden && (!viewer || viewer.hidden)) mountIframeTour();
-            }, 4300 + 5 * 2600 + 1800));
+            }, 3500 + 5 * 2500 + 1800));
           }
         }, { once: true });
       };

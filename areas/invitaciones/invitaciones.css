@@ -623,7 +623,7 @@
 .inv-slide__live-badge {
   position: absolute;
   left: 10px;
-  bottom: 10px;
+  top: 10px;
   z-index: 10;
   display: inline-flex;
   align-items: center;
@@ -814,7 +814,7 @@
   width: 112%;
   height: 112%;
   object-fit: cover;
-  filter: blur(22px) contrast(1.12) brightness(0.76);
+  filter: blur(20px) contrast(1.28) brightness(1.16);
   transform: scale(1.06) translateZ(0);
 }
 
@@ -824,15 +824,15 @@
 }
 
 .inv-ambient__video.is-ready {
-  opacity: 0.92;
+  opacity: 0.96;
 }
 
 .inv-ambient__overlay {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 80% 78% at 50% 45%, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.68) 65%, rgba(0, 0, 0, 0.9) 100%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.28) 18%, rgba(0, 0, 0, 0.32) 82%, rgba(0, 0, 0, 0.78) 100%);
+    radial-gradient(ellipse 84% 80% at 50% 45%, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.52) 66%, rgba(0, 0, 0, 0.82) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.14) 16%, rgba(0, 0, 0, 0.18) 84%, rgba(0, 0, 0, 0.72) 100%);
 }
 
 /* ---------------- SECCIONES INTEGRADAS SIN CORTES SOBRE EL VIDEO GRIS ---------------- */

@@ -2108,7 +2108,31 @@
 }
 .sn-mid-row > .sn-card {
   height: 100%;
+  justify-content: flex-start;
+  gap: 12px;
+}
+.sn-mid-row .sn-donut-box { margin: auto; }
+.sn-mid-row .sn-bars-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   justify-content: space-between;
+  gap: 10px;
+}
+.sn-mid-row .sn-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 8px;
+}
+.sn-mid-row .sn-cf-bars {
+  flex: 1;
+  min-height: 128px;
+}
+.sn-mid-row .sn-insight-pill,
+.sn-mid-row .sn-donut-legend {
+  margin-top: auto;
 }
 
 /* Tarjeta base .sn-card */
