@@ -741,7 +741,7 @@
   }
 
   /* ============================================================
-     SECCIÓN ENFOQUE (PROPUESTA 17): SCROLL REVEAL + SPOTLIGHT SUTIL
+     SECCIÓN ENFOQUE (PROPUESTA 17 GLASS): COREOGRAFÍA AL SCROLL + SPOTLIGHT
      ============================================================ */
   const dvSection = document.getElementById('enfoque');
   if (dvSection) {
@@ -753,7 +753,7 @@
             dvIo.disconnect();
           }
         },
-        { threshold: 0.08 }
+        { threshold: 0.14, rootMargin: '0px 0px -6% 0px' }
       );
       dvIo.observe(dvSection);
     } else {
@@ -889,11 +889,11 @@
   renderDurationState();
 
   /* ============================================================
-     VIDEO AMBIENTAL DESENFOCADO EN PLANES (LAZY + PAUSA EN BACKGROUND)
+     VIDEO AMBIENTAL DESENFOCADO COMPARTIDO (#enfoque + #planes)
      ============================================================ */
-  const plansSectionEl = document.getElementById('planes');
+  const ambientBandEl = document.getElementById('studioAmbientBand') || document.getElementById('planes');
   const plansAmbientVideo = document.getElementById('plansAmbientVideo');
-  if (plansSectionEl && plansAmbientVideo && !verySlow) {
+  if (ambientBandEl && plansAmbientVideo && !verySlow) {
     let plansVideoLoaded = false;
     let plansVisible = false;
 
@@ -925,9 +925,9 @@
           plansVisible = entries.some((e) => e.isIntersecting);
           syncPlansVideo();
         },
-        { rootMargin: '160px 0px' }
+        { rootMargin: '220px 0px' }
       );
-      plansIo.observe(plansSectionEl);
+      plansIo.observe(ambientBandEl);
     } else {
       plansVisible = true;
       syncPlansVideo();
