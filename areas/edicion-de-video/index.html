@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="/media/imagenes/miniaturas/urbanizacion-laurita-poster-sm.jpg?v=20261203a" fetchpriority="high" />
   <link rel="stylesheet" href="/src/styles.css?v=20261225mob2" />
-  <link rel="stylesheet" href="/areas/edicion-de-video/coverflow.css?v=20261225mob" />
+  <link rel="stylesheet" href="/areas/edicion-de-video/coverflow.css?v=20261225dv17" />
 </head>
 <body>
 
@@ -157,301 +157,133 @@
     </section>
 
     <!-- ======================================================
-         3. DAVINCI RESOLVE STUDIO — ARQUITECTURA BENTO PRO STUDIO + MOTION 60FPS
+         3. DAVINCI RESOLVE STUDIO — CONVERSIÓN EJECUTIVA (VALOR + GARANTÍAS + GRID)
          ====================================================== -->
-    <section id="enfoque" class="section dv-pro is-offscreen" aria-labelledby="davinciTitle">
-      <div class="container dv-pro__wrap">
-        <!-- 1. Cabecera centrada de precisión editorial -->
-        <header class="dv-pro__header dv-reveal" style="--dv-delay: 0ms;">
-          <div class="dv-pro__badge">
-            <picture class="dv-pro__logo">
+    <section id="enfoque" class="section dv-exec" aria-labelledby="davinciTitle">
+      <div class="container dv-exec__grid">
+        <!-- Columna izquierda: Valor, señales de confianza y CTAs -->
+        <div class="dv-exec__intro dv-reveal" style="--dv-delay: 0ms;">
+          <div class="dv-exec__brand">
+            <picture class="dv-exec__logo">
               <source srcset="/assets/iconos/davinci-resolve-web.webp?v=20261202w" type="image/webp" />
               <img
                 src="/assets/iconos/davinci-resolve.png?v=20261202w"
                 alt="DaVinci Resolve Studio"
-                width="30"
-                height="30"
+                width="20"
+                height="20"
                 loading="lazy"
                 decoding="async"
               />
             </picture>
-            <div class="dv-pro__badge-text">
-              <span>SOFTWARE OFICIAL DE ESTUDIO</span>
-              <strong>DaVinci Resolve Studio</strong>
-            </div>
-            <span class="dv-pro__live-dot" aria-hidden="true"></span>
+            <span>Software oficial · <strong>DaVinci Resolve Studio</strong></span>
           </div>
 
-          <h2 id="davinciTitle" class="dv-pro__title">
+          <h2 id="davinciTitle" class="dv-exec__title">
             Postproducción audiovisual <span>con estándar profesional.</span>
           </h2>
-          <p class="dv-pro__lead">
-            Editamos, coloreamos y masterizamos cada pieza con precisión técnica para empresas, desarrollos inmobiliarios y marcas que buscan proyectar autoridad real.
+
+          <p class="dv-exec__lead">
+            Cada pieza se edita, colorea y masteriza con precisión técnica para empresas, desarrollos inmobiliarios y marcas que buscan proyectar autoridad real.
           </p>
-        </header>
 
-        <!-- 2. Bento Grid 2×2 alineado al píxel con visualizaciones animadas -->
-        <div class="dv-pro__grid">
-          <!-- 01. Edición & Speed Ramps -->
-          <article class="dv-suite dv-suite--edit dv-reveal" style="--dv-delay: 80ms;">
-            <div class="dv-suite__visual" aria-hidden="true">
-              <div class="dv-vis-bar">
-                <span class="dv-vis-tag"><i>01</i> CUT &amp; SPEED RAMP</span>
-                <span class="dv-vis-spec">4K · 60 FPS</span>
-              </div>
-              <svg class="dv-vis-svg" viewBox="0 0 520 100" fill="none">
-                <!-- Regla de tiempo calibrada -->
-                <g class="dv-ruler" stroke="rgba(255,255,255,0.12)" stroke-width="1">
-                  <line x1="16" y1="16" x2="504" y2="16"/>
-                  <line x1="24" y1="11" x2="24" y2="16"/>
-                  <line x1="140" y1="11" x2="140" y2="16"/>
-                  <line x1="260" y1="11" x2="260" y2="16"/>
-                  <line x1="380" y1="11" x2="380" y2="16"/>
-                  <line x1="496" y1="11" x2="496" y2="16"/>
-                </g>
-                <g fill="rgba(255,255,255,0.34)" font-size="8" font-family="JetBrains Mono, monospace">
-                  <text x="24" y="9">00:00</text>
-                  <text x="140" y="9" text-anchor="middle">00:15</text>
-                  <text x="260" y="9" text-anchor="middle">00:30</text>
-                  <text x="380" y="9" text-anchor="middle">00:45</text>
-                  <text x="496" y="9" text-anchor="end">01:00</text>
-                </g>
-                <!-- Línea guía horizontal -->
-                <line x1="16" y1="56" x2="504" y2="56" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 5"/>
-                <!-- Clips del timeline -->
-                <rect x="20" y="66" width="124" height="22" rx="5" fill="rgba(96,165,250,0.14)" stroke="rgba(96,165,250,0.38)" stroke-width="1"/>
-                <rect x="150" y="66" width="196" height="22" rx="5" class="dv-clip-active" fill="rgba(96,165,250,0.24)" stroke="rgba(96,165,250,0.75)" stroke-width="1.1"/>
-                <rect x="352" y="66" width="148" height="22" rx="5" fill="rgba(96,165,250,0.12)" stroke="rgba(96,165,250,0.34)" stroke-width="1"/>
-                <!-- Curva Speed Ramp base + pulso animado -->
-                <path d="M24 54 C 122 54, 178 54, 224 28 C 254 12, 286 54, 496 54" stroke="rgba(96,165,250,0.3)" stroke-width="2" stroke-linecap="round"/>
-                <path class="dv-curve-flow" d="M24 54 C 122 54, 178 54, 224 28 C 254 12, 286 54, 496 54" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round"/>
-                <circle class="dv-node-pulse" cx="241" cy="22" r="4" fill="#ffffff" stroke="#60a5fa" stroke-width="2"/>
-                <!-- Cabezal de reproducción animado con física de speed ramp -->
-                <g class="dv-edit-playhead">
-                  <polygon points="24,15 29,21 19,21" fill="#ffffff"/>
-                  <line x1="24" y1="21" x2="24" y2="92" stroke="#ffffff" stroke-width="1.4" opacity="0.88"/>
-                </g>
-              </svg>
-            </div>
-            <div class="dv-suite__content">
-              <div class="dv-suite__title-row">
-                <h3>Edición profesional</h3>
-                <span class="dv-suite__chip">Montaje &amp; Ritmo</span>
-              </div>
-              <p>Montaje dinámico, narrativa comercial, curvas de velocidad (speed ramps) y ritmo exacto pensado para retener la atención.</p>
-            </div>
-          </article>
+          <ul class="dv-exec__trust" aria-label="Garantías incluidas">
+            <li>
+              <span class="dv-exec__check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Entrega en vertical (9:16) y horizontal (16:9)</span>
+            </li>
+            <li>
+              <span class="dv-exec__check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>2 rondas de revisiones incluidas</span>
+            </li>
+            <li>
+              <span class="dv-exec__check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Entrega puntual garantizada en Bolivia</span>
+            </li>
+          </ul>
 
-          <!-- 02. Colorimetría Cinematográfica ACEScct -->
-          <article class="dv-suite dv-suite--color dv-reveal" style="--dv-delay: 160ms;">
-            <div class="dv-suite__visual" aria-hidden="true">
-              <div class="dv-vis-bar">
-                <span class="dv-vis-tag"><i>02</i> LIFT · GAMMA · GAIN</span>
-                <span class="dv-vis-spec">10-BIT · ACEScct</span>
-              </div>
-              <svg class="dv-vis-svg" viewBox="0 0 520 100" fill="none">
-                <!-- 3 Ruedas de color animadas con etiquetas alineadas -->
-                <g transform="translate(64,46)">
-                  <circle r="29" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.12)" stroke-width="1.1"/>
-                  <circle class="dv-wheel-ring dv-wheel-ring--a" r="21" stroke="rgba(96,165,250,0.62)" stroke-dasharray="26 10 12 10" stroke-width="1.6"/>
-                  <line x1="-10" y1="0" x2="10" y2="0" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-                  <line x1="0" y1="-10" x2="0" y2="10" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-                  <circle class="dv-wheel-dot dv-wheel-dot--a" cx="-4" cy="3" r="3" fill="#60a5fa"/>
-                  <text x="0" y="44" fill="rgba(255,255,255,0.42)" font-size="8" font-family="JetBrains Mono, monospace" text-anchor="middle">LIFT</text>
-                </g>
-                <g transform="translate(152,46)">
-                  <circle r="29" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.14)" stroke-width="1.1"/>
-                  <circle class="dv-wheel-ring dv-wheel-ring--b" r="21" stroke="rgba(244,114,182,0.68)" stroke-dasharray="30 9 10 9" stroke-width="1.6"/>
-                  <line x1="-10" y1="0" x2="10" y2="0" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-                  <line x1="0" y1="-10" x2="0" y2="10" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-                  <circle class="dv-wheel-dot dv-wheel-dot--b" cx="3" cy="-3" r="3" fill="#f472b6"/>
-                  <text x="0" y="44" fill="rgba(255,255,255,0.42)" font-size="8" font-family="JetBrains Mono, monospace" text-anchor="middle">GAMMA</text>
-                </g>
-                <g transform="translate(240,46)">
-                  <circle r="29" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.12)" stroke-width="1.1"/>
-                  <circle class="dv-wheel-ring dv-wheel-ring--c" r="21" stroke="rgba(251,191,36,0.62)" stroke-dasharray="24 10 14 10" stroke-width="1.6"/>
-                  <line x1="-10" y1="0" x2="10" y2="0" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-                  <line x1="0" y1="-10" x2="0" y2="10" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-                  <circle class="dv-wheel-dot dv-wheel-dot--c" cx="4" cy="-4" r="3" fill="#fbbf24"/>
-                  <text x="0" y="44" fill="rgba(255,255,255,0.42)" font-size="8" font-family="JetBrains Mono, monospace" text-anchor="middle">GAIN</text>
-                </g>
-                <!-- Curva tonal S-Curve profesional -->
-                <g transform="translate(302,12)">
-                  <rect width="198" height="76" rx="10" fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-                  <line x1="49" y1="8" x2="49" y2="68" stroke="rgba(255,255,255,0.05)"/>
-                  <line x1="99" y1="8" x2="99" y2="68" stroke="rgba(255,255,255,0.05)"/>
-                  <line x1="149" y1="8" x2="149" y2="68" stroke="rgba(255,255,255,0.05)"/>
-                  <line x1="12" y1="38" x2="186" y2="38" stroke="rgba(255,255,255,0.05)"/>
-                  <line x1="14" y1="64" x2="184" y2="14" stroke="rgba(255,255,255,0.12)" stroke-dasharray="3 4"/>
-                  <path d="M14 64 C 66 64, 118 14, 184 14" stroke="rgba(244,114,182,0.34)" stroke-width="2" stroke-linecap="round"/>
-                  <path class="dv-scurve-flow" d="M14 64 C 66 64, 118 14, 184 14" stroke="#f472b6" stroke-width="2.2" stroke-linecap="round"/>
-                  <circle class="dv-node-pulse" cx="68" cy="51" r="3.2" fill="#ffffff" stroke="#f472b6" stroke-width="1.6"/>
-                  <circle class="dv-node-pulse" style="animation-delay: 0.7s;" cx="130" cy="26" r="3.2" fill="#ffffff" stroke="#f472b6" stroke-width="1.6"/>
-                </g>
-              </svg>
-            </div>
-            <div class="dv-suite__content">
-              <div class="dv-suite__title-row">
-                <h3>Colorimetría cinematográfica</h3>
-                <span class="dv-suite__chip">Color Grading</span>
-              </div>
-              <p>Balance natural de pieles y cielos, corrección de exposición y etalonaje cinematográfico fiel a la identidad de tu marca.</p>
-            </div>
-          </article>
-
-          <!-- 03. Fusion & Trazado 3D -->
-          <article class="dv-suite dv-suite--fusion dv-reveal" style="--dv-delay: 240ms;">
-            <div class="dv-suite__visual" aria-hidden="true">
-              <div class="dv-vis-bar">
-                <span class="dv-vis-tag"><i>03</i> NODE GRAPH &amp; PLANAR 3D</span>
-                <span class="dv-vis-spec">FUSION VFX</span>
-              </div>
-              <svg class="dv-vis-svg" viewBox="0 0 520 100" fill="none">
-                <!-- Conexiones base + flujo de paquetes luminosos -->
-                <path d="M126 32 C 160 32, 162 50, 198 50" stroke="rgba(167,139,250,0.34)" stroke-width="1.6"/>
-                <path d="M126 68 C 160 68, 162 50, 198 50" stroke="rgba(167,139,250,0.28)" stroke-width="1.6"/>
-                <path d="M316 50 L 366 50" stroke="rgba(167,139,250,0.38)" stroke-width="1.6"/>
-
-                <path class="dv-wire-flow" d="M126 32 C 160 32, 162 50, 198 50" stroke="#c084fc" stroke-width="2" stroke-linecap="round"/>
-                <path class="dv-wire-flow dv-wire-flow--b" d="M126 68 C 160 68, 162 50, 198 50" stroke="#a78bfa" stroke-width="2" stroke-linecap="round"/>
-                <path class="dv-wire-flow dv-wire-flow--c" d="M316 50 L 366 50" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/>
-
-                <!-- Nodos Fusion -->
-                <rect x="20" y="18" width="106" height="28" rx="7" fill="rgba(167,139,250,0.12)" stroke="rgba(167,139,250,0.48)" stroke-width="1.1"/>
-                <circle cx="33" cy="32" r="3" fill="#a78bfa"/>
-                <text x="43" y="35" fill="#ede9fe" font-size="9.5" font-family="JetBrains Mono, monospace">Tracker3D</text>
-
-                <rect x="20" y="54" width="106" height="28" rx="7" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
-                <circle cx="33" cy="68" r="3" fill="rgba(255,255,255,0.55)"/>
-                <text x="43" y="71" fill="rgba(255,255,255,0.78)" font-size="9.5" font-family="JetBrains Mono, monospace">LotesMask</text>
-
-                <rect x="198" y="34" width="118" height="32" rx="8" fill="rgba(167,139,250,0.22)" stroke="#a78bfa" stroke-width="1.3"/>
-                <circle class="dv-node-pulse" cx="212" cy="50" r="3.2" fill="#c084fc"/>
-                <text x="223" y="53" fill="#ffffff" font-size="10" font-weight="600" font-family="JetBrains Mono, monospace">Merge3D</text>
-
-                <!-- Polígono 3D de loteo aéreo con escaneo activo -->
-                <g>
-                  <polygon points="376,68 418,22 496,30 456,78" fill="rgba(74,222,128,0.12)" stroke="#4ade80" stroke-width="1.5"/>
-                  <line x1="397" y1="45" x2="476" y2="54" stroke="rgba(74,222,128,0.34)" stroke-width="1" stroke-dasharray="3 3"/>
-                  <line x1="418" y1="22" x2="456" y2="78" stroke="rgba(74,222,128,0.24)" stroke-width="1" stroke-dasharray="3 3"/>
-                  <line class="dv-poly-scan" x1="382" y1="62" x2="420" y2="24" stroke="#86efac" stroke-width="2" opacity="0.85"/>
-                  <circle class="dv-track-pt" cx="418" cy="22" r="3.2" fill="#ffffff" stroke="#4ade80" stroke-width="1.5"/>
-                  <circle class="dv-track-pt" style="animation-delay: 0.35s;" cx="496" cy="30" r="3.2" fill="#ffffff" stroke="#4ade80" stroke-width="1.5"/>
-                  <circle class="dv-track-pt" style="animation-delay: 0.7s;" cx="456" cy="78" r="3.2" fill="#ffffff" stroke="#4ade80" stroke-width="1.5"/>
-                  <circle class="dv-track-pt" style="animation-delay: 1.05s;" cx="376" cy="68" r="3.2" fill="#ffffff" stroke="#4ade80" stroke-width="1.5"/>
-                </g>
-              </svg>
-            </div>
-            <div class="dv-suite__content">
-              <div class="dv-suite__title-row">
-                <h3>Fusion &amp; 3D</h3>
-                <span class="dv-suite__chip">Tracking &amp; VFX 3D</span>
-              </div>
-              <p>Composición avanzada por nodos, tracking de cámara con dron, delimitación aérea 3D de terrenos y textos integrados en escena.</p>
-            </div>
-          </article>
-
-          <!-- 04. Motion Graphics & Sonido Fairlight -->
-          <article class="dv-suite dv-suite--audio dv-reveal" style="--dv-delay: 320ms;">
-            <div class="dv-suite__visual" aria-hidden="true">
-              <div class="dv-vis-bar">
-                <span class="dv-vis-tag"><i>04</i> FAIRLIGHT MASTERING</span>
-                <span class="dv-vis-spec">-14 LUFS · STEREO</span>
-              </div>
-              <svg class="dv-vis-svg" viewBox="0 0 520 100" fill="none">
-                <line x1="16" y1="50" x2="344" y2="50" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-                <!-- Ecualizador Fairlight animado por GPU (scaleY) -->
-                <g class="dv-eq" fill="#4ade80">
-                  <rect class="dv-eq-bar" style="--d:0.0s; --h:0.45" x="24" y="24" width="5" height="52" rx="2.5"/>
-                  <rect class="dv-eq-bar" style="--d:0.12s; --h:0.72" x="39" y="20" width="5" height="60" rx="2.5"/>
-                  <rect class="dv-eq-bar" style="--d:0.24s; --h:0.95" x="54" y="14" width="5" height="72" rx="2.5"/>
-                  <rect class="dv-eq-bar" style="--d:0.36s; --h:0.65" x="69" y="22" width="5" height="56" rx="2.5"/>
-                  <rect class="dv-eq-bar" style="--d:0.48s; --h:0.52" x="84" y="26" width="5" height="48" rx="2.5"/>
-                  <rect class="dv-eq-bar" style="--d:0.60s; --h:1.0" x="99" y="12" width="5" height="76" rx="2.5"/>
-                  <rect class="dv-eq-bar" style="--d:0.72s; --h:0.82" x="114" y="18" width="5" height="64" rx="2.5"/>
-                  <rect class="dv-eq-bar" style="--d:0.84s; --h:0.58" x="129" y="25" width="5" height="50" rx="2.5"/>
-                  <rect class="dv-eq-bar" style="--d:0.96s; --h:0.90" x="144" y="15" width="5" height="70" rx="2.5"/>
-                  <rect class="dv-eq-bar" style="--d:1.08s; --h:1.0" x="159" y="11" width="5" height="78" rx="2.5"/>
-                  <rect class="dv-eq-bar" style="--d:1.20s; --h:0.76" x="174" y="20" width="5" height="60" rx="2.5"/>
-                  <rect class="dv-eq-bar" style="--d:1.32s; --h:0.48" x="189" y="28" width="5" height="44" rx="2.5"/>
-                  <rect class="dv-eq-bar" style="--d:1.44s; --h:0.86" x="204" y="17" width="5" height="66" rx="2.5"/>
-                  <rect class="dv-eq-bar" style="--d:1.56s; --h:0.96" x="219" y="13" width="5" height="74" rx="2.5"/>
-                  <rect class="dv-eq-bar" style="--d:1.68s; --h:0.70" x="234" y="21" width="5" height="58" rx="2.5"/>
-                  <rect class="dv-eq-bar" style="--d:1.80s; --h:0.55" x="249" y="26" width="5" height="48" rx="2.5"/>
-                  <rect class="dv-eq-bar" style="--d:1.92s; --h:0.88" x="264" y="16" width="5" height="68" rx="2.5"/>
-                  <rect class="dv-eq-bar" style="--d:2.04s; --h:0.66" x="279" y="23" width="5" height="54" rx="2.5"/>
-                  <rect class="dv-eq-bar" style="--d:2.16s; --h:0.80" x="294" y="19" width="5" height="62" rx="2.5"/>
-                  <rect class="dv-eq-bar" style="--d:2.28s; --h:0.46" x="309" y="28" width="5" height="44" rx="2.5"/>
-                  <rect class="dv-eq-bar" style="--d:2.40s; --h:0.62" x="324" y="24" width="5" height="52" rx="2.5"/>
-                </g>
-                <!-- Medidor estéreo L / R calibrado -->
-                <g transform="translate(362,18)">
-                  <rect width="138" height="64" rx="10" fill="rgba(255,255,255,0.028)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-                  <text x="14" y="25" fill="rgba(255,255,255,0.45)" font-size="8.5" font-family="JetBrains Mono, monospace">L</text>
-                  <rect x="28" y="18" width="96" height="7" rx="3.5" fill="rgba(255,255,255,0.06)"/>
-                  <rect class="dv-vu-fill dv-vu-fill--l" x="28" y="18" width="76" height="7" rx="3.5" fill="#4ade80"/>
-                  <rect x="108" y="18" width="12" height="7" rx="3.5" fill="#fbbf24" opacity="0.88"/>
-
-                  <text x="14" y="45" fill="rgba(255,255,255,0.45)" font-size="8.5" font-family="JetBrains Mono, monospace">R</text>
-                  <rect x="28" y="38" width="96" height="7" rx="3.5" fill="rgba(255,255,255,0.06)"/>
-                  <rect class="dv-vu-fill dv-vu-fill--r" x="28" y="38" width="70" height="7" rx="3.5" fill="#4ade80"/>
-                  <rect x="108" y="38" width="12" height="7" rx="3.5" fill="#fbbf24" opacity="0.62"/>
-
-                  <text x="14" y="58" fill="rgba(74,222,128,0.85)" font-size="7.5" font-family="JetBrains Mono, monospace">PEAK -1.0 dBTP</text>
-                  <text x="124" y="58" fill="rgba(255,255,255,0.4)" font-size="7.5" font-family="JetBrains Mono, monospace" text-anchor="end">SYNC</text>
-                </g>
-              </svg>
-            </div>
-            <div class="dv-suite__content">
-              <div class="dv-suite__title-row">
-                <h3>Motion Graphics &amp; Sonido</h3>
-                <span class="dv-suite__chip">Fairlight &amp; SFX</span>
-              </div>
-              <p>Gráficos animados a medida, limpieza de voz, diseño sonoro envolvente (SFX) y masterización de audio en Fairlight.</p>
-            </div>
-          </article>
+          <div class="dv-exec__actions">
+            <a href="#planes" class="dv-btn dv-btn--primary">Ver planes y precios</a>
+            <a class="dv-btn dv-btn--ghost" data-wa="Hola CRY Studio, deseo el servicio de edición audiovisual profesional en DaVinci Resolve. ¿Me pueden enviar información?">Cotizar proyecto</a>
+          </div>
         </div>
 
-        <!-- 3. Dock de Flujo de Trabajo alineado con riel luminoso animado + barra CTA -->
-        <div class="dv-pro__dock dv-reveal" style="--dv-delay: 380ms;">
-          <div class="dv-pro__pipeline">
-            <div class="dv-pro__rail" aria-hidden="true">
-              <span class="dv-pro__rail-pulse"></span>
-            </div>
-            <ol class="dv-pro__steps">
-              <li class="dv-pro__step">
-                <span class="dv-pro__step-num">01</span>
-                <div class="dv-pro__step-copy">
-                  <h4>Recepción</h4>
-                  <p>Recibimos tus tomas y definimos el enfoque comercial.</p>
-                </div>
-              </li>
-              <li class="dv-pro__step">
-                <span class="dv-pro__step-num">02</span>
-                <div class="dv-pro__step-copy">
-                  <h4>Postproducción</h4>
-                  <p>Edición, color cine, Fusion 3D y audio en DaVinci.</p>
-                </div>
-              </li>
-              <li class="dv-pro__step">
-                <span class="dv-pro__step-num">03</span>
-                <div class="dv-pro__step-copy">
-                  <h4>Entrega lista</h4>
-                  <p>Máxima nitidez en vertical (9:16) y horizontal (16:9).</p>
-                </div>
-              </li>
-            </ol>
-          </div>
+        <!-- Columna derecha: Flujo en 3 pasos + Grid 2×2 de especialidades -->
+        <div class="dv-exec__right">
+          <ol class="dv-exec__flow dv-reveal" style="--dv-delay: 80ms;" aria-label="Proceso de trabajo">
+            <li class="dv-exec__step">
+              <b>01</b>
+              <span>Recepción</span>
+            </li>
+            <li class="dv-exec__arrow" aria-hidden="true">→</li>
+            <li class="dv-exec__step">
+              <b>02</b>
+              <span>Postproducción DaVinci</span>
+            </li>
+            <li class="dv-exec__arrow" aria-hidden="true">→</li>
+            <li class="dv-exec__step">
+              <b>03</b>
+              <span>Entrega lista</span>
+            </li>
+          </ol>
 
-          <div class="dv-pro__foot">
-            <p class="dv-pro__meta">
-              <span class="dv-pro__meta-dot" aria-hidden="true"></span>
-              Formatos 9:16 y 16:9 · 2 revisiones incluidas · Entrega puntual en Bolivia
-            </p>
-            <div class="dv-pro__actions">
-              <a href="#planes" class="dv-btn dv-btn--primary">Ver planes y precios</a>
-              <a class="dv-btn dv-btn--ghost" data-wa="Hola CRY Studio, deseo el servicio de edición audiovisual profesional en DaVinci Resolve. ¿Me pueden enviar información?">Cotizar proyecto</a>
-            </div>
+          <div class="dv-exec__cards">
+            <article class="dv-card dv-card--blue dv-reveal" style="--dv-delay: 130ms;">
+              <span class="dv-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="6" cy="6" r="3"/>
+                  <circle cx="6" cy="18" r="3"/>
+                  <line x1="20" y1="4" x2="8.12" y2="15.88"/>
+                  <line x1="14.47" y1="14.48" x2="20" y2="20"/>
+                  <line x1="8.12" y1="8.12" x2="12" y2="12"/>
+                </svg>
+              </span>
+              <h3>Edición profesional</h3>
+              <p>Montaje dinámico, narrativa comercial, curvas de velocidad (speed ramps) y ritmo exacto pensado para retener.</p>
+            </article>
+
+            <article class="dv-card dv-card--pink dv-reveal" style="--dv-delay: 190ms;">
+              <span class="dv-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <circle cx="12" cy="8.5" r="2.2"/>
+                  <circle cx="8.8" cy="14" r="2.2"/>
+                  <circle cx="15.2" cy="14" r="2.2"/>
+                </svg>
+              </span>
+              <h3>Colorimetría cine</h3>
+              <p>Balance natural de pieles y cielos, corrección de exposición y etalonaje profesional fiel a tu marca.</p>
+            </article>
+
+            <article class="dv-card dv-card--violet dv-reveal" style="--dv-delay: 250ms;">
+              <span class="dv-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2.8 4 7.4v9.2l8 4.6 8-4.6V7.4L12 2.8z"/>
+                  <path d="M12 12 4 7.4"/>
+                  <path d="M12 12l8-4.6"/>
+                  <path d="M12 12v9.2"/>
+                </svg>
+              </span>
+              <h3>Fusion &amp; 3D</h3>
+              <p>Composición avanzada por nodos, tracking de cámara con dron, delimitación aérea 3D de terrenos y textos integrados.</p>
+            </article>
+
+            <article class="dv-card dv-card--emerald dv-reveal" style="--dv-delay: 310ms;">
+              <span class="dv-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 5 6 9H3v6h3l5 4V5z"/>
+                  <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+                  <path d="M18.8 5.8a9 9 0 0 1 0 12.4"/>
+                </svg>
+              </span>
+              <h3>Motion &amp; Sonido</h3>
+              <p>Gráficos animados a medida, limpieza de voz, diseño sonoro envolvente (SFX) y mezcla profesional en Fairlight.</p>
+            </article>
           </div>
         </div>
       </div>
@@ -604,7 +436,7 @@
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.22-3.74.98 1-3.64-.24-.37a9.88 9.88 0 0 1-1.52-5.25c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7c0 5.47-4.45 9.87-9.92 9.87Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
   </a>
 
-  <script src="/areas/edicion-de-video/app.js?v=20261225pro2" defer></script>
+  <script src="/areas/edicion-de-video/app.js?v=20261225dv17" defer></script>
   <script src="/src/wa-widget.js?v=20261225mob" defer></script>
 </body>
 </html>

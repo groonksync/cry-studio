@@ -741,36 +741,28 @@
   }
 
   /* ============================================================
-     SECCIÓN DAVINCI PRO STUDIO: SCROLL REVEAL + PAUSA GPU + SPOTLIGHT
+     SECCIÓN ENFOQUE (PROPUESTA 17): SCROLL REVEAL + SPOTLIGHT SUTIL
      ============================================================ */
   const dvSection = document.getElementById('enfoque');
   if (dvSection) {
-    let dvVisible = false;
-    const syncDvMotion = () => {
-      const active = dvVisible && !document.hidden;
-      dvSection.classList.toggle('is-offscreen', !active);
-    };
-
     if ('IntersectionObserver' in window) {
       const dvIo = new IntersectionObserver(
         (entries) => {
-          dvVisible = entries.some((e) => e.isIntersecting);
-          if (dvVisible) dvSection.classList.add('is-revealed');
-          syncDvMotion();
+          if (entries.some((e) => e.isIntersecting)) {
+            dvSection.classList.add('is-revealed');
+            dvIo.disconnect();
+          }
         },
         { threshold: 0.08 }
       );
       dvIo.observe(dvSection);
     } else {
-      dvVisible = true;
       dvSection.classList.add('is-revealed');
-      syncDvMotion();
     }
-    document.addEventListener('visibilitychange', syncDvMotion);
 
-    // Spotlight radial interactivo en tarjetas solo en dispositivos con puntero fino
+    // Spotlight radial sutil solo en dispositivos con puntero fino
     if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      const cards = dvSection.querySelectorAll('.dv-suite');
+      const cards = dvSection.querySelectorAll('.dv-card');
       cards.forEach((card) => {
         let raf = 0;
         let lastX = 0;
