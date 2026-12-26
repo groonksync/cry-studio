@@ -165,6 +165,49 @@
     initCrySkeletons();
   }
 
+  // ============================================================
+  // COREOGRAFÍA GLOBAL AL SCROLL (TEXTOS, ÍCONOS, CUADROS Y BOTONES)
+  // ============================================================
+  const initCryScrollReveal = () => {
+    const groups = document.querySelectorAll('[data-cry-reveal]');
+    if (!groups.length) return;
+
+    const revealGroup = (g) => {
+      if (g.classList.contains('is-cry-in')) return;
+      g.classList.add('is-cry-in');
+    };
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              revealGroup(en.target);
+              io.unobserve(en.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -4% 0px' }
+      );
+      groups.forEach((g) => {
+        const rect = g.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.92) {
+          requestAnimationFrame(() => revealGroup(g));
+        } else {
+          io.observe(g);
+        }
+      });
+    } else {
+      groups.forEach(revealGroup);
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCryScrollReveal, { once: true });
+  } else {
+    initCryScrollReveal();
+  }
+
   const floatBtn = document.querySelector('.wa-float, .g1-wa-float-pill, .sd-wa-float-pill');
   if (!floatBtn) return;
 

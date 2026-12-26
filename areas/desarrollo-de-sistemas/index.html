@@ -18,8 +18,8 @@
   <link rel="preload" as="image" href="/areas/google-one/media/macbook-frontal-base.webp?v=20261216c" fetchpriority="high" />
   <link rel="preload" as="image" href="/areas/google-one/media/macbook-frontal-lid.webp?v=20261216c" fetchpriority="high" />
   <link rel="preload" as="image" href="/areas/google-one/media/iphone-pro-spaceblack.webp?v=20261216c" fetchpriority="high" />
-  <link rel="stylesheet" href="/src/styles.css?v=20261225plan1" />
-  <link rel="stylesheet" href="/areas/desarrollo-de-sistemas/sistemas.css?v=20261225opt3" />
+  <link rel="stylesheet" href="/src/styles.css?v=20261225v2" />
+  <link rel="stylesheet" href="/areas/desarrollo-de-sistemas/sistemas.css?v=20261225v2" />
 </head>
 <body class="studio-page sd-page">
 
@@ -107,18 +107,22 @@
 
           <div class="sd-hero__actions sd-anim sd-anim--4">
             <a href="#demos" class="sd-btn sd-btn--lime">
-              <span>Probar ambos sistemas</span>
+              <span>Probar 4 sistemas en vivo</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </a>
-            <a class="sd-btn sd-btn--glass" data-wa="Hola CRY Studio, vi las demos de sistemas de suscripciones y finanzas y quiero cotizar un sistema a medida para mi negocio.">
+            <a class="sd-btn sd-btn--glass" data-wa="Hola CRY Studio, vi las demos de sistemas a medida y quiero cotizar uno para mi negocio.">
               <span>Cotizar mi sistema</span>
             </a>
           </div>
         </div>
 
-        <!-- Centro protagonista: MacBook Pro + iPhone Pro con interfaz real de CapitalPro Finanzas -->
+        <!-- Centro protagonista: MacBook Pro + iPhone Pro con interfaz clara/blanca 100% pantalla -->
         <div class="sd-stage-center">
-          <div class="sd-stage cry-skel-host" id="sdHeroStage" data-skel-host="media">
+          <div class="sd-hero-theme-bar" id="sdHeroThemeSwitch" role="tablist" aria-label="Tema del sistema en vista previa">
+            <button type="button" class="sd-theme-pill is-active" role="tab" aria-selected="true" data-hero-theme-btn="light">Vista Clara</button>
+            <button type="button" class="sd-theme-pill" role="tab" aria-selected="false" data-hero-theme-btn="dark">Vista Oscura</button>
+          </div>
+          <div class="sd-stage cry-skel-host" id="sdHeroStage" data-skel-host="media" data-hero-theme="light">
             <div class="cry-skel-layer cry-skel-box" style="border-radius: 24px;" aria-hidden="true"></div>
             <!-- Pulso luminoso que viaja de la MacBook al iPhone -->
             <div class="sd-sync-beam" id="sdSyncBeam" aria-hidden="true">
@@ -377,25 +381,33 @@
         </div>
       </div>
 
-      <!-- DEMOS INTERACTIVAS FIELES A FINANZAS Y SUSCRIPCIONES REALES -->
-      <section class="sd-section" id="demos">
+      <!-- DEMOS INTERACTIVAS FIELES A LOS 4 SISTEMAS -->
+      <section class="sd-section" id="demos" data-cry-reveal>
         <div class="container">
           <div class="sd-section-head sd-section-head--center">
-            <span class="sd-eyebrow">DISEÑO REAL · DATOS 100% FICTICIOS</span>
-            <h2 class="sd-section-title">Prueba ambos sistemas.</h2>
-            <p class="sd-section-sub">La estética exacta de nuestros módulos de Suscripciones y Finanzas en escritorio, tablet y smartphone.</p>
+            <span class="sd-eyebrow cry-reveal" style="--cry-d: 0ms;">DISEÑO REAL · DATOS 100% FICTICIOS</span>
+            <h2 class="sd-section-title cry-reveal" style="--cry-d: 70ms;">Prueba 4 sistemas en vivo.</h2>
+            <p class="sd-section-sub cry-reveal" style="--cry-d: 130ms;">Suscripciones, Finanzas, Ventas &amp; Stock y Reservas &amp; Citas en portátil, tablet y smartphone.</p>
           </div>
 
-          <!-- Barra limpia en píldoras -->
-          <div class="sd-toolbar" role="region" aria-label="Controles de demos">
-            <div class="sd-seg" id="sysSwitch" role="tablist" aria-label="Elegir sistema">
+          <!-- Barra limpia en píldoras: 4 Sistemas Interactivos -->
+          <div class="sd-toolbar" role="region" aria-label="Controles de demos" data-cry-reveal>
+            <div class="sd-seg sd-seg--4" id="sysSwitch" role="tablist" aria-label="Elegir sistema">
               <button type="button" class="sd-seg__btn is-active" role="tab" aria-selected="true" data-system="suscripciones">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
                 <span>Suscripciones</span>
               </button>
               <button type="button" class="sd-seg__btn" role="tab" aria-selected="false" data-system="finanzas">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
-                <span>Finanzas &amp; Préstamos</span>
+                <span>Finanzas</span>
+              </button>
+              <button type="button" class="sd-seg__btn" role="tab" aria-selected="false" data-system="pos">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                <span>Ventas &amp; Stock</span>
+              </button>
+              <button type="button" class="sd-seg__btn" role="tab" aria-selected="false" data-system="citas">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                <span>Reservas &amp; Citas</span>
               </button>
             </div>
 
@@ -421,9 +433,12 @@
             </div>
           </div>
 
-          <!-- Escenario de hardware -->
+          <!-- Escenario de hardware pro (Portátil · Tablet · Smartphone con Dock iPhone) -->
           <div class="sd-stage-wrap">
             <div class="sd-device-frame is-desktop" id="demoDeviceFrame" data-active-system="suscripciones">
+              <span class="sd-hw-btn sd-hw-btn--vol1" aria-hidden="true"></span>
+              <span class="sd-hw-btn sd-hw-btn--vol2" aria-hidden="true"></span>
+              <span class="sd-hw-btn sd-hw-btn--pwr" aria-hidden="true"></span>
               <div class="sd-chrome sd-chrome--desktop" aria-hidden="true">
                 <span class="sd-chrome__dots"><i></i><i></i><i></i></span>
                 <span class="sd-chrome__url" id="demoChromeUrl">
@@ -474,6 +489,7 @@
 
               <div class="sd-home-bar" aria-hidden="true"><span></span></div>
             </div>
+            <div class="sd-laptop-base" id="sdLaptopBase" aria-hidden="true"><span class="sd-laptop-notch"></span></div>
 
             <div class="sd-stage-caption">
               <div id="demoCaptionText">
@@ -489,16 +505,16 @@
       </section>
 
       <!-- MODALIDADES GLASS SIN BORDES -->
-      <section class="sd-section sd-section--tight" id="modalidades">
+      <section class="sd-section sd-section--tight" id="modalidades" data-cry-reveal>
         <div class="container">
           <div class="sd-section-head sd-section-head--center">
-            <span class="sd-eyebrow">DESARROLLO A MEDIDA · BOLIVIA</span>
-            <h2 class="sd-section-title">Elige tu modalidad ideal.</h2>
-            <p class="sd-section-sub">Sin licencias rígidas ni pagos por usuario. Diseñamos exactamente los módulos que usa tu negocio.</p>
+            <span class="sd-eyebrow cry-reveal" style="--cry-d: 0ms;">DESARROLLO A MEDIDA · BOLIVIA</span>
+            <h2 class="sd-section-title cry-reveal" style="--cry-d: 70ms;">Elige tu modalidad ideal.</h2>
+            <p class="sd-section-sub cry-reveal" style="--cry-d: 130ms;">Sin licencias rígidas ni pagos por usuario. Diseñamos exactamente los módulos que usa tu negocio.</p>
           </div>
 
           <div class="sd-cards-grid">
-            <article class="sd-glass-card" tabindex="0">
+            <article class="sd-glass-card cry-reveal cry-reveal--card" style="--cry-d: 180ms;" tabindex="0">
               <div class="sd-glass-card__top">
                 <span class="sd-glass-card__name">Sistema Esencial</span>
                 <span class="sd-pill sd-pill--neutral">Inicio ágil</span>
@@ -513,7 +529,7 @@
               <a class="sd-card-cta" data-wa="Hola CRY Studio, quiero cotizar el Sistema Esencial a medida para mi negocio.">Cotizar Esencial</a>
             </article>
 
-            <article class="sd-glass-card is-selected" tabindex="0">
+            <article class="sd-glass-card is-selected cry-reveal cry-reveal--card" style="--cry-d: 260ms;" tabindex="0">
               <div class="sd-glass-card__top">
                 <span class="sd-glass-card__name">Sistema Pro</span>
                 <span class="sd-pill sd-pill--lime">Recomendado</span>
@@ -528,7 +544,7 @@
               <a class="sd-card-cta sd-card-cta--primary" data-wa="Hola CRY Studio, me interesa cotizar el Sistema Pro a medida (estilo NubePass o CapitalPro).">Cotizar Sistema Pro</a>
             </article>
 
-            <article class="sd-glass-card" tabindex="0">
+            <article class="sd-glass-card cry-reveal cry-reveal--card" style="--cry-d: 340ms;" tabindex="0">
               <div class="sd-glass-card__top">
                 <span class="sd-glass-card__name">Ecosistema Empresarial</span>
                 <span class="sd-pill sd-pill--emerald">Multi-cartera</span>
@@ -545,7 +561,7 @@
           </div>
 
           <!-- Bloque resumen único -->
-          <div class="sd-summary-glass">
+          <div class="sd-summary-glass cry-reveal cry-reveal--card" style="--cry-d: 220ms;" data-cry-reveal>
             <div class="sd-summary-glass__head">
               <div>
                 <span class="sd-eyebrow">PROCESO SIMPLE Y TRANSPARENTE</span>
@@ -629,8 +645,8 @@
     <span>WhatsApp</span>
   </a>
 
-  <script src="/src/studio-pages.js?v=20261225opt" defer></script>
-  <script src="/areas/desarrollo-de-sistemas/sistemas-demo.js?v=20261225opt3" defer></script>
-  <script src="/src/wa-widget.js?v=20261225plan1" defer></script>
+  <script src="/src/studio-pages.js?v=20261225v2" defer></script>
+  <script src="/areas/desarrollo-de-sistemas/sistemas-demo.js?v=20261225v2" defer></script>
+  <script src="/src/wa-widget.js?v=20261225v2" defer></script>
 </body>
 </html>

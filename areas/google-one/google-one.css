@@ -1794,8 +1794,8 @@
 }
 
 .g1-step-card__media {
-  width: 68px;
-  height: 68px;
+  width: 60px;
+  height: 60px;
   margin-bottom: 18px;
   display: flex;
   align-items: center;
@@ -1803,25 +1803,24 @@
 }
 
 .g1-step-card__media--flat {
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
   box-shadow: none;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease;
 }
 
 .g1-step-card__media--flat svg {
-  width: 38px;
-  height: 38px;
+  width: 28px;
+  height: 28px;
   display: block;
+  color: #ffffff;
 }
-
-.g1-flat--blue { background: rgba(66, 133, 244, 0.12); border-color: rgba(66, 133, 244, 0.22); }
-.g1-flat--green { background: rgba(52, 168, 83, 0.12); border-color: rgba(52, 168, 83, 0.22); }
-.g1-flat--amber { background: rgba(251, 188, 5, 0.11); border-color: rgba(251, 188, 5, 0.22); }
 
 .g1-step-card:hover .g1-step-card__media--flat,
 .g1-step-card.is-active .g1-step-card__media--flat {
+  background: rgba(255, 255, 255, 0.11);
   transform: translateY(-2px);
 }
 

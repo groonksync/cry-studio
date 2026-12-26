@@ -47,7 +47,10 @@
     bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
     sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
     moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
-    alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>'
+    alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>',
+    bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+    box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'
   };
 
   /* ============================================================
@@ -224,6 +227,20 @@
   }
   document.addEventListener('visibilitychange', syncSdHeroCycle);
 
+  // Selector Vista Clara / Vista Oscura del Hero MacBook + iPhone
+  const heroStageEl = document.getElementById('sdHeroStage');
+  document.querySelectorAll('#sdHeroThemeSwitch [data-hero-theme-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.heroThemeBtn || 'light';
+      if (heroStageEl) heroStageEl.dataset.heroTheme = next;
+      document.querySelectorAll('#sdHeroThemeSwitch [data-hero-theme-btn]').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+    });
+  });
+
   /* ============================================================
      2. ESTADO 100% FICTICIO PARA AMBAS DEMOS FIELES
      ============================================================ */
@@ -316,6 +333,46 @@
         { id: 'RC-882', client: 'Inversiones Andina S.R.L.', portfolio: 'comercial', amount: 5850, method: 'Transferencia', date: '28 Nov 2026' },
         { id: 'RC-881', client: 'Mónica Quiroga', portfolio: 'comercial', amount: 4100, method: 'QR Simple', date: '04 Dic 2026' },
         { id: 'RC-880', client: 'Fernanda Lema', portfolio: 'personal', amount: 1950, method: 'QR Simple', date: '03 Dic 2026' }
+      ],
+
+      // Ventas & Stock (ComercioPro POS)
+      posTab: 'caja',
+      posQuery: '',
+      posPayMethod: 'QR Simple',
+      posProducts: [
+        { id: 'P-01', name: 'Audífonos Studio ANC', cat: 'Audio', price: 340, stock: 9 },
+        { id: 'P-02', name: 'Cargador GaN 65W', cat: 'Accesorios', price: 165, stock: 14 },
+        { id: 'P-03', name: 'Termo Acero 750ml', cat: 'Lifestyle', price: 120, stock: 6 },
+        { id: 'P-04', name: 'Teclado Mecánico 75%', cat: 'Oficina', price: 420, stock: 4 },
+        { id: 'P-05', name: 'Mouse Ergonómico Pro', cat: 'Oficina', price: 195, stock: 11 },
+        { id: 'P-06', name: 'Hub USB-C 8 en 1', cat: 'Accesorios', price: 210, stock: 5 }
+      ],
+      posCart: [
+        { id: 'P-01', qty: 1 },
+        { id: 'P-02', qty: 1 }
+      ],
+      posSales: [
+        { id: 'VT-512', items: 2, total: 535, method: 'QR Simple', time: 'Hoy · 11:20' },
+        { id: 'VT-511', items: 1, total: 420, method: 'Tarjeta', time: 'Hoy · 10:05' },
+        { id: 'VT-510', items: 3, total: 480, method: 'Efectivo', time: 'Ayer · 18:40' }
+      ],
+
+      // Reservas & Citas (AgendaPro)
+      citasTab: 'agenda',
+      citasNewClient: '',
+      citasNewService: 'Consulta / Evaluación',
+      citasNewTime: '17:00',
+      citasServices: [
+        { id: 'SV-1', name: 'Consulta / Evaluación', duration: '30 min', price: 120 },
+        { id: 'SV-2', name: 'Sesión Completa Pro', duration: '60 min', price: 250 },
+        { id: 'SV-3', name: 'Control y Seguimiento', duration: '30 min', price: 90 },
+        { id: 'SV-4', name: 'Paquete Mensual (4 citas)', duration: '4 sesiones', price: 820 }
+      ],
+      citasList: [
+        { id: 'CT-01', time: '09:30', client: 'Mariana Velasco', service: 'Sesión Completa Pro', price: 250, status: 'atendida' },
+        { id: 'CT-02', time: '11:00', client: 'Carlos Peñaranda', service: 'Consulta / Evaluación', price: 120, status: 'confirmada' },
+        { id: 'CT-03', time: '14:30', client: 'Daniela Torrico', service: 'Control y Seguimiento', price: 90, status: 'pendiente' },
+        { id: 'CT-04', time: '16:00', client: 'Sebastián Ávila', service: 'Sesión Completa Pro', price: 250, status: 'pendiente' }
       ]
     };
   }
@@ -575,7 +632,7 @@
             </div>
           </div>
 
-          <!-- Rail derecho (MonitorSidebar exacto: Agenda / Cotizar) -->
+          <!-- Rail derecho (MonitorSidebar expandido al 100% de alto) -->
           <aside class="sn-bento-side">
             <section class="sn-card">
               <div class="sn-card-head">
@@ -586,6 +643,23 @@
                 </div>
               </div>
               ${state.subWidget === 'calendar' ? renderSubCalendar() : renderSubCalc()}
+              <div class="sn-side-footer">
+                <div class="sn-card-head">
+                  <span style="font-size:11px;font-weight:700;color:var(--sn-text-strong)">Próximos vencimientos</span>
+                  <span class="sn-chip-soft">${due.length} activos</span>
+                </div>
+                <div class="sn-list">
+                  ${due.slice(0, 3).map((c) => `
+                    <div class="sn-row" style="padding:7px 9px">
+                      <div class="sn-row__copy">
+                        <strong>${esc(c.name)}</strong>
+                        <small>${esc(c.dueLabel)} · ${fmtBs(c.amount, state.hideAmounts)}</small>
+                      </div>
+                      <button type="button" class="sn-btn-emerald xs" data-sub-pay="${c.id}">Cobrar</button>
+                    </div>
+                  `).join('') || '<div style="font-size:11px;color:var(--sn-emerald);text-align:center;padding:6px">✓ Sin renovaciones pendientes</div>'}
+                </div>
+              </div>
             </section>
           </aside>
         </div>
@@ -679,7 +753,7 @@
           </div>
         </header>
         <div class="sn-content">${bodyHtml}</div>
-        <nav class="sn-bottom-nav">
+        <nav class="sn-bottom-nav" style="--nav-cols: 5">
           ${navItems.map(([id, lbl, ic]) => `<button type="button" class="sn-bnav-btn ${state.subTab === id ? 'is-active' : ''}" data-sub-tab="${id}">${ic}<span>${lbl}</span></button>`).join('')}
         </nav>
       </div>
@@ -869,23 +943,33 @@
             </div>
           </div>
 
-          <!-- Rail derecho (Resumen + Agenda rápida) -->
+          <!-- Rail derecho (Agenda de cobros al tope superior con límites claros y resumen inferior) -->
           <aside class="sn-bento-side">
             <section class="sn-card">
               <div class="sn-card-head">
                 <div class="sn-card-title">${IC.calendar}<h4>Agenda de cobros</h4></div>
                 <span class="sn-chip-soft">Dic 2026</span>
               </div>
-              <div class="sn-list">
+              <div class="sn-side-scroll">
                 ${loans.map((l) => `
-                  <div class="sn-row">
+                  <div class="sn-row" style="padding:8px 10px">
                     <div class="sn-row__copy">
                       <strong>${esc(l.client)}</strong>
-                      <small>${esc(l.due)} · ${esc(l.installments)}</small>
+                      <small>${esc(l.due)} · Cuota ${esc(l.installments)}</small>
                     </div>
-                    <strong style="font-size:12px;color:var(--sn-text-strong)">${fmtBs(l.nextInstallment, state.hideAmounts)}</strong>
+                    <div class="sn-row__right">
+                      <strong style="font-size:11.5px;color:var(--sn-text-strong)">${fmtBs(l.nextInstallment, state.hideAmounts)}</strong>
+                      ${l.remaining > 0 ? `<button type="button" class="sn-btn-emerald xs" data-fin-pay="${l.id}">Cobrar</button>` : '<span class="sn-badge sn-badge--ok">OK</span>'}
+                    </div>
                   </div>
                 `).join('')}
+              </div>
+              <div class="sn-side-footer">
+                <div class="sn-card-head">
+                  <span style="font-size:11px;color:var(--sn-muted)">Saldo cartera pendiente</span>
+                  <strong style="font-size:12.5px;color:var(--sn-text-strong)">${fmtBs(remainingTotal, state.hideAmounts)}</strong>
+                </div>
+                <button type="button" class="sn-btn-primary" style="width:100%;justify-content:center" data-fin-tab="cobros">${IC.wallet}<span>Gestionar cobros y PDF</span></button>
               </div>
             </section>
           </aside>
@@ -1028,8 +1112,371 @@
           </div>
         </header>
         <div class="sn-content">${bodyHtml}</div>
-        <nav class="sn-bottom-nav">
+        <nav class="sn-bottom-nav" style="--nav-cols: 5">
           ${navItems.map(([id, lbl, ic]) => `<button type="button" class="sn-bnav-btn ${state.finTab === id ? 'is-active' : ''}" data-fin-tab="${id}">${ic}<span>${lbl}</span></button>`).join('')}
+        </nav>
+      </div>
+    `;
+  }
+
+  /* ============================================================
+     4B. RENDER COMERCIOPRO — DEMO INTERACTIVA VENTAS & STOCK (POS)
+     ============================================================ */
+  function renderComercioPro() {
+    const todayTotal = state.posSales.filter((s) => s.time.startsWith('Hoy')).reduce((a, s) => a + s.total, 0);
+    const lowStock = state.posProducts.filter((p) => p.stock <= 5).length;
+    const cartDetailed = state.posCart
+      .map((item) => {
+        const prod = state.posProducts.find((p) => p.id === item.id);
+        return prod ? { ...prod, qty: item.qty, sub: prod.price * item.qty } : null;
+      })
+      .filter(Boolean);
+    const cartTotal = cartDetailed.reduce((a, x) => a + x.sub, 0);
+    const cartCount = cartDetailed.reduce((a, x) => a + x.qty, 0);
+
+    const navItems = [
+      ['caja', 'Caja POS', IC.bag],
+      ['stock', 'Stock', IC.box],
+      ['ventas', 'Ventas', IC.wallet]
+    ];
+
+    if (urlText) urlText.textContent = `comerciopro-demo.app / ${state.posTab}`;
+
+    let bodyHtml = '';
+    if (state.posTab === 'caja') {
+      bodyHtml = `
+        <div class="sn-home-bento">
+          <div class="sn-bento-main">
+            <div class="sn-hero-row">
+              <section class="sn-card sn-hero-balance" style="min-height: 148px;">
+                <div class="sn-card-head">
+                  <span class="sn-chip-soft">Turno activo · Caja #1</span>
+                  <span class="sn-chip-soft">${state.posSales.length} tickets</span>
+                </div>
+                <div class="sn-hero-figure-wrap">
+                  <span class="sn-hero-label">Vendido hoy</span>
+                  <div class="sn-hero-figure-line">
+                    <strong>${fmtBs(todayTotal, state.hideAmounts)}</strong>
+                    <button type="button" class="sn-eye-btn" data-toggle-mask="1" title="Ocultar / mostrar montos">${IC.eye}</button>
+                  </div>
+                </div>
+              </section>
+              <section class="sn-hero-active" style="min-height: 148px;">
+                <div class="sn-card-head">
+                  <span class="sn-active-badge"><span>INVENTARIO VIVO</span>${IC.spark}</span>
+                  <span class="sn-chip-soft" style="border:none;background:rgba(255,255,255,0.08);color:var(--sn-hero-ink)">${state.posProducts.length} SKUs</span>
+                </div>
+                <div class="sn-hero-subgrid">
+                  <button type="button" class="sn-hero-subtile" data-pos-tab="stock">
+                    <small>Unidades</small>
+                    <div>${IC.box}<span>${state.posProducts.reduce((a, p) => a + p.stock, 0)}</span></div>
+                  </button>
+                  <button type="button" class="sn-hero-subtile" data-pos-tab="stock">
+                    <small>Stock bajo</small>
+                    <div>${IC.bell}<span>${lowStock}</span></div>
+                  </button>
+                </div>
+              </section>
+            </div>
+
+            <section class="sn-card">
+              <div class="sn-card-head">
+                <div class="sn-card-title">${IC.bag}<h4>Catálogo rápido</h4></div>
+                <span class="sn-chip-soft">Toca para agregar al ticket</span>
+              </div>
+              <div class="sn-pos-grid">
+                ${state.posProducts.map((p) => `
+                  <article class="sn-prod-card">
+                    <div class="sn-prod-top">
+                      <span class="sn-prod-cat">${esc(p.cat)}</span>
+                      <span class="sn-badge ${p.stock <= 5 ? 'sn-badge--warn' : 'sn-badge--ok'}">${p.stock} uds</span>
+                    </div>
+                    <div class="sn-prod-name">${esc(p.name)}</div>
+                    <div class="sn-prod-foot">
+                      <span class="sn-prod-price">${fmtBs(p.price, state.hideAmounts)}</span>
+                      <button type="button" class="sn-btn-emerald xs" data-pos-add="${p.id}" ${p.stock === 0 ? 'disabled' : ''}>+ Agregar</button>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            </section>
+          </div>
+
+          <aside class="sn-bento-side">
+            <section class="sn-card">
+              <div class="sn-card-head">
+                <div class="sn-card-title">${IC.wallet}<h4>Ticket actual</h4></div>
+                <span class="sn-chip-soft">${cartCount} ítems</span>
+              </div>
+              <div class="sn-side-scroll">
+                ${cartDetailed.length ? cartDetailed.map((c) => `
+                  <div class="sn-row" style="padding:8px 10px">
+                    <div class="sn-row__copy">
+                      <strong>${esc(c.name)}</strong>
+                      <small>${fmtBs(c.price, state.hideAmounts)} c/u · Sub ${fmtBs(c.sub, state.hideAmounts)}</small>
+                    </div>
+                    <div class="sn-qty-ctrl">
+                      <button type="button" data-pos-dec="${c.id}" aria-label="Quitar uno">−</button>
+                      <span>${c.qty}</span>
+                      <button type="button" data-pos-add="${c.id}" aria-label="Sumar uno">+</button>
+                    </div>
+                  </div>
+                `).join('') : '<div style="text-align:center;color:var(--sn-muted);padding:24px 8px;font-size:11.5px">Agrega productos desde el catálogo para armar la venta.</div>'}
+              </div>
+              <div class="sn-side-footer">
+                <div class="sn-seg-pills" style="justify-content:space-between;width:100%">
+                  ${['QR Simple', 'Efectivo', 'Tarjeta'].map((m) => `<button type="button" class="${state.posPayMethod === m ? 'is-active' : ''}" data-pos-method="${m}" style="flex:1">${m}</button>`).join('')}
+                </div>
+                <div class="sn-card-head">
+                  <span style="font-size:12px;color:var(--sn-muted)">Total a cobrar</span>
+                  <strong style="font-size:18px;color:var(--sn-text-strong)">${fmtBs(cartTotal, state.hideAmounts)}</strong>
+                </div>
+                <button type="button" class="sn-btn-primary" style="width:100%;justify-content:center" data-pos-checkout="1" ${cartTotal === 0 ? 'disabled' : ''}>${IC.check}<span>Cobrar venta (${state.posPayMethod})</span></button>
+              </div>
+            </section>
+          </aside>
+        </div>
+      `;
+    } else if (state.posTab === 'stock') {
+      const q = state.posQuery.trim().toLowerCase();
+      const prods = state.posProducts.filter((p) => !q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q));
+      bodyHtml = `
+        <div class="sn-search-bar">
+          <input type="search" class="sn-search-input" placeholder="Buscar producto o categoría..." value="${esc(state.posQuery)}" data-pos-search="1" />
+          <span class="sn-chip-soft">${prods.length} productos</span>
+        </div>
+        <div class="sn-list">
+          ${prods.map((p) => `
+            <div class="sn-row">
+              <div class="sn-row__left">
+                <div class="sn-avatar">${IC.box}</div>
+                <div class="sn-row__copy">
+                  <strong>${esc(p.name)}</strong>
+                  <small>${esc(p.id)} · ${esc(p.cat)} · Precio ${fmtBs(p.price, state.hideAmounts)}</small>
+                </div>
+              </div>
+              <div class="sn-row__right">
+                <span class="sn-badge ${p.stock <= 5 ? 'sn-badge--warn' : 'sn-badge--ok'}">${p.stock} en stock</span>
+                <button type="button" class="sn-btn-emerald xs" data-pos-restock="${p.id}">+5 Reponer</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } else {
+      bodyHtml = `
+        <section class="sn-card">
+          <div class="sn-card-head">
+            <div class="sn-card-title">${IC.file}<h4>Historial de tickets emitidos</h4></div>
+            <span class="sn-chip-soft">${state.posSales.length} ventas</span>
+          </div>
+          <div class="sn-list">
+            ${state.posSales.map((s) => `
+              <div class="sn-row">
+                <div class="sn-row__left">
+                  <div class="sn-avatar" style="color:var(--sn-emerald)">${IC.check}</div>
+                  <div class="sn-row__copy"><strong>Ticket ${esc(s.id)}</strong><small>${s.items} productos · ${esc(s.method)} · ${esc(s.time)}</small></div>
+                </div>
+                <div class="sn-row__right">
+                  <strong style="color:var(--sn-emerald);font-size:12.5px">+${fmtBs(s.total, state.hideAmounts)}</strong>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    return `
+      <div class="sn-shell">
+        <header class="sn-topbar">
+          <div class="sn-top-left">
+            <span class="sn-brand-pill"><i class="sn-brand-dot"></i>ComercioPro</span>
+          </div>
+          <nav class="sn-top-nav" aria-label="Navegación Ventas y Stock">
+            ${navItems.map(([id, lbl]) => `<button type="button" class="sn-nav-pill ${state.posTab === id ? 'is-active' : ''}" data-pos-tab="${id}">${lbl}</button>`).join('')}
+          </nav>
+          <div class="sn-top-right">
+            <button type="button" class="sn-round-btn" data-toggle-theme="1" title="Cambiar modo Claro / Oscuro">${state.theme === 'dark' ? IC.sun : IC.moon}</button>
+            <button type="button" class="sn-round-btn" data-pos-tab="stock" title="Alertas de stock">${IC.bell}${lowStock ? `<span class="sn-bell-badge">${lowStock}</span>` : ''}</button>
+            <button type="button" class="sn-ai-pill" data-open-ai="pos">${IC.spark}<span>IA</span></button>
+          </div>
+        </header>
+        <div class="sn-content">${bodyHtml}</div>
+        <nav class="sn-bottom-nav" style="--nav-cols: 3">
+          ${navItems.map(([id, lbl, ic]) => `<button type="button" class="sn-bnav-btn ${state.posTab === id ? 'is-active' : ''}" data-pos-tab="${id}">${ic}<span>${lbl}</span></button>`).join('')}
+        </nav>
+      </div>
+    `;
+  }
+
+  /* ============================================================
+     4C. RENDER AGENDAPRO — DEMO INTERACTIVA RESERVAS & CITAS
+     ============================================================ */
+  function renderAgendaPro() {
+    const confirmed = state.citasList.filter((c) => c.status === 'confirmada' || c.status === 'atendida').length;
+    const pending = state.citasList.filter((c) => c.status === 'pendiente').length;
+    const estIncome = state.citasList.reduce((a, c) => a + c.price, 0);
+
+    const navItems = [
+      ['agenda', 'Agenda hoy', IC.calendar],
+      ['servicios', 'Servicios', IC.layers],
+      ['clientes', 'Clientes', IC.users]
+    ];
+
+    if (urlText) urlText.textContent = `agendapro-demo.app / ${state.citasTab}`;
+
+    let bodyHtml = '';
+    if (state.citasTab === 'agenda') {
+      const badgeMap = {
+        atendida: ['Atendida', 'sn-badge--ok'],
+        confirmada: ['Confirmada', 'sn-badge--ok'],
+        pendiente: ['Pendiente', 'sn-badge--warn']
+      };
+      bodyHtml = `
+        <div class="sn-home-bento">
+          <div class="sn-bento-main">
+            <div class="sn-hero-row">
+              <section class="sn-card sn-hero-balance" style="min-height: 146px;">
+                <div class="sn-card-head">
+                  <span class="sn-chip-soft">Hoy · 25 Dic 2026</span>
+                  <span class="sn-chip-soft">${state.citasList.length} turnos</span>
+                </div>
+                <div class="sn-hero-figure-wrap">
+                  <span class="sn-hero-label">Ingreso agendado hoy</span>
+                  <div class="sn-hero-figure-line">
+                    <strong>${fmtBs(estIncome, state.hideAmounts)}</strong>
+                    <button type="button" class="sn-eye-btn" data-toggle-mask="1" title="Ocultar / mostrar montos">${IC.eye}</button>
+                  </div>
+                </div>
+              </section>
+              <section class="sn-hero-active" style="min-height: 146px;">
+                <div class="sn-card-head">
+                  <span class="sn-active-badge"><span>AGENDA EN VIVO</span>${IC.spark}</span>
+                  <span class="sn-chip-soft" style="border:none;background:rgba(255,255,255,0.08);color:var(--sn-hero-ink)">${Math.round((confirmed / Math.max(1, state.citasList.length)) * 100)}% ok</span>
+                </div>
+                <div class="sn-hero-subgrid">
+                  <div class="sn-hero-subtile">
+                    <small>Confirmadas</small>
+                    <div>${IC.check}<span>${confirmed}</span></div>
+                  </div>
+                  <div class="sn-hero-subtile">
+                    <small>Por confirmar</small>
+                    <div>${IC.clock}<span>${pending}</span></div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <section class="sn-card">
+              <div class="sn-card-head">
+                <div class="sn-card-title">${IC.calendar}<h4>Turnos del día</h4></div>
+                <span class="sn-chip-soft">Confirmación WhatsApp 1 clic</span>
+              </div>
+              <div class="sn-list">
+                ${state.citasList.map((c) => {
+                  const [lbl, cls] = badgeMap[c.status] || badgeMap.pendiente;
+                  return `
+                    <div class="sn-row">
+                      <div class="sn-row__left">
+                        <span class="sn-slot-time">${esc(c.time)}</span>
+                        <div class="sn-row__copy">
+                          <strong>${esc(c.client)}</strong>
+                          <small>${esc(c.service)} · ${fmtBs(c.price, state.hideAmounts)}</small>
+                        </div>
+                      </div>
+                      <div class="sn-row__right">
+                        <span class="sn-badge ${cls}">${lbl}</span>
+                        ${c.status === 'pendiente' ? `<button type="button" class="sn-btn-emerald xs" data-cita-confirm="${c.id}">Confirmar</button>` : ''}
+                        <button type="button" class="sn-wa-circle" data-cita-wa="${c.id}" title="Recordatorio WhatsApp">${IC.wa}</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+          </div>
+
+          <aside class="sn-bento-side">
+            <section class="sn-card">
+              <div class="sn-card-head">
+                <div class="sn-card-title">${IC.plus}<h4>Nueva reserva</h4></div>
+                <span class="sn-chip-soft">Rápida</span>
+              </div>
+              <div class="sn-mini-form">
+                <input type="text" class="sn-mini-input" placeholder="Nombre del cliente (ficticio)" value="${esc(state.citasNewClient)}" data-cita-input="client" />
+                <select class="sn-mini-select" data-cita-input="service">
+                  ${state.citasServices.map((s) => `<option value="${esc(s.name)}" ${state.citasNewService === s.name ? 'selected' : ''}>${esc(s.name)} · ${fmtBs(s.price)}</option>`).join('')}
+                </select>
+                <select class="sn-mini-select" data-cita-input="time">
+                  ${['10:15', '12:00', '15:15', '17:00', '18:00'].map((t) => `<option value="${t}" ${state.citasNewTime === t ? 'selected' : ''}>Horario ${t}</option>`).join('')}
+                </select>
+                <button type="button" class="sn-btn-primary" style="width:100%;justify-content:center" data-cita-add="1">${IC.plus}<span>Agendar cita ahora</span></button>
+              </div>
+              <div class="sn-side-footer">
+                <div class="sn-insight-pill">${IC.spark}<span>Evita ausencias enviando recordatorios automáticos 2 h antes por WhatsApp.</span></div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      `;
+    } else if (state.citasTab === 'servicios') {
+      bodyHtml = `
+        <div class="sn-cards-2">
+          ${state.citasServices.map((s) => `
+            <article class="sn-card">
+              <div class="sn-card-head">
+                <strong style="font-size:14px;color:var(--sn-text-strong)">${esc(s.name)}</strong>
+                <span class="sn-badge sn-badge--ok">${esc(s.duration)}</span>
+              </div>
+              <div class="sn-card-head">
+                <span style="font-size:16px;font-weight:760;color:var(--sn-text-strong)">${fmtBs(s.price, state.hideAmounts)}</span>
+                <button type="button" class="sn-btn-emerald xs" data-cita-pick-service="${esc(s.name)}">Agendar</button>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    } else {
+      bodyHtml = `
+        <section class="sn-card">
+          <div class="sn-card-head">
+            <div class="sn-card-title">${IC.users}<h4>Directorio de clientes frecuentes</h4></div>
+            <span class="sn-chip-soft">${state.citasList.length} activos</span>
+          </div>
+          <div class="sn-list">
+            ${state.citasList.map((c) => `
+              <div class="sn-row">
+                <div class="sn-row__left">
+                  <div class="sn-avatar">${initials(c.client)}</div>
+                  <div class="sn-row__copy"><strong>${esc(c.client)}</strong><small>Último turno: ${esc(c.service)} · ${esc(c.time)}</small></div>
+                </div>
+                <button type="button" class="sn-wa-circle" data-cita-wa="${c.id}" title="Escribir por WhatsApp">${IC.wa}</button>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    return `
+      <div class="sn-shell">
+        <header class="sn-topbar">
+          <div class="sn-top-left">
+            <span class="sn-brand-pill"><i class="sn-brand-dot"></i>AgendaPro</span>
+          </div>
+          <nav class="sn-top-nav" aria-label="Navegación Reservas y Citas">
+            ${navItems.map(([id, lbl]) => `<button type="button" class="sn-nav-pill ${state.citasTab === id ? 'is-active' : ''}" data-cita-tab="${id}">${lbl}</button>`).join('')}
+          </nav>
+          <div class="sn-top-right">
+            <button type="button" class="sn-round-btn" data-toggle-theme="1" title="Cambiar modo Claro / Oscuro">${state.theme === 'dark' ? IC.sun : IC.moon}</button>
+            <button type="button" class="sn-round-btn" data-cita-tab="agenda" title="Por confirmar">${IC.bell}${pending ? `<span class="sn-bell-badge">${pending}</span>` : ''}</button>
+            <button type="button" class="sn-ai-pill" data-open-ai="citas">${IC.spark}<span>IA</span></button>
+          </div>
+        </header>
+        <div class="sn-content">${bodyHtml}</div>
+        <nav class="sn-bottom-nav" style="--nav-cols: 3">
+          ${navItems.map(([id, lbl, ic]) => `<button type="button" class="sn-bnav-btn ${state.citasTab === id ? 'is-active' : ''}" data-cita-tab="${id}">${ic}<span>${lbl}</span></button>`).join('')}
         </nav>
       </div>
     `;
@@ -1054,16 +1501,26 @@
       frame.classList.add(`is-${state.device}`);
       frame.dataset.activeSystem = state.system;
     }
+    const laptopBase = document.getElementById('sdLaptopBase');
+    if (laptopBase) laptopBase.classList.toggle('is-hidden', state.device !== 'desktop');
     if (root) root.dataset.demoTheme = state.theme;
     if (captionText && contextCta) {
       if (state.system === 'suscripciones') {
         captionText.innerHTML =
-          '<strong>NubePass · Módulo de Suscripciones y Cobranza</strong><span>Estética Bento + Lima del sistema real: balance, ocupación, grupos familiares, WhatsApp, agenda y cotizador. Datos 100% ficticios.</span>';
+          '<strong>NubePass · Módulo de Suscripciones y Cobranza</strong><span>Estética Bento + Lima del sistema real: balance, ocupación, grupos familiares, WhatsApp, monitor ampliado y cotizador. Datos 100% ficticios.</span>';
         contextCta.href = waUrl('Hola CRY Studio, probé la demo de NubePass (Suscripciones y Cobranza) y quiero un sistema similar personalizado para mi negocio.');
+      } else if (state.system === 'finanzas') {
+        captionText.innerHTML =
+          '<strong>CapitalPro · Módulo de Finanzas y Préstamos</strong><span>Estética Bento + Lima del sistema real: multi-cartera, salud de cartera, flujo de caja, agenda de cobros y simulador. Datos 100% ficticios.</span>';
+        contextCta.href = waUrl('Hola CRY Studio, probé la demo de CapitalPro (Finanzas y Préstamos) y quiero un sistema similar a medida para mi empresa.');
+      } else if (state.system === 'pos') {
+        captionText.innerHTML =
+          '<strong>ComercioPro · Punto de Venta (POS) e Inventario</strong><span>Caja rápida, carrito interactivo, cobro con QR Simple/Efectivo/Tarjeta, descuento automático de stock y tickets. Datos 100% ficticios.</span>';
+        contextCta.href = waUrl('Hola CRY Studio, probé la demo de ComercioPro (Ventas y Stock POS) y quiero un sistema a medida para mi tienda.');
       } else {
         captionText.innerHTML =
-          '<strong>CapitalPro · Módulo de Finanzas y Préstamos</strong><span>Estética Bento + Lima del sistema real: multi-cartera, salud de cartera, flujo de caja 12M, cobros y simulador. Datos 100% ficticios.</span>';
-        contextCta.href = waUrl('Hola CRY Studio, probé la demo de CapitalPro (Finanzas y Préstamos) y quiero un sistema similar a medida para mi empresa.');
+          '<strong>AgendaPro · Reservas, Turnos y Citas</strong><span>Ideal para clínicas, barberías, spas y estudios: agenda del día, alta rápida de reservas y confirmación por WhatsApp. Datos 100% ficticios.</span>';
+        contextCta.href = waUrl('Hola CRY Studio, probé la demo de AgendaPro (Reservas y Citas) y quiero un sistema a medida para mi negocio.');
       }
     }
   }
@@ -1071,7 +1528,10 @@
   function render() {
     if (!root) return;
     syncShellControls();
-    root.innerHTML = state.system === 'suscripciones' ? renderNubePass() : renderCapitalPro();
+    if (state.system === 'suscripciones') root.innerHTML = renderNubePass();
+    else if (state.system === 'finanzas') root.innerHTML = renderCapitalPro();
+    else if (state.system === 'pos') root.innerHTML = renderComercioPro();
+    else root.innerHTML = renderAgendaPro();
   }
 
   document.querySelectorAll('#sysSwitch [data-system]').forEach((btn) => {
@@ -1137,12 +1597,15 @@
         return;
       }
       if (el.dataset.openAi) {
-        const isFin = el.dataset.openAi === 'finanzas';
+        const aiCopy = {
+          finanzas: '✦ *Análisis CapitalPro Demo*\n• 75% de tu cartera está al día.\n• Prioridad de hoy: Jorge Benítez (Bs. 3.720) y Roberto Cáceres (atraso).\n• Sugerencia: enviar recordatorio automático por WhatsApp antes de las 18:00.',
+          suscripciones: '✦ *Análisis NubePass Demo*\n• Ocupación global: 76% (5 plazas libres listas para asignar).\n• 4 clientes por renovar este mes suman Bs. 170.\n• Margen neto estimado: +Bs. 1.690/mes.',
+          pos: '✦ *Análisis ComercioPro POS*\n• Producto estrella del turno: Audífonos Studio ANC.\n• Alerta de reposición: Teclado Mecánico 75% (4 uds) y Hub USB-C (5 uds).\n• Sugerencia: activar combo oficina con 8% de descuento.',
+          citas: '✦ *Análisis AgendaPro Citas*\n• 2 turnos pendientes de confirmación para esta tarde.\n• Sugerencia: enviar recordatorio WhatsApp en 1 clic para reducir ausencias.'
+        };
         openModal(
           'Asistente IA · Resumen en vivo',
-          `<div class="dm-wa-bubble">${isFin
-            ? '✦ *Análisis CapitalPro Demo*\n• 75% de tu cartera está al día.\n• Prioridad de hoy: Jorge Benítez (Bs. 3.720) y Roberto Cáceres (atraso).\n• Sugerencia: enviar recordatorio automático por WhatsApp antes de las 18:00.'
-            : '✦ *Análisis NubePass Demo*\n• Ocupación global: 76% (5 plazas libres listas para asignar).\n• 4 clientes por renovar este mes suman Bs. 170.\n• Margen neto estimado: +Bs. 1.690/mes.'}</div><small style="color:#8c8c94">Asistente integrado en ambos sistemas reales (datos ficticios).</small>`
+          `<div class="dm-wa-bubble">${aiCopy[el.dataset.openAi] || aiCopy.suscripciones}</div><small style="color:#8c8c94">Asistente integrado en nuestros sistemas a medida (datos ficticios).</small>`
         );
         return;
       }
@@ -1258,6 +1721,108 @@
         if (r) {
           openModal(`Comprobante PDF · ${r.id}`, `<div class="dm-receipt"><div><span>Recibo</span><strong>${esc(r.id)}</strong></div><div><span>Titular</span><strong>${esc(r.client)}</strong></div><div><span>Fecha</span><strong>${esc(r.date)}</strong></div><div><span>Monto</span><strong style="color:#a5ec6d">${fmtBs(r.amount)}</strong></div></div>`);
         }
+        return;
+      }
+
+      // Ventas & Stock (POS)
+      if (el.dataset.posTab) { state.posTab = el.dataset.posTab; render(); return; }
+      if (el.dataset.posMethod) { state.posPayMethod = el.dataset.posMethod; render(); return; }
+      if (el.dataset.posAdd) {
+        const prod = state.posProducts.find((p) => p.id === el.dataset.posAdd);
+        if (prod && prod.stock > 0) {
+          const existing = state.posCart.find((i) => i.id === prod.id);
+          const curQty = existing ? existing.qty : 0;
+          if (curQty < prod.stock) {
+            if (existing) existing.qty += 1;
+            else state.posCart.push({ id: prod.id, qty: 1 });
+            render();
+            showToast(`Agregado · ${prod.name}`);
+          } else {
+            showToast(`Stock máximo alcanzado (${prod.stock} uds)`);
+          }
+        }
+        return;
+      }
+      if (el.dataset.posDec) {
+        const idx = state.posCart.findIndex((i) => i.id === el.dataset.posDec);
+        if (idx >= 0) {
+          state.posCart[idx].qty -= 1;
+          if (state.posCart[idx].qty <= 0) state.posCart.splice(idx, 1);
+          render();
+        }
+        return;
+      }
+      if (el.dataset.posCheckout) {
+        let total = 0;
+        let itemsCount = 0;
+        state.posCart.forEach((item) => {
+          const p = state.posProducts.find((x) => x.id === item.id);
+          if (p) {
+            const take = Math.min(p.stock, item.qty);
+            p.stock -= take;
+            total += p.price * take;
+            itemsCount += take;
+          }
+        });
+        if (itemsCount > 0) {
+          const ticketId = `VT-${513 + state.posSales.length}`;
+          state.posSales.unshift({ id: ticketId, items: itemsCount, total, method: state.posPayMethod, time: 'Hoy · Ahora' });
+          state.posCart = [];
+          render();
+          showToast(`Venta ${ticketId} cobrada · ${fmtBs(total)}`);
+          openModal(`Ticket ${ticketId}`, `<div class="dm-receipt"><div><span>Ticket</span><strong>${ticketId}</strong></div><div><span>Artículos</span><strong>${itemsCount} uds</strong></div><div><span>Pago</span><strong>${esc(state.posPayMethod)}</strong></div><div><span>Total</span><strong style="color:#a5ec6d">${fmtBs(total)}</strong></div></div>`);
+        }
+        return;
+      }
+      if (el.dataset.posRestock) {
+        const p = state.posProducts.find((x) => x.id === el.dataset.posRestock);
+        if (p) {
+          p.stock += 5;
+          render();
+          showToast(`Stock repuesto · ${p.name} (${p.stock} uds)`);
+        }
+        return;
+      }
+
+      // Reservas & Citas
+      if (el.dataset.citaTab) { state.citasTab = el.dataset.citaTab; render(); return; }
+      if (el.dataset.citaConfirm) {
+        const c = state.citasList.find((x) => x.id === el.dataset.citaConfirm);
+        if (c) {
+          c.status = 'confirmada';
+          render();
+          showToast(`Turno confirmado · ${c.client} (${c.time})`);
+        }
+        return;
+      }
+      if (el.dataset.citaWa) {
+        const c = state.citasList.find((x) => x.id === el.dataset.citaWa);
+        if (c) {
+          openModal('Recordatorio de cita · WhatsApp', `<div class="dm-wa-bubble">Hola ${esc(c.client.split(' ')[0])}, te recordamos tu cita en *AgendaPro Demo*.\n\n• Servicio: *${esc(c.service)}*\n• Hora: *${esc(c.time)}*\n• Tarifa: ${fmtBs(c.price)}\n\nResponde *OK* para confirmar asistencia.</div>`);
+        }
+        return;
+      }
+      if (el.dataset.citaPickService) {
+        state.citasNewService = el.dataset.citaPickService;
+        state.citasTab = 'agenda';
+        render();
+        showToast(`Servicio seleccionado: ${state.citasNewService}`);
+        return;
+      }
+      if (el.dataset.citaAdd) {
+        const name = (state.citasNewClient || '').trim() || 'Luciana Méndez';
+        const svc = state.citasServices.find((s) => s.name === state.citasNewService) || state.citasServices[0];
+        state.citasList.push({
+          id: `CT-0${state.citasList.length + 1}`,
+          time: state.citasNewTime || '17:00',
+          client: name,
+          service: svc.name,
+          price: svc.price,
+          status: 'confirmada'
+        });
+        state.citasNewClient = '';
+        render();
+        showToast(`Reserva agendada · ${name} (${state.citasNewTime})`);
       }
     });
 
@@ -1269,7 +1834,10 @@
         state.finFilter = 'all';
         render();
         showToast(`Cartera activa: ${state.finPortfolios[state.finPortfolio].label}`);
+        return;
       }
+      if (t.dataset.citaInput === 'service') state.citasNewService = t.value;
+      if (t.dataset.citaInput === 'time') state.citasNewTime = t.value;
     });
 
     root.addEventListener('input', (e) => {
@@ -1316,6 +1884,18 @@
         render();
         const inp = root.querySelector('[data-fin-search]');
         if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+        return;
+      }
+      if (t.dataset.posSearch) {
+        const pos = t.selectionStart;
+        state.posQuery = t.value;
+        render();
+        const inp = root.querySelector('[data-pos-search]');
+        if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+        return;
+      }
+      if (t.dataset.citaInput === 'client') {
+        state.citasNewClient = t.value;
       }
     });
   }

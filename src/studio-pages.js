@@ -195,6 +195,71 @@
     });
   });
 
+  // Selector rápido Escritorio / Móvil dentro de cada tarjeta de Casos Reales
+  document.querySelectorAll('.web-card__mode-switch').forEach((sw) => {
+    sw.addEventListener('click', (e) => {
+      const btn = e.target.closest('.web-mode-btn');
+      if (!btn) return;
+      e.stopPropagation();
+      const card = sw.closest('.web-card');
+      const mode = btn.dataset.cardMode || 'desktop';
+      if (card) card.setAttribute('data-view', mode);
+      sw.querySelectorAll('.web-mode-btn').forEach((b) => {
+        b.classList.toggle('is-active', b === btn);
+      });
+    });
+  });
+
+  // Preguntas clave interactivas: filtros por categoría + acordeón exclusivo suave
+  const faqTabs = document.getElementById('webFaqTabs');
+  const faqList = document.getElementById('webFaqList');
+  if (faqList) {
+    const items = Array.from(faqList.querySelectorAll('.web-acc-item'));
+    items.forEach((item) => {
+      const btn = item.querySelector('.web-acc-trigger');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const willOpen = !item.classList.contains('is-open');
+        items.forEach((other) => {
+          other.classList.remove('is-open');
+          const ob = other.querySelector('.web-acc-trigger');
+          if (ob) ob.setAttribute('aria-expanded', 'false');
+        });
+        if (willOpen) {
+          item.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    if (faqTabs) {
+      faqTabs.addEventListener('click', (e) => {
+        const tab = e.target.closest('.web-faq-tab');
+        if (!tab) return;
+        const cat = tab.dataset.faqCat || 'all';
+        faqTabs.querySelectorAll('.web-faq-tab').forEach((t) => {
+          const on = t === tab;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', String(on));
+        });
+        let firstShown = null;
+        items.forEach((item) => {
+          const match = cat === 'all' || item.dataset.faqItem === cat;
+          item.hidden = !match;
+          item.classList.remove('is-open');
+          const b = item.querySelector('.web-acc-trigger');
+          if (b) b.setAttribute('aria-expanded', 'false');
+          if (match && !firstShown) firstShown = item;
+        });
+        if (firstShown) {
+          firstShown.classList.add('is-open');
+          const b = firstShown.querySelector('.web-acc-trigger');
+          if (b) b.setAttribute('aria-expanded', 'true');
+        }
+      });
+    }
+  }
+
   if (deviceToggle) {
     deviceToggle.addEventListener('click', (e) => {
       const btn = e.target.closest('.duration-tab');
