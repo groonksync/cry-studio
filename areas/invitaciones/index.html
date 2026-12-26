@@ -21,7 +21,7 @@
   <link id="invTemplateFonts" href="https://fonts.googleapis.com/css2?family=Carattere&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=MonteCarlo&family=Newsreader:ital,wght@0,400;0,500;1,400&family=Parisienne&family=Spectral+SC:wght@500;600&display=swap" rel="stylesheet" media="print" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Carattere&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=MonteCarlo&family=Newsreader:ital,wght@0,400;0,500;1,400&family=Parisienne&family=Spectral+SC:wght@500;600&display=swap" rel="stylesheet" /></noscript>
 
-  <link rel="stylesheet" href="/src/styles.css?v=20261225opt3" />
+  <link rel="stylesheet" href="/src/styles.css?v=20261225plan1" />
   <link rel="stylesheet" href="/areas/invitaciones/invitaciones.css?v=20261225mob2" />
   <link rel="stylesheet" href="/areas/invitaciones/templates.css?v=20261225i" />
 </head>
@@ -59,7 +59,34 @@
     <!-- ======================================================
          1. HERO SPLIT-STAGE + CARRUSEL 3D FLUIDO (CUADROS LISOS)
          ====================================================== -->
-    <section class="inv-hero" id="escena">
+    <section class="inv-hero cry-skel-host" id="escena" data-skel-host="page" data-skel-target="invCarouselViewport">
+      <div class="cry-skel-layer cry-page-skel cry-page-skel--split" aria-hidden="true">
+        <div class="cry-ps__split-grid">
+          <div class="cry-ps__col" style="gap: 14px;">
+            <span class="cry-skel-pill" style="width: 180px; height: 16px;"></span>
+            <span class="cry-skel-title" style="width: 86%; height: 42px;"></span>
+            <span class="cry-skel-line" style="width: 94%; height: 14px;"></span>
+            <span class="cry-skel-line" style="width: 78%; height: 14px;"></span>
+            <div class="cry-ps__row" style="margin-top: 6px;">
+              <span class="cry-skel-btn" style="width: 196px; height: 44px;"></span>
+              <span class="cry-skel-btn" style="width: 122px; height: 44px;"></span>
+            </div>
+            <div class="cry-ps__row">
+              <span class="cry-skel-pill" style="width: 112px; height: 20px;"></span>
+              <span class="cry-skel-pill" style="width: 102px; height: 20px;"></span>
+            </div>
+          </div>
+          <div class="cry-ps__col" style="align-items: center; gap: 14px;">
+            <div class="cry-ps__row">
+              <span class="cry-skel-btn" style="width: 84px; height: 34px;"></span>
+              <span class="cry-skel-btn" style="width: 88px; height: 34px;"></span>
+              <span class="cry-skel-btn" style="width: 78px; height: 34px;"></span>
+            </div>
+            <div class="cry-skel-card" style="width: min(270px, 72vw); height: 340px; border-radius: 20px;"></div>
+            <span class="cry-skel-line" style="width: 180px; height: 14px;"></span>
+          </div>
+        </div>
+      </div>
       <div class="inv-ambient-glow" id="invAmbientGlow" aria-hidden="true"></div>
 
       <div class="container inv-hero__grid">
@@ -586,6 +613,6 @@
   <script src="/areas/invitaciones/data.js?v=20261225i" defer></script>
   <script src="/areas/invitaciones/engines.js?v=20261225i" defer></script>
   <script src="/areas/invitaciones/invitaciones.js?v=20261225opt" defer></script>
-  <script src="/src/wa-widget.js?v=20261225opt3" defer></script>
+  <script src="/src/wa-widget.js?v=20261225plan1" defer></script>
 </body>
 </html>

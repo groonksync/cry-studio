@@ -53,59 +53,81 @@
   }
 
   // ============================================================
-  // SKELETON LOADER GLOBAL (5 MÓDULOS · SHIMMER 60FPS CON FAILSAFE)
+  // SKELETON LOADER GLOBAL DETALLADO (5 MÓDULOS · SALIDA SUAVE ~320MS)
   // ============================================================
   const initCrySkeletons = () => {
+    const bootTs = performance.now();
+    const MIN_VISIBLE_MS = 320;
     const hosts = document.querySelectorAll('[data-skel-host]');
+
     hosts.forEach((host) => {
-      const markReady = () => {
-        if (host.classList.contains('is-skel-ready')) return;
-        host.classList.add('is-skel-ready');
+      let done = false;
+      const markReady = (immediate = false) => {
+        if (done || host.classList.contains('is-skel-ready')) return;
+        done = true;
+        const elapsed = performance.now() - bootTs;
+        const wait = immediate ? 0 : Math.max(0, MIN_VISIBLE_MS - elapsed);
+        if (wait <= 12) {
+          requestAnimationFrame(() => host.classList.add('is-skel-ready'));
+        } else {
+          setTimeout(() => host.classList.add('is-skel-ready'), Math.round(wait));
+        }
       };
 
       const mode = host.getAttribute('data-skel-host') || 'media';
       if (mode === 'iframe') {
         const iframe = host.querySelector('iframe');
         if (iframe) {
-          iframe.addEventListener('load', markReady);
+          iframe.addEventListener('load', () => markReady(true));
         }
         return;
       }
 
-      if (mode === 'dom') {
-        const checkDom = () => {
-          const targetId = host.getAttribute('data-skel-target');
-          const el = targetId ? document.getElementById(targetId) : host;
-          if (el && el.children.length > 0 && !el.querySelector(':scope > .cry-skel-layer:only-child')) {
-            requestAnimationFrame(markReady);
+      if (mode === 'dom' || mode === 'page') {
+        const targetId = host.getAttribute('data-skel-target');
+        const checkReady = () => {
+          const el = targetId ? document.getElementById(targetId) : null;
+          const domOk = !targetId || Boolean(el && el.children.length > 0);
+          const priImgs = Array.from(host.querySelectorAll('img[fetchpriority="high"], img[loading="eager"]')).filter(
+            (img) => !img.closest('.cry-skel-layer')
+          );
+          const imgsOk = priImgs.every((img) => img.complete && img.naturalWidth > 0);
+          if (domOk && (imgsOk || priImgs.length === 0)) {
+            markReady(false);
             return true;
           }
           return false;
         };
-        if (!checkDom()) {
+
+        if (!checkReady()) {
           const mo = new MutationObserver(() => {
-            if (checkDom()) mo.disconnect();
+            if (checkReady()) mo.disconnect();
           });
           mo.observe(host, { childList: true, subtree: true });
+          host.querySelectorAll('img[fetchpriority="high"], img[loading="eager"]').forEach((img) => {
+            if (img.closest('.cry-skel-layer')) return;
+            img.addEventListener('load', checkReady, { once: true });
+            img.addEventListener('error', checkReady, { once: true });
+          });
           setTimeout(() => {
             mo.disconnect();
-            markReady();
+            markReady(false);
           }, 1500);
         }
         return;
       }
 
-      // Modo media: espera a la primera imagen o video clave dentro del host
+      // Modo media: espera a las imágenes reales dentro del host
       const imgs = Array.from(host.querySelectorAll('img')).filter((img) => !img.closest('.cry-skel-layer'));
       if (imgs.length === 0) {
-        requestAnimationFrame(markReady);
+        markReady(false);
         return;
       }
 
       let pending = 0;
       const doneOne = () => {
         pending -= 1;
-        if (pending <= 0) markReady();
+        if (pending <= 0) markReady(false);
       };
 
       imgs.forEach((img) => {
@@ -116,9 +138,9 @@
       });
 
       if (pending === 0) {
-        requestAnimationFrame(markReady);
+        markReady(false);
       } else {
-        setTimeout(markReady, 1600);
+        setTimeout(() => markReady(false), 1600);
       }
     });
 
@@ -130,7 +152,7 @@
         document.querySelectorAll('[data-preview-project]').forEach((btn) => {
           btn.addEventListener('click', () => {
             frameHost.classList.remove('is-skel-ready');
-            setTimeout(() => frameHost.classList.add('is-skel-ready'), 2600);
+            setTimeout(() => frameHost.classList.add('is-skel-ready'), 2400);
           });
         });
       }

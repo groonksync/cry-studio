@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/src/styles.css?v=20261225opt3" />
+  <link rel="stylesheet" href="/src/styles.css?v=20261225plan1" />
 </head>
 <body class="studio-page has-web-ambient">
 
@@ -55,8 +55,31 @@
   </header>
 
   <main>
-    <!-- Hero claro y directo con tarjeta glass protagonista de Bs. 500 -->
-    <section class="studio-hero">
+    <!-- Hero claro y directo con tarjeta glass protagonista de Bs. 500 + Skeleton Loader detallado -->
+    <section class="studio-hero cry-skel-host" data-skel-host="page">
+      <div class="cry-skel-layer cry-page-skel cry-page-skel--web" aria-hidden="true">
+        <div class="cry-ps__head">
+          <span class="cry-skel-pill" style="width: 168px; height: 14px;"></span>
+          <span class="cry-skel-title" style="width: min(420px, 82vw); height: 38px;"></span>
+          <span class="cry-skel-title" style="width: min(260px, 60vw); height: 34px;"></span>
+        </div>
+        <div class="cry-ps__web-price">
+          <div class="cry-ps__col">
+            <span class="cry-skel-title" style="width: 140px; height: 54px;"></span>
+          </div>
+          <div class="cry-ps__col" style="gap: 11px;">
+            <span class="cry-skel-pill" style="width: 185px; height: 22px;"></span>
+            <div class="cry-ps__row"><span class="cry-skel-icon" style="width: 18px; height: 18px; border-radius: 999px;"></span><span class="cry-skel-line" style="width: 82%; height: 13px;"></span></div>
+            <div class="cry-ps__row"><span class="cry-skel-icon" style="width: 18px; height: 18px; border-radius: 999px;"></span><span class="cry-skel-line" style="width: 74%; height: 13px;"></span></div>
+            <div class="cry-ps__row"><span class="cry-skel-icon" style="width: 18px; height: 18px; border-radius: 999px;"></span><span class="cry-skel-line" style="width: 68%; height: 13px;"></span></div>
+          </div>
+        </div>
+        <div class="cry-ps__row" style="justify-content: center; gap: 10px;">
+          <span class="cry-skel-btn" style="width: 140px; height: 38px;"></span>
+          <span class="cry-skel-btn" style="width: 120px; height: 38px;"></span>
+          <span class="cry-skel-btn" style="width: 120px; height: 38px;"></span>
+        </div>
+      </div>
       <div class="container studio-hero__inner">
         <span class="mono-label studio-eyebrow">DISEÑO WEB · CRY STUDIO</span>
         <h1 class="studio-hero__title">
@@ -549,6 +572,6 @@
   </a>
 
   <script src="/src/studio-pages.js?v=20261225opt" defer></script>
-  <script src="/src/wa-widget.js?v=20261225opt3" defer></script>
+  <script src="/src/wa-widget.js?v=20261225plan1" defer></script>
 </body>
 </html>

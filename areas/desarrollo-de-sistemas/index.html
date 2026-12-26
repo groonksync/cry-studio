@@ -18,7 +18,7 @@
   <link rel="preload" as="image" href="/areas/google-one/media/macbook-frontal-base.webp?v=20261216c" fetchpriority="high" />
   <link rel="preload" as="image" href="/areas/google-one/media/macbook-frontal-lid.webp?v=20261216c" fetchpriority="high" />
   <link rel="preload" as="image" href="/areas/google-one/media/iphone-pro-spaceblack.webp?v=20261216c" fetchpriority="high" />
-  <link rel="stylesheet" href="/src/styles.css?v=20261225opt3" />
+  <link rel="stylesheet" href="/src/styles.css?v=20261225plan1" />
   <link rel="stylesheet" href="/areas/desarrollo-de-sistemas/sistemas.css?v=20261225opt3" />
 </head>
 <body class="studio-page sd-page">
@@ -56,7 +56,33 @@
          1. HERO EDITORIAL CENTRADO — MACBOOK + IPHONE EN MEDIO
             CON EJECUCIÓN Y VERIFICACIÓN SINCRONIZADA EN TIEMPO REAL
          ====================================================== -->
-    <section class="sd-hero" id="escena">
+    <section class="sd-hero cry-skel-host" id="escena" data-skel-host="page">
+      <div class="cry-skel-layer cry-page-skel cry-page-skel--sys" aria-hidden="true">
+        <div class="cry-ps__head">
+          <span class="cry-skel-pill" style="width: 186px; height: 14px;"></span>
+          <span class="cry-skel-title" style="width: min(440px, 84vw); height: 42px;"></span>
+          <span class="cry-skel-line" style="width: min(380px, 80vw); height: 14px;"></span>
+          <div class="cry-ps__row" style="justify-content: center; margin-top: 8px;">
+            <span class="cry-skel-btn" style="width: 184px; height: 44px;"></span>
+            <span class="cry-skel-btn" style="width: 144px; height: 44px;"></span>
+          </div>
+        </div>
+        <div class="cry-ps__device-pair cry-ps__device-pair--center">
+          <div class="cry-skel-card cry-ps__mac">
+            <div class="cry-ps__row" style="justify-content: space-between; margin-bottom: 12px;">
+              <span class="cry-skel-line" style="width: 100px; height: 12px;"></span>
+              <span class="cry-skel-pill" style="width: 68px; height: 18px;"></span>
+            </div>
+            <div class="cry-ps__mini-grid">
+              <span class="cry-skel-media" style="height: 62px;"></span>
+              <span class="cry-skel-media" style="height: 62px;"></span>
+              <span class="cry-skel-media" style="height: 54px;"></span>
+              <span class="cry-skel-media" style="height: 54px;"></span>
+            </div>
+          </div>
+          <div class="cry-skel-card cry-ps__phone"></div>
+        </div>
+      </div>
       <!-- Video de fondo amarillo/ámbar fluido y desenfocado con fundido negro sin cortes -->
       <div class="sd-hero-ambient" aria-hidden="true">
         <img class="sd-hero-ambient__media" src="/media/videos/fondos/fondo-planes-poster.jpg?v=20261202v" width="960" height="540" alt="" decoding="async" />
@@ -605,6 +631,6 @@
 
   <script src="/src/studio-pages.js?v=20261225opt" defer></script>
   <script src="/areas/desarrollo-de-sistemas/sistemas-demo.js?v=20261225opt3" defer></script>
-  <script src="/src/wa-widget.js?v=20261225opt3" defer></script>
+  <script src="/src/wa-widget.js?v=20261225plan1" defer></script>
 </body>
 </html>

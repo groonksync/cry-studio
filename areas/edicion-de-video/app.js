@@ -171,6 +171,7 @@
     {
       id: 'hasta-30',
       label: 'Hasta 30 seg',
+      maxSec: 30,
       tag: 'Reels / TikToks de impacto rápido',
       basicPrice: 120,
       advancedPrice: 220
@@ -178,6 +179,7 @@
     {
       id: '31-a-60',
       label: '31 a 60 seg',
+      maxSec: 60,
       tag: 'Formato ideal para anuncios y ventas',
       basicPrice: 180,
       advancedPrice: 320,
@@ -186,6 +188,7 @@
     {
       id: '61-a-90',
       label: '61 a 90 seg',
+      maxSec: 90,
       tag: 'Explicaciones completas y demostraciones',
       basicPrice: 250,
       advancedPrice: 430
@@ -193,6 +196,7 @@
     {
       id: '91-a-120',
       label: '91 a 120 seg',
+      maxSec: 120,
       tag: 'Producción extensa e inmobiliaria',
       basicPrice: 320,
       advancedPrice: 550
@@ -202,9 +206,9 @@
   const BASIC_ITEMS = [
     { lead: 'Material listo:', text: 'envías tus tomas de video y guion' },
     { lead: 'Montaje profesional', text: 'en DaVinci Resolve Studio' },
+    { lead: 'Contenido con IA:', text: '1 video con inteligencia artificial incluido' },
     { lead: 'Música y sonido:', text: 'pista acorde al ritmo + SFX base' },
-    { lead: 'Títulos y subtítulos', text: 'dinámicos para mayor retención' },
-    { lead: 'Balance de color', text: 'y ajuste limpio de exposición' },
+    { lead: 'Títulos y subtítulos', text: 'dinámicos + balance de color' },
     { lead: '2 revisiones incluidas', text: 'sobre el mismo guion' }
   ];
 
@@ -213,15 +217,47 @@
     { lead: 'Color cine y audio:', text: 'LUTs (.cube), speed ramps y Fairlight' },
     { lead: 'Motion 3D en Fusion:', text: 'señaladores y textos flotantes' },
     { lead: '1 terreno animado:', text: 'marcado y trazado aéreo profesional' },
-    { lead: 'Contenido con IA:', text: 'hasta 2 videos + 1 locución comercial' },
+    { lead: 'Contenido con IA:', text: '2 videos con inteligencia artificial + 1 locución' },
     { lead: '2 revisiones incluidas', text: 'sin costo adicional' }
   ];
 
-  const EXTRAS = [
-    { title: 'Video extra con IA', detail: 'Escena o apoyo visual generado', price: '+Bs. 50' },
-    { title: 'Terreno adicional', detail: 'Trazado y delimitación extra', price: '+Bs. 80' },
-    { title: 'Revisión extra (3ra+)', detail: 'Básica Bs. 30 · Avanzada Bs. 60', price: '+Bs. 30 / 60' },
-    { title: 'Cada +30 seg extras', detail: 'Extensión de duración del video', price: '+Bs. 60 / 100' }
+  const EXTRA_DEFS = [
+    {
+      key: 'aiVideos',
+      title: 'Video extra con IA',
+      detail: 'Escena o apoyo visual generado',
+      unitPrice: () => 50,
+      max: 10,
+      formatVal: (v) => String(v),
+      formatPrice: () => '+Bs. 50 c/u'
+    },
+    {
+      key: 'terrains',
+      title: 'Terreno adicional',
+      detail: 'Trazado y delimitación 3D extra',
+      unitPrice: () => 80,
+      max: 10,
+      formatVal: (v) => String(v),
+      formatPrice: () => '+Bs. 80 c/u'
+    },
+    {
+      key: 'revisions',
+      title: 'Revisión extra (3ra+)',
+      detail: 'Ajuste adicional fuera de las 2 incluidas',
+      unitPrice: (tier) => (tier === 'basic' ? 30 : 60),
+      max: 10,
+      formatVal: (v) => String(v),
+      formatPrice: (tier) => `+Bs. ${tier === 'basic' ? 30 : 60} c/u`
+    },
+    {
+      key: 'extraSecBlocks',
+      title: 'Segundos extra (+10s)',
+      detail: 'Suma de 10 en 10 seg a tu video',
+      unitPrice: (tier) => (tier === 'basic' ? 20 : 35),
+      max: 18,
+      formatVal: (v) => (v > 0 ? `+${v * 10}s` : '0s'),
+      formatPrice: (tier) => `+Bs. ${tier === 'basic' ? 20 : 35} / 10s`
+    }
   ];
 
   const ICON_MUTED =
@@ -845,7 +881,7 @@
   }
 
   /* ============================================================
-     RENDER PLANES DE EDICIÓN + ADICIONALES
+     RENDER PLANES DE EDICIÓN + COTIZADOR INTERACTIVO DE ADICIONALES
      ============================================================ */
   const durationTabs = document.getElementById('durationTabs');
   const activeDurationHint = document.getElementById('activeDurationHint');
@@ -856,6 +892,29 @@
   const basicList = document.getElementById('basicList');
   const advancedList = document.getElementById('advancedList');
   const extrasGrid = document.getElementById('extrasGrid');
+  const basicPlanCard = document.getElementById('basicPlanCard');
+  const advancedPlanCard = document.getElementById('advancedPlanCard');
+  const basicSelectPill = document.getElementById('basicSelectPill');
+  const advancedSelectPill = document.getElementById('advancedSelectPill');
+  const extrasTierSwitch = document.getElementById('extrasTierSwitch');
+  const extrasResetBtn = document.getElementById('extrasResetBtn');
+  const extrasSmartTip = document.getElementById('extrasSmartTip');
+  const extrasSmartText = document.getElementById('extrasSmartText');
+  const extrasSmartApply = document.getElementById('extrasSmartApply');
+  const extrasBaseLabel = document.getElementById('extrasBaseLabel');
+  const extrasBasePrice = document.getElementById('extrasBasePrice');
+  const extrasAddRow = document.getElementById('extrasAddRow');
+  const extrasAddLabel = document.getElementById('extrasAddLabel');
+  const extrasAddPrice = document.getElementById('extrasAddPrice');
+  const extrasTotalDur = document.getElementById('extrasTotalDur');
+  const extrasTotalAmount = document.getElementById('extrasTotalAmount');
+  const extrasWaCta = document.getElementById('extrasWaCta');
+  const extrasWaText = document.getElementById('extrasWaText');
+  const mobilePlanBar = document.getElementById('mobilePlanBar');
+  const mobilePlanMeta = document.getElementById('mobilePlanMeta');
+  const mobilePlanPrice = document.getElementById('mobilePlanPrice');
+  const mobilePlanWa = document.getElementById('mobilePlanWa');
+  const plansSectionNode = document.getElementById('planes');
 
   if (basicList) {
     basicList.innerHTML = BASIC_ITEMS.map(
@@ -867,24 +926,123 @@
       (item) => `<li>${ICON_CHECK}<span><strong>${item.lead}</strong> ${item.text}</span></li>`
     ).join('');
   }
-  if (extrasGrid) {
-    extrasGrid.innerHTML = EXTRAS.map(
-      (ex) => `
-        <div class="extra-row">
-          <div class="extra-row__info">
-            <span class="extra-row__title">${ex.title}</span>
-            <span class="extra-row__detail">${ex.detail}</span>
-          </div>
-          <strong class="extra-row__price">${ex.price}</strong>
-        </div>
-      `
-    ).join('');
-  }
 
   let selectedDurationIdx = 1; // 31 a 60 seg por defecto
+  let selectedPlanTier = 'advanced'; // Edición Avanzada seleccionada por defecto
+  let planesInView = false;
+  let smartSuggestion = null;
+  const extrasState = {
+    aiVideos: 0,
+    terrains: 0,
+    revisions: 0,
+    extraSecBlocks: 0
+  };
+
+  function getTierPrice(plan, tier) {
+    return tier === 'basic' ? plan.basicPrice : plan.advancedPrice;
+  }
+
+  function findSmartDurationUpgrade(tier, currentIdx, extraSecBlocks) {
+    if (extraSecBlocks <= 0) return null;
+    const currentPlan = DURATION_PLANS[currentIdx];
+    const per10 = tier === 'basic' ? 20 : 35;
+    const currentDurCost = getTierPrice(currentPlan, tier) + extraSecBlocks * per10;
+    const targetSec = currentPlan.maxSec + extraSecBlocks * 10;
+
+    let best = null;
+    for (let idx = currentIdx + 1; idx < DURATION_PLANS.length; idx++) {
+      const cand = DURATION_PLANS[idx];
+      const remSec = Math.max(0, targetSec - cand.maxSec);
+      const remBlocks = Math.ceil(remSec / 10);
+      const candCost = getTierPrice(cand, tier) + remBlocks * per10;
+      const savings = currentDurCost - candCost;
+      if (savings > 0 || (savings === 0 && remBlocks < extraSecBlocks)) {
+        if (!best || candCost < best.candCost || (candCost === best.candCost && idx > best.targetIdx)) {
+          best = {
+            targetIdx: idx,
+            targetPlan: cand,
+            remBlocks,
+            candCost,
+            savings
+          };
+        }
+      }
+    }
+    return best;
+  }
+
+  function buildCustomWaMessage(plan, tier, basePrice, extrasCost, totalPrice) {
+    const tierName = tier === 'basic' ? 'Edición Básica' : 'Edición Avanzada';
+    const includedAi = tier === 'basic' ? '1 video con IA incluido' : '2 videos con IA + 1 locución incluidos';
+    const lines = [
+      'Hola CRY Studio, armé mi plan de edición de video:',
+      `• Plan base: *${tierName}* (${plan.label}) — Bs. ${basePrice}`,
+      `• Incluye: ${includedAi}`
+    ];
+
+    const extraLines = [];
+    if (extrasState.aiVideos > 0) {
+      extraLines.push(`  - ${extrasState.aiVideos} video${extrasState.aiVideos > 1 ? 's' : ''} extra con IA (+Bs. ${extrasState.aiVideos * 50})`);
+    }
+    if (extrasState.terrains > 0) {
+      extraLines.push(`  - ${extrasState.terrains} terreno${extrasState.terrains > 1 ? 's' : ''} adicional${extrasState.terrains > 1 ? 'es' : ''} (+Bs. ${extrasState.terrains * 80})`);
+    }
+    if (extrasState.revisions > 0) {
+      const unit = tier === 'basic' ? 30 : 60;
+      extraLines.push(`  - ${extrasState.revisions} revisión${extrasState.revisions > 1 ? 'es' : ''} extra (+Bs. ${extrasState.revisions * unit})`);
+    }
+    if (extrasState.extraSecBlocks > 0) {
+      const unit = tier === 'basic' ? 20 : 35;
+      extraLines.push(`  - +${extrasState.extraSecBlocks * 10} seg extras (+Bs. ${extrasState.extraSecBlocks * unit})`);
+    }
+
+    if (extraLines.length > 0) {
+      lines.push('• Adicionales seleccionados:');
+      lines.push(...extraLines);
+      const totalMaxSec = plan.maxSec + extrasState.extraSecBlocks * 10;
+      lines.push(`• Duración total estimada: hasta ${totalMaxSec} seg`);
+    }
+    lines.push(`• Total estimado: *Bs. ${totalPrice}*`);
+    lines.push('¿Podemos coordinar el inicio?');
+    return lines.join('\n');
+  }
+
+  function renderExtrasControls() {
+    if (!extrasGrid) return;
+    extrasGrid.innerHTML = EXTRA_DEFS.map((ex) => {
+      const val = extrasState[ex.key];
+      const unit = ex.unitPrice(selectedPlanTier);
+      const subCost = val * unit;
+      const isActive = val > 0;
+      return `
+        <div class="extra-row extra-row--interactive ${isActive ? 'is-active' : ''}" data-extra-key="${ex.key}">
+          <div class="extra-row__info">
+            <span class="extra-row__title">${ex.title}</span>
+            <span class="extra-row__detail">${isActive ? `${ex.formatPrice(selectedPlanTier)} · <b>+Bs. ${subCost}</b>` : ex.formatPrice(selectedPlanTier)}</span>
+          </div>
+          <div class="extra-stepper" role="group" aria-label="Cantidad de ${ex.title}">
+            <button type="button" class="extra-stepper__btn" data-step-dir="-1" data-extra-key="${ex.key}" ${val <= 0 ? 'disabled' : ''} aria-label="Quitar ${ex.title}">−</button>
+            <span class="extra-stepper__val">${ex.formatVal(val)}</span>
+            <button type="button" class="extra-stepper__btn" data-step-dir="1" data-extra-key="${ex.key}" ${val >= ex.max ? 'disabled' : ''} aria-label="Agregar ${ex.title}">+</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function syncMobilePlanBar(hasExtras) {
+    if (!mobilePlanBar) return;
+    const show = hasExtras && planesInView;
+    mobilePlanBar.classList.toggle('is-visible', show);
+    mobilePlanBar.setAttribute('aria-hidden', String(!show));
+    document.body.classList.toggle('has-mobile-plan-bar', show);
+  }
 
   function renderDurationState() {
     const plan = DURATION_PLANS[selectedDurationIdx];
+    const basePrice = getTierPrice(plan, selectedPlanTier);
+    const tierShort = selectedPlanTier === 'basic' ? 'Básica' : 'Avanzada';
+
     if (durationTabs) {
       durationTabs.querySelectorAll('.duration-tab').forEach((btn, idx) => {
         const active = idx === selectedDurationIdx;
@@ -901,28 +1059,191 @@
     if (basicPriceEl) basicPriceEl.textContent = plan.basicPrice;
     if (advancedPriceEl) advancedPriceEl.textContent = plan.advancedPrice;
 
+    // Estado visual de tarjeta seleccionada
+    const isBasicSel = selectedPlanTier === 'basic';
+    if (basicPlanCard) basicPlanCard.classList.toggle('is-selected', isBasicSel);
+    if (advancedPlanCard) advancedPlanCard.classList.toggle('is-selected', !isBasicSel);
+    if (basicSelectPill) {
+      basicSelectPill.textContent = isBasicSel ? 'Seleccionado' : 'Elegir';
+      basicSelectPill.classList.toggle('is-active', isBasicSel);
+    }
+    if (advancedSelectPill) {
+      advancedSelectPill.textContent = !isBasicSel ? 'Seleccionado' : 'Elegir';
+      advancedSelectPill.classList.toggle('is-active', !isBasicSel);
+    }
+    if (extrasTierSwitch) {
+      extrasTierSwitch.querySelectorAll('.extras-tier-btn').forEach((b) => {
+        const on = b.dataset.tier === selectedPlanTier;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+    }
+
+    // Cálculo en vivo de Adicionales
+    const extrasCost = EXTRA_DEFS.reduce(
+      (sum, ex) => sum + extrasState[ex.key] * ex.unitPrice(selectedPlanTier),
+      0
+    );
+    const activeExtrasCount = Object.values(extrasState).filter((v) => v > 0).length;
+    const hasExtras = activeExtrasCount > 0;
+    const totalPrice = basePrice + extrasCost;
+    const extraSecs = extrasState.extraSecBlocks * 10;
+    const durLabel = extraSecs > 0 ? `${plan.label} + ${extraSecs}s (hasta ${plan.maxSec + extraSecs}s)` : plan.label;
+
+    renderExtrasControls();
+
+    // Sugerencia inteligente de tramo superior
+    smartSuggestion = findSmartDurationUpgrade(selectedPlanTier, selectedDurationIdx, extrasState.extraSecBlocks);
+    if (extrasSmartTip && extrasSmartText && extrasSmartApply) {
+      if (smartSuggestion) {
+        extrasSmartTip.hidden = false;
+        if (smartSuggestion.savings > 0) {
+          extrasSmartText.innerHTML = `Con <strong>+${extraSecs}s</strong> te conviene subir a <strong>${smartSuggestion.targetPlan.label}</strong> y ahorras <strong>Bs. ${smartSuggestion.savings}</strong>.`;
+          extrasSmartApply.textContent = `Subir a ${smartSuggestion.targetPlan.label} (-Bs. ${smartSuggestion.savings})`;
+        } else {
+          extrasSmartText.innerHTML = `Con <strong>+${extraSecs}s</strong> entras directo al plan <strong>${smartSuggestion.targetPlan.label}</strong> por el mismo precio.`;
+          extrasSmartApply.textContent = `Cambiar a ${smartSuggestion.targetPlan.label}`;
+        }
+      } else {
+        extrasSmartTip.hidden = true;
+      }
+    }
+
+    // Resumen en vivo en tarjeta Adicionales
+    if (extrasResetBtn) extrasResetBtn.hidden = !hasExtras;
+    if (extrasBaseLabel) extrasBaseLabel.textContent = `${tierShort} · ${plan.label}`;
+    if (extrasBasePrice) extrasBasePrice.textContent = `Bs. ${basePrice}`;
+    if (extrasAddRow && extrasAddLabel && extrasAddPrice) {
+      extrasAddRow.hidden = !hasExtras;
+      extrasAddLabel.textContent = `Adicionales (${activeExtrasCount})`;
+      extrasAddPrice.textContent = `+Bs. ${extrasCost}`;
+    }
+    if (extrasTotalDur) extrasTotalDur.textContent = `Duración: ${durLabel}`;
+    if (extrasTotalAmount) extrasTotalAmount.textContent = `Bs. ${totalPrice}`;
+
+    const customWaHref = waUrl(buildCustomWaMessage(plan, selectedPlanTier, basePrice, extrasCost, totalPrice));
+    if (extrasWaCta) extrasWaCta.href = customWaHref;
+    if (extrasWaText) {
+      extrasWaText.textContent = hasExtras
+        ? `Solicitar personalizado · Bs. ${totalPrice}`
+        : `Solicitar ${tierShort} · Bs. ${basePrice}`;
+    }
+
+    // Botones de las tarjetas Básica y Avanzada (si es la activa y tiene extras, refleja el total)
     if (basicCta) {
       const basicLabel = basicCta.querySelector('.plan-cta__text');
-      const labelText = `Solicitar Básica · Bs. ${plan.basicPrice}`;
+      const useCustom = isBasicSel && hasExtras;
+      const labelText = useCustom
+        ? `Solicitar Básica + extras · Bs. ${totalPrice}`
+        : `Solicitar Básica · Bs. ${plan.basicPrice}`;
       if (basicLabel) basicLabel.textContent = labelText;
       else basicCta.textContent = labelText;
-      basicCta.href = waUrl(
-        `Hola CRY Studio, quiero contratar *Edición Básica* (${plan.label} - Bs. ${plan.basicPrice}). Tengo mis tomas listas para empezar.`
-      );
+      basicCta.href = useCustom
+        ? customWaHref
+        : waUrl(
+            `Hola CRY Studio, quiero contratar *Edición Básica* (${plan.label} - Bs. ${plan.basicPrice}, incluye 1 video con IA). Tengo mis tomas listas para empezar.`
+          );
       basicCta.target = '_blank';
       basicCta.rel = 'noopener noreferrer';
     }
     if (advancedCta) {
       const advLabel = advancedCta.querySelector('.plan-cta__text');
-      const labelText = `Solicitar Avanzada · Bs. ${plan.advancedPrice}`;
+      const useCustom = !isBasicSel && hasExtras;
+      const labelText = useCustom
+        ? `Solicitar Avanzada + extras · Bs. ${totalPrice}`
+        : `Solicitar Avanzada · Bs. ${plan.advancedPrice}`;
       if (advLabel) advLabel.textContent = labelText;
       else advancedCta.textContent = labelText;
-      advancedCta.href = waUrl(
-        `Hola CRY Studio, quiero contratar *Edición Avanzada* (${plan.label} - Bs. ${plan.advancedPrice}). Tengo mis tomas listas para empezar.`
-      );
+      advancedCta.href = useCustom
+        ? customWaHref
+        : waUrl(
+            `Hola CRY Studio, quiero contratar *Edición Avanzada* (${plan.label} - Bs. ${plan.advancedPrice}, incluye 2 videos con IA + locución). Tengo mis tomas listas para empezar.`
+          );
       advancedCta.target = '_blank';
       advancedCta.rel = 'noopener noreferrer';
     }
+
+    // Barra flotante móvil
+    if (mobilePlanMeta) mobilePlanMeta.textContent = `${tierShort} · ${extraSecs > 0 ? `hasta ${plan.maxSec + extraSecs}s` : plan.label} · +${activeExtrasCount} extra${activeExtrasCount > 1 ? 's' : ''}`;
+    if (mobilePlanPrice) mobilePlanPrice.textContent = `Bs. ${totalPrice}`;
+    if (mobilePlanWa) mobilePlanWa.href = customWaHref;
+    syncMobilePlanBar(hasExtras);
+  }
+
+  function selectPlanTier(tier) {
+    if (tier !== 'basic' && tier !== 'advanced') return;
+    if (selectedPlanTier === tier) return;
+    selectedPlanTier = tier;
+    renderDurationState();
+  }
+
+  [basicPlanCard, advancedPlanCard].forEach((card) => {
+    if (!card) return;
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      selectPlanTier(card.dataset.planTier);
+    });
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectPlanTier(card.dataset.planTier);
+      }
+    });
+  });
+
+  if (extrasTierSwitch) {
+    extrasTierSwitch.addEventListener('click', (e) => {
+      const btn = e.target.closest('.extras-tier-btn');
+      if (!btn) return;
+      selectPlanTier(btn.dataset.tier);
+    });
+  }
+
+  if (extrasGrid) {
+    extrasGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('.extra-stepper__btn');
+      if (!btn) return;
+      const key = btn.dataset.extraKey;
+      const dir = Number(btn.dataset.stepDir || 0);
+      const def = EXTRA_DEFS.find((d) => d.key === key);
+      if (!def) return;
+      const next = Math.max(0, Math.min(def.max, extrasState[key] + dir));
+      if (next !== extrasState[key]) {
+        extrasState[key] = next;
+        renderDurationState();
+      }
+    });
+  }
+
+  if (extrasResetBtn) {
+    extrasResetBtn.addEventListener('click', () => {
+      extrasState.aiVideos = 0;
+      extrasState.terrains = 0;
+      extrasState.revisions = 0;
+      extrasState.extraSecBlocks = 0;
+      renderDurationState();
+    });
+  }
+
+  if (extrasSmartApply) {
+    extrasSmartApply.addEventListener('click', () => {
+      if (!smartSuggestion) return;
+      selectedDurationIdx = smartSuggestion.targetIdx;
+      extrasState.extraSecBlocks = smartSuggestion.remBlocks;
+      renderDurationState();
+    });
+  }
+
+  if (plansSectionNode && 'IntersectionObserver' in window) {
+    const mobBarObs = new IntersectionObserver(
+      (entries) => {
+        planesInView = entries.some((en) => en.isIntersecting);
+        const hasExtras = Object.values(extrasState).some((v) => v > 0);
+        syncMobilePlanBar(hasExtras);
+      },
+      { threshold: 0.08 }
+    );
+    mobBarObs.observe(plansSectionNode);
   }
 
   if (durationTabs) {
