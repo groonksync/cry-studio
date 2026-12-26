@@ -518,6 +518,8 @@
 .cf-hd-btn:hover { background: rgba(255, 255, 255, 0.16); transform: translateY(-1px); }
 
 .cf-wa-btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -531,6 +533,30 @@
   box-shadow: 0 12px 28px -10px rgba(34, 197, 94, 0.55);
   transition: transform 0.2s ease, background 0.2s ease;
   white-space: nowrap;
+}
+
+.cf-wa-btn::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: -55%;
+  width: 44%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.58) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translate3d(-120%, 0, 0) skewX(-24deg);
+  animation: waLightSweep 4.2s cubic-bezier(0.22, 1, 0.36, 1) 0.8s infinite;
+  pointer-events: none;
+}
+
+.cf-wa-btn svg,
+.cf-wa-btn span {
+  position: relative;
+  z-index: 1;
 }
 
 .cf-wa-btn svg { width: 16px; height: 16px; }
@@ -555,13 +581,24 @@
   }
 
   .hero.hero--coverflow {
-    min-height: auto;
-    padding-top: 124px;
-    padding-bottom: 24px;
+    min-height: 100svh;
+    min-height: 100dvh;
+    padding-top: 112px;
+    padding-bottom: 22px;
+    justify-content: center;
+  }
+
+  .cf-shell {
+    gap: 14px;
+    padding: 0 14px;
+  }
+
+  .cf-header {
+    padding: 0 6px;
   }
 
   .cf-stage {
-    height: clamp(355px, 47svh, 412px);
+    height: clamp(340px, 46svh, 420px);
   }
 
   .cf-card {
@@ -570,13 +607,13 @@
   }
 
   .cf-card[data-pos="-1"] {
-    opacity: 0.56;
-    transform: translate3d(calc(-50% - 76%), -50%, -120px) scale(0.8) rotateY(22deg);
+    opacity: 0.52;
+    transform: translate3d(calc(-50% - 76%), -50%, -120px) scale(0.78) rotateY(22deg);
   }
 
   .cf-card[data-pos="1"] {
-    opacity: 0.56;
-    transform: translate3d(calc(-50% + 76%), -50%, -120px) scale(0.8) rotateY(-22deg);
+    opacity: 0.52;
+    transform: translate3d(calc(-50% + 76%), -50%, -120px) scale(0.78) rotateY(-22deg);
   }
 
   .cf-card[data-pos="-2"],
@@ -585,9 +622,13 @@
     pointer-events: none;
   }
 
-  .cf-arrow { width: 42px; height: 42px; }
-  .cf-arrow--prev { left: 6px; }
-  .cf-arrow--next { right: 6px; }
+  .cf-arrow {
+    width: 38px;
+    height: 38px;
+    background: rgba(8, 9, 12, 0.62);
+  }
+  .cf-arrow--prev { left: 4px; }
+  .cf-arrow--next { right: 4px; }
 
   .cf-footer {
     grid-template-columns: 1fr;

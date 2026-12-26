@@ -1322,7 +1322,7 @@
       const obs = new IntersectionObserver((entries) => {
         ambVisible = entries.some((en) => en.isIntersecting);
         syncAmb();
-      }, { rootMargin: '220px' });
+      }, { rootMargin: '40px 0px', threshold: 0.02 });
       obs.observe(ambientVideo);
     } else {
       ambVisible = true;

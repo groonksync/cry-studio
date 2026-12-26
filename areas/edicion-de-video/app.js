@@ -23,9 +23,9 @@
       title: 'Urbanización Laurita',
       category: 'Inmobiliaria & Urbanizaciones',
       subtitle: 'Trazado aéreo 3D de manzanas y lotes con tipografía comercial',
-      poster: '/media/imagenes/miniaturas/urbanizacion-laurita-poster-sm.jpg?v=20261203a',
+      poster: '/media/imagenes/miniaturas/urbanizacion-laurita-poster-sm.jpg?v=20261225opt2',
       posterFull: '/media/imagenes/portadas/urbanizacion-laurita-poster.jpg?v=20261203a',
-      lite: '/media/videos/lite/urbanizacion-laurita-lite.mp4?v=20261225opt',
+      lite: '/media/videos/lite/urbanizacion-laurita-lite.mp4?v=20261225opt2',
       full: '/media/videos/hd/urbanizacion-laurita.mp4?v=20261203a'
     },
     {
@@ -33,9 +33,9 @@
       title: 'Urbanización Virginia',
       category: 'Inmobiliaria & Urbanizaciones',
       subtitle: 'Recorrido aéreo con trazado de lotes, motion 3D y color cinematográfico',
-      poster: '/media/imagenes/miniaturas/urbanizacion-virginia-poster-sm.jpg?v=20261203a',
+      poster: '/media/imagenes/miniaturas/urbanizacion-virginia-poster-sm.jpg?v=20261225opt2',
       posterFull: '/media/imagenes/portadas/urbanizacion-virginia-poster.jpg?v=20261203a',
-      lite: '/media/videos/lite/urbanizacion-virginia-lite.mp4?v=20261225opt',
+      lite: '/media/videos/lite/urbanizacion-virginia-lite.mp4?v=20261225opt2',
       full: '/media/videos/hd/urbanizacion-virginia.mp4?v=20261203a'
     },
     {
@@ -43,9 +43,9 @@
       title: 'Departamento de Lujo',
       category: 'Condominios & Torres',
       subtitle: 'Exclusividad 240 m², garajes y vista panorámica',
-      poster: '/media/imagenes/miniaturas/cuadro-12-poster-sm.jpg',
+      poster: '/media/imagenes/miniaturas/cuadro-12-poster-sm.jpg?v=20261225opt2',
       posterFull: '/media/imagenes/portadas/cuadro-12-poster.jpg',
-      lite: '/media/videos/lite/cuadro-12-lite.mp4?v=20261225opt',
+      lite: '/media/videos/lite/cuadro-12-lite.mp4?v=20261225opt2',
       full: '/media/videos/hd/cuadro-12.mp4'
     },
     {
@@ -65,7 +65,7 @@
       subtitle: 'Motion graphics 3D, visualización de avenidas y plusvalía',
       poster: '/media/imagenes/miniaturas/cuadro-9-poster-sm.jpg',
       posterFull: '/media/imagenes/portadas/cuadro-9-poster.jpg',
-      lite: '/media/videos/lite/cuadro-9-lite.mp4?v=20261225opt',
+      lite: '/media/videos/lite/cuadro-9-lite.mp4?v=20261225opt2',
       full: '/media/videos/hd/cuadro-9.mp4'
     },
     {
@@ -95,7 +95,7 @@
       subtitle: 'Recorrido dinámico de propiedad con agente en cámara',
       poster: '/media/imagenes/miniaturas/cuadro-11-poster-sm.jpg',
       posterFull: '/media/imagenes/portadas/cuadro-11-poster.jpg',
-      lite: '/media/videos/lite/cuadro-11-lite.mp4?v=20261225opt',
+      lite: '/media/videos/lite/cuadro-11-lite.mp4?v=20261225opt2',
       full: '/media/videos/hd/cuadro-11.mp4'
     },
     {
@@ -431,9 +431,11 @@
       card.setAttribute('role', 'button');
       card.setAttribute('tabindex', idx === 0 ? '0' : '-1');
       card.setAttribute('aria-label', `${item.title} — ${item.category}`);
-      const isInitiallyVisible = idx <= 2 || idx >= VIDEOS.length - 2;
+      const isCenter = idx === 0;
+      const isAdjacent = idx === 1 || idx === VIDEOS.length - 1;
+      const imgPriority = isCenter ? 'fetchpriority="high"' : isAdjacent ? '' : 'loading="lazy"';
       card.innerHTML = `
-        <img class="cf-card__poster" src="${item.poster}" alt="${item.title}" width="360" height="640" decoding="async" ${isInitiallyVisible ? 'fetchpriority="high"' : 'loading="lazy"'} />
+        <img class="cf-card__poster" src="${item.poster}" alt="${item.title}" width="360" height="640" decoding="async" ${imgPriority} />
         <div class="cf-card__scrim"></div>
         <div class="cf-card__label">
           <span>${item.category}</span>
@@ -497,6 +499,46 @@
     hasMountedInitial = true;
   }
 
+  let unlockBound = false;
+  function bindAutoplayUnlock() {
+    if (unlockBound) return;
+    unlockBound = true;
+    const tryUnlock = () => {
+      unlockBound = false;
+      if (activeCardVideo && heroInView && !document.hidden && (!lightbox || lightbox.hidden)) {
+        if (!featuredUnmuted) activeCardVideo.muted = true;
+        activeCardVideo.play().catch(() => {});
+      }
+    };
+    ['touchstart', 'pointerdown', 'scroll'].forEach((ev) => {
+      window.addEventListener(ev, tryUnlock, { once: true, passive: true });
+    });
+  }
+
+  function attemptHeroPlay(vid) {
+    if (!vid || vid !== activeCardVideo) return;
+    if (!heroInView || document.hidden || (lightbox && !lightbox.hidden)) return;
+    if (!featuredUnmuted) {
+      vid.muted = true;
+      vid.defaultMuted = true;
+    }
+    const p = vid.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {
+        // Si falló con audio activado por política del navegador, forzar muted y reintentar
+        if (featuredUnmuted) {
+          featuredUnmuted = false;
+          vid.muted = true;
+          vid.defaultMuted = true;
+          syncFeaturedMuteUi();
+          vid.play().catch(() => bindAutoplayUnlock());
+        } else {
+          bindAutoplayUnlock();
+        }
+      });
+    }
+  }
+
   function mountActiveCardVideo(card, item) {
     stopAmbientLoop();
     if (activeCardVideo) {
@@ -507,34 +549,51 @@
     }
     if (cfProgressFill) cfProgressFill.style.width = '0%';
     if (cfTimeLabel) cfTimeLabel.textContent = '0:00';
-    if (!card || verySlow) return;
+    if (!card || saveData) return;
 
     const vid = document.createElement('video');
     vid.className = 'cf-card__video';
-    vid.src = item.lite;
-    vid.poster = item.poster;
     vid.muted = !featuredUnmuted;
+    vid.defaultMuted = !featuredUnmuted;
+    vid.autoplay = true;
     vid.loop = false;
     vid.playsInline = true;
     vid.preload = 'auto';
+    if (!featuredUnmuted) vid.setAttribute('muted', '');
+    vid.setAttribute('autoplay', '');
+    vid.setAttribute('playsinline', '');
+    vid.setAttribute('webkit-playsinline', '');
+    vid.poster = item.poster;
+    vid.src = item.lite;
 
+    const revealVideo = () => {
+      if (vid !== activeCardVideo) return;
+      vid.classList.add('is-ready');
+      drawAmbientFrame();
+    };
+
+    vid.addEventListener('loadedmetadata', () => attemptHeroPlay(vid), { once: true });
     vid.addEventListener(
       'loadeddata',
       () => {
-        if (vid !== activeCardVideo) return;
-        drawAmbientFrame();
+        revealVideo();
+        attemptHeroPlay(vid);
       },
       { once: true }
     );
     vid.addEventListener(
       'canplay',
       () => {
-        if (vid !== activeCardVideo) return;
-        vid.classList.add('is-ready');
-        drawAmbientFrame();
+        revealVideo();
+        if (vid.paused) attemptHeroPlay(vid);
       },
       { once: true }
     );
+    vid.addEventListener('playing', () => {
+      if (vid !== activeCardVideo) return;
+      revealVideo();
+      startAmbientLoop();
+    });
     vid.addEventListener('play', () => {
       if (vid === activeCardVideo) startAmbientLoop();
     });
@@ -566,16 +625,14 @@
         setActiveVideo(activeIdx + 1);
       } else {
         vid.currentTime = 0;
-        vid.play().catch(() => {});
+        attemptHeroPlay(vid);
       }
     });
 
     card.insertBefore(vid, card.querySelector('.cf-card__scrim'));
     activeCardVideo = vid;
     vid.load();
-    if (heroInView && !document.hidden) {
-      vid.play().catch(() => {});
-    }
+    attemptHeroPlay(vid);
   }
 
   function renderKineticTitle(el, text) {
@@ -925,7 +982,7 @@
           plansVisible = entries.some((e) => e.isIntersecting);
           syncPlansVideo();
         },
-        { rootMargin: '220px 0px' }
+        { rootMargin: '20px 0px', threshold: 0.02 }
       );
       plansIo.observe(ambientBandEl);
     } else {

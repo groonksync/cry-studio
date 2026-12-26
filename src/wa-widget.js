@@ -55,6 +55,14 @@
   const floatBtn = document.querySelector('.wa-float, .g1-wa-float-pill, .sd-wa-float-pill');
   if (!floatBtn) return;
 
+  // Añadir capa interna de destello diagonal (Light Sweep) sin recortar el badge "1"
+  if (!floatBtn.querySelector('.wa-sweep')) {
+    const sweep = document.createElement('span');
+    sweep.className = 'wa-sweep';
+    sweep.setAttribute('aria-hidden', 'true');
+    floatBtn.insertBefore(sweep, floatBtn.firstChild);
+  }
+
   // Añadir badge de notificación "1"
   if (!floatBtn.querySelector('.wa-float__badge')) {
     const badge = document.createElement('span');
