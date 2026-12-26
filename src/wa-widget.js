@@ -237,12 +237,9 @@
   box.setAttribute('aria-hidden', 'true');
   box.innerHTML = `
     <div class="cry-wa-box__head">
-      <div class="cry-wa-box__brand">
-        <span class="cry-wa-box__avatar">C</span>
-        <div>
-          <strong>CRY™ Studio</strong>
-          <small><i class="cry-wa-box__dot"></i>En línea · ${ctx.label}</small>
-        </div>
+      <div class="cry-wa-box__status">
+        <i class="cry-wa-box__dot" aria-hidden="true"></i>
+        <span>En línea</span>
       </div>
       <button type="button" class="cry-wa-box__close" id="cryWaClose" aria-label="Cerrar ventana">×</button>
     </div>
@@ -250,11 +247,12 @@
     <div class="cry-wa-box__body">
       <div class="cry-wa-box__bubble">
         <p>${ctx.greeting}</p>
-        <span>Ahora</span>
       </div>
 
-      <label class="cry-wa-box__label" for="cryWaInput">Tu mensaje (puedes editarlo):</label>
-      <textarea class="cry-wa-box__input" id="cryWaInput" rows="3"></textarea>
+      <div class="cry-wa-box__field">
+        <label class="cry-wa-box__label" for="cryWaInput">Tu mensaje</label>
+        <textarea class="cry-wa-box__input" id="cryWaInput" rows="3"></textarea>
+      </div>
     </div>
 
     <div class="cry-wa-box__foot">

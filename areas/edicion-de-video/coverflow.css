@@ -976,9 +976,9 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 24px 52px -20px rgba(0, 0, 0, 0.72);
   display: grid;
-  grid-template-columns: auto minmax(18px, 1fr) auto minmax(18px, 1fr) auto;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .dv-stepper__item {
@@ -1033,30 +1033,16 @@
 }
 
 .dv-stepper__sep {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  color: rgba(255, 255, 255, 0.3);
-  min-width: 18px;
+  width: 1px;
+  height: 26px;
+  justify-self: center;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.2) 50%, transparent 100%);
+  transform: scaleY(0);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 360ms;
 }
 
-.dv-stepper__line {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.24) 100%);
-  transform-origin: left center;
-  transform: scaleX(0);
-  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 420ms;
-}
-
-.dv-exec.is-revealed .dv-stepper__line {
-  transform: scaleX(1);
-}
-
-.dv-stepper__sep svg {
-  width: 13px;
-  height: 13px;
-  flex-shrink: 0;
+.dv-exec.is-revealed .dv-stepper__sep {
+  transform: scaleY(1);
 }
 
 /* Grid 2×2 de Especialidades — MISMO GLASS DE .plan-card */
