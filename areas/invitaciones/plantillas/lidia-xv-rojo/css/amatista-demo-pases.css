@@ -1,0 +1,1322 @@
+/* MARK: PP.html de las demos del camino de $799 (amatista.invitame.top) — simulación del pase personalizado y del boleto.
+   Igual que la demo EsmeraldaNew: la persona confirma cuántos asistirán y ve su pase con QR y mesa; al confirmar,
+   un boletito sale del QR y vuela a un botón fijo que queda arriba de la bocina, y ese botón abre el boleto.
+   Colores y fuentes: los de data/set.css de cada invitación (variables de abajo, con respaldo).
+   Estructura en PP.html (MARK: PASE PERSONALIZADO) y lógica en JS/amatista-demo-pases.js.
+
+   COLOR DEL PASE Y DEL BOLETO: todo sale de un color base, el de las líneas de la invitación (--lineas-color: el
+   morado en Alison). Con él se arman el degradado del botón fijo, del nombre y de los ornamentos, el sello, los
+   filetes y los rótulos. Una invitación puede cambiarlos en :root (Amatista lo hace en su PP.html para ir en dorado,
+   como sus ornamentos y el aro de la foto):
+     --pase-color          el color base
+     --pase-color-metal    el degradado (botón fijo, píldora, boletito, nombre del boleto, ornamentos)
+     --pase-color-sobre    el ícono y el texto encima del degradado y del sello (blanco por omisión)
+     --pase-color-linea    los filetes
+     --pase-color-rotulo   los rótulos chicos (deben leerse sobre blanco)
+     --pase-color-relieve  el relieve de las letras del sello (oscuro por omisión; claro si las letras son oscuras)
+
+   OTROS MODELOS: las variables de abajo leen las de los set.css de Amatista, Alison y Boda_Amatista. Un modelo que las
+   nombra distinto (Melissa: su --color-principal es el dorado y su fondo es --color-fondo) las mapea en :root:
+     --pase-color-fondo, --pase-color-tinta, --pase-color-titulo, --pase-color-nombre, --pase-color-acento,
+     --pase-color-boton, --pase-color-boton-texto y las letras --pase-letra-nombre, --pase-letra-titulo,
+     --pase-letra-texto, --pase-letra-dato.
+   MEDIDAS: todo se mide en --pase-unidad (1vw por omisión). Lidia, con columna de 430 px en escritorio, la limita
+   (calc(min(100vw, var(--page-width)) / 100)) y pone --pase-ancho-seccion: 100% (86% por omisión).
+
+   INVITACIONES OSCURAS: si el texto es más claro que el fondo (Boda_Amatista, Melissa), el JS pone .pase-oscuro y
+   las tarjetas y el boleto toman el color del fondo (MARK: INVITACIONES OSCURAS). */
+
+.pase-demo,
+.boleto,
+.boleto-boton,
+.boleto-vuelo {
+    --pase-u: var(--pase-unidad, 1vw);      /* 1vw; Lidia, con su columna de 430 px en escritorio, la limita */
+    --pase-acento: var(--pase-color-acento, var(--lineas-color, var(--line-sobre, rgb(227, 139, 155))));
+    --pase-boton: var(--pase-color-boton, var(--boton-color, #ffc1d1));
+    --pase-boton-texto: var(--pase-color-boton-texto, var(--boton-texto-color, #000));
+    --pase-base: var(--pase-color, var(--lineas-color, var(--line-sobre, #775197)));   /* Boda_Alison solo tiene --line-sobre */
+    /* sin color-mix (navegadores viejos): todo en el color base, liso; con color-mix, abajo */
+    --pase-metal: var(--pase-color-metal, var(--pase-base));
+    --pase-sello: var(--pase-base);
+    --pase-sobre: var(--pase-color-sobre, #fff);
+    --pase-linea: var(--pase-color-linea, var(--pase-base));
+    --pase-suave: var(--pase-linea);        /* filetes más tenues (cajas de personas y mesa, línea de corte) */
+    --pase-rotulo: var(--pase-color-rotulo, var(--pase-base));
+    --pase-onda: rgba(0, 0, 0, 0.15);       /* las ondas del botón fijo al llegar */
+    --pase-anillo: rgba(0, 0, 0, 0.12);     /* el borde del sello */
+    --pase-relieve: var(--pase-color-relieve, rgba(0, 0, 0, 0.22));   /* el relieve de las letras del sello */
+    --pase-fondo: var(--pase-color-fondo, var(--color-principal, #ffdae3));
+    --pase-claro: #fff4f7;                  /* el color de la invitación muy aclarado (abajo, con color-mix) */
+    --pase-velo: rgba(58, 24, 36, 0.8);     /* el velo detrás del boleto: oscuro, del tono de las líneas */
+    --pase-sombra: rgba(110, 50, 80, 0.32);
+    --pase-tinta: var(--pase-color-tinta, var(--textos-color, #000));
+    --pase-titulo: var(--pase-color-titulo, var(--subtitulos-color, #1c1c1c));
+    --pase-nombre: var(--pase-color-nombre, var(--nombre-color, #000));
+    --pase-fuente-nombre: var(--pase-letra-nombre, var(--nombre-fuente, 'Dancing Script', cursive));
+    --pase-fuente-titulo: var(--pase-letra-titulo, var(--subtitulos-fuente, 'Quicksand', sans-serif));
+    --pase-fuente-texto: var(--pase-letra-texto, var(--textos-fuente, 'DM Sans', sans-serif));
+    --pase-fuente-dato: var(--pase-letra-dato, var(--frase-fuente, 'Bellefair', serif));
+}
+
+/* con color-mix (casi todos los celulares de hoy) los tonos claros y el velo salen del color de cada invitación:
+   rosa en Amatista, lila en Alison. Va en @supports porque una variable con color-mix no soportado no regresa a la
+   de arriba: se queda vacía */
+@supports (color: color-mix(in srgb, red 50%, white)) {
+    .pase-demo,
+    .boleto,
+    .boleto-boton,
+    .boleto-vuelo {
+        --pase-claro: color-mix(in srgb, var(--pase-fondo) 32%, #fff);
+        --pase-velo: color-mix(in srgb, var(--pase-acento) 28%, rgba(22, 8, 16, 0.84));
+        --pase-metal: var(--pase-color-metal, linear-gradient(135deg,
+            color-mix(in srgb, var(--pase-base) 80%, #000),
+            color-mix(in srgb, var(--pase-base) 80%, #fff),
+            var(--pase-base),
+            color-mix(in srgb, var(--pase-base) 86%, #fff),
+            color-mix(in srgb, var(--pase-base) 88%, #000)));
+        --pase-sello: radial-gradient(circle at 34% 30%,
+            color-mix(in srgb, var(--pase-base) 30%, #fff) 0%,
+            color-mix(in srgb, var(--pase-base) 68%, #fff) 22%,
+            var(--pase-base) 55%,
+            color-mix(in srgb, var(--pase-base) 78%, #000) 85%,
+            color-mix(in srgb, var(--pase-base) 62%, #000) 100%);
+        --pase-linea: var(--pase-color-linea, color-mix(in srgb, var(--pase-base) 55%, #fff));
+        --pase-suave: color-mix(in srgb, var(--pase-linea) 55%, transparent);
+        --pase-onda: color-mix(in srgb, var(--pase-base) 65%, transparent);
+        --pase-anillo: color-mix(in srgb, var(--pase-base) 35%, transparent);
+    }
+}
+
+/* íconos de trazo (los mismos de la demo Esmeralda), pintados con el color del texto */
+.pase-ico {
+    display: inline-block;
+    flex: none;
+    width: 1.2em;
+    height: 1.2em;
+    background: currentColor;
+    -webkit-mask: var(--pase-ico) center / contain no-repeat;
+    mask: var(--pase-ico) center / contain no-repeat;
+}
+
+.pase-ico--boleto {
+    --pase-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.5h16a1 1 0 0 1 1 1v2.6a1.9 1.9 0 0 0 0 3.8v2.6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2.6a1.9 1.9 0 0 0 0-3.8V7.5a1 1 0 0 1 1-1z'/%3E%3Cpath d='M15.5 8v1.3M15.5 11.35v1.3M15.5 14.7V16' stroke-width='1.5'/%3E%3Cpath d='m6.6 12.1 1.9 1.9 3.6-3.8'/%3E%3C/svg%3E");
+}
+
+.pase-ico--cerrar {
+    --pase-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E");
+}
+
+
+/* MARK: TARJETAS DEL PASE (dentro de la invitación)
+   z-index 4: por encima de las flores fijas (z-index 2), que si no taparían los botones del formulario */
+.pase-demo {
+    position: relative;
+    z-index: 4;
+    width: var(--pase-ancho-seccion, 86%);
+    margin-top: var(--separacion, 7%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-shadow: none;
+}
+
+.pase-demo [hidden] {
+    display: none !important;
+}
+
+.pase__tarjeta {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    padding: calc(var(--pase-u) * 8) calc(var(--pase-u) * 6) calc(var(--pase-u) * 7);
+    border-radius: calc(var(--pase-u) * 5);
+    background: rgba(255, 255, 255, 0.84);
+    box-shadow: 0 calc(var(--pase-u) * 3) calc(var(--pase-u) * 8) calc(var(--pase-u) * -3) var(--pase-sombra);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* filete por dentro, del color del pase */
+.pase__tarjeta::after {
+    content: '';
+    position: absolute;
+    top: calc(var(--pase-u) * 1.8);
+    right: calc(var(--pase-u) * 1.8);
+    bottom: calc(var(--pase-u) * 1.8);
+    left: calc(var(--pase-u) * 1.8);
+    border: 1px solid var(--pase-linea);
+    border-radius: calc(var(--pase-u) * 3.6);
+    opacity: 0.75;
+    pointer-events: none;
+}
+
+.pase__tarjeta > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* solo se ve una vista a la vez: la tarjeta que sigue a una oculta no deja hueco arriba */
+.pase__tarjeta + .pase__tarjeta {
+    margin-top: calc(var(--pase-u) * 4);
+}
+
+.pase-demo > [hidden] + .pase__tarjeta {
+    margin-top: 0;
+}
+
+.pase-demo h3 {
+    margin: 0;
+    line-height: 1.15;
+}
+
+/* el ornamento, en el degradado del pase; la máscara va aquí para no depender de JS/ornamentos-color.js
+   (Alison no lo carga) */
+.pase__ornamento,
+.boleto__ornamento {
+    background: var(--pase-metal);
+    -webkit-mask: url("../assets/iconos/ornamento.png") center / contain no-repeat;
+    mask: url("../assets/iconos/ornamento.png") center / contain no-repeat;
+}
+
+.pase__ornamento {
+    width: 46%;
+    height: calc(var(--pase-u) * 8);
+    margin: calc(var(--pase-u) * 1) auto calc(var(--pase-u) * 3);
+}
+
+.pase__etiqueta {
+    margin: 0;
+    font-family: var(--pase-fuente-titulo);
+    font-weight: 700;
+    font-size: calc(var(--pase-u) * 2.9);
+    letter-spacing: 0.24em;
+    text-indent: 0.24em;
+    text-transform: uppercase;
+    color: var(--pase-rotulo);
+}
+
+.pase__nombre {
+    margin: calc(var(--pase-u) * 1) 0 calc(var(--pase-u) * 2);
+    font-family: var(--pase-fuente-nombre);
+    font-weight: 700;
+    font-size: calc(var(--pase-u) * 12);
+    line-height: 1.1;
+    color: var(--pase-nombre);
+    overflow-wrap: anywhere;
+}
+
+.pase__nombre:focus {
+    outline: none;
+}
+
+/* píldora con el cupo de la invitación */
+.pase__cupo {
+    display: inline-block;
+    margin: 0 0 calc(var(--pase-u) * 5);
+    padding: calc(var(--pase-u) * 1.8) calc(var(--pase-u) * 4.5);
+    border-radius: 999px;
+    background: var(--pase-boton);
+    color: var(--pase-boton-texto);
+    font-family: var(--pase-fuente-titulo);
+    font-weight: 700;
+    font-size: calc(var(--pase-u) * 3);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.pase-demo form {
+    width: 100%;
+    display: grid;
+    gap: calc(var(--pase-u) * 4.5);
+}
+
+.pase__campo {
+    display: grid;
+    gap: calc(var(--pase-u) * 2.2);
+}
+
+.pase__opciones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(var(--pase-u) * 2.5);
+}
+
+.pase__opcion {
+    position: relative;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.pase__opcion input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.pase__opcion span {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--pase-u) * 2);
+    min-height: calc(var(--pase-u) * 12.5);
+    padding: calc(var(--pase-u) * 2);
+    border: 1px solid var(--pase-acento);
+    border-radius: calc(var(--pase-u) * 3.5);
+    background: #fff;
+    font-family: var(--pase-fuente-titulo);
+    font-weight: 700;
+    font-size: calc(var(--pase-u) * 4);
+    color: var(--pase-titulo);
+    transition: all 0.25s ease;
+}
+
+.pase__opcion span::before {
+    content: '';
+    flex: none;
+    width: calc(var(--pase-u) * 3.4);
+    height: calc(var(--pase-u) * 3.4);
+    border-radius: 50%;
+    border: 1px solid var(--pase-acento);
+    transition: all 0.25s ease;
+}
+
+.pase__opcion input:checked + span {
+    border-color: transparent;
+    background: var(--pase-boton);
+    color: var(--pase-boton-texto);
+    box-shadow: 0 calc(var(--pase-u) * 2.4) calc(var(--pase-u) * 5) calc(var(--pase-u) * -2.4) var(--pase-sombra);
+}
+
+.pase__opcion input:checked + span::before {
+    border-color: currentColor;
+    background: radial-gradient(circle, currentColor 0 calc(var(--pase-u) * 0.85), transparent calc(var(--pase-u) * 0.95));
+}
+
+.pase__opcion input:focus-visible + span {
+    outline: 2px solid var(--pase-linea);
+    outline-offset: 3px;
+}
+
+/* selector con flecha del color del pase */
+.pase__selector {
+    position: relative;
+}
+
+.pase__selector::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: calc(var(--pase-u) * 5);
+    width: calc(var(--pase-u) * 2.2);
+    height: calc(var(--pase-u) * 2.2);
+    border-right: 1.5px solid var(--pase-rotulo);
+    border-bottom: 1.5px solid var(--pase-rotulo);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+}
+
+.pase__selector select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: calc(var(--pase-u) * 3) calc(var(--pase-u) * 11) calc(var(--pase-u) * 3) calc(var(--pase-u) * 11);
+    border: 1px solid var(--pase-acento);
+    border-radius: calc(var(--pase-u) * 3.5);
+    background: #fff;
+    color: var(--pase-tinta);
+    font-family: var(--pase-fuente-texto);
+    font-size: max(16px, calc(var(--pase-u) * 4.2));       /* 16 px o más: el iPhone no hace zoom al tocarlo */
+    text-align: center;
+    text-align-last: center;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+.pase__selector select:focus-visible {
+    outline: 2px solid var(--pase-linea);
+    outline-offset: 3px;
+}
+
+/* el botón de la invitación: .boton en Amatista, Alison, Boda y Melissa; .button en Lidia, que conserva su estilo */
+.pase-demo .pase__boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--pase-u) * 2);
+    margin: calc(var(--pase-u) * 1) auto 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.2s ease;
+}
+
+/* .boton, más grande para el dedo */
+.pase-demo .pase__boton.boton {
+    width: auto;
+    min-width: 55%;
+    padding: calc(var(--pase-u) * 3.2) calc(var(--pase-u) * 6);
+    border-radius: calc(var(--pase-u) * 3);
+    font-size: calc(var(--pase-u) * 3.8);
+    line-height: 1.2;
+    box-shadow: 0 calc(var(--pase-u) * 2.4) calc(var(--pase-u) * 5) calc(var(--pase-u) * -2.4) var(--pase-sombra);
+}
+
+.pase-demo .pase__boton:active {
+    transform: scale(0.96);
+}
+
+.pase-demo .pase__boton:focus-visible {
+    outline: 2px solid var(--pase-linea);
+    outline-offset: 3px;
+}
+
+.pase__boton .pase-ico {
+    width: calc(var(--pase-u) * 5.5);
+    height: calc(var(--pase-u) * 5.5);
+}
+
+.pase__mensaje {
+    margin: calc(var(--pase-u) * -1) 0 0;
+    font-family: var(--pase-fuente-texto);
+    font-style: italic;
+    font-size: calc(var(--pase-u) * 3.6);
+    color: #b0485f;
+}
+
+.pase__mensaje:empty {
+    display: none;
+}
+
+.pase__texto {
+    margin: 0 0 calc(var(--pase-u) * 4);
+    width: 85%;
+    font-family: var(--pase-fuente-texto);
+    font-size: var(--textos, calc(var(--pase-u) * 4));
+    line-height: 1.25;
+    color: var(--pase-tinta);
+}
+
+/* QR en una placa blanca con doble filete del color del pase */
+.pase__qr {
+    box-sizing: border-box;
+    width: 56%;
+    margin: calc(var(--pase-u) * 2) auto calc(var(--pase-u) * 6);
+    padding: calc(var(--pase-u) * 3);
+    border-radius: calc(var(--pase-u) * 4);
+    background: #fff;
+    box-shadow:
+        0 0 0 1px var(--pase-linea),
+        0 0 0 calc(var(--pase-u) * 2) var(--pase-fondo),
+        0 0 0 calc(calc(var(--pase-u) * 2) + 1px) var(--pase-linea),
+        0 calc(var(--pase-u) * 5) calc(var(--pase-u) * 8) calc(var(--pase-u) * -4) var(--pase-sombra);
+}
+
+.pase__qr img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: calc(var(--pase-u) * 1.5);
+}
+
+.pase__aviso {
+    margin: calc(var(--pase-u) * 4) 0 0;
+    font-family: var(--pase-fuente-texto);
+    font-style: italic;
+    font-size: calc(var(--pase-u) * 3.3);
+    line-height: 1.35;
+    color: var(--pase-tinta);
+    opacity: 0.7;
+}
+
+/* íconos de la invitación (.icono-inv: personas, mesa, corazón). En Amatista y Melissa los define su set.css; Lidia no
+   los tiene, así que aquí va su forma base. La imagen la pone el JS (o el script de íconos del modelo) */
+.pase-demo .icono-inv {
+    background: var(--icono-inv-color, var(--pase-tinta));
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+}
+
+/* personas y mesa */
+.pase__datos {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(var(--pase-u) * 3);
+}
+
+.pase__dato {
+    box-sizing: border-box;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: calc(var(--pase-u) * 2);
+    padding: calc(var(--pase-u) * 4) calc(var(--pase-u) * 2);
+    border: 1px solid var(--pase-suave);
+    border-radius: calc(var(--pase-u) * 4);
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.pase__dato .icono-inv {
+    width: calc(var(--pase-u) * 11);
+    height: calc(var(--pase-u) * 11);
+}
+
+.pase__valor {
+    margin: 0;
+    font-family: var(--pase-fuente-titulo);
+    font-weight: 700;
+    font-size: calc(var(--pase-u) * 4.2);
+    line-height: 1.2;
+    color: var(--pase-titulo);
+}
+
+.pase__corazon {
+    width: calc(var(--pase-u) * 12) !important;
+    height: calc(var(--pase-u) * 12) !important;
+    margin-bottom: calc(var(--pase-u) * 3);
+    background: var(--pase-acento) !important;
+}
+
+/* al cambiar de vista, la tarjeta nueva aparece y el QR entra con un pequeño giro */
+.pase-aparece {
+    animation: pase-aparece 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.pase-aparece .pase__qr {
+    animation: pase-qr 1s cubic-bezier(0.2, 1.3, 0.4, 1) 0.25s both;
+}
+
+
+/* MARK: BOTÓN FIJO DEL BOLETO (arriba de la bocina)
+   JS/amatista-demo-pases.js lo pone justo encima de .bocina-wrapper, de su mismo tamaño, y lo mueve a <body>.
+   Las medidas de aquí son el respaldo: las de la bocina en data/set.css. */
+.boleto-boton {
+    text-shadow: none;
+    --lado-boleto: calc(var(--bocina-tamanio, calc(var(--pase-u) * 12)) + calc(var(--pase-u) * 0.4));
+    position: fixed;
+    left: var(--bocina-posicion, calc(var(--pase-u) * 3));
+    bottom: calc(var(--bocina-posicion, calc(var(--pase-u) * 3)) + var(--lado-boleto) + calc(var(--pase-u) * 2.6));
+    z-index: 30;                        /* sobre las flores fijas (2) y la música (4 en Amatista, 25 en Lidia) */
+    display: grid;
+    place-items: center;
+    width: var(--lado-boleto);
+    height: var(--lado-boleto);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--pase-sobre);
+    cursor: pointer;
+    isolation: isolate;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.boleto-boton[hidden] {
+    display: none;
+}
+
+/* mientras vuela el boletito el botón ya ocupa su lugar (el JS lo mide para saber a dónde llegar), sin verse */
+.boleto-boton.esperando {
+    visibility: hidden;
+}
+
+.boleto-boton::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    border-radius: 50%;
+    background: var(--pase-metal);
+    box-shadow: 0 calc(var(--pase-u) * 2.5) calc(var(--pase-u) * 5) calc(var(--pase-u) * -2) rgba(25, 12, 22, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    transition: transform 0.2s ease;
+}
+
+.boleto-boton:active::before {
+    transform: scale(0.92);
+}
+
+.boleto-boton:focus-visible {
+    outline: 2px solid var(--pase-linea);
+    outline-offset: 3px;
+}
+
+.boleto-boton .pase-ico {
+    position: relative;
+    z-index: 2;
+    width: 52%;
+    height: 52%;
+}
+
+/* "Tu pase está aquí": la píldora sale de detrás del círculo hacia el centro de la pantalla. El JS mide el texto
+   (--ancho-aviso), la abre cuando llega el botón y la recoge a los 3 s */
+.boleto-boton__texto {
+    position: absolute;
+    top: 0;
+    left: 0;
+    max-width: var(--lado-boleto);
+    height: var(--lado-boleto);
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--pase-metal);
+    box-shadow: 0 calc(var(--pase-u) * 2) calc(var(--pase-u) * 4.5) calc(var(--pase-u) * -2) rgba(25, 12, 22, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    visibility: hidden;
+    transition: max-width 0.45s cubic-bezier(0.55, 0, 0.25, 1) 0.08s, visibility 0s linear 0.55s;
+}
+
+.boleto-boton__texto > span {
+    display: block;
+    width: max-content;
+    padding: 0 calc(var(--pase-u) * 5) 0 calc(var(--lado-boleto) + calc(var(--pase-u) * 2));
+    color: var(--pase-sobre);
+    font-family: var(--pase-fuente-titulo);
+    font-weight: 700;
+    font-size: calc(var(--pase-u) * 3);
+    line-height: var(--lado-boleto);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+}
+
+/* bocina a la derecha: la píldora abre hacia la izquierda */
+.boleto-boton.hacia-izquierda .boleto-boton__texto {
+    left: auto;
+    right: 0;
+}
+
+.boleto-boton.hacia-izquierda .boleto-boton__texto > span {
+    padding: 0 calc(var(--lado-boleto) + calc(var(--pase-u) * 2)) 0 calc(var(--pase-u) * 5);
+}
+
+.boleto-boton.desplegado .boleto-boton__texto {
+    max-width: var(--ancho-aviso, calc(var(--pase-u) * 70));
+    visibility: visible;
+    transition: max-width 0.6s cubic-bezier(0.33, 0.7, 0.2, 1), visibility 0s;
+}
+
+.boleto-boton.desplegado .boleto-boton__texto > span {
+    opacity: 1;
+    transition: opacity 0.3s ease 0.18s;
+}
+
+/* bocina al centro (Alison): a ningún lado cabe, así que la píldora sale arriba del botón, con su piquito */
+.boleto-boton.arriba .boleto-boton__texto {
+    top: auto;
+    right: auto;
+    left: 50%;
+    bottom: calc(100% + calc(var(--pase-u) * 3));
+    height: auto;
+    max-width: none;
+    overflow: visible;
+    opacity: 0;
+    transform: translate(-50%, calc(var(--pase-u) * 2)) scale(0.85);
+    transform-origin: 50% 100%;
+    transition: opacity 0.25s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.boleto-boton.arriba .boleto-boton__texto::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    margin-left: calc(var(--pase-u) * -1.6);
+    border: calc(var(--pase-u) * 1.6) solid transparent;
+    border-top-color: var(--pase-base);
+    border-bottom: 0;
+}
+
+.boleto-boton.arriba .boleto-boton__texto > span {
+    padding: 0 calc(var(--pase-u) * 4.5);
+    line-height: calc(var(--pase-u) * 9);
+    opacity: 1;
+}
+
+.boleto-boton.arriba.desplegado .boleto-boton__texto {
+    max-width: none;
+    opacity: 1;
+    transform: translate(-50%, 0);
+    transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1), visibility 0s;
+}
+
+/* recién llegado: un salto y dos ondas del color del pase (el JS quita .llega al terminar) */
+.boleto-boton.llega {
+    animation: boleto-llega 0.65s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+.boleto-boton.llega::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-radius: 50%;
+    animation: boleto-onda 1.5s ease-out 0.3s 2 both;
+}
+
+/* el boletito que vuela del QR al botón: el JS lo crea, lo mueve y lo quita */
+.boleto-vuelo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 70;
+    width: 72px;
+    height: 44px;
+    margin: -22px 0 0 -36px;            /* centrado en el punto que le da el JS */
+    border-radius: 7px;
+    background: var(--pase-metal);
+    color: var(--pase-sobre);
+    pointer-events: none;
+    -webkit-mask:
+        radial-gradient(circle 7px at 0 50%, transparent 6.5px, #000 7px) left / 51% 100% no-repeat,
+        radial-gradient(circle 7px at 100% 50%, transparent 6.5px, #000 7px) right / 51% 100% no-repeat;
+    mask:
+        radial-gradient(circle 7px at 0 50%, transparent 6.5px, #000 7px) left / 51% 100% no-repeat,
+        radial-gradient(circle 7px at 100% 50%, transparent 6.5px, #000 7px) right / 51% 100% no-repeat;
+}
+
+/* su línea de corte y su palomita */
+.boleto-vuelo::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    bottom: 7px;
+    left: 68%;
+    border-left: 1.5px dashed currentColor;
+    opacity: 0.5;
+}
+
+.boleto-vuelo::after {
+    content: '';
+    position: absolute;
+    top: 13px;
+    left: 16px;
+    width: 15px;
+    height: 8px;
+    border-left: 2.5px solid currentColor;
+    border-bottom: 2.5px solid currentColor;
+    transform: rotate(-45deg);
+}
+
+
+/* MARK: EL BOLETO (dialog#boleto)
+   Lo abren el botón fijo y "Ver mi boleto": sale del botón que lo abrió, le cae el sello de "Pase confirmado" y lo
+   cruza un reflejo. Ocupa la pantalla; si no cabe (pantallas muy bajas) se desplaza dentro sin mover la página. */
+.boleto:not([open]) {
+    display: none;
+}
+
+.boleto {
+    text-shadow: none;                  /* Melissa pone sombra a todo el body: taparía el degradado del nombre */
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    box-sizing: border-box;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    border: 0;
+    background: transparent;
+    color: var(--pase-tinta);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.boleto[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.boleto::backdrop {
+    background: rgba(58, 24, 36, 0.8);
+    background: var(--pase-velo, rgba(58, 24, 36, 0.8));     /* ::backdrop no hereda variables en navegadores viejos */
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.boleto[open]::backdrop {
+    animation: boleto-velo 0.35s ease both;
+}
+
+.boleto.cerrando::backdrop {
+    animation: boleto-velo-sale 0.34s ease both;
+}
+
+.boleto [hidden] {
+    display: none !important;
+}
+
+.boleto p {
+    margin: 0;
+}
+
+/* margin: auto lo centra en alto cuando cabe; cuando no, empieza arriba y se desplaza */
+.boleto__caja {
+    position: relative;
+    box-sizing: border-box;
+    width: min(100%, 340px);
+    margin: auto 0;
+    padding-top: 50px;
+    text-align: center;
+}
+
+.boleto.cerrando .boleto__x,
+.boleto.cerrando .boleto__aviso,
+.boleto.cerrando .boleto__cerrar {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+/* cerrar: arriba a la derecha */
+.boleto__x {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--pase-titulo);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.boleto__x .pase-ico {
+    width: 20px;
+    height: 20px;
+}
+
+.boleto__x:focus-visible,
+.boleto__cerrar:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+/* el boleto: el cuerpo y el talón, con las muescas de la línea de corte (cada parte lleva media muesca en sus
+   esquinas: juntas hacen el círculo). Su sombra va en .boleto__escena, que sigue la silueta recortada */
+.boleto__escena {
+    position: relative;
+    filter: drop-shadow(0 22px 26px rgba(30, 8, 16, 0.45));
+}
+
+.boleto__cuerpo,
+.boleto__talon {
+    position: relative;
+    background-color: #fff;
+}
+
+.boleto__cuerpo {
+    overflow: hidden;
+    padding: 26px 22px 22px;
+    border-radius: 20px 20px 0 0;
+    background-image: linear-gradient(165deg, #ffffff 0%, #ffffff 45%, var(--pase-claro) 100%);
+    -webkit-mask:
+        radial-gradient(circle 13px at 0 100%, transparent 12.5px, #000 13px) left / 51% 100% no-repeat,
+        radial-gradient(circle 13px at 100% 100%, transparent 12.5px, #000 13px) right / 51% 100% no-repeat;
+    mask:
+        radial-gradient(circle 13px at 0 100%, transparent 12.5px, #000 13px) left / 51% 100% no-repeat,
+        radial-gradient(circle 13px at 100% 100%, transparent 12.5px, #000 13px) right / 51% 100% no-repeat;
+}
+
+.boleto__talon {
+    padding: 20px 22px;
+    border-radius: 0 0 20px 20px;
+    background-image: linear-gradient(165deg, var(--pase-claro), var(--pase-fondo));
+    -webkit-mask:
+        radial-gradient(circle 13px at 0 0, transparent 12.5px, #000 13px) left / 51% 100% no-repeat,
+        radial-gradient(circle 13px at 100% 0, transparent 12.5px, #000 13px) right / 51% 100% no-repeat;
+    mask:
+        radial-gradient(circle 13px at 0 0, transparent 12.5px, #000 13px) left / 51% 100% no-repeat,
+        radial-gradient(circle 13px at 100% 0, transparent 12.5px, #000 13px) right / 51% 100% no-repeat;
+}
+
+/* el filete que enmarca el boleto: abierto en la línea de corte, donde las muescas lo interrumpen */
+.boleto__cuerpo::after,
+.boleto__talon::after {
+    content: '';
+    position: absolute;
+    left: 7px;
+    right: 7px;
+    border: 1px solid var(--pase-linea);
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.boleto__cuerpo::after {
+    top: 7px;
+    bottom: 0;
+    border-bottom: 0;
+    border-radius: 14px 14px 0 0;
+}
+
+.boleto__talon::after {
+    top: 0;
+    bottom: 7px;
+    border-top: 0;
+    border-radius: 0 0 14px 14px;
+}
+
+/* la línea de corte, punteada, entre las dos muescas */
+.boleto__talon::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 19px;
+    right: 19px;
+    border-top: 2px dashed var(--pase-suave);
+}
+
+.boleto__rotulo {
+    margin-bottom: 8px !important;
+    font-family: var(--pase-fuente-titulo);
+    font-weight: 700;
+    font-size: 10.5px;
+    letter-spacing: 0.34em;
+    text-indent: 0.34em;
+    text-transform: uppercase;
+    color: var(--pase-rotulo);
+}
+
+.boleto__evento {
+    font-family: var(--pase-fuente-titulo);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.26em;
+    text-indent: 0.26em;
+    text-transform: uppercase;
+    color: var(--pase-titulo);
+    opacity: 0.8;
+}
+
+/* el nombre en el degradado del pase (dorado en Amatista, morado en Alison) */
+.boleto__festejada {
+    margin: -2px auto 0 !important;
+    padding: 0.06em 0.2em 0.12em;
+    text-wrap: balance;                 /* en dos renglones (nombres largos), parejos */
+    font-family: var(--pase-fuente-nombre);
+    font-weight: 700;
+    font-size: 54px;
+    line-height: 1.12;
+    background: var(--pase-metal);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.15));
+    overflow-wrap: anywhere;
+}
+
+/* la fecha entre dos filetes */
+.boleto__fecha {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 4px !important;
+    font-family: var(--pase-fuente-titulo);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pase-rotulo);
+}
+
+.boleto__fecha::before,
+.boleto__fecha::after {
+    content: '';
+    flex: none;
+    width: 16px;
+    height: 1px;
+    background: var(--pase-linea);
+}
+
+.boleto__ornamento {
+    width: 130px;
+    height: 26px;
+    margin: 12px auto 14px;
+}
+
+.boleto__datos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px 8px;
+    margin: 0;
+}
+
+.boleto__dato--ancho {
+    grid-column: 1 / -1;
+}
+
+.boleto__datos dt {
+    margin-bottom: 2px;
+    font-family: var(--pase-fuente-titulo);
+    font-weight: 700;
+    font-size: 9.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--pase-rotulo);
+}
+
+.boleto__datos dd {
+    margin: 0;
+    font-family: var(--pase-fuente-dato);
+    font-size: 20px;
+    line-height: 1.2;
+    color: var(--pase-tinta);
+    overflow-wrap: anywhere;
+}
+
+/* el reflejo que cruza el cuerpo una vez, después del sello */
+.boleto__brillo {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 45%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: translateX(-130%) skewX(-18deg);
+    pointer-events: none;
+}
+
+.boleto[open] .boleto__brillo {
+    animation: boleto-brillo 1.3s ease-in-out 1.05s both;
+}
+
+/* el QR en una placa blanca, como en la tarjeta del pase */
+.boleto__qr {
+    width: 140px;
+    margin: 6px auto 12px;
+    padding: 9px;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow:
+        0 0 0 1px var(--pase-linea),
+        0 0 0 6px var(--pase-claro),
+        0 0 0 7px var(--pase-linea);
+}
+
+.boleto__qr img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 4px;
+}
+
+.boleto__nota {
+    font-family: var(--pase-fuente-texto);
+    font-size: 14px;
+    line-height: 1.3;
+    color: var(--pase-tinta);
+}
+
+.boleto__folio {
+    margin-top: 5px !important;
+    font-family: var(--pase-fuente-titulo);
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-indent: 0.28em;
+    text-transform: uppercase;
+    color: var(--pase-rotulo);
+}
+
+/* el sello de lacre (del color del pase), inclinado en la esquina del cuerpo: cae al abrir el boleto y el boleto cede con el golpe */
+.boleto__sello {
+    position: absolute;
+    top: 12px;
+    right: -10px;
+    z-index: 3;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: var(--pase-sello);
+    box-shadow:
+        0 0 0 3px var(--pase-anillo),
+        0 8px 14px -6px rgba(25, 12, 22, 0.5),
+        inset 0 2px 3px rgba(255, 255, 255, 0.55),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.25);
+    transform: rotate(-12deg);
+}
+
+.boleto__sello svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 1px 0 var(--pase-relieve));
+}
+
+.boleto__sello-filete {
+    fill: none;
+    stroke: var(--pase-sobre);
+    stroke-opacity: 0.55;
+    stroke-width: 1.3;
+}
+
+.boleto__sello-texto {
+    font-family: var(--pase-fuente-titulo);
+    font-weight: 700;
+    font-size: 9.4px;
+    fill: var(--pase-sobre);
+    fill-opacity: 0.85;
+}
+
+.boleto__sello-palomita {
+    fill: none;
+    stroke: var(--pase-sobre);
+    stroke-opacity: 0.85;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.boleto[open] .boleto__sello {
+    animation: boleto-sello 0.55s cubic-bezier(0.3, 1.35, 0.5, 1) 0.55s both;
+}
+
+.boleto[open] .boleto__cuerpo {
+    animation: boleto-golpe 0.3s ease-out 0.88s;
+}
+
+.boleto__aviso {
+    margin: 16px 0 12px !important;
+    font-family: var(--pase-fuente-texto);
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.boleto__cerrar {
+    padding: 12px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.75) !important;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-family: var(--pase-fuente-titulo);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* celulares angostos o bajos: todo un poco más compacto, para que el QR se vea sin desplazar */
+@media (max-width: 350px) {
+    .boleto__cuerpo {
+        padding: 24px 16px 20px;
+    }
+
+    .boleto__festejada {
+        font-size: 46px;
+    }
+
+    .boleto__datos dd {
+        font-size: 18px;
+    }
+}
+
+@media (max-height: 800px) {
+    .boleto__caja {
+        padding-top: 46px;
+    }
+
+    .boleto__festejada {
+        font-size: 46px;
+    }
+
+    .boleto__ornamento {
+        margin: 8px auto 10px;
+    }
+
+    .boleto__qr {
+        width: 122px;
+    }
+
+    .boleto__aviso {
+        margin: 12px 0 10px !important;
+        font-size: 13px;
+    }
+}
+
+/* muy bajos: el boleto manda; se cierra con la equis, Esc o tocando fuera */
+@media (max-height: 660px) {
+    .boleto__cerrar {
+        display: none;
+    }
+
+    .boleto__qr {
+        width: 112px;
+    }
+}
+
+
+/* MARK: INVITACIONES OSCURAS (Boda_Amatista, Melissa)
+   El JS pone .pase-oscuro cuando el texto de la invitación es más claro que su fondo. Las tarjetas pasan a un vidrio
+   del color del fondo y el boleto a papel del color del fondo, con las letras claras de la invitación; los rótulos van
+   en el color base aclarado y el anillo del QR, el talón y el velo, en el fondo oscurecido. */
+.pase-demo.pase-oscuro,
+.boleto.pase-oscuro {
+    --pase-rotulo: var(--pase-color-rotulo, var(--pase-base));
+    --pase-claro: rgba(0, 0, 0, 0.35);
+    --pase-velo: rgba(0, 0, 0, 0.82);
+    --pase-sombra: rgba(0, 0, 0, 0.45);
+    --pase-vidrio: rgba(0, 0, 0, 0.3);
+    --pase-papel-1: var(--pase-fondo);
+    --pase-papel-3: var(--pase-fondo);
+}
+
+@supports (color: color-mix(in srgb, red 50%, white)) {
+    .pase-demo.pase-oscuro,
+    .boleto.pase-oscuro {
+        --pase-rotulo: var(--pase-color-rotulo, color-mix(in srgb, var(--pase-base) 62%, #fff));
+        --pase-claro: color-mix(in srgb, var(--pase-fondo) 62%, #000);
+        --pase-velo: color-mix(in srgb, var(--pase-fondo) 40%, rgba(0, 0, 0, 0.86));
+        --pase-vidrio: color-mix(in srgb, var(--pase-fondo) 72%, transparent);
+        --pase-papel-1: color-mix(in srgb, var(--pase-fondo) 82%, #fff);
+        --pase-papel-3: color-mix(in srgb, var(--pase-fondo) 66%, #000);
+    }
+}
+
+.pase-oscuro .pase__tarjeta {
+    background: var(--pase-vidrio);
+    -webkit-backdrop-filter: blur(calc(var(--pase-u) * 1.5));
+    backdrop-filter: blur(calc(var(--pase-u) * 1.5));
+}
+
+.pase-oscuro .pase__opcion span,
+.pase-oscuro .pase__selector select {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--pase-titulo);
+}
+
+.pase-oscuro .pase__selector select {
+    color: var(--pase-tinta);
+    color-scheme: dark;
+}
+
+.pase-oscuro .pase__selector option {
+    background: var(--pase-fondo);
+    color: var(--pase-tinta);
+}
+
+.pase-oscuro .pase__dato {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.pase-oscuro .pase__mensaje {
+    color: #ffb3c1;
+}
+
+.boleto.pase-oscuro .boleto__cuerpo {
+    background-color: var(--pase-fondo);
+    background-image: linear-gradient(165deg, var(--pase-papel-1) 0%, var(--pase-fondo) 55%, var(--pase-papel-3) 100%);
+}
+
+.boleto.pase-oscuro .boleto__talon {
+    background-color: var(--pase-fondo);
+    background-image: linear-gradient(165deg, var(--pase-papel-3), var(--pase-claro));
+}
+
+.boleto.pase-oscuro .boleto__x {
+    border-color: var(--pase-linea) !important;
+    background: var(--pase-claro);
+    color: var(--pase-tinta);
+}
+
+.boleto.pase-oscuro .boleto__brillo {
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+}
+
+
+/* MARK: ANIMACIONES */
+@keyframes pase-aparece {
+    from { opacity: 0; transform: translateY(28px) scale(0.96); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes pase-qr {
+    from { opacity: 0; transform: scale(0.6) rotate(-6deg); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes boleto-llega {
+    from { opacity: 0; transform: scale(0.3) rotate(-30deg); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes boleto-onda {
+    from { box-shadow: 0 0 0 0 var(--pase-onda); }
+    to { box-shadow: 0 0 0 16px transparent; }
+}
+
+@keyframes boleto-velo {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes boleto-velo-sale {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes boleto-sello {
+    0% { opacity: 0; transform: scale(2.3) rotate(-34deg); }
+    65% { opacity: 1; transform: scale(0.94) rotate(-10deg); }
+    100% { opacity: 1; transform: rotate(-12deg); }
+}
+
+@keyframes boleto-golpe {
+    0%, 100% { transform: none; }
+    35% { transform: translateY(2px) scale(0.996); }
+}
+
+@keyframes boleto-brillo {
+    from { transform: translateX(-130%) skewX(-18deg); }
+    to { transform: translateX(330%) skewX(-18deg); }
+}
+
+/* sin movimiento (si el celular tiene las animaciones desactivadas): todo aparece ya en su lugar */
+@media (prefers-reduced-motion: reduce) {
+    .pase-aparece,
+    .pase-aparece .pase__qr,
+    .boleto-boton.llega,
+    .boleto-boton.llega::after,
+    .boleto[open]::backdrop,
+    .boleto.cerrando::backdrop,
+    .boleto[open] .boleto__sello,
+    .boleto[open] .boleto__cuerpo,
+    .boleto[open] .boleto__brillo {
+        animation: none;
+    }
+
+    .boleto-boton__texto,
+    .boleto-boton__texto > span,
+    .boleto-boton.desplegado .boleto-boton__texto,
+    .boleto-boton.desplegado .boleto-boton__texto > span {
+        transition: none;
+    }
+}

@@ -244,6 +244,13 @@
      PORTADAS MINI DE ALTA FIDELIDAD (HERO CARRUSEL + CATÁLOGO)
      ============================================================ */
   function renderMiniScreen(tpl) {
+    if (tpl.coverImg) {
+      return `
+        <div class="mini-tpl mini-live-cover" style="background:${tpl.theme.bgDeep || '#0a0a0c'}">
+          <img class="mini-live-cover__img" src="${esc(tpl.coverImg)}" alt="${esc(tpl.name)}" loading="eager" decoding="async" />
+        </div>
+      `;
+    }
     const vars = themeStyleVars(tpl);
     const lightCls = tpl.theme.isLight ? ' is-light' : '';
     const s = tpl.sample;

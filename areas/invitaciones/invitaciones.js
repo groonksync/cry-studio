@@ -19,10 +19,10 @@
     el.setAttribute('rel', 'noopener noreferrer');
   });
 
-  // Estado: iniciar en índice 1 en XV años para exhibir juntas Lidia (izq), Estela (centro) y Esmeralda (der)
+  // Estado: iniciar en índice 0 en XV años para mostrar Lidia XV Rojo al centro y Estela Libro 3D al lado
   let carouselCat = 'xv';
   let gridCat = 'xv';
-  let activeIndex = 1;
+  let activeIndex = 0;
 
   const getByCat = (cat) => (cat === 'all' ? TEMPLATES : TEMPLATES.filter((t) => t.category === cat));
 
@@ -153,7 +153,7 @@
   document.querySelectorAll('#escena .inv-cat-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       carouselCat = btn.dataset.cat;
-      activeIndex = carouselCat === 'xv' ? 1 : 0;
+      activeIndex = 0;
       document.querySelectorAll('#escena .inv-cat-btn').forEach((b) => {
         const on = b === btn;
         b.classList.toggle('is-active', on);
@@ -277,6 +277,20 @@
       cleanupDemo();
       cleanupDemo = null;
     }
+    if (currentDemoTpl.liveUrl) {
+      dvCanvas.innerHTML = '';
+      const iframe = document.createElement('iframe');
+      iframe.className = 'dv-live-iframe';
+      iframe.src = `${currentDemoTpl.liveUrl}?demo=${Date.now()}`;
+      iframe.title = currentDemoTpl.name;
+      iframe.setAttribute('allow', 'autoplay; fullscreen');
+      dvCanvas.appendChild(iframe);
+      cleanupDemo = () => {
+        iframe.src = 'about:blank';
+        iframe.remove();
+      };
+      return;
+    }
     cleanupDemo = window.CRYEngines.mountLiveDemo(dvCanvas, currentDemoTpl, {
       lang: currentLang,
       onToggleLang: (nextLang) => {
@@ -333,6 +347,12 @@
     currentLang = currentLang === 'es' ? 'en' : 'es';
     dvLangBtn.textContent = currentLang === 'es' ? 'ES / EN' : 'EN / ES';
     if (currentDemoTpl) {
+      const liveFrame = dvCanvas.querySelector('.dv-live-iframe');
+      if (liveFrame && liveFrame.contentDocument) {
+        const langBtn = liveFrame.contentDocument.querySelector(`[data-lang="${currentLang}"], .idioma__btn[data-lang="${currentLang}"]`);
+        if (langBtn) langBtn.click();
+        return;
+      }
       dvCanvas.querySelectorAll('[data-es][data-en]').forEach((el) => {
         el.textContent = currentLang === 'es' ? el.dataset.es : el.dataset.en;
       });

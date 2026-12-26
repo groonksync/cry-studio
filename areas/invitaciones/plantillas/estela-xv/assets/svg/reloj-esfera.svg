@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none">
+  <defs>
+    <linearGradient id="plataReloj" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#88909a"/>
+      <stop offset="30%" stop-color="#f1f4f7"/>
+      <stop offset="62%" stop-color="#a0a8b1"/>
+      <stop offset="100%" stop-color="#e2e7ec"/>
+    </linearGradient>
+    <radialGradient id="fondoEsfera" cx="50%" cy="45%" r="54%">
+      <stop offset="0%" stop-color="#0d399b" stop-opacity="0.92"/>
+      <stop offset="70%" stop-color="#051d55" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#03133e" stop-opacity="0.98"/>
+    </radialGradient>
+  </defs>
+  <circle cx="110" cy="110" r="102" fill="url(#fondoEsfera)" stroke="url(#plataReloj)" stroke-width="2.5"/>
+  <circle cx="110" cy="110" r="94" stroke="url(#plataReloj)" stroke-width="0.9" opacity="0.72"/>
+  <circle cx="110" cy="110" r="64" stroke="url(#plataReloj)" stroke-width="0.8" opacity="0.45"/>
+  <!-- Estrella rosa de los vientos interior -->
+  <g stroke="url(#plataReloj)" stroke-width="0.75" opacity="0.32">
+    <path d="M110 52 L118 102 L168 110 L118 118 L110 168 L102 118 L52 110 L102 102 Z"/>
+    <path d="M68 68 L104 104 M152 68 L116 104 M152 152 L116 116 M68 152 L104 116"/>
+  </g>
+  <!-- Marcas de horas -->
+  <g stroke="#e2e7ec" stroke-width="1.3" stroke-linecap="round">
+    <line x1="110" y1="18" x2="110" y2="25"/>
+    <line x1="156" y1="30" x2="152.5" y2="36"/>
+    <line x1="190" y1="64" x2="184" y2="67.5"/>
+    <line x1="202" y1="110" x2="195" y2="110"/>
+    <line x1="190" y1="156" x2="184" y2="152.5"/>
+    <line x1="156" y1="190" x2="152.5" y2="184"/>
+    <line x1="110" y1="202" x2="110" y2="195"/>
+    <line x1="64" y1="190" x2="67.5" y2="184"/>
+    <line x1="30" y1="156" x2="36" y2="152.5"/>
+    <line x1="18" y1="110" x2="25" y2="110"/>
+    <line x1="30" y1="64" x2="36" y2="67.5"/>
+    <line x1="64" y1="30" x2="67.5" y2="36"/>
+  </g>
+  <!-- Números romanos -->
+  <g fill="#e2e7ec" font-family="'IM Fell English SC', 'Times New Roman', serif" font-size="14" text-anchor="middle" dominant-baseline="central">
+    <text x="110" y="38">XII</text>
+    <text x="146" y="48">I</text>
+    <text x="172" y="74">II</text>
+    <text x="182" y="110">III</text>
+    <text x="172" y="146">IV</text>
+    <text x="146" y="172">V</text>
+    <text x="110" y="182">VI</text>
+    <text x="74" y="172">VII</text>
+    <text x="48" y="146">VIII</text>
+    <text x="38" y="110">IX</text>
+    <text x="48" y="74">X</text>
+    <text x="74" y="48">XI</text>
+  </g>
+</svg>

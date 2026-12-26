@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 210" fill="none">
+  <defs>
+    <linearGradient id="plataCastillo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#88909a"/>
+      <stop offset="30%" stop-color="#f1f4f7"/>
+      <stop offset="60%" stop-color="#a0a8b1"/>
+      <stop offset="100%" stop-color="#e2e7ec"/>
+    </linearGradient>
+  </defs>
+  <!-- Estrellas sobre el castillo -->
+  <g fill="#f1f4f7">
+    <path d="M52 38 L54 44 L60 46 L54 48 L52 54 L50 48 L44 46 L50 44 Z"/>
+    <path d="M208 42 L209.5 46.5 L214 48 L209.5 49.5 L208 54 L206.5 49.5 L202 48 L206.5 46.5 Z"/>
+    <circle cx="88" cy="24" r="1.6" opacity="0.8"/>
+    <circle cx="176" cy="28" r="1.4" opacity="0.7"/>
+    <circle cx="130" cy="12" r="2"/>
+  </g>
+  <!-- Castillo de cuento en línea plateada fina -->
+  <g stroke="url(#plataCastillo)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Base y horizonte -->
+    <path d="M22 186 H238"/>
+    <path d="M40 192 H220" opacity="0.5"/>
+    <!-- Muralla principal -->
+    <path d="M52 186 V126 H208 V186"/>
+    <!-- Almenas -->
+    <path d="M52 126 V118 H62 V126 H72 V118 H82 V126 H178 V118 H188 V126 H198 V118 H208 V126"/>
+    <!-- Torre izquierda exterior -->
+    <path d="M36 186 V108 H60 V126"/>
+    <path d="M33 108 L48 72 L63 108 Z"/>
+    <path d="M48 72 V60 L58 64 L48 68"/>
+    <!-- Torre derecha exterior -->
+    <path d="M200 126 V108 H224 V186"/>
+    <path d="M197 108 L212 72 L227 108 Z"/>
+    <path d="M212 72 V60 L222 64 L212 68"/>
+    <!-- Torres medias -->
+    <path d="M78 126 V88 H104 V126"/>
+    <path d="M74 88 L91 48 L108 88 Z"/>
+    <path d="M91 48 V38 L99 41 L91 44"/>
+    <path d="M156 126 V88 H182 V126"/>
+    <path d="M152 88 L169 48 L186 88 Z"/>
+    <path d="M169 48 V38 L177 41 L169 44"/>
+    <!-- Torre central majestuosa -->
+    <path d="M110 126 V72 H150 V126"/>
+    <path d="M105 72 L130 22 L155 72 Z"/>
+    <path d="M130 22 V12"/>
+    <!-- Puerta arqueada y ventanas -->
+    <path d="M114 186 V152 C114 140 146 140 146 152 V186"/>
+    <path d="M120 186 V154 C120 147 140 147 140 154 V186" opacity="0.65"/>
+    <path d="M130 145 V186" opacity="0.5"/>
+    <!-- Ventanas altas -->
+    <path d="M126 98 V88 C126 84 134 84 134 88 V98 Z"/>
+    <path d="M88 110 V102 C88 99 94 99 94 102 V110 Z"/>
+    <path d="M166 110 V102 C166 99 172 99 172 102 V110 Z"/>
+    <path d="M45 144 V136 C45 133 51 133 51 136 V144 Z"/>
+    <path d="M209 144 V136 C209 133 215 133 215 136 V144 Z"/>
+    <path d="M80 162 V152 C80 148 88 148 88 152 V162 Z"/>
+    <path d="M172 162 V152 C172 148 180 148 180 152 V162 Z"/>
+  </g>
+</svg>

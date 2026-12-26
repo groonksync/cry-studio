@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 310" fill="none">
+  <defs>
+    <linearGradient id="plataVentana" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#88909a"/>
+      <stop offset="28%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#a0a8b1"/>
+      <stop offset="82%" stop-color="#e2e7ec"/>
+      <stop offset="100%" stop-color="#6e7680"/>
+    </linearGradient>
+  </defs>
+  <!-- Arco catedralicio exterior -->
+  <path d="M16 296 V134 C16 68 62 24 120 12 C178 24 224 68 224 134 V296 Z" stroke="url(#plataVentana)" stroke-width="2.2"/>
+  <!-- Arco interior -->
+  <path d="M24 288 V136 C24 76 66 34 120 22 C174 34 216 76 216 136 V288 Z" stroke="url(#plataVentana)" stroke-width="1.15" opacity="0.72"/>
+  <!-- Remate superior -->
+  <path d="M120 3 L125 11 L120 19 L115 11 Z" fill="#ffffff"/>
+  <circle cx="120" cy="11" r="1.8" fill="#0a2e7f"/>
+  <!-- Volutas laterales del arco -->
+  <path d="M40 72 C52 54 70 42 90 34" stroke="url(#plataVentana)" stroke-width="1" stroke-dasharray="2 4" opacity="0.8"/>
+  <path d="M200 72 C188 54 170 42 150 34" stroke="url(#plataVentana)" stroke-width="1" stroke-dasharray="2 4" opacity="0.8"/>
+  <!-- Remates inferiores en esquinas -->
+  <path d="M16 280 L28 296 M224 280 L212 296" stroke="url(#plataVentana)" stroke-width="1.2"/>
+  <circle cx="16" cy="296" r="2.6" fill="#f1f4f7"/>
+  <circle cx="224" cy="296" r="2.6" fill="#f1f4f7"/>
+  <path d="M112 296 L120 290 L128 296 L120 302 Z" fill="#e2e7ec"/>
+</svg>

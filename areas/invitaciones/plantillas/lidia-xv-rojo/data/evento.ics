@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Luxe Invite Studio//Lidia Demo//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:xv-lidia-20261121@luxeinvitestudio.com
+DTSTAMP:20261003T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:XV de Lidia
+LOCATION:Parroquia San Peregrino\, Hermosillo\, Sonora
+DESCRIPTION:Misa 6:00 p. m. en Parroquia San Peregrino.\n
+ Recepción 7:00 p. m. en Salón de Evento Villa Toscana.
+END:VEVENT
+END:VCALENDAR

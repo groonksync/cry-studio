@@ -1,0 +1,1215 @@
+<!-- MARK: Pases PHP inactivos — contrato heredado para calcular de 1 a 16 invitados; ver README antes de activarlo. -->
+
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <!-- MARK: Metadatos — idioma, vista móvil y datos usados al compartir la invitación. -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#71152c" />
+    <meta
+      name="description"
+      content="Mis XV años · Lidia · 21 de diciembre de 2026. Acompáñame a celebrar este momento especial."
+    />
+    <meta property="og:title" content="Mis XV años · Lidia" />
+    <meta
+      property="og:description"
+      content="21 de diciembre de 2026 · Una invitación especial para ti."
+    />
+    <meta
+      property="og:image"
+      content="data/foto.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="1800" />
+    
+    <title>Lidia · Mis XV años</title>
+    <!-- MARK: Recursos visuales — favicon, fuentes, hojas de estilo y scripts compartidos. -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2371152c'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='28' fill='%23fff9f3'%3EXV%3C/text%3E%3C/svg%3E"
+    />
+    <link
+      rel="preload"
+      as="font"
+      href="assets/fonts/MonteCarlo-Lidia.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      href="assets/fonts/CormorantGaramond-Lidia.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/set.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/envelope.css" />
+    <link rel="stylesheet" href="css/xv.css" />
+    <link rel="stylesheet" href="css/full-red.css" />
+    <script defer src="js/vendor/gsap.min.js"></script>
+    <script defer src="js/vendor/ScrollTrigger.min.js"></script>
+    <script defer src="js/core.js"></script>
+    <!-- El pase va antes de motion.js: saca el boleto y su botón de <main> antes de que se preparen las entradas -->
+    <script defer src="js/amatista-demo-pases.js"></script>
+    <script defer src="js/motion.js"></script>
+    <script defer src="js/parallax.js"></script>
+    <script defer src="js/background.js"></script>
+    <script defer src="js/envelope.js"></script>
+    <!-- MARK: Recursos compartidos de la simulación PP; no conecta con los pases reales. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="stylesheet" href="css/amatista-demo-pases.css" />
+    <!-- IDIOMA (español / inglés): el selector ES | EN · guía: INV/docs/traduccion/README.md -->
+    <link rel="stylesheet" href="css/idioma.css">
+    <!-- Pase y boleto en los colores de este XV: satén vino, letras marfil y dorado champaña.
+         Medidas en la columna de la invitación (430 px en escritorio). -->
+    <style>
+      :root {
+        --pase-unidad: calc(min(100vw, var(--page-width)) / 100);
+        --pase-ancho-seccion: 100%;
+        --pase-color: #c49650;
+        --pase-color-metal: linear-gradient(135deg, #a87c45, #edca91, #c49650, #f3dab0, #b0864e);
+        --pase-color-sobre: #531022;
+        --pase-color-relieve: rgba(255, 255, 255, 0.4);
+        --pase-color-fondo: var(--red-surface);
+        --pase-color-tinta: var(--on-red);
+        --pase-color-titulo: var(--on-red);
+        --pase-color-nombre: var(--on-red-gold);
+        --pase-color-acento: var(--on-red-gold);
+        --pase-color-boton: #f3dab0;
+        --pase-color-boton-texto: #531022;
+        --pase-letra-nombre: var(--font-script);
+        --pase-letra-titulo: var(--font-body);
+        --pase-letra-texto: var(--font-body);
+        --pase-letra-dato: var(--font-display);
+      }
+    </style>
+  </head>
+  <!-- MARK: Configuración general — cambiar data-whatsapp por el número completo, sólo dígitos;
+       data-sobre="false" desactiva el sobre y data-event-offset fija la zona horaria de Hermosillo. -->
+  <body
+    data-sobre="true"
+    data-color-layout="full"
+    data-background-mode="image"
+    data-background-motion="true"
+    data-whatsapp="525644132475"
+    data-event-offset="-07:00"
+    data-countdown-target="2027-12-21T18:00:00-07:00"
+  >
+    <!-- MARK: IDIOMA: español / inglés (selector ES | EN). Español por defecto; con ?idioma=en abre en inglés.
+         El inglés de cada texto va junto al español en data-en y data-en-<atributo>. Guía: INV/docs/traduccion/README.md -->
+    <div class="idioma no-print" role="group" aria-label="Idioma / Language" data-idioma>
+        <button type="button" class="idioma__opcion" data-idioma-opcion="es" lang="es" aria-pressed="true" aria-label="Español">ES</button>
+        <button type="button" class="idioma__opcion" data-idioma-opcion="en" lang="en" aria-pressed="false" aria-label="English">EN</button>
+    </div>
+
+    <!-- MARK: Biblioteca de curvas SVG — símbolos reutilizados como divisiones entre secciones. -->
+    <svg
+      class="svg-library"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <symbol id="wave-gentle" viewBox="0 0 430 64">
+          <path d="M0 27C93 69 138 3 232 24S354 69 430 23V64H0Z" />
+        </symbol>
+        <symbol id="wave-arc" viewBox="0 0 430 64">
+          <path d="M0 0C74 60 175 74 250 48S371 11 430 27V64H0Z" />
+        </symbol>
+        <symbol id="wave-paper" viewBox="0 0 430 64">
+          <path
+            d="M0 32C40 29 52 45 95 40S157 29 192 39S241 47 277 35S321 30 355 40S404 38 430 30V64H0Z"
+          />
+        </symbol>
+        <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
+          <path d="M5 19 19 5M9 5h10v10" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- MARK: Sobre de entrada — pliegues, carta, sello y gesto que abre la invitación; colores en data/set.css. -->
+    <div
+      id="sobre-sello"
+      class="envelope"
+      data-seal-material="metal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="envelope-title"
+      hidden
+    >
+      <div class="envelope-layer envelope-back"></div>
+      <div class="envelope-letter" aria-hidden="true">
+        <span class="eyebrow" data-en="A night to remember">Una noche para recordar</span>
+        <p class="script" data-en="My Quinceañera">Mis XV años</p>
+        <span class="rule"></span>
+        <p class="small" data-en="December 21, 2026">21 de diciembre de 2026</p>
+      </div>
+      <div class="envelope-layer envelope-side envelope-side--left"></div>
+      <div class="envelope-layer envelope-side envelope-side--right"></div>
+      <div class="envelope-layer envelope-bottom"></div>
+      <div class="envelope-bottom-edge"></div>
+      <div class="envelope-flap-wrap">
+        <div class="envelope-layer envelope-flap"></div>
+      </div>
+      <div class="envelope-heading">
+        <span class="eyebrow" data-en="My quinceañera">Mis quince años</span>
+        <p class="script" id="envelope-title">Lidia</p>
+        <span class="envelope-date" data-en="DECEMBER · 21 · 2026">21 · DICIEMBRE · 2026</span>
+      </div>
+      <div class="envelope-ornament" aria-hidden="true"></div>
+      
+      <button
+        class="seal-button"
+        type="button"
+        aria-label="Abrir invitación de XV años de Lidia"
+        data-en-aria-label="Open Lidia’s quinceañera invitation"
+      >
+        <span class="seal-art" aria-hidden="true"></span>
+      </button>
+      <div class="envelope-instruction">
+        <span class="eyebrow" data-en="Tap the seal to open">Toca el sello para abrir</span>
+        <p data-en="I want to celebrate this dream with you">Quiero celebrar este sueño contigo</p>
+      </div>
+      <div class="envelope-bottom-copy" data-en="AN INVITATION FOR YOU">UNA INVITACIÓN PARA TI</div>
+    </div>
+
+    <!-- MARK: Contenedor de la invitación — limita el ancho de la página en escritorio. -->
+    <div class="phone-preview-shell">
+      <main class="phone-preview-stage" id="invitacion">
+        <!-- MARK: Fondo rojo continuo — imagen y movimiento en set.css. Para video,
+             usar data-background-mode="video" en body y una URL en data-src.
+             La imagen sigue visible si el video falla o se prefiere movimiento reducido. -->
+        <div class="invitation-backdrop" aria-hidden="true">
+          <div class="invitation-backdrop__image"></div>
+          <video
+            class="invitation-backdrop__video"
+            data-src=""
+            muted
+            loop
+            playsinline
+            preload="none"
+            tabindex="-1"
+          ></video>
+        </div>
+        <!-- MARK: Portada o hero — nombre de la quinceañera, fecha, foto y señal para deslizar.
+             data-hero-mode admite video, vertical u horizontal; sólo el modo activo carga su medio. -->
+        <header
+          class="hero"
+          id="inicio"
+          data-hero-mode="vertical"
+          tabindex="-1"
+        >
+          <!-- MARK: Video de portada opcional — agregar un video de XV antes de activar este modo. -->
+          <video
+            class="hero-media hero-video"
+            data-hero-visual
+            data-src=""
+            data-video-ready="false"
+            poster="data/fondos/1.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-hidden="true"
+          ></video>
+          <!-- MARK: Foto vertical activa — retrato rojo del demo XV original, copiado localmente. -->
+          <img
+            class="hero-media hero-vertical"
+            data-hero-visual
+            data-src="data/fondos/1.jpg"
+            width="1200"
+            height="1800"
+            alt="Lidia con vestido rojo y tiara en su sesión de quince años"
+            data-en-alt="Lidia in a red dress and tiara at her quinceañera photo shoot"
+          />
+          <!-- MARK: Foto horizontal alternativa — usar data-hero-mode="horizontal"; GSAP mueve suavemente esta imagen. -->
+          <img
+            class="hero-media hero-horizontal"
+            data-hero-visual
+            data-src="data/fondos/1.jpg"
+            width="900"
+            height="600"
+            alt="Lidia con un caballo durante su sesión de quince años"
+            data-en-alt="Lidia with a horse during her quinceañera photo shoot"
+          />
+          <!-- MARK: Textos de portada — velo de contraste, monograma, nombres y fecha. -->
+          <div class="hero-shade"></div>
+          <div class="hero-top">
+            <span class="monogram">XV</span>
+            <span class="eyebrow" data-en="A night to remember">Una noche para recordar</span>
+          </div>
+          <div class="hero-content">
+            <span class="eyebrow" data-en="My quinceañera">Mis quince años</span>
+            <h1>
+              <span class="hero-name" data-pase-festejada>Lidia</span>
+            </h1>
+            <p class="hero-date" data-en="DECEMBER · 21 · 2026">21 · DICIEMBRE · 2026</p>
+          </div>
+          <!-- MARK: Cierre de portada — curva animada y enlace que invita a deslizar. -->
+          <svg
+            class="wave wave--bottom wave--hero"
+            viewBox="0 0 430 64"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              data-cloud-wave
+              d="M0 0C74 60 175 74 250 48S371 11 430 27V64H0Z"
+            />
+          </svg>
+          <a class="scroll-cue" href="#bienvenidos" data-en="Discover my invitation <span aria-hidden='true'>↓</span>">
+            Descubre mi invitación
+            <span aria-hidden="true">↓</span>
+          </a>
+        </header>
+
+        <!-- MARK: Bienvenida — invitación a los quince años y firma de Lidia. -->
+        <section class="section paper opening" id="bienvenidos">
+          <div class="floral floral--right" data-drift aria-hidden="true"></div>
+          <span class="eyebrow" data-reveal data-en="A dream come true">Un sueño hecho realidad</span>
+          <h2 data-reveal data-en="Some moments <br /> shine <em>forever.</em>">
+            Hay momentos que
+            <br />
+            brillan <em>para siempre.</em>
+          </h2>
+          <span class="rule" aria-hidden="true"></span>
+          <p class="section-intro" data-reveal data-en="My quinceañera will be a dream come true, and I want you to be part of this unique chapter of my life.">
+            Mis XV años serán un sueño hecho realidad, y quiero que formes parte
+            de este capítulo único en mi vida.
+          </p>
+          <p class="section-intro" data-reveal data-en="Join me to celebrate a night full of joy, music, and memories.">
+            Acompáñame a celebrar una noche llena de alegría, música y
+            recuerdos.
+          </p>
+          <p class="script signature" data-reveal data-en="With love, Lidia">Con cariño, Lidia</p>
+        </section>
+
+        <!-- MARK: Foto intermedia 1 — retrato con marco de arco, parallax y frase breve. -->
+        <div class="photo-section photo-section--intro">
+          <figure
+            class="photo-frame photo--arch"
+            data-parallax
+            style="--photo-position: 50% 50%"
+          >
+            <img
+              src="data/fondos/2.jpg"
+              width="800"
+              height="1200"
+              loading="lazy"
+              decoding="async"
+              alt="Lidia con vestido rojo junto a un caballo negro"
+              data-en-alt="Lidia in a red dress beside a black horse"
+            />
+          </figure>
+          <div class="floral floral--left" data-drift aria-hidden="true"></div>
+          <p class="photo-caption" data-en="A day to dream">Un día para soñar</p>
+        </div>
+
+        <!-- MARK: Familia y padrinos — nombres de muestra tomados del demo XV original. -->
+        <section class="section paper family">
+          <span class="eyebrow" data-reveal data-en="Those who make this dream possible"
+            >Quienes hacen posible este sueño</span
+          >
+          <h2 data-reveal data-en="With the love <br /> of my family">
+            Con el amor
+            <br />
+            de mi familia
+          </h2>
+          <div class="family-group" data-reveal>
+            <span class="eyebrow" data-en="My Parents">Mis padres</span>
+            <p>
+              Alfredo Carrasco Sandoval
+              <span class="join">&amp;</span>
+              Ana Ortiz Torres
+            </p>
+          </div>
+          <span class="rule" aria-hidden="true"></span>
+          <div class="family-group" data-reveal>
+            <span class="eyebrow" data-en="My Godparents">Mis padrinos</span>
+            <p>
+              Alfredo Salgado
+              <span class="join">&amp;</span>
+              Monserrath Torres
+            </p>
+          </div>
+          <svg
+            class="wave wave--bottom wave--rose"
+            viewBox="0 0 430 64"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <use href="#wave-gentle" />
+          </svg>
+        </section>
+
+        <!-- MARK: Fecha y calendario — día central, calendario construido por core.js y adornos florales. -->
+        <section class="section date-section" id="fecha">
+          <div class="floral floral--date-top" aria-hidden="true"></div>
+          <div class="floral floral--date-bottom" aria-hidden="true"></div>
+          <span class="eyebrow" data-reveal data-en="Save this day for me">Reserva este día para mí</span>
+          <h2 data-reveal data-en="One date, <br /> a thousand emotions">
+            Una fecha,
+            <br />
+            mil emociones
+          </h2>
+          <!-- MARK: Fuente de fecha — calendario, día de semana y contador leen estos IDs;
+               hora-evento permanece aquí aunque se retire la sección de ceremonia. -->
+          <div class="fecha-evento" data-reveal>
+            <span class="side" id="dia-semana">Lunes</span>
+            <div class="centro">
+              <div class="numero" id="dia-mes">21</div>
+              <div class="anio" id="anio-evento">2026</div>
+            </div>
+            <span class="side" id="mes-evento" data-en="December">Diciembre</span>
+          </div>
+          <time id="hora-evento" class="sr-only">6:00 PM</time>
+          <div class="calendar" data-reveal>
+            <div class="calendar-header" id="calendar-title">Diciembre</div>
+            <div
+              class="calendar-grid"
+              id="calendar-grid"
+              role="group"
+              aria-label="Calendario de diciembre de 2026"
+              data-en-aria-label="December 2026 calendar"
+            ></div>
+          </div>
+          <p class="date-note" data-en="The day I will celebrate my quinceañera.">El día en que celebraré mis quince años.</p>
+          <!-- MARK: Guardar la fecha — Google abre un evento editable; Apple recibe un archivo iCalendar. -->
+          <div class="calendar-actions" role="group" aria-label="Guardar la fecha en tu calendario" data-en-aria-label="Save the date to your calendar">
+            <span class="calendar-actions__label" data-en="Save the date">Guarda la fecha</span>
+            <div class="calendar-actions__links">
+              <a class="button button--outline" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=XV%20de%20Lidia&amp;dates=20261221%2F20261222&amp;details=Misa%206%3A00%20p.%20m.%20en%20Parroquia%20San%20Peregrino.%20Recepci%C3%B3n%207%3A00%20p.%20m.%20en%20Sal%C3%B3n%20de%20Evento%20Villa%20Toscana%2C%20C.%20Quintero%20Arce%20280%2C%20Hermosillo%2C%20Sonora.&amp;location=Parroquia%20San%20Peregrino%2C%20Blvd.%20Solidaridad%2C%20Fuentes%20del%20Mezquital%2C%2083250%20Hermosillo%2C%20Sonora&amp;ctz=America%2FHermosillo" target="_blank" rel="noopener noreferrer">
+                Google Calendar
+                <svg class="calendar-actions__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4M17 3v4M3 10h18" /></svg>
+              </a>
+              <a class="button button--outline" href="data/evento.ics" type="text/calendar">
+                Apple Calendar
+                <svg class="calendar-actions__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4M17 3v4M3 10h18" /></svg>
+              </a>
+            </div>
+          </div>
+        </section>
+        <!-- MARK: Cuenta regresiva — cuatro valores calculados por core.js hasta la fecha del evento. -->
+        <section class="section countdown-section">
+          <svg
+            class="wave wave--top wave--rose"
+            viewBox="0 0 430 64"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <use href="#wave-paper" />
+          </svg>
+          <span class="eyebrow" data-en="Getting closer every day">Cada vez falta menos</span>
+          <h2 data-en="Counting the days <br /> until I see you">
+            Contando los días
+            <br />
+            para verte
+          </h2>
+          <div
+            class="countdown"
+            role="timer"
+            aria-label="Tiempo para los XV años de Lidia"
+            data-en-aria-label="Time until Lidia’s quinceañera"
+          >
+            <div class="time-block">
+              <span class="time-number" id="countdown-dias">—</span>
+              <span class="time-label" data-en="DAYS">DÍAS</span>
+            </div>
+            <div class="time-block">
+              <span class="time-number" id="countdown-horas">—</span>
+              <span class="time-label" data-en="HOURS">HORAS</span>
+            </div>
+            <div class="time-block">
+              <span class="time-number" id="countdown-minutos">—</span>
+              <span class="time-label" data-en="MINUTES">MINUTOS</span>
+            </div>
+            <div class="time-block">
+              <span class="time-number" id="countdown-segundos">—</span>
+              <span class="time-label" data-en="SECONDS">SEGUNDOS</span>
+            </div>
+          </div>
+          <p id="countdown-status" class="countdown-status"></p>
+        </section>
+
+        <!-- MARK: Foto intermedia 2 — imagen con borde ondulado y efecto parallax. -->
+        <div class="photo-section">
+          <figure
+            class="photo-frame photo--wave"
+            data-parallax
+            style="--photo-position: 50% 48%"
+          >
+            <img
+              src="data/fondos/3.jpg"
+              width="1200"
+              height="1800"
+              loading="lazy"
+              decoding="async"
+              alt="Retrato de Lidia con tiara y vestido rojo"
+              data-en-alt="Portrait of Lidia in a tiara and red dress"
+            />
+          </figure>
+        </div>
+
+        <!-- MARK: Ubicaciones — lugares, horarios, fotografías y enlaces de mapas. -->
+        <section class="section paper venues" id="ubicaciones">
+          <span class="eyebrow" data-reveal data-en="Where we will celebrate"
+            >Los lugares donde celebraremos</span
+          >
+          <h2 data-reveal data-en="See you <br /> <span class='script'>there</span>">
+            Nos vemos
+            <br />
+            <span class="script">aquí</span>
+          </h2>
+          <!-- MARK: Ceremonia — parroquia, hora y botón para abrir su mapa. -->
+          <article class="venue" data-reveal>
+            <img
+              class="venue-photo"
+              src="data/ubicaciones/ceremonia.jpg"
+              width="1024"
+              height="846"
+              loading="lazy"
+              decoding="async"
+              alt="Parroquia San Peregrino"
+            />
+            <span class="eyebrow" data-en="The ceremony">La ceremonia</span>
+            <h3>Parroquia San Peregrino</h3>
+            <p>
+              Blvd. Solidaridad, Fuentes del Mezquital,
+              <br />
+              83250 Hermosillo, Son.
+            </p>
+            <div class="time" data-en="6:00 PM">6:00 p. m.</div>
+            <a
+              class="button button--outline"
+              href="https://maps.app.goo.gl/NETRS4DCUrBhgXGx9"
+              target="_blank"
+              rel="noopener noreferrer" data-en="Get Directions"
+            >
+              Cómo llegar
+              <svg
+                class="button__arrow"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <use href="#icon-arrow-up-right" />
+              </svg>
+            </a>
+          </article>
+          <!-- MARK: Recepción — salón, hora y botón para abrir su mapa. -->
+          <article class="venue" data-reveal>
+            <img
+              class="venue-photo"
+              src="data/ubicaciones/evento.jpg"
+              width="1350"
+              height="1209"
+              loading="lazy"
+              decoding="async"
+              alt="Salón de Evento Villa Toscana"
+            />
+            <span class="eyebrow" data-en="The celebration">La celebración</span>
+            <h3>
+              Salón de Evento
+              <br />
+              Villa Toscana
+            </h3>
+            <p>
+              C. Quintero Arce 280, Puerta Grande,
+              <br />
+              83246 Hermosillo, Son.
+            </p>
+            <div class="time" data-en="7:00 PM">7:00 p. m.</div>
+            <a
+              class="button button--outline"
+              href="https://maps.app.goo.gl/NEusLqQqZhirLnCAA"
+              target="_blank"
+              rel="noopener noreferrer" data-en="Get Directions"
+            >
+              Cómo llegar
+              <svg
+                class="button__arrow"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <use href="#icon-arrow-up-right" />
+              </svg>
+            </a>
+          </article>
+        </section>
+
+        <!-- MARK: Foto intermedia 3 — retrato desfasado dentro de un marco exterior. -->
+        <div class="photo-section photo-section--offset">
+          <figure
+            class="photo-frame photo--offset"
+            data-parallax
+            style="--photo-position: 50% 47%"
+          >
+            <img
+              src="data/fondos/4.jpg"
+              width="1280"
+              height="1920"
+              loading="lazy"
+              decoding="async"
+              alt="Lidia posa con su vestido rojo de quince años"
+              data-en-alt="Lidia poses in her red quinceañera dress"
+            />
+          </figure>
+        </div>
+
+        <!-- MARK: Itinerario — core.js crea las actividades usando la lista eventos de abajo. -->
+        <section class="section paper itinerary itinerario" id="itinerario">
+          <span class="eyebrow" data-reveal data-en="How we will celebrate">Así celebraremos</span>
+          <h2 data-reveal data-en="A day to <br /> <span class='script'>remember</span>">
+            Un día para
+            <br />
+            <span class="script">recordar</span>
+          </h2>
+          <div
+            class="itinerary-list"
+            data-icon-base="assets/iconos/itinerario"
+            aria-label="Programa de los quince años de Lidia"
+            data-en-aria-label="Lidia’s quinceañera schedule"
+          ></div>
+          <noscript>
+            <p>
+              Misa: 6:00 PM · Recepción: 7:00 PM · Cóctel: 8:00 PM · Cena: 9:00
+              PM · Vals: 10:20 PM · Baile: 11:30 PM · Fin: 3:00 AM.
+            </p>
+          </noscript>
+        </section>
+        <!-- MARK: Datos del itinerario — editar nombre, hora e icono; cada icono existe en Iconos/Itinerario. -->
+        <script>
+          const eventos = [
+            { nombre: "Misa", hora: "6:00 PM", icono: "iglesia" },
+            { nombre: "Recepción", hora: "7:00 PM", icono: "recepcion" },
+            { nombre: "Cóctel", hora: "8:00 PM", icono: "coctel" },
+            { nombre: "Cena", hora: "9:00 PM", icono: "cena" },
+            { nombre: "Vals", hora: "10:20 PM", icono: "vals" },
+            { nombre: "Baile", hora: "11:30 PM", icono: "baile" },
+            { nombre: "Fin de la fiesta", hora: "3:00 AM", icono: "fin" },
+          ];
+        </script>
+        <!-- MARK: Código de vestimenta — dibujo SVG de vestido y tiara para XV años. -->
+        <section class="section dress section--wave-panel" id="vestimenta">
+          <svg
+            class="wave wave--panel-top"
+            viewBox="0 0 430 64"
+            preserveAspectRatio="none"
+            data-wave-motion
+            aria-hidden="true"
+          >
+            <use href="#wave-gentle" />
+          </svg>
+          <span class="eyebrow" data-reveal data-en="Dress Code">Código de vestimenta</span>
+          <h2 data-reveal data-en="Elegance in <br /> every detail">
+            Elegancia en
+            <br />
+            cada detalle
+          </h2>
+          <p class="script" data-reveal>Formal</p>
+          <img
+            class="dress-illustration"
+            data-svg-inline
+            src="assets/iconos/vestimenta-xv-lidia.svg"
+            alt=""
+            aria-hidden="true"
+          />
+          <p class="attire-note" data-en="Evening gown or formal suit.">Vestido de noche o traje formal.</p>
+          <p class="small" data-en="The color red is reserved for the quinceañera. <br /> Thank you for joining me on this very special day.">
+            El rojo queda reservado para la quinceañera.
+            <br />
+            Gracias por acompañarme en este día tan especial.
+          </p>
+          <svg
+            class="wave wave--panel-bottom"
+            viewBox="0 0 430 64"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            data-wave-motion
+          >
+            <use href="#wave-gentle" />
+          </svg>
+        </section>
+
+        <!-- MARK: Regalos — mesa de regalos, lluvia de sobres y datos para transferencia. -->
+        <section class="section paper gifts" id="regalos">
+          <div class="floral" aria-hidden="true"></div>
+          <span class="eyebrow" data-reveal data-en="Gifts from the heart">Detalles con cariño</span>
+          <h2 data-reveal data-en="Your presence is <br /> my greatest gift">
+            Tu presencia es
+            <br />
+            mi mejor regalo
+          </h2>
+          <p class="section-intro" data-reveal data-en="Your company is what I wish for most. If you would like to give me a gift, here are some options:">
+            Tu compañía es lo que más deseo. Si quieres darme un detalle, te
+            comparto estas opciones:
+          </p>
+          <div class="gift-options">
+            <!-- MARK: Mesa de regalos — enlace externo al evento de Liverpool. -->
+            <div class="gift-option" data-reveal>
+              <img
+                class="gift-icon"
+                data-svg-inline
+                src="assets/iconos/regalo-lidia.svg"
+                alt=""
+                aria-hidden="true"
+              />
+              <h3 data-en="Gift Registry">Mesa de regalos</h3>
+              <p data-en="Liverpool · Event 51309081">Liverpool · Evento 51309081</p>
+              <a
+                class="button button--outline"
+                href="https://mesaderegalos.liverpool.com.mx/milistaderegalos/51309081"
+                target="_blank"
+                rel="noopener noreferrer" data-en="View Gift Registry"
+              >
+                Ver mesa de regalos
+                <svg
+                  class="button__arrow"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <use href="#icon-arrow-up-right" />
+                </svg>
+              </a>
+            </div>
+            <!-- MARK: Lluvia de sobres — explica la opción de regalo en efectivo. -->
+            <div class="gift-option" data-reveal>
+              <img
+                class="gift-icon"
+                data-svg-inline
+                src="assets/iconos/lluvia-sobres-lidia.svg"
+                alt=""
+                aria-hidden="true"
+              />
+              <h3 data-en="Envelope Shower">Lluvia de sobres</h3>
+              <p data-en="It is the tradition of giving a cash gift inside an envelope.">
+                Es la tradición de regalar dinero en efectivo dentro de un
+                sobre.
+              </p>
+            </div>
+          </div>
+          <!-- MARK: Transferencia — panel desplegable con cuenta de demostración y botón para copiarla. -->
+          <details>
+            <summary>
+              <span class="summary-label" data-en="Bank transfer details">
+                <img
+                  class="transfer-icon"
+                  data-svg-inline
+                  src="assets/iconos/transferencia-lidia.svg"
+                  alt=""
+                  aria-hidden="true"
+                />
+                Datos para transferencia
+              </span>
+            </summary>
+            <div class="bank-details">
+              <p>Alejandra Hernández Ramírez</p>
+              <p class="small" data-en="Account number · demo details">Número de cuenta · datos de demostración</p>
+              <p class="account" id="bank-account">4027 6657 1234 4321</p>
+              <button
+                class="button button--outline"
+                type="button"
+                id="copy-account"
+                data-en="Copy account number"
+              >
+                Copiar cuenta
+              </button>
+              <span class="copy-status" id="copy-status" role="status"></span>
+            </div>
+          </details>
+        </section>
+
+        <!-- MARK: Foto intermedia 4 — retrato con bordes suaves y frase breve. -->
+        <div class="photo-section">
+          <figure
+            class="photo-frame photo--soft"
+            data-parallax
+            style="--photo-position: 50% 50%"
+          >
+            <img
+              src="data/fondos/5.jpg"
+              width="1200"
+              height="1800"
+              loading="lazy"
+              decoding="async"
+              alt="Lidia con vestido rojo durante su sesión de quince años"
+              data-en-alt="Lidia in a red dress during her quinceañera photo shoot"
+            />
+          </figure>
+          <p class="photo-caption" data-en="A memory forever">Un recuerdo para siempre</p>
+        </div>
+
+        <!-- MARK: Álbum — core.js crea el carrusel con las fotos indicadas en data-photos. -->
+        <section class="section paper album" id="album">
+          <span class="eyebrow" data-reveal data-en="Moments of a dream">Instantes de un sueño</span>
+          <h2 data-reveal data-en="My album">Mi álbum</h2>
+          <p class="section-intro" data-en="Swipe to browse my photo shoot. <br /> Tap a photo to see it in full.">
+            Desliza para recorrer mi sesión de fotos.
+            <br />
+            Toca una fotografía para verla completa.
+          </p>
+          <div
+            id="cards-container"
+            class="cards-container"
+            data-base="data/album/"
+            data-photos="11.jpg,12.jpg,21.jpg,22.jpg,31.jpg,32.jpg,40.jpg,41.jpg,42.jpg,51.jpg,52.jpg"
+            aria-label="Álbum de quince años de Lidia"
+            data-en-aria-label="Lidia’s quinceañera album"
+          ></div>
+          <div class="album-controls">
+            <button
+              class="icon-button"
+              id="album-prev"
+              type="button"
+              aria-label="Foto anterior"
+              data-en-aria-label="Previous photo"
+            >
+              ←
+            </button>
+            <span class="album-count" id="album-count" aria-live="polite"
+              >01 / 11</span
+            >
+            <button
+              class="icon-button"
+              id="album-next"
+              type="button"
+              aria-label="Foto siguiente"
+              data-en-aria-label="Next photo"
+            >
+              →
+            </button>
+          </div>
+        </section>
+
+        <!-- MARK: Google Fotos — sección opcional para que invitados suban sus fotos.
+             Sustituir el enlace por el álbum compartido del evento antes de activar.
+        <section class="section paper google-photos" id="google-fotos">
+          <span class="eyebrow" data-reveal>Guarda cada instante</span>
+          <img class="google-photos__icon" src="../../../Iconos/camara.png" alt="" aria-hidden="true" loading="lazy" />
+          <h2 data-reveal>Comparte tus<br /><span class="script">momentos</span></h2>
+          <p class="section-intro">Ayúdanos a guardar los recuerdos de este día. Sube tus fotos y videos a nuestro álbum compartido.</p>
+          <img class="google-photos__qr" src="data/google-fotos-qr.png" alt="Código QR del álbum compartido de Lidia" loading="lazy" />
+          <a class="button button--outline" href="URL_DEL_ALBUM_DE_XV" target="_blank" rel="noopener noreferrer">Abrir Google Fotos <svg class="button__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right" /></svg></a>
+        </section>
+        -->
+
+        <!-- MARK: Instagram — hashtag y enlace para compartir fotografías del evento. -->
+        <section class="section social section--wave-panel">
+          <svg
+            class="wave wave--panel-top"
+            viewBox="0 0 430 64"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            data-wave-motion
+          >
+            <use href="#wave-gentle" />
+          </svg>
+          <span class="eyebrow" data-reveal data-en="Memories to share">Recuerdos para compartir</span>
+          <h2 data-reveal data-en="Share <br /> the memories">
+            Comparte
+            <br />
+            los recuerdos
+          </h2>
+          <p class="section-intro" data-en="I would love to see the party through your eyes. Share your photos with my hashtag.">
+            Me encantará ver la fiesta a través de tus ojos. Comparte tus fotos
+            con mi hashtag.
+          </p>
+          <p class="hashtag">#XVLidia2026</p>
+          <a
+            class="button button--outline"
+            href="https://www.instagram.com/explore/tags/xvlidia2026/"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-en="View on Instagram"
+          >
+            Ver en Instagram
+            <svg
+              class="button__arrow"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <use href="#icon-arrow-up-right" />
+            </svg>
+          </a>
+          <svg
+            class="wave wave--panel-bottom"
+            viewBox="0 0 430 64"
+            preserveAspectRatio="none"
+            data-wave-motion
+            aria-hidden="true"
+          >
+            <use href="#wave-gentle" />
+          </svg>
+        </section>
+
+        <!-- MARK: Buenos deseos — formulario que prepara un mensaje para enviar por WhatsApp. -->
+        <section class="section paper wishes" id="deseos">
+          <span class="eyebrow" data-reveal data-en="Words that stay">Palabras que se quedan</span>
+          <h2 data-reveal data-en="Leave me your <br /> <span class='script'>best wishes</span>">
+            Déjame un
+            <br />
+            <span class="script">buen deseo</span>
+          </h2>
+          <form class="form" id="wishes-form">
+            <label class="field">
+              <span data-en="Your name">Tu nombre</span>
+              <input
+                name="nombre"
+                type="text"
+                autocomplete="name"
+                required
+                maxlength="100"
+                placeholder="¿Quién me dedica estas palabras?"
+                data-en-placeholder="Who is dedicating these words to me?"
+              />
+            </label>
+            <label class="field">
+              <span data-en="Your message for me">Tu mensaje para mí</span>
+              <textarea
+                name="mensaje"
+                required
+                maxlength="1200"
+                rows="4"
+                placeholder="Escribe aquí tu buen deseo…"
+                data-en-placeholder="Write your good wishes here…"
+              ></textarea>
+            </label>
+            <button class="button" type="submit" data-en="Prepare my message">
+              Preparar mi mensaje
+              <svg
+                class="button__arrow"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <use href="#icon-arrow-up-right" />
+              </svg>
+            </button>
+            <p class="form-note" data-en="Your message will be sent via WhatsApp.">Tu mensaje se enviará a través de WhatsApp.</p>
+          </form>
+        </section>
+        <!-- MARK: Información adicional — condiciones de la fiesta y color reservado. -->
+        <section class="section information">
+          <span class="eyebrow" data-reveal data-en="An important detail">Un detalle importante</span>
+          <h3 data-reveal data-en="To enjoy the celebration">Para disfrutar la celebración</h3>
+          <p data-en="This celebration is for adults only. Red will be the quinceañera’s special color. Thank you for understanding.">
+            Esta fiesta está reservada para adultos. El rojo será el color
+            especial de la quinceañera. Gracias por comprender.
+          </p>
+        </section>
+
+        
+
+        <section class="section paper rsvp" id="confirmacion">
+          <div class="floral floral--left" data-drift aria-hidden="true"></div>
+          <!-- MARK: Pase personalizado de demostración (como la demo EsmeraldaNew; no envía ni guarda nada)
+               Confirmar → pase con QR y mesa → el boleto vuela al botón fijo arriba de la música → boleto con sello.
+               Datos: el nombre (el primer data-pase-nombre; el JS lo copia a los demás), el cupo (data-cupo), el evento
+               del boleto (data-evento), la mesa (data-pase-mesa) y el QR ilustrativo (data/qrs/demo.png).
+               Lógica en ../../../JS/amatista-demo-pases.js y estilos en ../../../CSS/amatista-demo-pases.css (los mismos
+               de las demos Amatista, Alison, Boda y Melissa). Las tarjetas ocultas llevan demo-pass__result para que
+               motion.js no prepare su entrada mientras están ocultas. -->
+          <div class="pase-demo" id="pase" data-cupo="6" data-evento="Mis XV" data-en-data-evento="My XV">
+
+              <!-- 1. Confirmación -->
+              <div class="pase__tarjeta" id="paseConfirmar">
+                  <h3 data-en="Please confirm your attendance">Favor de confirmar asistencia</h3>
+                  <div class="ornamento-color pase__ornamento" data-icono="ornamento"></div>
+                  <p class="pase__etiqueta" data-en="Invitation for">Invitación para</p>
+                  <p class="pase__nombre" data-pase-nombre>Laura</p>
+                  <p class="pase__cupo" data-pase-cupo>Pase para 6 personas</p>
+
+                  <form id="paseForm" novalidate>
+                      <div class="pase__campo">
+                          <span class="pase__etiqueta" data-en="I confirm that:">Confirmo que:</span>
+                          <div class="pase__opciones">
+                              <label class="pase__opcion">
+                                  <input type="radio" name="asistencia" value="si" checked>
+                                  <span data-en="I will attend">Asistiré</span>
+                              </label>
+                              <label class="pase__opcion">
+                                  <input type="radio" name="asistencia" value="no">
+                                  <span data-en="I will not attend">No asistiré</span>
+                              </label>
+                          </div>
+                      </div>
+
+                      <!-- Personas que asistirán: el JS pone de 1 al cupo, con el cupo ya elegido. Con "No asistiré" se oculta -->
+                      <div class="pase__campo" id="paseCampoPersonas">
+                          <label for="pasePersonas" class="pase__etiqueta" data-en="Guests attending:">Personas que asistirán:</label>
+                          <div class="pase__selector">
+                              <select id="pasePersonas" name="personas">
+                                  <option value="6" selected>6 personas</option>
+                              </select>
+                          </div>
+                      </div>
+
+                      <button type="submit" class="button pase__boton" id="paseEnviar">Confirmar asistencia</button>
+                      <p class="pase__mensaje" id="paseMensaje" role="alert" aria-live="polite"></p>
+                  </form>
+              </div>
+
+              <!-- 2. Pase confirmado -->
+              <div class="pase__tarjeta demo-pass__result" id="paseConfirmado" hidden>
+                  <p class="pase__etiqueta" data-en="Entry Pass">Pase de acceso</p>
+                  <p class="pase__nombre" data-pase-nombre tabindex="-1">Laura</p>
+                  <div class="ornamento-color pase__ornamento" data-icono="ornamento"></div>
+                  <div class="pase__qr">
+                      <img src="data/qrs/demo.png" alt="Código QR del pase (ilustrativo)" data-en-alt="Pass QR code (illustrative)">
+                  </div>
+                  <p class="pase__texto" data-en="Don't forget to show <br> this pass at the entrance">No olvides presentar <br> este pase en la entrada</p>
+                  <button type="button" class="button pase__boton" data-boleto-abrir data-en="View my ticket">
+                      <span class="pase-ico pase-ico--boleto" aria-hidden="true"></span>
+                      Ver mi boleto
+                  </button>
+                  <p class="pase__aviso" data-en="Demo view: this confirmation was not recorded.">Vista de demostración: esta confirmación no fue registrada.</p>
+              </div>
+
+              <div class="pase__tarjeta demo-pass__result" id="paseDatos" hidden>
+                  <div class="pase__datos">
+                      <div class="pase__dato">
+                          <div class="icono-inv" data-icono="personas" aria-hidden="true"></div>
+                          <p class="pase__valor" id="paseCantidad">Pase para 6 personas</p>
+                      </div>
+                      <div class="pase__dato">
+                          <div class="icono-inv" data-icono="mesa" aria-hidden="true"></div>
+                          <p class="pase__valor" data-en="Table #">Mesa #<span data-pase-mesa>9</span></p>
+                      </div>
+                  </div>
+              </div>
+
+              <!-- 3. No asistirá -->
+              <div class="pase__tarjeta demo-pass__result" id="paseCancelado" hidden>
+                  <div class="icono-inv pase__corazon" data-icono="corazon" aria-hidden="true"></div>
+                  <h3 tabindex="-1" data-en="Thank you for your response">Gracias por tu respuesta</h3>
+                  <div class="ornamento-color pase__ornamento" data-icono="ornamento"></div>
+                  <p class="pase__texto" data-en=", we're sorry you can't join us. In this demo, the pass is shown as not valid for entry."><span data-pase-nombre>Laura</span>, lamentamos que no puedas acompañarnos. En esta demostración, el pase aparece como no válido para el acceso.</p>
+                  <p class="pase__aviso" data-en="No response was sent or saved.">Ninguna respuesta fue enviada ni guardada.</p>
+              </div>
+
+              <!-- 4. El pase a un toque: aparece al confirmar que asiste, arriba de la bocina, y abre el boleto.
+                   Al aparecer se despliega una vez con el texto. El JS lo pasa a <body>, igual que el boleto -->
+              <button type="button" class="boleto-boton" id="boletoBoton" data-boleto-abrir hidden aria-label="Ver mi pase confirmado" title="Ver mi pase" data-en-aria-label="View my confirmed pass" data-en-title="View my pass">
+                  <span class="boleto-boton__texto" aria-hidden="true"><span data-en="Your pass is here">Tu pase está aquí</span></span>
+                  <span class="pase-ico pase-ico--boleto" aria-hidden="true"></span>
+              </button>
+
+              <!-- 5. El boleto: lo abren el botón de arriba y "Ver mi boleto". Sus datos los pone el JS (MARK: EL BOLETO);
+                   si un dato no existe en la invitación, su renglón no sale -->
+              <dialog class="boleto" id="boleto" aria-labelledby="boletoTitulo">
+                  <div class="boleto__caja">
+                      <button type="button" class="boleto__x" data-boleto-cerrar aria-label="Cerrar el boleto" data-en-aria-label="Close the ticket">
+                          <span class="pase-ico pase-ico--cerrar" aria-hidden="true"></span>
+                      </button>
+                      <div class="boleto__escena">
+                          <div class="boleto__cuerpo">
+                              <p class="boleto__rotulo" id="boletoTitulo" data-en="Pass confirmed">Pase confirmado</p>
+                              <p class="boleto__evento" data-boleto="evento"></p>
+                              <p class="boleto__festejada" data-boleto="festejada"></p>
+                              <p class="boleto__fecha" data-boleto="fecha"></p>
+                              <div class="ornamento-color boleto__ornamento" data-icono="ornamento" aria-hidden="true"></div>
+                              <dl class="boleto__datos">
+                                  <div class="boleto__dato boleto__dato--ancho">
+                                      <dt data-en="Name">A nombre de</dt>
+                                      <dd data-boleto="invitado"></dd>
+                                  </div>
+                                  <div class="boleto__dato">
+                                      <dt data-en="Guests">Personas</dt>
+                                      <dd data-boleto="personas"></dd>
+                                  </div>
+                                  <div class="boleto__dato">
+                                      <dt data-en="Table">Mesa</dt>
+                                      <dd data-boleto="mesa"></dd>
+                                  </div>
+                                  <div class="boleto__dato">
+                                      <dt data-en="Time">Hora</dt>
+                                      <dd data-boleto="hora"></dd>
+                                  </div>
+                                  <div class="boleto__dato boleto__dato--ancho">
+                                      <dt data-boleto-rotulo="lugar">Lugar</dt>
+                                      <dd data-boleto="lugar"></dd>
+                                  </div>
+                              </dl>
+                              <span class="boleto__brillo" aria-hidden="true"></span>
+                          </div>
+                          <div class="boleto__talon">
+                              <div class="boleto__qr"><img src="data:," alt="Código QR del pase (ilustrativo)" data-boleto-qr data-en-alt="Pass QR code (illustrative)"></div>
+                              <p class="boleto__nota" data-en="Show this code at the entrance">Presenta este código en la entrada</p>
+                              <p class="boleto__folio" data-boleto="folio"></p>
+                          </div>
+                          <!-- el sello que le cae al abrirlo: el texto sigue un círculo (textPath) -->
+                          <span class="boleto__sello" aria-hidden="true">
+                              <svg viewBox="0 0 100 100" focusable="false">
+                                  <defs>
+                                      <path id="boletoArco" d="M15 50a35 35 0 1 1 70 0a35 35 0 1 1-70 0"/>
+                                  </defs>
+                                  <circle class="boleto__sello-filete" cx="50" cy="50" r="45.5"/>
+                                  <circle class="boleto__sello-filete" cx="50" cy="50" r="26"/>
+                                  <text class="boleto__sello-texto"><textPath href="#boletoArco" xlink:href="#boletoArco" textLength="216" lengthAdjust="spacing" data-en="PASS CONFIRMED • PASS CONFIRMED •">PASE CONFIRMADO • PASE CONFIRMADO •</textPath></text>
+                                  <path class="boleto__sello-palomita" d="M38.5 50.5l8 8 15-17"/>
+                              </svg>
+                          </span>
+                      </div>
+                      <p class="boleto__aviso" data-en="Demo view: this pass was not recorded.">Vista de demostración: este pase no fue registrado.</p>
+                      <button type="button" class="boleto__cerrar" data-boleto-cerrar data-en="Back to the invitation">Volver a la invitación</button>
+                  </div>
+              </dialog>
+          </div>
+        </section>
+
+        <!-- MARK: Foto intermedia 5 — imagen final con cierre redondeado. -->
+        <div class="photo-section">
+          <figure
+            class="photo-frame photo--closing"
+            data-parallax
+            style="--photo-position: 50% 48%"
+          >
+            <img
+              src="data/fondos/6.jpg"
+              width="1200"
+              height="1800"
+              loading="lazy"
+              decoding="async"
+              alt="Lidia con su vestido rojo de quince años"
+              data-en-alt="Lidia in her red quinceañera dress"
+            />
+          </figure>
+        </div>
+        <!-- MARK: Despedida — agradecimiento final, nombres y fecha. -->
+        <section class="section paper ending">
+          <span class="eyebrow" data-reveal data-en="A night to treasure">Una noche para atesorar</span>
+          <p class="script" data-reveal data-en="Thank you for being part <br /> of my big dream.">
+            Gracias por ser parte
+            <br />
+            de mi gran sueño.
+          </p>
+          <span class="heart" aria-hidden="true">♡</span>
+          <h2>Lidia</h2>
+          <span class="eyebrow" data-en="12 · 21 · 2026">21 · 12 · 2026</span>
+          <div class="floral" aria-hidden="true"></div>
+        </section>
+        <!-- MARK: Pie de página — Facebook de Luxe Invite Studio y controles para volver al inicio o repetir la apertura. -->
+        <footer class="site-footer">
+          <a
+            class="site-footer__brand"
+            href="https://www.facebook.com/profile.php?id=61550849975927"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Abrir Facebook de Luxe Invite Studio"
+            data-en-aria-label="Open Luxe Invite Studio on Facebook"
+            data-en="Created by <strong>Luxe Invite Studio</strong>"
+          >
+            Creada por
+            <strong>Luxe Invite Studio</strong>
+          </a>
+          <div class="site-footer__actions">
+            <a href="#inicio" data-en="Back to top">
+              Volver al inicio
+              <svg
+                class="button__arrow button__arrow--up"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <use href="#icon-arrow-up-right" />
+              </svg>
+            </a>
+            <button
+              class="site-footer__replay"
+              id="replay-invitation"
+              type="button"
+              aria-label="Volver a ver la invitación desde el sobre"
+              data-en-aria-label="Watch the invitation again from the envelope"
+              data-en="<span aria-hidden='true'>↻</span> Watch again"
+            >
+              <span aria-hidden="true">↻</span>
+              Ver de nuevo
+            </button>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <!-- MARK: Música — pista de fondo y botón fijo para reproducirla o pausarla. -->
+    <audio id="wedding-audio" src="data/song.mp3" loop preload="none"></audio>
+    <button
+      type="button"
+      class="music-toggle"
+      id="music-toggle"
+      aria-label="Reproducir música"
+      aria-pressed="false"
+      hidden
+    >
+      <span class="music-bars" aria-hidden="true">
+        <i></i>
+        <i></i>
+        <i></i>
+      </span>
+    </button>
+    <!-- MARK: Visor del álbum — diálogo de fotografía ampliada con navegación. -->
+    <dialog
+      class="lightbox"
+      id="album-dialog"
+      aria-label="Fotografía del álbum"
+      data-en-aria-label="Album photo"
+    >
+      <img id="album-full" alt="" />
+      <div class="lightbox-bar">
+        <button
+          class="icon-button"
+          id="lightbox-prev"
+          type="button"
+          aria-label="Foto anterior ampliada"
+          data-en-aria-label="Previous enlarged photo"
+        >
+          ←
+        </button>
+        <p id="lightbox-count"></p>
+        <button
+          class="button button--outline"
+          id="lightbox-close"
+          type="button" data-en="Close"
+        >
+          Cerrar
+        </button>
+        <button
+          class="icon-button"
+          id="lightbox-next"
+          type="button"
+          aria-label="Foto siguiente ampliada"
+          data-en-aria-label="Next enlarged photo"
+        >
+          →
+        </button>
+      </div>
+    </dialog>
+    <!-- MARK: Alternativa sin JavaScript — oculta el sobre y muestra un aviso con contacto. -->
+    <noscript>
+      <style>
+        .envelope {
+          display: none !important;
+        }
+      </style>
+      <p style="text-align: center; padding: 24px">
+        Para ver el álbum, el contador y preparar tus mensajes, activa
+        JavaScript. También puedes
+        <a
+          href="https://wa.me/525644132475"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          contactarnos por WhatsApp.
+        </a>
+      </p>
+    </noscript>
+    <!-- IDIOMA: va después de todo el contenido y antes de los scripts del modelo (guía: INV/docs/traduccion/contrato-tecnico.md) -->
+    <script src="js/idioma.js"></script>
+  </body>
+</html>

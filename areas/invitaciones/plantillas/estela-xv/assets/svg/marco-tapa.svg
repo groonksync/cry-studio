@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 391 638" fill="none">
+  <defs>
+    <linearGradient id="plataMarco" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#88909a"/>
+      <stop offset="22%" stop-color="#f1f4f7"/>
+      <stop offset="50%" stop-color="#a0a8b1"/>
+      <stop offset="78%" stop-color="#e2e7ec"/>
+      <stop offset="100%" stop-color="#6e7680"/>
+    </linearGradient>
+  </defs>
+  <!-- Marco exterior doble -->
+  <rect x="16" y="16" width="359" height="606" rx="10" stroke="url(#plataMarco)" stroke-width="1.6" opacity="0.88"/>
+  <rect x="24" y="24" width="343" height="590" rx="6" stroke="url(#plataMarco)" stroke-width="0.9" opacity="0.58"/>
+  <!-- Esquina superior izquierda -->
+  <g stroke="url(#plataMarco)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 68 C24 40 40 24 68 24"/>
+    <path d="M24 52 C32 52 38 46 38 38 C38 32 44 26 52 24"/>
+    <path d="M32 76 C32 56 44 42 64 38 C48 44 40 56 38 72"/>
+    <circle cx="33" cy="33" r="2.2" fill="#e2e7ec" stroke="none"/>
+    <path d="M76 24 L82 20 L88 24 L82 28 Z" fill="#cad0d7" stroke="none"/>
+    <path d="M24 76 L20 82 L24 88 L28 82 Z" fill="#cad0d7" stroke="none"/>
+  </g>
+  <!-- Esquina superior derecha -->
+  <g transform="translate(391,0) scale(-1,1)" stroke="url(#plataMarco)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 68 C24 40 40 24 68 24"/>
+    <path d="M24 52 C32 52 38 46 38 38 C38 32 44 26 52 24"/>
+    <path d="M32 76 C32 56 44 42 64 38 C48 44 40 56 38 72"/>
+    <circle cx="33" cy="33" r="2.2" fill="#e2e7ec" stroke="none"/>
+    <path d="M76 24 L82 20 L88 24 L82 28 Z" fill="#cad0d7" stroke="none"/>
+    <path d="M24 76 L20 82 L24 88 L28 82 Z" fill="#cad0d7" stroke="none"/>
+  </g>
+  <!-- Esquina inferior izquierda -->
+  <g transform="translate(0,638) scale(1,-1)" stroke="url(#plataMarco)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 68 C24 40 40 24 68 24"/>
+    <path d="M24 52 C32 52 38 46 38 38 C38 32 44 26 52 24"/>
+    <path d="M32 76 C32 56 44 42 64 38 C48 44 40 56 38 72"/>
+    <circle cx="33" cy="33" r="2.2" fill="#e2e7ec" stroke="none"/>
+    <path d="M76 24 L82 20 L88 24 L82 28 Z" fill="#cad0d7" stroke="none"/>
+    <path d="M24 76 L20 82 L24 88 L28 82 Z" fill="#cad0d7" stroke="none"/>
+  </g>
+  <!-- Esquina inferior derecha -->
+  <g transform="translate(391,638) scale(-1,-1)" stroke="url(#plataMarco)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 68 C24 40 40 24 68 24"/>
+    <path d="M24 52 C32 52 38 46 38 38 C38 32 44 26 52 24"/>
+    <path d="M32 76 C32 56 44 42 64 38 C48 44 40 56 38 72"/>
+    <circle cx="33" cy="33" r="2.2" fill="#e2e7ec" stroke="none"/>
+    <path d="M76 24 L82 20 L88 24 L82 28 Z" fill="#cad0d7" stroke="none"/>
+    <path d="M24 76 L20 82 L24 88 L28 82 Z" fill="#cad0d7" stroke="none"/>
+  </g>
+  <!-- Filigranas centrales superior e inferior -->
+  <g stroke="url(#plataMarco)" stroke-width="1.2" stroke-linecap="round">
+    <path d="M148 24 C166 24 178 14 195.5 10 C213 14 225 24 243 24"/>
+    <path d="M166 24 C178 30 188 32 195.5 32 C203 32 213 30 225 24" opacity="0.65"/>
+    <path d="M195.5 15 L200 20.5 L195.5 26 L191 20.5 Z" fill="#f1f4f7" stroke="none"/>
+  </g>
+  <g transform="translate(0,638) scale(1,-1)" stroke="url(#plataMarco)" stroke-width="1.2" stroke-linecap="round">
+    <path d="M148 24 C166 24 178 14 195.5 10 C213 14 225 24 243 24"/>
+    <path d="M166 24 C178 30 188 32 195.5 32 C203 32 213 30 225 24" opacity="0.65"/>
+    <path d="M195.5 15 L200 20.5 L195.5 26 L191 20.5 Z" fill="#f1f4f7" stroke="none"/>
+  </g>
+  <!-- Rombos laterales centrales -->
+  <path d="M16 311 L21 319 L16 327 L11 319 Z" fill="#e2e7ec"/>
+  <path d="M375 311 L380 319 L375 327 L370 319 Z" fill="#e2e7ec"/>
+</svg>

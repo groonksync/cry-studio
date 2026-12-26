@@ -1,0 +1,141 @@
+/* =========================================================
+   IDIOMA (español / inglés) · el selector ES | EN
+   Kit: INV/docs/traduccion (guía en su README.md). Se copia tal cual a <invitación>/data/idioma/idioma.css.
+
+   - Píldora fija, arriba a la derecha, encima del sobre y de la invitación.
+   - En las luxe (scroll y libro) no se toca nada: toma los colores y la letra de tema.css, como el botón de la música,
+     y cambia sola con data-base y data-metal.
+   - En los modelos clásicos (sin data/luxe) se ajusta solo el bloque AJUSTE DE ESTA INVITACIÓN, con los colores y la
+     letra de la invitación (INV/docs/traduccion/adaptacion-visual.md).
+   ========================================================= */
+.idioma {
+    /* MARK: AJUSTE DE ESTA INVITACIÓN
+       Cada valor usa primero la variable del tema luxe (tema.css); si la página no la tiene, la del botón de los
+       clásicos de la familia Lidia (data/set.css: --button-background-color y --button-text-color), y si tampoco, el
+       valor del final. En un modelo clásico cambia solo esos valores del final (adaptacion-visual.md). */
+    --idioma-acento: var(--metal, var(--button-background-color, #b8975a));          /* borde */
+    --idioma-fondo: rgba(var(--base-900, 255, 255, 255), 0.78);                      /* fondo de la píldora */
+    --idioma-texto: var(--texto, #4a3f35);                                           /* letra del idioma no elegido */
+    --idioma-activo-fondo: var(--metal-boton, var(--button-background-color, #b8975a)); /* el idioma elegido */
+    --idioma-activo-texto: var(--texto-metal, var(--button-text-color, #ffffff));
+    --idioma-foco: var(--metal-luz, #e6cf94);                        /* contorno al navegar con teclado */
+    --idioma-letra: var(--f-display, Georgia, 'Times New Roman', serif);
+    --idioma-sombra: 0 10px 24px -8px rgba(var(--sombra, 0, 0, 0), calc(0.8 * var(--sombra-k, 0.35))),
+        0 0 0 4px rgba(var(--metal-300, 184, 151, 90), 0.08);
+
+    /* posición: a la orilla derecha de la columna de la invitación (en computadora no se va a la orilla de la
+       pantalla); en los modelos sin --col queda a 16 px de la orilla */
+    --idioma-arriba: calc(14px + env(safe-area-inset-top));
+    --idioma-lado: max(16px, calc(50vw - (var(--col, 100vw) / 2) + 16px));
+    --idioma-capa: 110;                 /* luxe: encima del sobre (100), debajo del visor de fotos (200) y del aviso (300) */
+
+    position: fixed;
+    top: var(--idioma-arriba);
+    right: var(--idioma-lado);
+    z-index: var(--idioma-capa);
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--idioma-acento);
+    border-radius: 999px;
+    background: var(--idioma-fondo);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: var(--idioma-sombra);
+    animation: idioma-entra .6s ease .5s backwards;
+    transition: opacity .3s ease, visibility .3s ease;
+}
+
+/* Libro (luxe con data/luxe/libro.js; class="idioma idioma--libro"): el libro ocupa casi toda la pantalla, así que el
+   selector va más chico y pegado arriba, sobre la orilla de la página (como el botón dorado del mando sobre la de abajo),
+   sin tapar los títulos de los capítulos. En computadora queda en la esquina, fuera del libro. */
+.idioma--libro {
+    --idioma-arriba: calc(5px + env(safe-area-inset-top));
+    --idioma-lado: calc(12px + env(safe-area-inset-right));
+    gap: 1px;
+    padding: 2px;
+}
+
+.idioma--libro .idioma__opcion {
+    min-width: 34px;
+    height: 26px;
+    padding: 0 8px;
+    font-size: 10.5px;
+    line-height: 26px;
+}
+
+/* teléfono acostado: el mando del libro se vuelve una columna a la derecha (libro.css); el selector va a su izquierda */
+@media (orientation: landscape) and (max-height: 480px) {
+    .idioma--libro {
+        --idioma-lado: calc(68px + env(safe-area-inset-right));
+    }
+}
+
+/* a la izquierda, si a la derecha hay algo del modelo que no se puede mover (class="idioma idioma--izquierda") */
+.idioma--izquierda {
+    right: auto;
+    left: var(--idioma-lado);
+}
+
+/* mientras está abierta una capa que la taparía mal (CONFIG.ocultarCon de idioma.js: el visor de fotos de los
+   clásicos, cuya ✕ queda en la misma esquina) */
+.idioma--oculto {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.idioma__opcion {
+    min-width: 40px;
+    height: 30px;
+    margin: 0;
+    padding: 0 9px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--idioma-texto);
+    font-family: var(--idioma-letra);
+    font-weight: 600;
+    font-size: 11.5px;
+    line-height: 30px;
+    letter-spacing: 0.14em;
+    text-indent: 0.14em;                /* compensa el espaciado final para centrar */
+    text-transform: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: color .25s ease;
+}
+
+/* el idioma elegido: con el metal del tema, como el botón del boleto */
+.idioma__opcion[aria-pressed="true"] {
+    background: var(--idioma-activo-fondo);
+    color: var(--idioma-activo-texto);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    cursor: default;
+}
+
+.idioma__opcion:focus-visible {
+    outline: 2px solid var(--idioma-foco);
+    outline-offset: 2px;
+}
+
+@keyframes idioma-entra {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .idioma {
+        animation: none;
+        transition: none;
+    }
+}
+
+@media print {
+    .idioma {
+        display: none !important;
+    }
+}

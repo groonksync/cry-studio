@@ -112,7 +112,7 @@
         tab.setAttribute('aria-selected', String(active));
       });
 
-      webProjectGrid.querySelectorAll('.web-card').forEach((card) => {
+      webProjectGrid.querySelectorAll('.web-card, .web-case').forEach((card) => {
         const match = filter === 'all' || card.dataset.category === filter;
         card.hidden = !match;
       });
@@ -195,14 +195,14 @@
     });
   });
 
-  // Selector rápido Escritorio / Móvil dentro de cada tarjeta de Casos Reales
+  // Selector rápido Dual / Escritorio / Móvil dentro de cada vitrina de Casos Reales
   document.querySelectorAll('.web-card__mode-switch').forEach((sw) => {
     sw.addEventListener('click', (e) => {
       const btn = e.target.closest('.web-mode-btn');
       if (!btn) return;
       e.stopPropagation();
-      const card = sw.closest('.web-card');
-      const mode = btn.dataset.cardMode || 'desktop';
+      const card = sw.closest('.web-case, .web-card');
+      const mode = btn.dataset.cardMode || 'dual';
       if (card) card.setAttribute('data-view', mode);
       sw.querySelectorAll('.web-mode-btn').forEach((b) => {
         b.classList.toggle('is-active', b === btn);

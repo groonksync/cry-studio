@@ -1,0 +1,279 @@
+/* ==========================================================================
+   SISTEMA DE TEMA — ESTELA PREMIUM (AZUL REY + PLATA METÁLICA)
+   Escalas cromáticas, gradientes lámina, tipografías y patrones SVG
+   ========================================================================== */
+
+:root {
+  /* Tipografía editorial de cuento de hadas */
+  --f-script: 'Parisienne', 'Snell Roundhand', cursive;
+  --f-titulo: 'Libre Bodoni', 'Times New Roman', serif;
+  --f-display: 'Spectral SC', 'Optima', 'Times New Roman', serif;
+  --f-serif: 'Newsreader', 'Times New Roman', serif;
+  --f-capitular: 'IM Fell English SC', 'Cardo', 'Times New Roman', serif;
+
+  /* Medidas de columna post-libro */
+  --col: 480px;
+  --ancho: min(100vw, var(--col));
+  --gutter: 22px;
+  --radio: 22px;
+
+  /* Dimensiones lógicas del libro 3D */
+  --pl-w: 380px;
+  --pl-h: 620px;
+  --tapa-w: 391px;
+  --tapa-h: 638px;
+
+  /* Marfil y textos */
+  --marfil: 251, 246, 236;
+  --texto: #ffffff;
+  --texto-suave: rgba(251, 246, 236, 0.84);
+  --texto-tenue: rgba(251, 246, 236, 0.62);
+
+  /* Activos de fondo */
+  --libro-escena-fondo: url('../assets/img/fondo-libro.jpg');
+  --fondo-ondas: url('../assets/img/ondas-azul-rey.jpg');
+  --fondo-cuero: url('../assets/img/cuero-azul.jpg');
+  --fondo-cielo: url('../assets/img/cielo-estrellado.jpg');
+
+  /* Iluminación escénica */
+  --bosque-foco: radial-gradient(ellipse 68% 58% at 50% 8%, rgba(73, 131, 253, 0.24) 0%, rgba(17, 65, 172, 0.1) 46%, rgba(3, 19, 62, 0) 76%);
+  --bosque-fondo: radial-gradient(ellipse 84% 82% at 50% 50%, rgba(3, 19, 62, 0.08) 0%, rgba(3, 19, 62, 0.68) 72%, rgba(2, 11, 38, 0.94) 100%);
+}
+
+/* Paleta Base: Azul Rey */
+[data-base="azul-rey"] {
+  --base-950: 3, 19, 62;     /* #03133e */
+  --base-900: 5, 29, 85;     /* #051d55 */
+  --base-850: 7, 37, 106;    /* #07256a */
+  --base-800: 10, 46, 127;   /* #0a2e7f */
+  --base-750: 13, 57, 155;   /* #0d399b */
+  --base-700: 17, 65, 172;   /* #1141ac */
+  --base-650: 24, 79, 203;   /* #184fcb */
+  --base-600: 31, 95, 239;   /* #1f5fef */
+  --base-500: 73, 131, 253;  /* #4983fd */
+  --texto-metal: rgb(3, 19, 62);
+}
+
+/* Paleta Metal: Plata Metálica */
+[data-metal="plata"] {
+  --metal-50: 255, 255, 255;
+  --metal-100: 241, 244, 247; /* #f1f4f7 */
+  --metal-200: 226, 231, 236; /* #e2e7ec */
+  --metal-300: 202, 208, 215; /* #cad0d7 */
+  --metal-400: 184, 191, 199; /* #b8bfc7 */
+  --metal-500: 160, 168, 177; /* #a0a8b1 */
+  --metal-600: 136, 144, 154; /* #88909a */
+  --metal-700: 110, 118, 128; /* #6e7680 */
+  --metal-800: 88, 95, 104;   /* #585f68 */
+  --metal-900: 62, 68, 76;    /* #3e444c */
+  --metal-950: 40, 44, 50;    /* #282c32 */
+
+  --metal: rgb(var(--metal-600));
+  --metal-claro: rgb(var(--metal-300));
+  --metal-luz: rgb(var(--metal-100));
+  --linea: rgba(var(--metal-400), 0.42);
+  --linea-suave: rgba(var(--metal-400), 0.22);
+
+  /* Lámina plateada para encabezados .foil */
+  --metal-lamina: linear-gradient(
+    100deg,
+    rgb(136, 144, 154) 0%,
+    rgb(184, 191, 199) 16%,
+    rgb(241, 244, 247) 30%,
+    rgb(202, 208, 215) 44%,
+    rgb(160, 168, 177) 58%,
+    rgb(226, 231, 236) 76%,
+    rgb(184, 191, 199) 90%,
+    rgb(136, 144, 154) 100%
+  );
+
+  /* Botones píldora y cinta marcapáginas plateada */
+  --metal-boton: linear-gradient(
+    135deg,
+    rgb(110, 118, 128) 0%,
+    rgb(226, 231, 236) 42%,
+    rgb(160, 168, 177) 68%,
+    rgb(202, 208, 215) 100%
+  );
+
+  /* Dígitos metálicos del flip-clock */
+  --metal-cifras: linear-gradient(
+    180deg,
+    rgb(241, 244, 247) 0%,
+    rgb(202, 208, 215) 30%,
+    rgb(160, 168, 177) 55%,
+    rgb(226, 231, 236) 78%,
+    rgb(136, 144, 154) 100%
+  );
+
+  /* Sello de lacre plateado */
+  --metal-lacre: radial-gradient(
+    circle at 34% 28%,
+    rgb(241, 244, 247) 0%,
+    rgb(202, 208, 215) 16%,
+    rgb(160, 168, 177) 46%,
+    rgb(110, 118, 128) 74%,
+    rgb(62, 68, 76) 100%
+  );
+
+  /* Bisel metálico para medallones de itinerario */
+  --metal-bisel: linear-gradient(
+    145deg,
+    rgb(241, 244, 247) 0%,
+    rgb(136, 144, 154) 48%,
+    rgb(226, 231, 236) 82%,
+    rgb(88, 95, 104) 100%
+  );
+
+  /* Patrón Art Deco de rombos SVG 64x64 */
+  --patron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 0 L64 32 L32 64 L0 32 Z' fill='none' stroke='%23cad0d7' stroke-opacity='0.085' stroke-width='1'/%3E%3Cpath d='M32 10 L54 32 L32 54 L10 32 Z' fill='none' stroke='%23cad0d7' stroke-opacity='0.055' stroke-width='0.75'/%3E%3Ccircle cx='32' cy='32' r='1.4' fill='%23cad0d7' fill-opacity='0.14'/%3E%3C/svg%3E");
+}
+
+/* Reset y base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: rgb(var(--base-950));
+  color: var(--texto);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--f-serif);
+  color: var(--texto);
+  background-color: rgb(var(--base-950));
+  overflow-x: clip;
+  font-variant-numeric: lining-nums;
+}
+
+body.bloqueado {
+  overflow: hidden;
+}
+
+/* Fondo fijo de ondas azul rey para la sección post-libro y fallback */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(180deg, rgba(var(--base-950), 0.74) 0%, rgba(var(--base-950), 0.88) 100%),
+    var(--fondo-ondas) center / cover no-repeat;
+  pointer-events: none;
+}
+
+/* Utilidad Foil plateado metálico */
+.foil {
+  background-image: var(--metal-lamina);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Botones píldora plateados y contorneados */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--metal-200), 0.58);
+  background: var(--metal-boton);
+  color: var(--texto-metal);
+  font-family: var(--f-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 6px 18px rgba(0, 8, 30, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.48) 48%, transparent 72%);
+  transform: translateX(-130%);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 24px rgba(0, 8, 30, 0.56),
+    0 0 18px rgba(var(--metal-200), 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.btn:hover::after {
+  transform: translateX(130%);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn--sutil {
+  background: rgba(var(--base-900), 0.55);
+  color: var(--metal-luz);
+  border: 1px solid rgba(var(--metal-300), 0.52);
+  box-shadow: 0 4px 14px rgba(0, 8, 30, 0.35);
+  backdrop-filter: blur(6px);
+}
+
+.btn--sutil:hover {
+  background: rgba(var(--base-800), 0.78);
+  border-color: rgba(var(--metal-100), 0.8);
+}
+
+.btn .ico {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.btn--peque {
+  padding: 7px 16px;
+  font-size: 0.7rem;
+}
+
+/* Accesibilidad teclado */
+:focus-visible {
+  outline: 2px solid rgb(var(--metal-200));
+  outline-offset: 2px;
+}
+
+/* Ocultar visualmente solo para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="es" data-metal="plata" data-base="azul-rey" data-fondo="imagen" data-gama="alta" class="js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a2e7f">
+  <meta name="googlebot" content="notranslate">
+  <meta property="og:title" content="Mis XV - Estela">
+  <meta property="og:description" content="Un cuento al que le faltas tú — Invitación Digital Interactiva">
+  <meta property="og:image" content="assets/img/foto-portada.jpg">
+  <meta property="og:type" content="website">
+  <title>Estela — Mis XV Años</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/svg/tiara.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link id="fuentes" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parisienne&family=Libre+Bodoni:ital,wght@0,500;1,500&family=Spectral+SC:wght@500;600&family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IM+Fell+English+SC&family=Cardo:wght@700&display=swap">
+
+  <link rel="stylesheet" href="css/tema.css">
+  <link rel="stylesheet" href="css/luxe.css">
+  <link rel="stylesheet" href="css/libro.css">
+  <link rel="stylesheet" href="css/idioma.css">
+</head>
+<body class="bloqueado" id="inicio">
+
+  <!-- Pantalla de carga inicial -->
+  <div class="cargador" id="cargador" aria-live="polite">
+    <div class="cargador__rombo" aria-hidden="true"></div>
+    <p class="cargador__texto" data-en="Preparing your invitation">Preparando tu invitación</p>
+    <p class="cargador__nombre foil" data-cfg="festejada.nombre">Estela</p>
+  </div>
+
+  <!-- Partículas y destellos en canvas -->
+  <canvas id="destellos" aria-hidden="true"></canvas>
+
+  <!-- Selector flotante de idioma ES | EN -->
+  <div class="idioma idioma--libro" role="group" aria-label="Idioma / Language">
+    <button type="button" class="idioma__btn" data-lang="es" aria-pressed="true">ES</button>
+    <button type="button" class="idioma__btn" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+
+  <!-- ======================================================================
+       ESCENA PRINCIPAL DEL LIBRO 3D (17 PÁGINAS + TAPA DE CUERO)
+       ====================================================================== -->
+  <main>
+    <section class="libro-pista" id="libroPista" aria-label="Libro interactivo de invitación">
+      <div class="libro-escena" id="libroEscena">
+        <div class="libro" id="libro">
+          <div class="libro__plano" id="libroPlano">
+
+            <!-- Sombra 3D, lomo, cantos de hojas y cinta marcapáginas -->
+            <div class="libro__sombra" aria-hidden="true"></div>
+            <div class="libro__lomo" aria-hidden="true"></div>
+            <div class="libro__canto libro__canto--izq" aria-hidden="true"></div>
+            <div class="libro__canto libro__canto--der" aria-hidden="true"></div>
+            <div class="bloque__cinta" aria-hidden="true"></div>
+            <div class="libro__fondo-base" aria-hidden="true"></div>
+
+            <!-- ==================== HOJA 0: TAPA DURA + GUARDA INTERIOR ==================== -->
+            <div class="hoja hoja--tapa" data-hoja="0">
+              <div class="hoja__cara hoja__cara--frente">
+                <div class="libro__tapa" id="libroTapa" role="button" tabindex="0" aria-label="Abrir invitación">
+                  <img class="tapa__marco" src="assets/svg/marco-tapa.svg" alt="" aria-hidden="true">
+                  <div class="tapa__liston" aria-hidden="true"></div>
+
+                  <div style="z-index:3">
+                    <img class="tapa__tiara" src="assets/svg/tiara.svg" alt="" aria-hidden="true">
+                    <p class="tapa__kicker" data-en="A fairy tale missing only you">Un cuento al que le faltas tú</p>
+                  </div>
+
+                  <div class="tapa__centro">
+                    <h1 class="tapa__nombre foil" data-cfg="festejada.nombre">Estela</h1>
+                    <p class="tapa__fecha" data-cfg="fecha.cortaEs" data-en="21.DEC.2026">21.DIC.2026</p>
+                    <div class="tapa__sello" aria-hidden="true">
+                      <span class="tapa__sello-top" data-en="My">Mis</span>
+                      <span class="tapa__sello-xv">XV</span>
+                    </div>
+                  </div>
+
+                  <span class="tapa__tocar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 11V4.5a1.5 1.5 0 0 0-3 0V13"/>
+                      <path d="M9 12.5 7.2 10.7a1.5 1.5 0 0 0-2.1 2.1l4.1 5.4A5 5 0 0 0 13.2 20H15a5 5 0 0 0 5-5v-3.5a1.5 1.5 0 0 0-3 0V11a1.5 1.5 0 0 0-3 0v-.5a1.5 1.5 0 0 0-2 0"/>
+                    </svg>
+                    <span data-en="Tap to begin the tale">Toca y empieza el cuento</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Guarda interior izquierda -->
+              <div class="hoja__cara hoja__cara--dorso">
+                <div class="guarda">
+                  <div class="guarda__marco" aria-hidden="true"></div>
+                  <img class="guarda__tiara" src="assets/svg/tiara.svg" alt="" aria-hidden="true">
+                  <p class="guarda__sub" data-en="THE BOOK OF">EL LIBRO DE</p>
+                  <p class="guarda__titulo foil" data-en="my XV">mis XV</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- ==================== HOJA 1: PÁGINA 1 (PORTADA) / PÁGINA 2 (CAP. I) ==================== -->
+            <div class="hoja" data-hoja="1">
+              <!-- PÁGINA 1: PORTADA -->
+              <div class="hoja__cara hoja__cara--frente">
+                <article class="pagina pagina--portada" data-pag="1" aria-label="Portada">
+                  <div class="pagina__filete" aria-hidden="true"></div>
+                  <img class="pagina__esquina pagina__esquina--tl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--tr" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--bl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--br" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+
+                  <div class="pagina__cuerpo pagina__cuerpo--centrado">
+                    <p class="hero__kicker h-anim" data-en="MY XV!">¡Mis XV!</p>
+
+                    <div class="ventana h-anim">
+                      <img class="ventana__foto" src="assets/img/foto-portada.jpg" alt="Retrato de Estela en sus XV años">
+                      <img class="ventana__marco" src="assets/svg/ventana-marco.svg" alt="" aria-hidden="true">
+                    </div>
+
+                    <h2 class="hero__nombre foil h-anim" data-cfg="festejada.nombre">Estela</h2>
+
+                    <div class="fecha-bloque h-anim">
+                      <span class="fecha__col" data-en="Monday">Lunes</span>
+                      <span class="fecha__col" data-en="DEC">DIC</span>
+                      <span class="fecha__dia foil" data-cfg="fecha.dia">21</span>
+                      <span class="fecha__col" data-cfg="fecha.anio">2026</span>
+                    </div>
+
+                    <p class="hero__dedicatoria h-anim" data-en="To you, who hold this book in your hands">A ti, que tienes este libro en las manos</p>
+                    <p class="hero__edicion h-anim" data-en="First and only edition">Primera y única edición</p>
+                  </div>
+                  <span class="pagina__num">· 1 ·</span>
+                </article>
+              </div>
+
+              <!-- PÁGINA 2: CAPÍTULO I -->
+              <div class="hoja__cara hoja__cara--dorso">
+                <article class="pagina" data-pag="2" aria-label="Capítulo I: La niña de la ventana">
+                  <div class="pagina__filete" aria-hidden="true"></div>
+                  <img class="pagina__esquina pagina__esquina--tl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--tr" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--bl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--br" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+
+                  <div class="pagina__cuerpo">
+                    <header class="cap">
+                      <p class="cap__num" data-en="CHAPTER I">Capítulo I</p>
+                      <h2 class="cap__titulo foil" data-en="The girl by the window">La niña de la ventana</h2>
+                      <img class="ornamento" src="assets/svg/ornamento.svg" alt="" aria-hidden="true">
+                    </header>
+
+                    <div class="cuento-flujo">
+                      <figure class="lamina--arco">
+                        <img src="assets/img/album/2V.jpg" alt="Estela sosteniendo su ramo">
+                      </figure>
+                      <p class="cuento cuento--izq">
+                        <span class="capitular foil" data-en="O">É</span><span data-en="nce upon a time, there was a kingdom so small it fit inside a hug. There grew a little girl, faster than anyone would have wished.">rase una vez un reino tan pequeño que cabía en un abrazo. Ahí crecía una niña, más aprisa de lo que nadie hubiera querido.</span>
+                      </p>
+                      <p class="cuento cuento--izq" data-en="Every year, the tower clock chimed once for her, and she listened from her window. Fourteen chimes rang out. When only one remained, she leaned out and made a wish.">
+                        Cada año, el reloj de la torre daba una campanada por ella, y ella la oía desde su ventana. Sonaron catorce. Cuando ya solo faltaba una, se asomó y pidió un deseo.
+                      </p>
+                    </div>
+                  </div>
+                  <span class="pagina__num">· 2 ·</span>
+                </article>
+              </div>
+            </div>
+
+            <!-- ==================== HOJA 2: PÁGINA 3 (CAP. II) / PÁGINA 4 (CAP. III) ==================== -->
+            <div class="hoja" data-hoja="2">
+              <!-- PÁGINA 3: CAPÍTULO II -->
+              <div class="hoja__cara hoja__cara--frente">
+                <article class="pagina" data-pag="3" aria-label="Capítulo II: Esa niña soy yo">
+                  <div class="pagina__filete" aria-hidden="true"></div>
+                  <img class="pagina__esquina pagina__esquina--tl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--tr" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--bl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--br" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+
+                  <div class="pagina__cuerpo">
+                    <header class="cap">
+                      <p class="cap__num" data-en="CHAPTER II">Capítulo II</p>
+                      <h2 class="cap__titulo foil" data-en="That girl is me">Esa niña soy yo</h2>
+                      <img class="ornamento" src="assets/svg/ornamento.svg" alt="" aria-hidden="true">
+                    </header>
+
+                    <span class="comilla foil" aria-hidden="true">“</span>
+                    <blockquote class="frase" data-en="My XV birthday will be a dream come true, and I want you to be part of this unique chapter in my life">
+                      Mis XV años serán un sueño hecho realidad, y quiero que tú formes parte de este capítulo único en mi vida
+                    </blockquote>
+
+                    <p class="cuento" data-en="My name is Estela, and the chime that remains is mine. I wished not to hear it alone, and this book came looking for you.">
+                      Me llamo Estela y la campanada que falta es la mía. Pedí no oírla sola, y este libro vino a buscarte.
+                    </p>
+
+                    <figure class="lamina--ancha">
+                      <img src="assets/img/album/1V.jpg" alt="Retrato de Estela con vestido azul rey">
+                    </figure>
+                  </div>
+                  <span class="pagina__num">· 3 ·</span>
+                </article>
+              </div>
+
+              <!-- PÁGINA 4: CAPÍTULO III -->
+              <div class="hoja__cara hoja__cara--dorso">
+                <article class="pagina" data-pag="4" aria-label="Capítulo III: Mis guardianes">
+                  <div class="pagina__filete" aria-hidden="true"></div>
+                  <img class="pagina__esquina pagina__esquina--tl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--tr" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--bl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--br" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+
+                  <div class="pagina__cuerpo">
+                    <header class="cap">
+                      <p class="cap__num" data-en="CHAPTER III">Capítulo III</p>
+                      <h2 class="cap__titulo foil" data-en="My guardians">Mis guardianes</h2>
+                      <img class="ornamento" src="assets/svg/ornamento.svg" alt="" aria-hidden="true">
+                    </header>
+
+                    <p class="cuento" data-en="No girl reaches fifteen alone. I was guided by my parents, who founded that kingdom, and my godparents. Every good page carries their handwriting.">
+                      Ninguna niña llega sola a sus quince. A mí me guiaron mis padres, que fundaron aquel reino, y mis padrinos. Cada página buena lleva su letra.
+                    </p>
+
+                    <div class="cartela">
+                      <p class="cartela__etiqueta" data-en="My Parents">Mis Padres</p>
+                      <p class="cartela__nombres">
+                        <span data-cfg="familia.padres.papa">Alfredo Carrasco Sandoval</span>
+                        <span class="cartela__amp foil">&amp;</span>
+                        <span data-cfg="familia.padres.mama">Ana Ortiz Torres</span>
+                      </p>
+                    </div>
+
+                    <div class="cartela">
+                      <p class="cartela__etiqueta" data-en="Godparents">Padrinos</p>
+                      <p class="cartela__nombres">
+                        <span data-cfg="familia.padrinos.padrino">Alfredo Salgado</span>
+                        <span class="cartela__amp foil">&amp;</span>
+                        <span data-cfg="familia.padrinos.madrina">Monserrath Torres</span>
+                      </p>
+                    </div>
+                  </div>
+                  <span class="pagina__num">· 4 ·</span>
+                </article>
+              </div>
+            </div>
+
+            <!-- ==================== HOJA 3: PÁGINA 5 (INTERLUDIO) / PÁGINA 6 (CAP. IV RELOJ) ==================== -->
+            <div class="hoja" data-hoja="3">
+              <!-- PÁGINA 5: INTERLUDIO BUZÓN DE DESEOS -->
+              <div class="hoja__cara hoja__cara--frente">
+                <article class="pagina" data-pag="5" aria-label="Interludio: Buzón de Deseos">
+                  <div class="pagina__filete" aria-hidden="true"></div>
+                  <img class="pagina__esquina pagina__esquina--tl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--tr" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--bl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--br" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+
+                  <div class="pagina__cuerpo pagina__cuerpo--centrado">
+                    <header class="cap">
+                      <p class="cap__num" data-en="INTERLUDE">Interludio</p>
+                      <h2 class="cap__titulo foil" data-en="Mailbox of Wishes">Buzón de Deseos</h2>
+                      <img class="ornamento" src="assets/svg/ornamento.svg" alt="" aria-hidden="true">
+                    </header>
+
+                    <img class="icono-seccion" src="assets/svg/buzon.svg" alt="" aria-hidden="true">
+
+                    <p class="cuento" data-en="I already made my wish. Yours is still missing, and I will keep it pressed between the pages of this book.">
+                      Yo ya pedí mi deseo. Falta el tuyo, y lo voy a guardar entre las páginas de este libro.
+                    </p>
+                    <p class="cuento" data-en="If you would like to leave me a sweet message for my XV, you can send it right here:">
+                      Si quieres dejarme un lindo mensaje por mis XV, puedes hacerlo escribiéndome un mensaje:
+                    </p>
+
+                    <textarea id="mensajeInput" class="buzon__campo" rows="4" placeholder="Escribe tu mensaje aquí" data-placeholder-en="Write your message here" aria-label="Escribe tu mensaje aquí"></textarea>
+
+                    <button type="button" class="btn" id="enviarDeseoBtn">
+                      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L4 20l1.1-4.3A8.5 8.5 0 1 1 21 11.5z"/>
+                      </svg>
+                      <span data-en="Send Message">Enviar Mensaje</span>
+                    </button>
+                    <p class="buzon__aviso" id="buzonAviso" aria-live="polite"></p>
+                  </div>
+                  <span class="pagina__num">· 5 ·</span>
+                </article>
+              </div>
+
+              <!-- PÁGINA 6: CAPÍTULO IV EL RELOJ DE LA TORRE -->
+              <div class="hoja__cara hoja__cara--dorso">
+                <article class="pagina" data-pag="6" aria-label="Capítulo IV: El reloj de la torre">
+                  <div class="pagina__filete" aria-hidden="true"></div>
+                  <img class="pagina__esquina pagina__esquina--tl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--tr" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--bl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--br" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+
+                  <div class="pagina__cuerpo">
+                    <header class="cap">
+                      <p class="cap__num" data-en="CHAPTER IV">Capítulo IV</p>
+                      <h2 class="cap__titulo foil" data-en="The tower clock">El reloj de la torre</h2>
+                      <img class="ornamento" src="assets/svg/ornamento.svg" alt="" aria-hidden="true">
+                    </header>
+
+                    <p class="cuento" data-en="I used to count chimes. Now I count seconds, and some feel longer than others. Save the date: this chime rings only once.">
+                      Antes contaba campanadas. Ahora cuento segundos, y te juro que unos duran más que otros. Aparta la fecha: esa campanada suena una sola vez.
+                    </p>
+
+                    <div class="torre-escena">
+                      <div class="torre-cielo" aria-hidden="true"></div>
+                      <div class="reloj-torre" id="relojTorre" aria-hidden="true">
+                        <img src="assets/svg/reloj-esfera.svg" alt="">
+                        <img class="reloj-torre__h" src="assets/svg/reloj-hora.svg" alt="">
+                        <img class="reloj-torre__m" src="assets/svg/reloj-minuto.svg" alt="">
+                        <img class="reloj-torre__s" src="assets/svg/reloj-segundo.svg" alt="">
+                        <img src="assets/svg/reloj-bisel.svg" alt="">
+                      </div>
+
+                      <p class="cuenta__label" data-en="Remaining">Faltan</p>
+
+                      <div class="flip-grid" id="flipGrid" aria-live="off">
+                        <div class="flip-bloque">
+                          <div class="flip-digitos" data-unit="d">
+                            <span class="flip"><span class="flip__num">0</span></span>
+                            <span class="flip"><span class="flip__num">0</span></span>
+                            <span class="flip"><span class="flip__num">0</span></span>
+                          </div>
+                          <span class="flip-unidad" data-en="Days">Días</span>
+                        </div>
+                        <div class="flip-bloque">
+                          <div class="flip-digitos" data-unit="h">
+                            <span class="flip"><span class="flip__num">0</span></span>
+                            <span class="flip"><span class="flip__num">0</span></span>
+                          </div>
+                          <span class="flip-unidad" data-en="Hours">Horas</span>
+                        </div>
+                        <div class="flip-bloque">
+                          <div class="flip-digitos" data-unit="m">
+                            <span class="flip"><span class="flip__num">0</span></span>
+                            <span class="flip"><span class="flip__num">0</span></span>
+                          </div>
+                          <span class="flip-unidad" data-en="Min">Minutos</span>
+                        </div>
+                        <div class="flip-bloque">
+                          <div class="flip-digitos" data-unit="s">
+                            <span class="flip"><span class="flip__num">0</span></span>
+                            <span class="flip"><span class="flip__num">0</span></span>
+                          </div>
+                          <span class="flip-unidad" data-en="Sec">Segundos</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="cuenta__acciones">
+                      <a id="agendar" class="btn btn--sutil btn--peque" href="#" target="_blank" rel="noopener noreferrer">
+                        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <rect x="3" y="5" width="18" height="16" rx="2.5"/>
+                          <line x1="16" y1="3" x2="16" y2="7"/>
+                          <line x1="8" y1="3" x2="8" y2="7"/>
+                          <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        <span data-en="Save the date">Agendar fecha</span>
+                      </a>
+                      <button type="button" id="descargarIcs" class="btn btn--sutil btn--peque" title="Descargar archivo de calendario .ics">
+                        <span>.ICS</span>
+                      </button>
+                    </div>
+                  </div>
+                  <span class="pagina__num">· 6 ·</span>
+                </article>
+              </div>
+            </div>
+
+            <!-- ==================== HOJA 4: PÁGINA 7 (MISA) / PÁGINA 8 (RECEPCIÓN) ==================== -->
+            <div class="hoja" data-hoja="4">
+              <!-- PÁGINA 7: CAPÍTULO V MISA -->
+              <div class="hoja__cara hoja__cara--frente">
+                <article class="pagina" data-pag="7" aria-label="Capítulo V: Primero, dar gracias">
+                  <div class="pagina__filete" aria-hidden="true"></div>
+                  <img class="pagina__esquina pagina__esquina--tl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--tr" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--bl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--br" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+
+                  <div class="pagina__cuerpo">
+                    <header class="cap">
+                      <p class="cap__num" data-en="CHAPTER V">Capítulo V</p>
+                      <h2 class="cap__titulo foil" data-en="First, give thanks">Primero, dar gracias</h2>
+                      <img class="ornamento" src="assets/svg/ornamento.svg" alt="" aria-hidden="true">
+                    </header>
+
+                    <p class="cuento" data-en="Before the music, the bells of my blessing. I want you close by.">
+                      Antes que la música, las campanas de mi bendición. Ahí te quiero cerca.
+                    </p>
+
+                    <div class="lugar">
+                      <div class="lugar__media">
+                        <img src="assets/img/ubicaciones/iglesia.jpg" alt="Parroquia Maronita de San Charbel">
+                        <span class="lugar__hora" data-cfg="ubicaciones.misa.hora">05:00 PM</span>
+                      </div>
+                      <div class="lugar__info">
+                        <p class="lugar__etiqueta" data-en="Mass">Misa</p>
+                        <h3 class="lugar__nombre" data-cfg="ubicaciones.misa.nombre">Parroquia Maronita de San Charbel</h3>
+                        <p class="lugar__dir" data-cfg="ubicaciones.misa.direccion">Rua Lomas de San Charbel 6409, 31216 Chihuahua, Chih.</p>
+                        <a class="btn btn--peque" id="mapaMisa" href="https://maps.app.goo.gl/749JS9KhdwLCNG5bA" target="_blank" rel="noopener noreferrer">
+                          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+                          </svg>
+                          <span data-en="Open Map">Ir al Mapa</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="pagina__num">· 7 ·</span>
+                </article>
+              </div>
+
+              <!-- PÁGINA 8: CAPÍTULO VI RECEPCIÓN -->
+              <div class="hoja__cara hoja__cara--dorso">
+                <article class="pagina" data-pag="8" aria-label="Capítulo VI: Luego, al castillo">
+                  <div class="pagina__filete" aria-hidden="true"></div>
+                  <img class="pagina__esquina pagina__esquina--tl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--tr" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--bl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--br" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+
+                  <div class="pagina__cuerpo">
+                    <header class="cap">
+                      <p class="cap__num" data-en="CHAPTER VI">Capítulo VI</p>
+                      <h2 class="cap__titulo foil" data-en="Then, to the castle">Luego, al castillo</h2>
+                      <img class="ornamento" src="assets/svg/ornamento.svg" alt="" aria-hidden="true">
+                    </header>
+
+                    <p class="cuento" data-en="This one has no moat or dragons. It has music, a set table, and open doors waiting for you.">
+                      Este no tiene foso ni dragones. Tiene música, mesa puesta y las puertas abiertas para ti.
+                    </p>
+
+                    <div class="lugar">
+                      <div class="lugar__media">
+                        <img src="assets/img/ubicaciones/evento.jpg" alt="Quinta Las Bugambilias">
+                        <span class="lugar__hora" data-cfg="ubicaciones.recepcion.hora">07:00 PM</span>
+                      </div>
+                      <div class="lugar__info">
+                        <p class="lugar__etiqueta" data-en="Reception">Recepción</p>
+                        <h3 class="lugar__nombre" data-cfg="ubicaciones.recepcion.nombre">Quinta Las Bugambilias</h3>
+                        <p class="lugar__dir" data-cfg="ubicaciones.recepcion.direccion">Sierra los Fresnos 6504, Los Nogales, 31380 Chihuahua, Chih.</p>
+                        <a class="btn btn--peque" id="mapaRecepcion" href="https://maps.app.goo.gl/DpvmZzdreKEBbAH67" target="_blank" rel="noopener noreferrer">
+                          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+                          </svg>
+                          <span data-en="Open Map">Ir al Mapa</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="pagina__num">· 8 ·</span>
+                </article>
+              </div>
+            </div>
+
+            <!-- ==================== HOJA 5: PÁGINA 9 (GALERÍA 1-4) / PÁGINA 10 (GALERÍA 5-7) ==================== -->
+            <div class="hoja" data-hoja="5">
+              <!-- PÁGINA 9: GALERÍA 1-4 -->
+              <div class="hoja__cara hoja__cara--frente">
+                <article class="pagina" data-pag="9" aria-label="Capítulo VII: La galería de retratos">
+                  <div class="pagina__filete" aria-hidden="true"></div>
+                  <img class="pagina__esquina pagina__esquina--tl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--tr" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--bl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--br" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+
+                  <div class="pagina__cuerpo">
+                    <header class="cap">
+                      <p class="cap__num" data-en="CHAPTER VII">Capítulo VII</p>
+                      <h2 class="cap__titulo foil" data-en="The portrait gallery">La galería de retratos</h2>
+                      <img class="ornamento" src="assets/svg/ornamento.svg" alt="" aria-hidden="true">
+                    </header>
+
+                    <p class="cuento" data-en="Every castle has its own. Come in, let me show you mine.">
+                      Todo castillo tiene la suya. Pasa, te enseño la mía.
+                    </p>
+
+                    <div class="galeria galeria--n4">
+                      <button type="button" class="galeria__item" data-foto-idx="0" aria-label="Ver foto 1"><img src="assets/img/album/1V.jpg" alt="Retrato 1 de Estela"></button>
+                      <button type="button" class="galeria__item" data-foto-idx="1" aria-label="Ver foto 2"><img src="assets/img/album/2V.jpg" alt="Retrato 2 de Estela"></button>
+                      <button type="button" class="galeria__item" data-foto-idx="2" aria-label="Ver foto 3"><img src="assets/img/album/3V.jpg" alt="Retrato 3 de Estela"></button>
+                      <button type="button" class="galeria__item" data-foto-idx="3" aria-label="Ver foto 4"><img src="assets/img/album/4V.jpg" alt="Retrato 4 de Estela"></button>
+                    </div>
+                  </div>
+                  <span class="pagina__num">· 9 ·</span>
+                </article>
+              </div>
+
+              <!-- PÁGINA 10: GALERÍA 5-7 -->
+              <div class="hoja__cara hoja__cara--dorso">
+                <article class="pagina" data-pag="10" aria-label="Galería de retratos (continuación)">
+                  <div class="pagina__filete" aria-hidden="true"></div>
+                  <img class="pagina__esquina pagina__esquina--tl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--tr" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--bl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--br" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+
+                  <div class="pagina__cuerpo pagina__cuerpo--centrado">
+                    <div class="galeria galeria--n3">
+                      <button type="button" class="galeria__item" data-foto-idx="4" aria-label="Ver foto 5"><img src="assets/img/album/5V.jpg" alt="Retrato 5 de Estela"></button>
+                      <button type="button" class="galeria__item" data-foto-idx="5" aria-label="Ver foto 6"><img src="assets/img/album/6V.jpg" alt="Retrato 6 de Estela"></button>
+                      <button type="button" class="galeria__item" data-foto-idx="6" aria-label="Ver foto 7"><img src="assets/img/album/7V.jpg" alt="Retrato 7 de Estela"></button>
+                    </div>
+                  </div>
+                  <span class="pagina__num">· 10 ·</span>
+                </article>
+              </div>
+            </div>
+
+            <!-- ==================== HOJA 6: PÁGINA 11 (GALERÍA 8-9) / PÁGINA 12 (ITINERARIO PLUMA) ==================== -->
+            <div class="hoja" data-hoja="6">
+              <!-- PÁGINA 11: GALERÍA 8-9 -->
+              <div class="hoja__cara hoja__cara--frente">
+                <article class="pagina" data-pag="11" aria-label="Galería de retratos (cierre)">
+                  <div class="pagina__filete" aria-hidden="true"></div>
+                  <img class="pagina__esquina pagina__esquina--tl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--tr" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--bl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--br" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+
+                  <div class="pagina__cuerpo pagina__cuerpo--centrado">
+                    <div class="galeria galeria--n2">
+                      <button type="button" class="galeria__item" data-foto-idx="7" aria-label="Ver foto 8"><img src="assets/img/album/8V.jpg" alt="Retrato 8 de Estela"></button>
+                      <button type="button" class="galeria__item" data-foto-idx="8" aria-label="Ver foto 9"><img src="assets/img/album/9V.jpg" alt="Retrato 9 de Estela"></button>
+                    </div>
+                    <img class="ornamento" src="assets/svg/ornamento.svg" alt="" aria-hidden="true" style="margin-top:16px">
+                    <p class="galeria__pie" data-en="Look closely — the girl by the window has grown up.">
+                      Mira bien, que la niña de la ventana ya creció.
+                    </p>
+                  </div>
+                  <span class="pagina__num">· 11 ·</span>
+                </article>
+              </div>
+
+              <!-- PÁGINA 12: CAPÍTULO VIII ITINERARIO CON PLUMA ESCRIBIENDO -->
+              <div class="hoja__cara hoja__cara--dorso">
+                <article class="pagina" data-pag="12" aria-label="Capítulo VIII: El orden de la noche">
+                  <div class="pagina__filete" aria-hidden="true"></div>
+                  <img class="pagina__esquina pagina__esquina--tl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--tr" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--bl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--br" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+
+                  <div class="pagina__cuerpo">
+                    <header class="cap">
+                      <p class="cap__num" data-en="CHAPTER VIII">Capítulo VIII</p>
+                      <h2 class="cap__titulo foil" data-en="The order of the night">El orden de la noche</h2>
+                      <img class="ornamento" src="assets/svg/ornamento.svg" alt="" aria-hidden="true">
+                    </header>
+
+                    <p class="cuento" data-en="They asked me to keep it a secret, but I will tell you: the ending is meant to be danced.">
+                      Me pidieron guardar el secreto, pero a ti te lo cuento: el final se baila.
+                    </p>
+                    <p class="programa-sub" data-en="Event Schedule">Programa del Evento</p>
+
+                    <ol class="programa" id="programaLista" style="--n: 5">
+                      <img class="programa__pluma" src="assets/svg/pluma-escribe.svg" alt="" aria-hidden="true">
+                      <li class="paso" style="--i: 0">
+                        <span class="paso__medallon"><span class="paso__medallon-in"><img src="assets/svg/misa.svg" alt=""></span></span>
+                        <span class="paso__texto"><span class="paso__hora">05:00 PM</span><span class="paso__titulo" data-en="Mass">Misa</span></span>
+                      </li>
+                      <li class="paso" style="--i: 1">
+                        <span class="paso__medallon"><span class="paso__medallon-in"><img src="assets/svg/recepcion.svg" alt=""></span></span>
+                        <span class="paso__texto"><span class="paso__hora">07:00 PM</span><span class="paso__titulo" data-en="Reception">Recepción</span></span>
+                      </li>
+                      <li class="paso" style="--i: 2">
+                        <span class="paso__medallon"><span class="paso__medallon-in"><img src="assets/svg/cena.svg" alt=""></span></span>
+                        <span class="paso__texto"><span class="paso__hora">09:00 PM</span><span class="paso__titulo" data-en="Dinner">Cena</span></span>
+                      </li>
+                      <li class="paso" style="--i: 3">
+                        <span class="paso__medallon"><span class="paso__medallon-in"><img src="assets/svg/vals.svg" alt=""></span></span>
+                        <span class="paso__texto"><span class="paso__hora">10:20 PM</span><span class="paso__titulo" data-en="Waltz">Vals</span></span>
+                      </li>
+                      <li class="paso" style="--i: 4">
+                        <span class="paso__medallon"><span class="paso__medallon-in"><img src="assets/svg/fin.svg" alt=""></span></span>
+                        <span class="paso__texto"><span class="paso__hora">03:00 AM</span><span class="paso__titulo" data-en="End of Event">Fin del Evento</span></span>
+                      </li>
+                    </ol>
+                  </div>
+                  <span class="pagina__num">· 12 ·</span>
+                </article>
+              </div>
+            </div>
+
+            <!-- ==================== HOJA 7: PÁGINA 13 (DECRETO) / PÁGINA 14 (OBSEQUIOS) ==================== -->
+            <div class="hoja" data-hoja="7">
+              <!-- PÁGINA 13: CAPÍTULO IX POR DECRETO REAL -->
+              <div class="hoja__cara hoja__cara--frente">
+                <article class="pagina" data-pag="13" aria-label="Capítulo IX: Por decreto real">
+                  <div class="pagina__filete" aria-hidden="true"></div>
+                  <img class="pagina__esquina pagina__esquina--tl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--tr" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--bl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--br" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+
+                  <div class="pagina__cuerpo">
+                    <header class="cap">
+                      <p class="cap__num" data-en="CHAPTER IX">Capítulo IX</p>
+                      <h2 class="cap__titulo foil" data-en="By royal decree">Por decreto real</h2>
+                      <img class="ornamento" src="assets/svg/ornamento.svg" alt="" aria-hidden="true">
+                    </header>
+
+                    <p class="cuento" data-en="Be it known throughout my kingdom: these laws are decreed with love and followed in style.">
+                      Se hace saber en todo mi reino: estas leyes se dictan con cariño y se cumplen con estilo.
+                    </p>
+
+                    <div class="bloque-info">
+                      <p class="bloque-info__sub" data-en="Dress Code">Código de Vestimenta</p>
+                      <img class="vestimenta__svg" src="assets/svg/vestimenta.svg" alt="Vestimenta formal">
+                      <p class="vestimenta__tipo" data-en="Formal Attire">Vestimenta Formal</p>
+                    </div>
+
+                    <div class="bloque-info">
+                      <p class="bloque-info__sub" data-en="Important Information">Información Importante</p>
+                      <ul class="avisos">
+                        <li data-en="No children allowed.">No se permiten niños.</li>
+                        <li data-en="Royal blue is reserved exclusively for the Quinceañera.">El color azul rey queda reservado exclusivamente para la Quinceañera.</li>
+                        <li data-en="Please confirm your attendance.">Favor de confirmar la asistencia.</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <span class="pagina__num">· 13 ·</span>
+                </article>
+              </div>
+
+              <!-- PÁGINA 14: CAPÍTULO X OBSEQUIOS DEL REINO -->
+              <div class="hoja__cara hoja__cara--dorso">
+                <article class="pagina" data-pag="14" aria-label="Capítulo X: Obsequios del reino">
+                  <div class="pagina__filete" aria-hidden="true"></div>
+                  <img class="pagina__esquina pagina__esquina--tl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--tr" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--bl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--br" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+
+                  <div class="pagina__cuerpo">
+                    <header class="cap">
+                      <p class="cap__num" data-en="CHAPTER X">Capítulo X</p>
+                      <h2 class="cap__titulo foil" data-en="Gifts of the kingdom">Obsequios del reino</h2>
+                      <img class="ornamento" src="assets/svg/ornamento.svg" alt="" aria-hidden="true">
+                    </header>
+
+                    <p class="cuento" data-en="In fairy tales, every guest brings a gift. If you wish to bring me one, here is how.">
+                      En los cuentos, cada invitado trae un don. Si quieres traerme uno, te cuento cómo.
+                    </p>
+
+                    <div class="bloque-info" id="gift-table">
+                      <img class="icono-seccion" style="width:36px;height:36px;margin:0 auto 4px" src="assets/svg/sobre.svg" alt="" aria-hidden="true">
+                      <p class="bloque-info__sub" data-en="Envelope Shower">Lluvia de Sobres</p>
+                      <p class="cuento" style="font-size:0.84rem" data-en="The tradition of gifting cash inside an envelope.">
+                        Es la tradición de regalar dinero en efectivo dentro de un sobre.
+                      </p>
+                    </div>
+
+                    <div class="bloque-info">
+                      <p class="bloque-info__sub" data-en="Gift Registry">Mesa de Regalos</p>
+                      <p class="cuento" style="font-size:0.82rem" data-en="I value your company far above any gift.">
+                        Valoro enormemente tu compañía por encima de cualquier obsequio.
+                      </p>
+                      <p class="marca-liverpool foil" data-cfg="regalos.mesaMarca">Liverpool</p>
+                      <a id="mesaRegalosLink" class="btn btn--peque" href="https://mesaderegalos.liverpool.com.mx/milistaderegalos/51309081" target="_blank" rel="noopener noreferrer">
+                        <span data-en="View Wish List">Ver Lista de Deseos</span>
+                      </a>
+                    </div>
+                  </div>
+                  <span class="pagina__num">· 14 ·</span>
+                </article>
+              </div>
+            </div>
+
+            <!-- ==================== HOJA 8: PÁGINA 15 (DATOS BANCARIOS) / PÁGINA 16 (INSTAGRAM) ==================== -->
+            <div class="hoja" data-hoja="8">
+              <!-- PÁGINA 15: DESDE OTROS REINOS -->
+              <div class="hoja__cara hoja__cara--frente">
+                <article class="pagina" data-pag="15" aria-label="Desde otros reinos">
+                  <div class="pagina__filete" aria-hidden="true"></div>
+                  <img class="pagina__esquina pagina__esquina--tl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--tr" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--bl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--br" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+
+                  <div class="pagina__cuerpo pagina__cuerpo--centrado">
+                    <header class="cap">
+                      <p class="cap__num" data-en="FROM OTHER KINGDOMS">Desde otros reinos</p>
+                      <h2 class="cap__titulo foil" data-en="Bank Details">Datos Bancarios</h2>
+                      <img class="ornamento" src="assets/svg/ornamento.svg" alt="" aria-hidden="true">
+                    </header>
+
+                    <img class="icono-seccion" src="assets/svg/tarjeta.svg" alt="" aria-hidden="true">
+
+                    <p class="cuento" data-en="Some gifts arrive flying, without carriage or messenger.">
+                      Hay dones que llegan volando, sin carruaje ni mensajero.
+                    </p>
+                    <p class="cuento" style="font-size:0.84rem" data-en="You do not need to be nearby to share love and affection... So if you prefer, you may send a bank transfer as a gift to the following account:">
+                      No es necesario estar cerca para hacer sentir el amor y el cariño... Así que, si lo prefieres, puedes hacer una transferencia bancaria como regalo a la siguiente cuenta:
+                    </p>
+
+                    <div class="cuenta-banco">
+                      <p class="cuenta-banco__etiqueta" data-en="Account:">Cuenta:</p>
+                      <p class="cuenta-banco__num" id="numeroCuenta" data-cfg="regalos.cuentaBanco">4027 6657 1234 4321</p>
+                      <button type="button" class="btn btn--peque" id="copiarCuentaBtn" data-copiar="numeroCuenta">
+                        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <rect x="9" y="9" width="11" height="11" rx="2"/>
+                          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                        <span data-en="Copy">Copiar</span>
+                      </button>
+                    </div>
+
+                    <p class="beneficiaria">
+                      <span data-en="Beneficiary:">Beneficiaria:</span>
+                      <strong data-cfg="regalos.beneficiaria">Alejandra Hernández Ramírez</strong>
+                    </p>
+                  </div>
+                  <span class="pagina__num">· 15 ·</span>
+                </article>
+              </div>
+
+              <!-- PÁGINA 16: CAPÍTULO XI CRONISTAS DE LA CORTE -->
+              <div class="hoja__cara hoja__cara--dorso">
+                <article class="pagina" data-pag="16" aria-label="Capítulo XI: Cronistas de la corte">
+                  <div class="pagina__filete" aria-hidden="true"></div>
+                  <img class="pagina__esquina pagina__esquina--tl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--tr" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--bl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--br" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+
+                  <div class="pagina__cuerpo pagina__cuerpo--centrado">
+                    <header class="cap">
+                      <p class="cap__num" data-en="CHAPTER XI">Capítulo XI</p>
+                      <h2 class="cap__titulo foil" data-en="Court chroniclers">Cronistas de la corte</h2>
+                      <img class="ornamento" src="assets/svg/ornamento.svg" alt="" aria-hidden="true">
+                    </header>
+
+                    <p class="cuento" data-en="I am running out of pages. The ones ahead are not written by me: they are your photos, and I want every single one — even the blurry ones.">
+                      Se me acaban las páginas. Las que siguen no las escribo yo: son tus fotos y las quiero todas, hasta las movidas.
+                    </p>
+
+                    <img class="icono-seccion" style="margin-top:14px" src="assets/svg/instagram.svg" alt="" aria-hidden="true">
+                    <p class="bloque-info__sub" data-en="Instagram Hashtag">Hashtag en Instagram</p>
+                    <p class="cuento" style="font-size:0.86rem" data-en="Share your best moments using the hashtag on Instagram:">
+                      Comparte tus mejores momentos con el hashtag en Instagram:
+                    </p>
+
+                    <p class="hashtag foil" data-cfg="redes.hashtag">#XVEstela</p>
+
+                    <a id="instagramLink" class="btn btn--peque" href="https://www.instagram.com/explore/tags/xvestela/" target="_blank" rel="noopener noreferrer">
+                      <span data-en="View Photos">Ver Fotos</span>
+                    </a>
+
+                    <img class="destellos-ico" src="assets/svg/destellos.svg" alt="" aria-hidden="true">
+                    <p class="galeria__pie" data-en="This time, the quill is your phone.">La pluma, esta vez, es tu celular.</p>
+                  </div>
+                  <span class="pagina__num">· 16 ·</span>
+                </article>
+              </div>
+            </div>
+
+            <!-- ==================== HOJA 9: PÁGINA 17 (EPÍLOGO — ÚLTIMA PÁGINA FIJA DERECHA) ==================== -->
+            <div class="hoja hoja--final" data-hoja="9">
+              <div class="hoja__cara hoja__cara--frente">
+                <article class="pagina" data-pag="17" aria-label="Epílogo: Te esperamos">
+                  <div class="pagina__filete" aria-hidden="true"></div>
+                  <img class="pagina__esquina pagina__esquina--tl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--tr" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--bl" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+                  <img class="pagina__esquina pagina__esquina--br" src="assets/svg/esquina.svg" alt="" aria-hidden="true">
+
+                  <div class="pagina__cuerpo pagina__cuerpo--centrado">
+                    <img class="castillo-svg" src="assets/svg/castillo.svg" alt="Ilustración de castillo de cuento">
+                    <p class="cap__num" data-en="EPILOGUE">Epílogo</p>
+                    <img class="ornamento" src="assets/svg/ornamento.svg" alt="" aria-hidden="true">
+
+                    <p class="cuento" style="font-size:0.86rem" data-en="Happily ever after has not ended yet. The fifteenth chime is still to come, and you are part of it.">
+                      Colorín colorado, este cuento aún no se ha acabado. Falta la campanada número quince, y faltas tú.
+                    </p>
+                    <p class="cuento" style="font-size:0.86rem" data-en="Every character in this fairy tale is ready. Are you?">
+                      Todos los personajes de este cuento ya estamos listos. ¿Y tú?
+                    </p>
+
+                    <h2 class="titulo-final foil" data-en="We await you">Te esperamos</h2>
+                    <p class="firma" data-cfg="festejada.nombre">Estela</p>
+
+                    <a href="#confirmar" class="btn btn--peque" id="ctaEpilogo">
+                      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 3 10 14"/>
+                        <path d="M21 3 14.5 21 10 14 3 9.5 21 3z"/>
+                      </svg>
+                      <span id="ctaEpilogoTxt" data-en="Scroll down &amp; RSVP">Baja y dime si vienes</span>
+                    </a>
+                  </div>
+                  <span class="pagina__num">· 17 ·</span>
+                </article>
+              </div>
+              <div class="hoja__cara hoja__cara--dorso">
+                <div class="guarda">
+                  <div class="guarda__marco" aria-hidden="true"></div>
+                  <img class="guarda__tiara" src="assets/svg/tiara.svg" alt="" aria-hidden="true">
+                  <p class="guarda__sub" data-en="FIN">FIN</p>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /.libro__plano -->
+        </div><!-- /.libro -->
+      </div><!-- /.libro-escena -->
+    </section>
+
+    <!-- Controles flotantes del libro -->
+    <div class="mando__contador" id="libroContador" aria-live="polite">1 / 17</div>
+    <nav class="mando" id="libroMando" aria-label="Controles del libro">
+      <button type="button" class="mando__btn" id="btnPrev" aria-label="Página anterior" title="Anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button type="button" class="mando__btn" id="btnAuto" aria-label="Reproducir o pausar avance automático" title="Auto-avance">
+        <svg class="mando__anillo" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="19"/></svg>
+        <span id="iconoAuto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="9" y1="6" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="18"/></svg>
+        </span>
+      </button>
+      <button type="button" class="mando__btn" id="btnNext" aria-label="Página siguiente" title="Siguiente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a href="#confirmar" class="mando__btn" id="btnIrConfirmar" aria-label="Confirmar asistencia" title="Confirmar asistencia">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
+      </a>
+    </nav>
+
+    <!-- ======================================================================
+         SECCIÓN POST-LIBRO — CONFIRMACIÓN RSVP Y PASE DE ACCESO (#confirmar)
+         ====================================================================== -->
+    <section class="tras-libro" id="confirmar" aria-label="Confirmación de asistencia">
+      <div class="confirmar-intro" id="confirmarIntro">
+        <img class="dibujo--pluma" src="assets/svg/pluma.svg" alt="" aria-hidden="true">
+        <h2 class="titulo-tinta foil" data-en="Can I count on you?">¿Cuento contigo?</h2>
+        <img class="ornamento" src="assets/svg/ornamento.svg" alt="" aria-hidden="true">
+        <p data-en="You write the final line: let me know if you are coming and how many will arrive. If you cannot make it, please let me know too. I will understand.">
+          La última línea la escribes tú: dime si vienes y cuántos llegan. Si no puedes venir, avísame también. Lo voy a entender.
+        </p>
+      </div>
+
+      <div class="pase-envoltura" id="pase" data-cupo="6">
+        <!-- Tarjeta 1: Formulario RSVP / Pase Confirmado -->
+        <div class="marco levita" id="paseConfirmar">
+          <img class="destello-esquina" src="assets/svg/destellos.svg" alt="" aria-hidden="true">
+
+          <!-- Estado inicial: Formulario -->
+          <div id="paseFormWrap">
+            <h2 class="pase__titulo foil" data-en="Please confirm attendance">Favor de confirmar asistencia</h2>
+            <p class="pase__para" data-en="Invitation for">Invitación para</p>
+            <p class="pase__nombre foil" data-pase-nombre>Laura</p>
+            <p class="pase__cupo" id="paseCupoTexto">Pase para 6 personas</p>
+
+            <form class="pase__form" id="paseForm">
+              <div>
+                <span class="etiqueta" data-en="I confirm that:">Confirmo que:</span>
+                <div class="radios">
+                  <label class="radio-pill">
+                    <input type="radio" name="asistencia" value="si" checked>
+                    <span data-en="I will attend">Asistiré</span>
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="asistencia" value="no">
+                    <span data-en="I will not attend">No asistiré</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="campo-personas" id="paseCampoPersonas">
+                <label class="etiqueta" for="pasePersonas" data-en="Guests attending:">Personas que asistirán:</label>
+                <select id="pasePersonas" class="select-campo" name="personas"></select>
+              </div>
+
+              <button type="submit" class="btn" id="paseEnviar">
+                <span data-en="Confirm attendance">Confirmar asistencia</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Estado confirmado: Pase con QR -->
+          <div id="paseConfirmado" class="oculto-bloque">
+            <p class="pase__para" id="paseEstadoEtiqueta" data-en="Access pass">Pase de acceso</p>
+            <p class="pase__nombre foil" data-pase-nombre-ok>Laura</p>
+
+            <div id="paseConfirmadoSi">
+              <div class="pase-qr" id="paseQrContenedor" aria-label="Código QR de acceso"></div>
+              <p class="pase__nota" data-en="Don't forget to present this pass at the entrance">No olvides presentar este pase en la entrada</p>
+              <button type="button" class="btn" id="verBoletoBtn">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8z"/>
+                  <line x1="15" y1="6" x2="15" y2="18" stroke-dasharray="2 2"/>
+                </svg>
+                <span data-en="View my ticket">Ver mi boleto</span>
+              </button>
+            </div>
+
+            <div id="paseConfirmadoNo" class="oculto-bloque">
+              <p class="pase__nota" data-en="Thank you for letting us know. We will miss you very much on this special night.">
+                Gracias por avisarnos. Te vamos a extrañar mucho en esta noche tan especial.
+              </p>
+            </div>
+
+            <p class="pase__demo" id="paseDemoNota" data-en="Demo preview: this confirmation is saved locally on your device.">
+              Vista de demostración: esta confirmación se guardó localmente.
+            </p>
+            <button type="button" class="pase__reiniciar" id="paseReiniciarBtn" data-en="Edit confirmation">Cambiar respuesta</button>
+          </div>
+        </div>
+
+        <!-- Tarjeta 2: Resumen Personas y Mesa (visible tras confirmar asistencia) -->
+        <div class="marco pase-datos oculto-bloque" id="paseDatos">
+          <div class="pase-datos__col">
+            <img src="assets/svg/personas.svg" alt="" aria-hidden="true">
+            <span class="pase-datos__txt" id="paseDatosPersonas">Pase para 6 personas</span>
+          </div>
+          <div class="pase-datos__col">
+            <img src="assets/svg/mesa.svg" alt="" aria-hidden="true">
+            <span class="pase-datos__txt" id="paseDatosMesa">Mesa #9</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pie de página -->
+      <footer class="pie">
+        <img class="ornamento" src="assets/svg/ornamento.svg" alt="" aria-hidden="true">
+        <a class="pie__badge" id="pieEstudioLink" href="#inicio">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+          <span id="pieEstudioNombre">Estela Studio · Invitaciones Digitales</span>
+        </a>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Botones flotantes inferiores derechos: Boleto + Ecualizador de música -->
+  <div class="flotantes-der">
+    <button type="button" class="boleto-boton" id="boletoFlotante" aria-label="Ver mi pase digital">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8z"/>
+        <line x1="15" y1="6" x2="15" y2="18" stroke-dasharray="2 2"/>
+      </svg>
+      <span class="boleto-boton__txt" data-en="Your pass is here">Tu pase está aquí</span>
+    </button>
+
+    <button type="button" class="musica" id="toggleButton" aria-label="Reproducir o pausar música" aria-pressed="false" title="Música">
+      <span class="musica__barra"></span>
+      <span class="musica__barra"></span>
+      <span class="musica__barra"></span>
+      <span class="musica__barra"></span>
+    </button>
+  </div>
+
+  <!-- ==================== MODAL VISOR DE GALERÍA ==================== -->
+  <dialog class="visor" id="visorDialog" aria-label="Visor de fotografías">
+    <button type="button" class="visor__cerrar" id="visorCerrar" aria-label="Cerrar visor">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+    <button type="button" class="visor__ant" id="visorAnt" aria-label="Foto anterior">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="visor__escena">
+      <img class="visor__img" id="visorImg" src="" alt="Fotografía de galería">
+    </div>
+    <button type="button" class="visor__sig" id="visorSig" aria-label="Siguiente foto">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <p class="visor__contador" id="visorContador">1 / 9</p>
+  </dialog>
+
+  <!-- ==================== MODAL BOLETO DIGITAL CON SELLO ANIMADO ==================== -->
+  <dialog class="boleto" id="boletoDialog" aria-label="Boleto digital de acceso">
+    <button type="button" class="boleto__cerrar" id="boletoCerrar" aria-label="Cerrar boleto">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+
+    <div class="boleto__escena">
+      <div class="boleto__cuerpo">
+        <!-- Sello circular SVG estampado -->
+        <svg class="boleto__sello" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <path id="boletoArco" d="M 60,60 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"/>
+          </defs>
+          <circle cx="60" cy="60" r="54" fill="rgba(5,29,85,0.72)" stroke="#e2e7ec" stroke-width="2"/>
+          <circle cx="60" cy="60" r="32" fill="none" stroke="#cad0d7" stroke-width="1" stroke-dasharray="3 2"/>
+          <text fill="#f1f4f7" font-family="'Spectral SC', serif" font-size="8.6" letter-spacing="1.6">
+            <textPath href="#boletoArco">PASE CONFIRMADO • PASE CONFIRMADO • </textPath>
+          </text>
+          <path d="M47 60 L56 69 L75 50" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <p class="boleto__badge" data-en="Confirmed pass">Pase confirmado</p>
+        <p class="boleto__misxv" data-en="My XV">Mis XV</p>
+        <h2 class="boleto__festejada foil" data-cfg="festejada.nombre">Estela</h2>
+        <p class="boleto__fecha" id="boletoFecha">Lunes · 21 · DIC · 2026</p>
+
+        <div class="boleto__grid">
+          <div class="boleto__dato--full">
+            <span class="boleto__dato-lbl" data-en="Guest name">A nombre de</span>
+            <span class="boleto__dato-val" id="boletoInvitado">Laura</span>
+          </div>
+          <div>
+            <span class="boleto__dato-lbl" data-en="Guests">Personas</span>
+            <span class="boleto__dato-val" id="boletoPersonas">6</span>
+          </div>
+          <div>
+            <span class="boleto__dato-lbl" data-en="Table">Mesa</span>
+            <span class="boleto__dato-val" id="boletoMesa">9</span>
+          </div>
+          <div>
+            <span class="boleto__dato-lbl" data-en="Time">Hora</span>
+            <span class="boleto__dato-val" id="boletoHora">07:00 PM</span>
+          </div>
+          <div>
+            <span class="boleto__dato-lbl" data-en="Reception">Recepción</span>
+            <span class="boleto__dato-val" id="boletoLugar">Quinta Las Bugambilias</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="boleto__talon">
+        <div class="boleto__qr" id="boletoQrContenedor" aria-label="Código QR del boleto"></div>
+        <p class="pase__nota" style="margin-bottom:4px" data-en="Present this code at the entrance">Presenta este código en la entrada</p>
+        <p class="boleto__folio" id="boletoFolio">Folio 1234</p>
+        <p class="pase__demo" data-en="Demo preview: this pass is stored locally.">Vista de demostración: este pase es local.</p>
+        <button type="button" class="btn btn--sutil btn--peque boleto__volver" id="boletoVolver">
+          <span data-en="Back to invitation">Volver a la invitación</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/libro.js"></script>
+  <script src="js/animaciones.js"></script>
+  <script src="js/interacciones.js"></script>
+</body>
+</html>

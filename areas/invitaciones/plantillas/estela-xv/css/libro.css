@@ -1,0 +1,1640 @@
+/* ==========================================================================
+   MOTOR DE LIBRO 3D — ESTELA PREMIUM
+   Escenario sticky, doble pliego escritorio / página única móvil,
+   17 páginas ilustradas, tapa dura en cuero, reloj de torre y pluma escribiendo
+   ========================================================================== */
+
+/* Pista de scroll vertical vinculada al libro */
+.libro-pista {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+}
+
+.libro-escena {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(var(--base-950));
+  isolation: isolate;
+}
+
+/* Escenario escritorio con rosas azules nocturnas, foco cenital y viñeta */
+@media (min-width: 641px) and (min-height: 481px) {
+  .libro-escena::before {
+    content: "";
+    position: absolute;
+    inset: -24px;
+    z-index: -2;
+    background: var(--libro-escena-fondo) center / cover no-repeat;
+    filter: saturate(1.08) brightness(0.76);
+    transform: scale(1.04);
+  }
+
+  .libro-escena::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--bosque-foco), var(--bosque-fondo);
+    pointer-events: none;
+  }
+}
+
+/* Plano escalable 3D del libro */
+.libro {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 2200px;
+  perspective-origin: 50% 48%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.libro__plano {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--pl-w);
+  height: var(--pl-h);
+  transform-origin: 0 0;
+  transform-style: preserve-3d;
+  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.libro.sin-transicion .libro__plano {
+  transition: none;
+}
+
+/* Sombra ambiental proyectada por el libro sobre el escenario */
+.libro__sombra {
+  position: absolute;
+  inset: -4px -8px -18px -8px;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 50% 55%, rgba(0, 4, 18, 0.78) 0%, rgba(0, 4, 18, 0.42) 60%, transparent 82%);
+  filter: blur(18px);
+  transform: translate3d(0, 18px, -30px);
+  pointer-events: none;
+  transition: all 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.libro.abierto.plano--doble .libro__sombra {
+  left: calc(var(--pl-w) * -1 - 12px);
+  right: -12px;
+}
+
+/* Bloque de hojas (grosor lateral y cinta marcapáginas colgante) */
+.libro__canto {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  right: -12px;
+  width: 12px;
+  border-radius: 0 4px 4px 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #cad0d7 0px,
+    #88909a 1px,
+    #e2e7ec 2px,
+    #6e7680 3px
+  );
+  box-shadow: inset 2px 0 4px rgba(0, 0, 0, 0.45), 4px 0 12px rgba(0, 0, 0, 0.5);
+  transform: translateZ(-2px);
+  pointer-events: none;
+}
+
+.libro__canto--izq {
+  left: calc(var(--pl-w) * -1 - 12px);
+  right: auto;
+  border-radius: 4px 0 0 4px;
+  opacity: 0;
+  transition: opacity 0.6s ease 0.5s;
+}
+
+.libro.abierto.plano--doble .libro__canto--izq {
+  opacity: 1;
+}
+
+/* Cinta marcapáginas plateada oscilante bajo el borde inferior */
+.bloque__cinta {
+  position: absolute;
+  bottom: -44px;
+  right: 48px;
+  width: 24px;
+  height: 56px;
+  z-index: 1;
+  background: var(--metal-boton);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  box-shadow: 0 10px 18px rgba(0, 5, 22, 0.55);
+  transform-origin: 50% 0%;
+  animation: cinta-mece 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.bloque__cinta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.45), transparent 45%, rgba(0, 0, 0, 0.22));
+}
+
+/* Lomo del libro cerrado */
+.libro__lomo {
+  position: absolute;
+  top: -9px;
+  left: -18px;
+  width: 22px;
+  height: var(--tapa-h);
+  border-radius: 9px 0 0 9px;
+  background: linear-gradient(90deg, #020c28 0%, #0a2e7f 35%, #1141ac 55%, #051d55 85%, #020c28 100%);
+  box-shadow:
+    inset -3px 0 6px rgba(0, 0, 0, 0.55),
+    inset 2px 0 4px rgba(241, 244, 247, 0.25),
+    -8px 10px 24px rgba(0, 0, 0, 0.6);
+  transform: translateZ(-1px);
+  transition: opacity 0.7s ease;
+  pointer-events: none;
+}
+
+.libro.abierto .libro__lomo {
+  opacity: 0;
+}
+
+/* Base fija de la última contraportada derecha */
+.libro__fondo-base {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px 12px 12px 3px;
+  background: rgb(var(--base-900));
+  box-shadow: inset 18px 0 32px rgba(0, 5, 22, 0.55);
+  transform: translateZ(-4px);
+}
+
+/* ==========================================================================
+   HOJAS 3D (CADA HOJA TIENE CARA FRONTAL Y REVERSO)
+   ========================================================================== */
+
+.hoja {
+  position: absolute;
+  inset: 0;
+  width: var(--pl-w);
+  height: var(--pl-h);
+  transform-origin: 0% 50%;
+  transform-style: preserve-3d;
+  transition: transform 1.05s cubic-bezier(0.55, 0.04, 0.28, 1);
+  will-change: transform;
+}
+
+.hoja--tapa {
+  top: -9px;
+  width: var(--tapa-w);
+  height: var(--tapa-h);
+  transition: transform 1.7s cubic-bezier(0.62, 0.04, 0.3, 1);
+}
+
+.hoja.arrastrando {
+  transition: none !important;
+}
+
+.hoja.volteada {
+  transform: rotateY(-180deg);
+}
+
+.hoja__cara {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.hoja__cara--frente {
+  border-radius: 2px 11px 11px 2px;
+}
+
+.hoja__cara--dorso {
+  transform: rotateY(180deg);
+  border-radius: 11px 2px 2px 11px;
+}
+
+/* Sombra del pliegue central (lomo interior) */
+.hoja__cara--frente::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 28px;
+  background: linear-gradient(90deg, rgba(2, 8, 28, 0.62) 0%, rgba(2, 8, 28, 0.18) 45%, transparent 100%);
+  pointer-events: none;
+  z-index: 9;
+}
+
+.hoja__cara--dorso::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 28px;
+  background: linear-gradient(270deg, rgba(2, 8, 28, 0.62) 0%, rgba(2, 8, 28, 0.18) 45%, transparent 100%);
+  pointer-events: none;
+  z-index: 9;
+}
+
+/* ==========================================================================
+   TAPA DURA DE CUERO AZUL REY (PORTADA CERRADA)
+   ========================================================================== */
+
+.libro__tapa {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px 14px 14px 4px;
+  background:
+    linear-gradient(155deg, rgba(var(--base-800), 0.72) 0%, rgba(var(--base-950), 0.88) 100%),
+    var(--fondo-cuero) center / cover no-repeat;
+  box-shadow:
+    inset 16px 0 28px rgba(0, 5, 22, 0.68),
+    inset -2px 0 4px rgba(255, 255, 255, 0.18),
+    0 20px 44px rgba(0, 6, 24, 0.75);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 50px 46px 46px;
+  cursor: pointer;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Brillo metálico barriendo la portada */
+.libro__tapa::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(112deg, transparent 38%, rgba(241, 244, 247, 0.14) 48%, rgba(255, 255, 255, 0.24) 50%, rgba(241, 244, 247, 0.1) 52%, transparent 62%);
+  transform: translateX(-65%);
+  animation: tapa-brillo 6.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.tapa__marco {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tapa__tiara {
+  width: 118px;
+  height: auto;
+  filter: drop-shadow(0 3px 10px rgba(0, 6, 24, 0.55));
+  z-index: 3;
+  margin-top: 8px;
+}
+
+.tapa__kicker {
+  font-family: var(--f-titulo);
+  font-style: italic;
+  font-size: 0.94rem;
+  color: var(--texto-suave);
+  letter-spacing: 0.03em;
+  z-index: 3;
+  margin-top: 6px;
+}
+
+.tapa__centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 3;
+  margin: auto 0;
+}
+
+.tapa__nombre {
+  font-family: var(--f-script);
+  font-size: 5.15rem;
+  font-weight: 400;
+  line-height: 1.05;
+  padding: 4px 12px;
+  filter: drop-shadow(0 6px 16px rgba(0, 6, 24, 0.62));
+  animation: nombre-barre 5.5s linear infinite;
+}
+
+.tapa__fecha {
+  font-family: var(--f-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: rgb(var(--metal-200));
+  text-shadow: 0 2px 8px rgba(0, 6, 24, 0.65);
+}
+
+/* Listón vertical plateado en el borde derecho + sello circular Mis XV */
+.tapa__liston {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 44px;
+  width: 22px;
+  background: linear-gradient(90deg, rgba(110, 118, 128, 0.9), rgba(241, 244, 247, 0.96) 45%, rgba(160, 168, 177, 0.92) 75%, rgba(88, 95, 104, 0.95));
+  box-shadow: -3px 0 12px rgba(0, 6, 24, 0.5), 3px 0 12px rgba(0, 6, 24, 0.45);
+  z-index: 3;
+  transition: transform 0.9s cubic-bezier(0.5, 0, 0.2, 1), opacity 0.7s ease;
+}
+
+.libro.abierto .tapa__liston {
+  animation: liston-sale-canto 0.8s ease forwards;
+}
+
+.tapa__sello {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: var(--metal-lacre);
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 8px 22px rgba(0, 6, 24, 0.68),
+    inset 0 2px 5px rgba(255, 255, 255, 0.85),
+    inset 0 -3px 8px rgba(40, 44, 50, 0.72);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: rgb(var(--base-950));
+  z-index: 5;
+  margin: 6px 0 10px;
+  animation: sello-llamar 3.2s ease-in-out infinite;
+}
+
+.tapa__sello::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1px dashed rgba(var(--base-950), 0.42);
+}
+
+.tapa__sello-top {
+  font-family: var(--f-script);
+  font-size: 1.05rem;
+  line-height: 0.9;
+}
+
+.tapa__sello-xv {
+  font-family: var(--f-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.tapa__tocar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(var(--base-950), 0.56);
+  border: 1px solid rgba(var(--metal-300), 0.42);
+  color: rgb(var(--metal-100));
+  font-family: var(--f-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  z-index: 5;
+  animation: tocar 2.4s ease-in-out infinite;
+}
+
+.tapa__tocar svg,
+.tapa__tocar img {
+  width: 16px;
+  height: 16px;
+}
+
+/* Guarda interior izquierda ("EL LIBRO DE mis XV") */
+.guarda {
+  width: 100%;
+  height: 100%;
+  background:
+    var(--patron),
+    radial-gradient(circle at 50% 44%, rgba(var(--base-750), 0.58) 0%, rgba(var(--base-950), 0.96) 85%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 34px;
+  position: relative;
+  text-align: center;
+}
+
+.guarda__marco {
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(var(--metal-300), 0.34);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.guarda__marco::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(var(--metal-300), 0.18);
+  border-radius: 4px;
+}
+
+.guarda__tiara {
+  width: 102px;
+  margin-bottom: 16px;
+  opacity: 0.92;
+}
+
+.guarda__sub {
+  font-family: var(--f-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  color: var(--texto-suave);
+  text-transform: uppercase;
+}
+
+.guarda__titulo {
+  font-family: var(--f-script);
+  font-size: 3.1rem;
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   PÁGINAS INTERIORES (1 A 17)
+   ========================================================================== */
+
+.pagina {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 26px 26px 32px;
+  background:
+    linear-gradient(170deg, rgba(var(--base-900), 0.64) 0%, rgba(var(--base-950), 0.84) 100%),
+    var(--fondo-ondas) center / cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  color: var(--texto);
+}
+
+/* Textura de papel + retícula sutil */
+.pagina::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--patron);
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+/* Filete plateado y esquinas ornamentales en cada página */
+.pagina__filete {
+  position: absolute;
+  inset: 11px;
+  border: 1px solid rgba(var(--metal-300), 0.34);
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.pagina__esquina {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  opacity: 0.72;
+  z-index: 3;
+}
+
+.pagina__esquina--tl { top: 8px; left: 8px; }
+.pagina__esquina--tr { top: 8px; right: 8px; transform: scaleX(-1); }
+.pagina__esquina--bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+.pagina__esquina--br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+
+.pagina__cuerpo {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 0;
+}
+
+.pagina__cuerpo--centrado {
+  justify-content: center;
+}
+
+.pagina__num {
+  position: relative;
+  z-index: 4;
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--f-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: var(--texto-tenue);
+}
+
+/* Encabezado de capítulo */
+.cap {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.cap__num {
+  font-family: var(--f-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: rgb(var(--metal-300));
+  text-transform: uppercase;
+}
+
+.cap__titulo {
+  font-family: var(--f-titulo);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.52rem;
+  line-height: 1.15;
+  margin-top: 2px;
+}
+
+.ornamento {
+  display: block;
+  width: 138px;
+  height: 14px;
+  margin: 7px auto 4px;
+  opacity: 0.9;
+}
+
+/* Prosa del cuento */
+.cuento {
+  font-family: var(--f-serif);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+
+.cuento--izq {
+  text-align: left;
+  width: 100%;
+}
+
+.cuento + .cuento {
+  margin-top: 10px;
+}
+
+/* Letra capitular plateada (Página 2) */
+.capitular {
+  float: left;
+  font-family: var(--f-capitular);
+  font-size: 3.3rem;
+  line-height: 0.82;
+  padding: 4px 8px 0 0;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   PÁGINA 1 — PORTADA INTERIOR CON VENTANA CATEDRALICIA
+   ========================================================================== */
+
+.hero__kicker {
+  font-family: var(--f-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: rgb(var(--metal-200));
+  margin-bottom: 6px;
+}
+
+.ventana {
+  position: relative;
+  width: 196px;
+  height: 252px;
+  margin: 2px auto 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ventana__foto {
+  width: 174px;
+  height: 230px;
+  object-fit: cover;
+  object-position: center top;
+  clip-path: path('M 0 230 L 0 104 C 0 46 38 14 87 0 C 136 14 174 46 174 104 L 174 230 Z');
+  box-shadow: 0 12px 26px rgba(0, 6, 24, 0.65);
+}
+
+.ventana__marco {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  pointer-events: none;
+  filter: drop-shadow(0 3px 10px rgba(0, 6, 24, 0.55));
+}
+
+.hero__nombre {
+  font-family: var(--f-script);
+  font-size: 3.65rem;
+  font-weight: 400;
+  line-height: 1.02;
+  margin-top: 2px;
+  animation: nombre-barre 5.5s linear infinite;
+}
+
+.fecha-bloque {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 8px;
+  padding: 6px 14px;
+  border-top: 1px solid var(--linea);
+  border-bottom: 1px solid var(--linea);
+}
+
+.fecha__col {
+  font-family: var(--f-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: rgb(var(--metal-200));
+  text-transform: uppercase;
+}
+
+.fecha__dia {
+  font-family: var(--f-titulo);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0 8px;
+  border-left: 1px solid var(--linea);
+  border-right: 1px solid var(--linea);
+}
+
+.hero__dedicatoria {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  max-width: 260px;
+}
+
+.hero__edicion {
+  margin-top: 4px;
+  font-family: var(--f-display);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  color: var(--texto-tenue);
+  text-transform: uppercase;
+}
+
+/* Entrada escalonada de portada */
+.h-anim {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pagina.activa .h-anim,
+.libro.abierto .pagina--portada .h-anim {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.h-anim:nth-child(2) { transition-delay: 0.15s; }
+.h-anim:nth-child(3) { transition-delay: 0.3s; }
+.h-anim:nth-child(4) { transition-delay: 0.45s; }
+.h-anim:nth-child(5) { transition-delay: 0.6s; }
+.h-anim:nth-child(6) { transition-delay: 0.72s; }
+
+/* ==========================================================================
+   PÁGINAS 2, 3, 4 Y 5 — CUENTO, GUARDIANES Y BUZÓN
+   ========================================================================== */
+
+.cuento-flujo {
+  width: 100%;
+  text-align: left;
+  margin-top: 8px;
+}
+
+.lamina--arco {
+  float: right;
+  width: 142px;
+  height: 204px;
+  margin: 4px 0 10px 14px;
+  border-radius: 74px 74px 12px 12px;
+  overflow: hidden;
+  border: 1.5px solid rgba(var(--metal-200), 0.72);
+  box-shadow: 0 10px 24px rgba(0, 6, 24, 0.55);
+  shape-outside: margin-box;
+}
+
+.lamina--arco img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.comilla {
+  font-family: var(--f-titulo);
+  font-size: 3.1rem;
+  line-height: 0.65;
+  margin: 6px 0 4px;
+  display: block;
+}
+
+.frase {
+  font-family: var(--f-titulo);
+  font-style: italic;
+  font-size: 1.06rem;
+  line-height: 1.4;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.lamina--ancha {
+  width: 100%;
+  height: 184px;
+  margin-top: 12px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid rgba(var(--metal-200), 0.65);
+  box-shadow: 0 12px 26px rgba(0, 6, 24, 0.52);
+}
+
+.lamina--ancha img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 6%;
+  display: block;
+}
+
+/* Cartelas de Padres y Padrinos */
+.cartela {
+  width: 100%;
+  padding: 15px 16px;
+  margin-top: 14px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(var(--base-800), 0.52), rgba(var(--base-950), 0.76));
+  border: 1px solid rgba(var(--metal-300), 0.36);
+  box-shadow: 0 8px 20px rgba(0, 6, 24, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.cartela__etiqueta {
+  font-family: var(--f-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: rgb(var(--metal-300));
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.cartela__nombres {
+  font-family: var(--f-titulo);
+  font-size: 1.06rem;
+  line-height: 1.38;
+  color: #ffffff;
+}
+
+.cartela__amp {
+  display: block;
+  font-family: var(--f-script);
+  font-size: 1.65rem;
+  line-height: 1;
+  margin: 2px 0;
+}
+
+/* Buzón de Deseos (Página 5) */
+.icono-seccion {
+  width: 44px;
+  height: 44px;
+  margin: 4px auto 8px;
+  filter: drop-shadow(0 3px 8px rgba(0, 6, 24, 0.45));
+}
+
+.buzon__campo {
+  width: 100%;
+  min-height: 102px;
+  margin: 12px 0 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(var(--metal-300), 0.42);
+  background: rgba(var(--base-950), 0.62);
+  color: #ffffff;
+  font-family: var(--f-serif);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  resize: none;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.buzon__campo::placeholder {
+  color: var(--texto-tenue);
+  font-style: italic;
+}
+
+.buzon__campo:focus {
+  border-color: rgb(var(--metal-100));
+  box-shadow: 0 0 0 3px rgba(var(--metal-200), 0.18);
+}
+
+.buzon__aviso {
+  min-height: 18px;
+  font-size: 0.76rem;
+  color: rgb(var(--metal-200));
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   PÁGINA 6 — RELOJ DE TORRE ANALÓGICO + FLIP-CLOCK + CIELO ESTRELLADO
+   ========================================================================== */
+
+.torre-escena {
+  position: relative;
+  width: 100%;
+  margin: 6px 0 8px;
+  padding: 14px 10px 14px;
+  border-radius: 140px 140px 18px 18px;
+  border: 1px solid rgba(var(--metal-300), 0.44);
+  overflow: hidden;
+  background: rgba(var(--base-950), 0.72);
+  box-shadow: inset 0 0 28px rgba(0, 6, 24, 0.72), 0 10px 24px rgba(0, 6, 24, 0.45);
+}
+
+.torre-cielo {
+  position: absolute;
+  inset: -45%;
+  background: var(--fondo-cielo) center / cover no-repeat;
+  opacity: 0.65;
+  animation: cielo-gira 90s linear infinite;
+  pointer-events: none;
+}
+
+.reloj-torre {
+  position: relative;
+  width: 136px;
+  height: 136px;
+  margin: 0 auto 8px;
+  z-index: 2;
+  --reloj-h: 0deg;
+  --reloj-m: 0deg;
+  --reloj-s: 0deg;
+  filter: drop-shadow(0 6px 14px rgba(0, 6, 24, 0.68));
+}
+
+.reloj-torre img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.reloj-torre__h { transform: rotate(var(--reloj-h)); }
+.reloj-torre__m { transform: rotate(var(--reloj-m)); }
+.reloj-torre__s { transform: rotate(var(--reloj-s)); }
+
+.cuenta__label {
+  position: relative;
+  z-index: 2;
+  font-family: var(--f-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  color: rgb(var(--metal-200));
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.flip-grid {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+}
+
+.flip-bloque {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.flip-digitos {
+  display: flex;
+  gap: 2px;
+}
+
+.flip {
+  position: relative;
+  width: 22px;
+  height: 32px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, rgba(var(--base-850), 0.95) 0%, rgba(var(--base-950), 0.98) 50%, rgba(var(--base-900), 0.96) 100%);
+  border: 1px solid rgba(var(--metal-300), 0.42);
+  box-shadow: 0 4px 10px rgba(0, 4, 18, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  perspective: 180px;
+}
+
+.flip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 5, 22, 0.72);
+  z-index: 3;
+}
+
+.flip__num {
+  font-family: var(--f-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  background-image: var(--metal-cifras);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.flip.cambiando {
+  animation: flip-giro 0.42s cubic-bezier(0.35, 0.05, 0.25, 1);
+}
+
+.flip-unidad {
+  font-family: var(--f-display);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  color: var(--texto-tenue);
+  text-transform: uppercase;
+}
+
+.cuenta__acciones {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   PÁGINAS 7 Y 8 — UBICACIONES (MISA Y RECEPCIÓN)
+   ========================================================================== */
+
+.lugar {
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(var(--metal-300), 0.4);
+  background: linear-gradient(170deg, rgba(var(--base-850), 0.65), rgba(var(--base-950), 0.9));
+  box-shadow: 0 14px 28px rgba(0, 6, 24, 0.5);
+}
+
+.lugar__media {
+  position: relative;
+  width: 100%;
+  height: 168px;
+  overflow: hidden;
+}
+
+.lugar__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s ease;
+}
+
+.lugar:hover .lugar__media img {
+  transform: scale(1.04);
+}
+
+.lugar__hora {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: rgba(var(--base-950), 0.84);
+  border: 1px solid rgba(var(--metal-200), 0.62);
+  font-family: var(--f-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgb(var(--metal-100));
+  backdrop-filter: blur(8px);
+}
+
+.lugar__info {
+  padding: 14px 16px 16px;
+}
+
+.lugar__etiqueta {
+  font-family: var(--f-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: rgb(var(--metal-300));
+  text-transform: uppercase;
+}
+
+.lugar__nombre {
+  font-family: var(--f-titulo);
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: #ffffff;
+  margin: 4px 0 6px;
+}
+
+.lugar__dir {
+  font-family: var(--f-serif);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--texto-suave);
+  margin-bottom: 12px;
+}
+
+/* ==========================================================================
+   PÁGINAS 9, 10 Y 11 — GALERÍA DE RETRATOS (9 FOTOS)
+   ========================================================================== */
+
+.galeria {
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  flex: 1;
+}
+
+.galeria--n4 {
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  max-height: 386px;
+}
+
+.galeria--n3 {
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: 1.25fr 1fr;
+  max-height: 448px;
+}
+
+.galeria--n3 .galeria__item:first-child {
+  grid-column: 1 / -1;
+}
+
+.galeria--n2 {
+  grid-template-columns: repeat(2, 1fr);
+  max-height: 365px;
+}
+
+.galeria__item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid rgba(var(--metal-300), 0.45);
+  background: rgba(var(--base-950), 0.7);
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 8px 18px rgba(0, 5, 22, 0.46);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.galeria__item:hover {
+  transform: scale(1.02);
+  border-color: rgb(var(--metal-100));
+}
+
+.galeria__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.galeria__pie {
+  margin-top: 10px;
+  font-family: var(--f-titulo);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--texto-suave);
+}
+
+/* ==========================================================================
+   PÁGINA 12 — ITINERARIO CON ANIMACIÓN DE PLUMA ESCRIBIENDO
+   ========================================================================== */
+
+.programa-sub {
+  font-family: var(--f-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  color: rgb(var(--metal-200));
+  text-transform: uppercase;
+  margin: 6px 0 10px;
+}
+
+.programa {
+  position: relative;
+  width: 100%;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 4px 6px;
+  text-align: left;
+}
+
+/* Línea vertical plateada del itinerario */
+.programa::before {
+  content: "";
+  position: absolute;
+  left: 25px;
+  top: 18px;
+  bottom: 18px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(var(--metal-300), 0.55) 12%, rgba(var(--metal-300), 0.55) 88%, transparent);
+}
+
+.paso {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 6px 10px 6px 4px;
+  border-radius: 12px;
+  background: rgba(var(--base-900), 0.42);
+  border: 1px solid rgba(var(--metal-300), 0.2);
+}
+
+.paso__medallon {
+  position: relative;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  padding: 2px;
+  background: var(--metal-bisel);
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 6, 24, 0.5);
+}
+
+.paso__medallon-in {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgb(var(--base-750)), rgb(var(--base-950)));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paso__medallon-in img {
+  width: 21px;
+  height: 21px;
+}
+
+.paso__texto {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+.paso__hora {
+  display: block;
+  font-family: var(--f-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgb(var(--metal-200));
+}
+
+.paso__titulo {
+  display: block;
+  font-family: var(--f-titulo);
+  font-size: 0.98rem;
+  color: #ffffff;
+}
+
+/* Pluma que recorre y escribe cada renglón al activar la página 12 */
+.programa__pluma {
+  position: absolute;
+  top: 0;
+  left: 56px;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 6;
+  filter: drop-shadow(0 4px 10px rgba(0, 6, 24, 0.7));
+}
+
+.programa.escribiendo .paso__texto {
+  clip-path: inset(0 100% 0 0);
+  animation: renglon-escribe 0.65s ease-out forwards;
+  animation-delay: calc(var(--i, 0) * 0.42s + 0.15s);
+}
+
+.programa.escribiendo .paso__hora {
+  animation: hora-brilla 0.8s ease forwards;
+  animation-delay: calc(var(--i, 0) * 0.42s + 0.3s);
+}
+
+.programa.escribiendo .programa__pluma {
+  animation: pluma-escribe 2.6s ease-in-out forwards;
+}
+
+/* ==========================================================================
+   PÁGINAS 13, 14, 15, 16 Y 17 — DECRETO, REGALOS, BANCO, IG Y EPÍLOGO
+   ========================================================================== */
+
+.bloque-info {
+  width: 100%;
+  padding: 12px 14px;
+  margin-top: 8px;
+  border-radius: 14px;
+  background: rgba(var(--base-900), 0.46);
+  border: 1px solid rgba(var(--metal-300), 0.28);
+}
+
+.bloque-info__sub {
+  font-family: var(--f-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: rgb(var(--metal-200));
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.vestimenta__svg {
+  width: 138px;
+  height: auto;
+  margin: 2px auto 4px;
+  display: block;
+}
+
+.vestimenta__tipo {
+  font-family: var(--f-titulo);
+  font-size: 1.04rem;
+  color: #ffffff;
+}
+
+.avisos {
+  list-style: none;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.avisos li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  line-height: 1.38;
+  color: var(--texto-suave);
+}
+
+.avisos li::before {
+  content: "◆";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font-size: 0.62rem;
+  color: rgb(var(--metal-200));
+}
+
+.marca-liverpool {
+  font-family: var(--f-titulo);
+  font-style: italic;
+  font-size: 1.48rem;
+  letter-spacing: 0.04em;
+  margin: 6px 0 8px;
+}
+
+/* Caja punteada de cuenta bancaria (Página 15) */
+.cuenta-banco {
+  width: 100%;
+  margin: 10px 0 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(var(--metal-300), 0.55);
+  background: rgba(var(--base-950), 0.62);
+}
+
+.cuenta-banco__etiqueta {
+  font-family: var(--f-display);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  color: var(--texto-tenue);
+  text-transform: uppercase;
+}
+
+.cuenta-banco__num {
+  font-family: var(--f-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  margin: 4px 0 10px;
+}
+
+.beneficiaria {
+  margin-top: 6px;
+  font-size: 0.84rem;
+  color: var(--texto-suave);
+}
+
+.beneficiaria strong {
+  display: block;
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  font-size: 0.96rem;
+  color: #ffffff;
+  margin-top: 2px;
+}
+
+/* Hashtag Instagram (Página 16) */
+.hashtag {
+  font-family: var(--f-titulo);
+  font-size: 1.9rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  margin: 10px 0 12px;
+}
+
+.destellos-ico {
+  width: 50px;
+  margin: 16px auto 6px;
+  opacity: 0.9;
+}
+
+/* Epílogo (Página 17) */
+.castillo-svg {
+  width: 174px;
+  height: auto;
+  margin: 0 auto 6px;
+  filter: drop-shadow(0 4px 12px rgba(0, 6, 24, 0.55));
+}
+
+.titulo-final {
+  font-family: var(--f-titulo);
+  font-style: italic;
+  font-size: 2.05rem;
+  font-weight: 500;
+  margin: 8px 0 2px;
+}
+
+.firma {
+  font-family: var(--f-script);
+  font-size: 2.65rem;
+  line-height: 1.05;
+  color: rgb(var(--metal-100));
+  margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   BARRA INFERIOR DE CONTROLES DEL LIBRO (#libroMando)
+   ========================================================================== */
+
+.mando {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(var(--base-950), 0.72);
+  border: 1px solid rgba(var(--metal-300), 0.34);
+  box-shadow: 0 10px 28px rgba(0, 5, 22, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.mando.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mando__contador {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 80;
+  font-family: var(--f-display);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  color: rgba(var(--marfil), 0.78);
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(var(--base-950), 0.55);
+  border: 1px solid rgba(var(--metal-300), 0.22);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.mando__contador.visible {
+  opacity: 1;
+}
+
+.mando__btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--metal-300), 0.36);
+  background: rgba(var(--base-900), 0.65);
+  color: rgb(var(--metal-100));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.22s ease, border-color 0.22s ease, transform 0.2s ease;
+}
+
+.mando__btn:hover:not(:disabled) {
+  background: rgba(var(--base-750), 0.82);
+  border-color: rgb(var(--metal-100));
+  transform: scale(1.06);
+}
+
+.mando__btn:disabled {
+  opacity: 0.34;
+  cursor: not-allowed;
+}
+
+.mando__btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Anillo SVG de auto-avance 7s */
+.mando__anillo {
+  position: absolute;
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.mando__anillo circle {
+  fill: none;
+  stroke: rgb(var(--metal-100));
+  stroke-width: 2;
+  stroke-dasharray: 119.38;
+  stroke-dashoffset: 119.38;
+}
+
+.mando__btn.auto-activo .mando__anillo circle {
+  animation: anillo-espera var(--auto-ms, 7000ms) linear forwards;
+}
+
+/* ==========================================================================
+   MODO MÓVIL (PÁGINA ÚNICA — html.libro-una)
+   ========================================================================== */
+
+html.libro-una .libro-escena::before,
+html.libro-una .libro-escena::after,
+html.libro-una .libro__canto--izq,
+html.libro-una .destellos-css {
+  display: none !important;
+}
+
+html.libro-una .mando {
+  left: max(12px, env(safe-area-inset-left));
+  transform: none;
+  gap: 7px;
+  padding: 5px 9px;
+}
+
+html.libro-una .mando__btn {
+  width: 34px;
+  height: 34px;
+}
+
+html.libro-una .mando__contador {
+  bottom: max(66px, calc(env(safe-area-inset-bottom) + 56px));
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ==========================================================================
+   KEYFRAMES DEL LIBRO (17 ANIMACIONES)
+   ========================================================================== */
+
+@keyframes cinta-mece {
+  0%, 100% { transform: rotate(-2.8deg); }
+  50% { transform: rotate(3.4deg); }
+}
+
+@keyframes tapa-brillo {
+  0%, 58% { transform: translateX(-75%) rotate(10deg); }
+  88%, 100% { transform: translateX(85%) rotate(10deg); }
+}
+
+@keyframes liston-sale-canto {
+  0% { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(64px); opacity: 0; }
+}
+
+@keyframes cielo-gira {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes renglon-escribe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes pluma-escribe {
+  0%   { opacity: 0; transform: translate(0px, 8px) rotate(-8deg); }
+  6%   { opacity: 1; transform: translate(12px, 12px) rotate(-14deg); }
+  19%  { opacity: 1; transform: translate(175px, 16px) rotate(-6deg); }
+  23%  { opacity: 1; transform: translate(14px, 72px) rotate(-14deg); }
+  37%  { opacity: 1; transform: translate(175px, 76px) rotate(-6deg); }
+  41%  { opacity: 1; transform: translate(14px, 134px) rotate(-14deg); }
+  55%  { opacity: 1; transform: translate(175px, 138px) rotate(-6deg); }
+  59%  { opacity: 1; transform: translate(14px, 196px) rotate(-14deg); }
+  73%  { opacity: 1; transform: translate(175px, 200px) rotate(-6deg); }
+  77%  { opacity: 1; transform: translate(14px, 258px) rotate(-14deg); }
+  92%  { opacity: 1; transform: translate(175px, 262px) rotate(-6deg); }
+  100% { opacity: 0; transform: translate(195px, 250px) rotate(6deg); }
+}
+
+@keyframes hora-brilla {
+  0% { color: rgb(var(--metal-300)); text-shadow: none; }
+  50% { color: #ffffff; text-shadow: 0 0 12px rgba(241, 244, 247, 0.85); }
+  100% { color: rgb(var(--metal-200)); text-shadow: none; }
+}
+
+@keyframes nombre-barre {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes anillo-espera {
+  from { stroke-dashoffset: 119.38; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes flip-giro {
+  0% { transform: rotateX(0deg); }
+  45% { transform: rotateX(-86deg); }
+  55% { transform: rotateX(86deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+@keyframes tocar {
+  0%, 100% { transform: translateY(0); box-shadow: 0 0 0 0 rgba(226, 231, 236, 0.36); }
+  50% { transform: translateY(-3px); box-shadow: 0 0 0 8px rgba(226, 231, 236, 0); }
+}
+
+@keyframes sello-llamar {
+  0%, 100% { transform: scale(1); box-shadow: 0 8px 22px rgba(0, 6, 24, 0.68), 0 0 0 0 rgba(241, 244, 247, 0.42); }
+  50% { transform: scale(1.045); box-shadow: 0 10px 26px rgba(0, 6, 24, 0.72), 0 0 0 12px rgba(241, 244, 247, 0); }
+}

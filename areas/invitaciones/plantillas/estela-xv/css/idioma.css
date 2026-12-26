@@ -1,0 +1,49 @@
+/* ==========================================================================
+   SELECTOR DE IDIOMA FLOTANTE — ES | EN
+   ========================================================================== */
+
+.idioma {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(var(--base-950), 0.72);
+  border: 1px solid rgba(var(--metal-300), 0.34);
+  box-shadow:
+    0 8px 24px rgba(0, 6, 24, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.idioma__btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: rgba(var(--marfil), 0.72);
+  font-family: var(--f-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.idioma__btn:hover {
+  color: #ffffff;
+}
+
+.idioma__btn[aria-pressed="true"] {
+  background: var(--metal-boton);
+  color: var(--texto-metal);
+  box-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
