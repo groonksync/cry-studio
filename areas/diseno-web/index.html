@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/src/styles.css?v=20261226v3" />
+  <link rel="stylesheet" href="/src/styles.css?v=20261226v5" />
 </head>
 <body class="studio-page has-web-ambient">
 
@@ -124,166 +124,90 @@
 
     <section class="studio-showcase">
       <div class="container">
-        <!-- Casos reales — Vitrina Editorial Dual (Escritorio + Móvil simultáneos) -->
+        <!-- Casos reales — Diseño minimalista, limpio y elegante -->
         <div class="web-cases-head-pro" data-cry-reveal>
           <div>
-            <span class="mono-label web-carousel-bar__label cry-reveal" style="--rv-delay: 0ms;">CASOS REALES EN PRODUCCIÓN · CRY STUDIO</span>
-            <h2 class="web-cases-head-pro__title cry-reveal cry-reveal--title" style="--rv-delay: 60ms;">Propuestas reales listas para vender.</h2>
+            <span class="mono-label web-carousel-bar__label cry-reveal cry-reveal--up" style="--rv-delay: 0ms;">CASOS REALES · CRY STUDIO</span>
+            <h2 class="web-cases-head-pro__title cry-reveal cry-reveal--title" style="--rv-delay: 70ms;">Sitios reales hechos a medida.</h2>
           </div>
-          <p class="web-cases-head-pro__sub cry-reveal" style="--rv-delay: 110ms;">Alterna entre vista Dual, Escritorio o Móvil y abre cada sitio en vivo dentro del simulador.</p>
+          <p class="web-cases-head-pro__sub cry-reveal cry-reveal--up" style="--rv-delay: 140ms;">Explora la vista de escritorio o celular y prueba cada sitio funcionando en vivo.</p>
         </div>
 
-        <div class="web-showcase-stack" id="webProjectGrid" data-cry-reveal>
+        <div class="web-cases-clean" id="webProjectGrid" data-cry-reveal>
           <!-- 1. CRY Electronics -->
-          <article class="web-case web-case--crimson cry-reveal cry-reveal--card" style="--rv-delay: 60ms;" data-category="catalogo" data-view="dual">
-            <div class="web-case__stage">
-              <div class="web-case__glow" aria-hidden="true"></div>
-              <div class="web-case__toolbar">
-                <span class="web-case__domain"><i class="web-case__live-dot" aria-hidden="true"></i>cryelectronics.vercel.app</span>
-                <div class="web-card__mode-switch" role="group" aria-label="Cambiar vista de CRY Electronics">
-                  <button type="button" class="web-mode-btn is-active" data-card-mode="dual">Dual</button>
-                  <button type="button" class="web-mode-btn" data-card-mode="desktop">Escritorio</button>
-                  <button type="button" class="web-mode-btn" data-card-mode="mobile">Móvil</button>
-                </div>
+          <article class="web-clean-card cry-reveal cry-reveal--card" style="--rv-delay: 80ms;" data-category="catalogo" data-view="desktop">
+            <div class="web-clean-card__head">
+              <span class="web-clean-card__domain"><i aria-hidden="true"></i>cryelectronics.vercel.app</span>
+              <div class="web-card__mode-switch" role="group" aria-label="Cambiar vista de CRY Electronics">
+                <button type="button" class="web-mode-btn is-active" data-card-mode="desktop">Escritorio</button>
+                <button type="button" class="web-mode-btn" data-card-mode="mobile">Celular</button>
               </div>
-
-              <button
-                type="button"
-                class="web-case__viewport cry-skel-host"
-                data-skel-host="media"
-                data-preview-project="cry-electronics"
-                aria-label="Previsualizar proyecto CRY Electronics en vivo"
-              >
-                <div class="cry-skel-layer cry-skel-box" style="border-radius: 16px;" aria-hidden="true"></div>
-                <div class="web-case__desk-frame">
-                  <div class="web-case__desk-bar" aria-hidden="true">
-                    <span class="browser-dots browser-dots--macos"><i class="dot-red"></i><i class="dot-yellow"></i><i class="dot-green"></i></span>
-                    <span class="web-case__desk-pill">cryelectronics.vercel.app</span>
-                  </div>
-                  <img class="web-case__desk-img" src="/media/proyectos/web/cry-electronics.jpg?v=20261225v2" alt="Portada actualizada escritorio de CRY Electronics" width="1080" height="675" loading="eager" decoding="async" />
-                </div>
-
-                <div class="web-case__phone-float" aria-hidden="true">
-                  <span class="web-case__phone-island"></span>
-                  <img class="web-case__phone-img" src="/media/proyectos/web/cry-electronics-mob.jpg?v=20261225v2" alt="Vista móvil actualizada de CRY Electronics" width="420" height="840" loading="lazy" decoding="async" />
-                </div>
-
-                <span class="web-case__hover-pill">
-                  <span>Abrir demo interactiva</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-                </span>
-              </button>
             </div>
 
-            <div class="web-case__content">
-              <div class="web-case__topmeta">
-                <span class="mono-label web-case__tag">E-COMMERCE · TECNOLOGÍA</span>
-                <span class="web-case__status">En producción</span>
+            <button
+              type="button"
+              class="web-clean-card__media cry-skel-host"
+              data-skel-host="media"
+              data-preview-project="cry-electronics"
+              aria-label="Abrir demostración en vivo de CRY Electronics"
+            >
+              <div class="cry-skel-layer cry-skel-box" style="border-radius: 16px;" aria-hidden="true"></div>
+              <img class="web-clean-card__desk" src="/media/proyectos/web/cry-electronics.jpg?v=20261225v2" alt="Portada escritorio de CRY Electronics" width="1080" height="675" loading="eager" decoding="async" />
+              <div class="web-clean-card__mob-stage" aria-hidden="true">
+                <div class="web-clean-card__phone">
+                  <span class="web-clean-card__island"></span>
+                  <img src="/media/proyectos/web/cry-electronics-mob.jpg?v=20261225v2" alt="Portada celular de CRY Electronics" width="420" height="840" loading="lazy" decoding="async" />
+                </div>
               </div>
+              <span class="web-clean-card__hint">Abrir en vivo →</span>
+            </button>
 
-              <h3 class="web-case__title">CRY Electronics</h3>
-              <p class="web-case__desc">
-                Diseñado para tiendas con <strong>amplio catálogo de productos</strong>. Ordena categorías, precios, ofertas destacadas y fichas técnicas para que el cliente reserve directo en tu WhatsApp.
-              </p>
-
-              <ul class="web-case__features">
-                <li>
-                  <span class="web-case__ficon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
-                  <div><strong>Catálogo por categorías</strong><span>Filtros claros, precios y descuentos visibles</span></div>
-                </li>
-                <li>
-                  <span class="web-case__ficon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg></span>
-                  <div><strong>Carga instantánea 4G</strong><span>Optimizado para tráfico desde TikTok e Instagram</span></div>
-                </li>
-                <li>
-                  <span class="web-case__ficon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg></span>
-                  <div><strong>Reserva directa a WhatsApp</strong><span>Mensaje automático con el producto seleccionado</span></div>
-                </li>
-              </ul>
-
-              <div class="web-case__actions">
-                <button type="button" class="web-case__btn web-case__btn--pri" data-preview-project="cry-electronics">
-                  <span>Probar web en vivo</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-                </button>
-                <a class="web-case__btn web-case__btn--ghost" data-wa="Hola CRY Studio, vi el caso real de CRY Electronics y quiero cotizar una web similar para mi tienda.">Cotizar similar</a>
+            <div class="web-clean-card__body">
+              <span class="mono-label web-clean-card__cat cry-reveal cry-reveal--up" style="--rv-delay: 140ms;">TIENDA DE TECNOLOGÍA</span>
+              <h3 class="web-clean-card__title cry-reveal cry-reveal--title" style="--rv-delay: 180ms;">CRY Electronics</h3>
+              <p class="web-clean-card__desc cry-reveal cry-reveal--up" style="--rv-delay: 220ms;">Catálogo amplio con categorías, precios, ofertas y reserva directa por WhatsApp.</p>
+              <div class="web-clean-card__foot cry-reveal cry-reveal--up" style="--rv-delay: 260ms;">
+                <button type="button" class="web-clean-btn web-clean-btn--pri" data-preview-project="cry-electronics">Ver demo en vivo</button>
+                <a class="web-clean-btn web-clean-btn--ghost" data-wa="Hola CRY Studio, vi el proyecto CRY Electronics y quiero cotizar una web similar para mi tienda.">Cotizar</a>
               </div>
             </div>
           </article>
 
           <!-- 2. CRY.bo -->
-          <article class="web-case web-case--silver cry-reveal cry-reveal--card" style="--rv-delay: 140ms;" data-category="marca" data-view="dual">
-            <div class="web-case__stage">
-              <div class="web-case__glow" aria-hidden="true"></div>
-              <div class="web-case__toolbar">
-                <span class="web-case__domain"><i class="web-case__live-dot" aria-hidden="true"></i>cry-bo.vercel.app</span>
-                <div class="web-card__mode-switch" role="group" aria-label="Cambiar vista de CRY.bo">
-                  <button type="button" class="web-mode-btn is-active" data-card-mode="dual">Dual</button>
-                  <button type="button" class="web-mode-btn" data-card-mode="desktop">Escritorio</button>
-                  <button type="button" class="web-mode-btn" data-card-mode="mobile">Móvil</button>
-                </div>
+          <article class="web-clean-card cry-reveal cry-reveal--card" style="--rv-delay: 160ms;" data-category="marca" data-view="desktop">
+            <div class="web-clean-card__head">
+              <span class="web-clean-card__domain"><i aria-hidden="true"></i>cry-bo.vercel.app</span>
+              <div class="web-card__mode-switch" role="group" aria-label="Cambiar vista de CRY.bo">
+                <button type="button" class="web-mode-btn is-active" data-card-mode="desktop">Escritorio</button>
+                <button type="button" class="web-mode-btn" data-card-mode="mobile">Celular</button>
               </div>
-
-              <button
-                type="button"
-                class="web-case__viewport cry-skel-host"
-                data-skel-host="media"
-                data-preview-project="cry-bo"
-                aria-label="Previsualizar proyecto CRY.bo en vivo"
-              >
-                <div class="cry-skel-layer cry-skel-box" style="border-radius: 16px;" aria-hidden="true"></div>
-                <div class="web-case__desk-frame">
-                  <div class="web-case__desk-bar" aria-hidden="true">
-                    <span class="browser-dots browser-dots--macos"><i class="dot-red"></i><i class="dot-yellow"></i><i class="dot-green"></i></span>
-                    <span class="web-case__desk-pill">cry-bo.vercel.app</span>
-                  </div>
-                  <img class="web-case__desk-img" src="/media/proyectos/web/cry-bo.jpg?v=20261225v2" alt="Portada actualizada escritorio de CRY.bo" width="1080" height="675" loading="eager" decoding="async" />
-                </div>
-
-                <div class="web-case__phone-float" aria-hidden="true">
-                  <span class="web-case__phone-island"></span>
-                  <img class="web-case__phone-img" src="/media/proyectos/web/cry-bo-mob.jpg?v=20261225v2" alt="Vista móvil actualizada de CRY.bo" width="420" height="840" loading="lazy" decoding="async" />
-                </div>
-
-                <span class="web-case__hover-pill">
-                  <span>Abrir demo interactiva</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-                </span>
-              </button>
             </div>
 
-            <div class="web-case__content">
-              <div class="web-case__topmeta">
-                <span class="mono-label web-case__tag">TIENDA DE MARCA · RETAIL</span>
-                <span class="web-case__status">En producción</span>
+            <button
+              type="button"
+              class="web-clean-card__media cry-skel-host"
+              data-skel-host="media"
+              data-preview-project="cry-bo"
+              aria-label="Abrir demostración en vivo de CRY.bo"
+            >
+              <div class="cry-skel-layer cry-skel-box" style="border-radius: 16px;" aria-hidden="true"></div>
+              <img class="web-clean-card__desk" src="/media/proyectos/web/cry-bo.jpg?v=20261225v2" alt="Portada escritorio de CRY.bo" width="1080" height="675" loading="eager" decoding="async" />
+              <div class="web-clean-card__mob-stage" aria-hidden="true">
+                <div class="web-clean-card__phone">
+                  <span class="web-clean-card__island"></span>
+                  <img src="/media/proyectos/web/cry-bo-mob.jpg?v=20261225v2" alt="Portada celular de CRY.bo" width="420" height="840" loading="lazy" decoding="async" />
+                </div>
               </div>
+              <span class="web-clean-card__hint">Abrir en vivo →</span>
+            </button>
 
-              <h3 class="web-case__title">CRY.bo</h3>
-              <p class="web-case__desc">
-                Elaborado para marcas que quieren <strong>elevar la percepción de sus productos</strong>. Vitrina editorial de alto impacto donde la fotografía, el orden y la claridad transmiten confianza inmediata.
-              </p>
-
-              <ul class="web-case__features">
-                <li>
-                  <span class="web-case__ficon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>
-                  <div><strong>Vitrina editorial minimalista</strong><span>Resalta calidad, textura y garantía de marca</span></div>
-                </li>
-                <li>
-                  <span class="web-case__ficon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span>
-                  <div><strong>Experiencia Mobile-First</strong><span>Navegación fluida con una mano en iOS y Android</span></div>
-                </li>
-                <li>
-                  <span class="web-case__ficon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
-                  <div><strong>Pedido sin fricción</strong><span>Checkout limpio hacia WhatsApp y envíos Bolivia</span></div>
-                </li>
-              </ul>
-
-              <div class="web-case__actions">
-                <button type="button" class="web-case__btn web-case__btn--pri" data-preview-project="cry-bo">
-                  <span>Probar web en vivo</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-                </button>
-                <a class="web-case__btn web-case__btn--ghost" data-wa="Hola CRY Studio, vi el caso real de CRY.bo y quiero cotizar una tienda de marca con ese estilo limpio.">Cotizar similar</a>
+            <div class="web-clean-card__body">
+              <span class="mono-label web-clean-card__cat cry-reveal cry-reveal--up" style="--rv-delay: 200ms;">TIENDA DE MARCA</span>
+              <h3 class="web-clean-card__title cry-reveal cry-reveal--title" style="--rv-delay: 240ms;">CRY.bo</h3>
+              <p class="web-clean-card__desc cry-reveal cry-reveal--up" style="--rv-delay: 280ms;">Vitrina editorial limpia enfocada en resaltar productos, calidad y pedidos sin fricción.</p>
+              <div class="web-clean-card__foot cry-reveal cry-reveal--up" style="--rv-delay: 320ms;">
+                <button type="button" class="web-clean-btn web-clean-btn--pri" data-preview-project="cry-bo">Ver demo en vivo</button>
+                <a class="web-clean-btn web-clean-btn--ghost" data-wa="Hola CRY Studio, vi el proyecto CRY.bo y quiero cotizar una tienda con ese estilo limpio.">Cotizar</a>
               </div>
             </div>
           </article>
@@ -386,14 +310,14 @@
           </div>
         </section>
 
-        <!-- 4. ESTÁNDAR DE CONFIANZA Y PROCESO (ESTILO SPLIT EJECUTIVO DE EDICIÓN DE VIDEO) -->
+        <!-- 4. ESTÁNDAR DE CONFIANZA Y PROCESO (100% ESPAÑOL + CRISTAL TRANSPARENTE ESTILO EDICIÓN DE VIDEO) -->
         <section class="web-extra-block web-exec" aria-labelledby="webPillarsHeading" data-cry-reveal>
           <div class="web-exec__grid">
-            <!-- Columna izquierda: Valor, 3 garantías con check esmeralda y 2 CTAs -->
+            <!-- Columna izquierda: Valor, 3 garantías en español y 2 botones limpios -->
             <div class="web-exec__intro">
               <div class="web-exec__badge cry-reveal cry-reveal--up" style="--rv-delay: 0ms;">
                 <span class="web-exec__badge-dot" aria-hidden="true"></span>
-                <span>Estándar técnico · <strong>CRY Studio Web</strong></span>
+                <span>Estándar técnico · <strong>Diseño Web Bolivia</strong></span>
               </div>
 
               <h2 class="web-exec__title" id="webPillarsHeading">
@@ -402,21 +326,21 @@
               </h2>
 
               <p class="web-exec__lead cry-reveal cry-reveal--up" style="--rv-delay: 210ms;">
-                Construimos cada sitio desde cero con código limpio y velocidad 4G para que tu negocio proyecte autoridad real desde el primer clic.
+                Construimos cada sitio desde cero con código limpio y velocidad instantánea para que tu negocio proyecte autoridad real desde el primer clic.
               </p>
 
               <ul class="web-exec__trust" aria-label="Garantías incluidas en Diseño Web">
                 <li class="cry-reveal cry-reveal--slide" style="--rv-delay: 270ms;">
                   <span class="web-exec__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-                  <span>Diseño Mobile-First para celular, tablet y PC</span>
+                  <span>Diseño adaptable para celular, tablet y computadora</span>
                 </li>
                 <li class="cry-reveal cry-reveal--slide" style="--rv-delay: 340ms;">
                   <span class="web-exec__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-                  <span>Publicación gratuita en Vercel con certificado SSL</span>
+                  <span>Publicación gratuita en la nube con candado de seguridad</span>
                 </li>
                 <li class="cry-reveal cry-reveal--slide" style="--rv-delay: 410ms;">
                   <span class="web-exec__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-                  <span>Botones y embudos directos a tu WhatsApp</span>
+                  <span>Botones y mensajes directos a tu WhatsApp</span>
                 </li>
               </ul>
 
@@ -426,7 +350,7 @@
               </div>
             </div>
 
-            <!-- Columna derecha: Stepper glass simétrico 4 pasos + Grid 2×2 Liquid Glass -->
+            <!-- Columna derecha: Barra de 4 pasos + 4 tarjetas de cristal transparente idénticas a Edición de Video -->
             <div class="web-exec__right">
               <ol class="web-stepper cry-reveal cry-reveal--card" style="--rv-delay: 140ms;" aria-label="Proceso de diseño web en 4 pasos">
                 <li class="web-stepper__item">
@@ -443,53 +367,49 @@
                 </li>
                 <li class="web-stepper__item">
                   <span class="web-stepper__num web-stepper__num--done">04</span>
-                  <div><strong>Online</strong><span>Lista 2–4d</span></div>
+                  <div><strong>Publicada</strong><span>Lista en 2–4d</span></div>
                 </li>
               </ol>
 
               <div class="web-exec__cards">
                 <article class="web-exec-card web-exec-card--blue cry-reveal cry-reveal--card" style="--rv-delay: 220ms;">
-                  <div class="web-exec-card__head">
+                  <div class="web-exec-card__title-row">
                     <span class="web-exec-card__icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 10-12h-7l0-8Z"/></svg>
                     </span>
-                    <span class="web-exec-card__idx">01</span>
+                    <h3>Carga ultrarrápida</h3>
                   </div>
-                  <h3>Carga ultrarrápida 4G</h3>
-                  <p>Código limpio sin plantillas pesadas: tu web abre al instante desde cualquier celular en Bolivia.</p>
+                  <p>Código limpio sin plantillas pesadas: tu página abre al instante desde cualquier celular en Bolivia.</p>
                 </article>
 
                 <article class="web-exec-card web-exec-card--pink cry-reveal cry-reveal--card" style="--rv-delay: 300ms;">
-                  <div class="web-exec-card__head">
+                  <div class="web-exec-card__title-row">
                     <span class="web-exec-card__icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 6h3"/><circle cx="12" cy="18" r="0.8" fill="currentColor"/></svg>
                     </span>
-                    <span class="web-exec-card__idx">02</span>
+                    <h3>Pensada para celular</h3>
                   </div>
-                  <h3>Mobile-First real</h3>
-                  <p>Pensada para visitas de TikTok, Instagram y WhatsApp con fotos, precios y botones nítidos en vertical.</p>
+                  <p>Optimizada para visitas desde TikTok, Instagram y WhatsApp con fotos, precios y botones nítidos en vertical.</p>
                 </article>
 
                 <article class="web-exec-card web-exec-card--violet cry-reveal cry-reveal--card" style="--rv-delay: 380ms;">
-                  <div class="web-exec-card__head">
+                  <div class="web-exec-card__title-row">
                     <span class="web-exec-card__icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 0 0 18 13.5 13.5 0 0 0 0-18Z"/></svg>
                     </span>
-                    <span class="web-exec-card__idx">03</span>
+                    <h3>Visible en Google y redes</h3>
                   </div>
-                  <h3>SEO local &amp; Vista previa</h3>
-                  <p>Lista para Google y con tarjeta profesional (título e imagen) al compartir tu link por WhatsApp.</p>
+                  <p>Preparada para búsquedas locales y con tarjeta profesional (título e imagen) al compartir tu enlace por WhatsApp.</p>
                 </article>
 
                 <article class="web-exec-card web-exec-card--emerald cry-reveal cry-reveal--card" style="--rv-delay: 460ms;">
-                  <div class="web-exec-card__head">
+                  <div class="web-exec-card__title-row">
                     <span class="web-exec-card__icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 10 12l4 4 6-8"/><path d="M15 8h5v5"/></svg>
                     </span>
-                    <span class="web-exec-card__idx">04</span>
+                    <h3>Escalable a tu ritmo</h3>
                   </div>
-                  <h3>Escalable a tu ritmo</h3>
-                  <p>Empieza hoy con tu web de Bs. 500 y suma dominio propio (.com / .bo) o catálogo cuando crezcas.</p>
+                  <p>Empieza hoy con tu web de Bs. 500 y suma dominio propio (.com / .bo) o catálogo completo cuando crezcas.</p>
                 </article>
               </div>
             </div>
@@ -506,7 +426,7 @@
           </div>
         </section>
 
-        <!-- 5. PREGUNTAS CLAVE INTERACTIVAS (FILTROS + ACORDEÓN SUAVE + TARJETA WHATSAPP) -->
+        <!-- 5. PREGUNTAS CLAVE INTERACTIVAS (DISEÑO TRANSPARENTE LIMPIO + ALINEACIÓN EXACTA) -->
         <section class="web-extra-block web-faq-pro" aria-labelledby="webFaqHeading" data-cry-reveal>
           <div class="web-faq-pro__top cry-reveal cry-reveal--title" style="--rv-delay: 0ms;">
             <div>
@@ -517,7 +437,7 @@
             <div class="web-faq-tabs" id="webFaqTabs" role="tablist" aria-label="Filtrar preguntas frecuentes">
               <button type="button" class="web-faq-tab is-active" role="tab" aria-selected="true" data-faq-cat="all">Todas</button>
               <button type="button" class="web-faq-tab" role="tab" aria-selected="false" data-faq-cat="precios">Precios y pago</button>
-              <button type="button" class="web-faq-tab" role="tab" aria-selected="false" data-faq-cat="dominio">Dominio y Vercel</button>
+              <button type="button" class="web-faq-tab" role="tab" aria-selected="false" data-faq-cat="dominio">Dominio y publicación</button>
               <button type="button" class="web-faq-tab" role="tab" aria-selected="false" data-faq-cat="tiempos">Tiempos y cambios</button>
             </div>
           </div>
@@ -531,19 +451,19 @@
                 </button>
                 <div class="web-acc-panel">
                   <div class="web-acc-panel__inner">
-                    <p>Incluye diseño a medida adaptado a celular, tablet y computadora, portada profesional, secciones de tus productos o servicios, galería de fotos optimizadas, botones con mensaje directo a tu WhatsApp y publicación gratuita en Vercel con HTTPS.</p>
+                    <p>Incluye diseño a medida adaptado a celular, tablet y computadora, portada profesional, secciones de tus productos o servicios, galería de fotos optimizadas, botones con mensaje directo a tu WhatsApp y publicación gratuita con seguridad HTTPS.</p>
                   </div>
                 </div>
               </div>
 
               <div class="web-acc-item cry-reveal cry-reveal--card" style="--rv-delay: 140ms;" data-faq-item="dominio">
                 <button type="button" class="web-acc-trigger" aria-expanded="false">
-                  <span class="web-acc-q">¿Tengo que pagar hosting mensual o dominio obligatorio?</span>
+                  <span class="web-acc-q">¿Tengo que pagar alojamiento mensual o dominio obligatorio?</span>
                   <span class="web-acc-plus" aria-hidden="true"></span>
                 </button>
                 <div class="web-acc-panel">
                   <div class="web-acc-panel__inner">
-                    <p>No es obligatorio. Con Vercel tu web queda online gratis con enlace seguro <code>.vercel.app</code>. Si deseas un dominio propio (<code>tunegocio.com</code> o <code>.bo</code>), lo conectamos por ti sin costo adicional de configuración.</p>
+                    <p>No es obligatorio. Tu página queda publicada gratis en la nube con enlace seguro. Si deseas un dominio propio (<code>tunegocio.com</code> o <code>.bo</code>), lo conectamos por ti sin costo adicional de configuración.</p>
                   </div>
                 </div>
               </div>
@@ -555,7 +475,7 @@
                 </button>
                 <div class="web-acc-panel">
                   <div class="web-acc-panel__inner">
-                    <p>Una página de negocio o landing de ventas se entrega entre <strong>2 y 4 días hábiles</strong> una vez recibimos tu logo, fotos e información. Tiendas con catálogos grandes se coordinan según la cantidad de ítems.</p>
+                    <p>Una página de negocio o de ventas se entrega entre <strong>2 y 4 días hábiles</strong> una vez recibimos tu logo, fotos e información. Tiendas con catálogos grandes se coordinan según la cantidad de artículos.</p>
                   </div>
                 </div>
               </div>
@@ -586,17 +506,21 @@
             </div>
 
             <aside class="web-faq-aside cry-reveal cry-reveal--card" style="--rv-delay: 180ms;">
-              <span class="web-faq-aside__pill"><i aria-hidden="true"></i>Respuesta rápida en Bolivia</span>
-              <h3>¿Tienes otra pregunta sobre tu proyecto?</h3>
-              <p>Cuéntanos tu rubro y qué quieres lograr. Te respondemos por WhatsApp con una propuesta clara sin compromiso.</p>
-              <div class="web-faq-aside__stats">
-                <div><strong>Bs. 500</strong><span>Pago único base</span></div>
-                <div><strong>2 – 4 días</strong><span>Entrega rápida</span></div>
+              <div class="web-faq-aside__top">
+                <span class="web-faq-aside__pill"><i aria-hidden="true"></i>Respuesta rápida en Bolivia</span>
+                <h3>¿Tienes otra pregunta sobre tu proyecto?</h3>
+                <p>Cuéntanos tu rubro y qué quieres lograr. Te respondemos por WhatsApp con una propuesta clara sin compromiso.</p>
               </div>
-              <a class="web-faq-aside__cta" data-wa="Hola CRY Studio, tengo una consulta sobre el servicio de Diseño Web desde Bs. 500 para mi negocio.">
-                <span>Consultar por WhatsApp</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-              </a>
+              <div class="web-faq-aside__bottom">
+                <div class="web-faq-aside__stats">
+                  <div><strong>Bs. 500</strong><span>Pago único base</span></div>
+                  <div><strong>2 – 4 días</strong><span>Entrega rápida</span></div>
+                </div>
+                <a class="web-faq-aside__cta" data-wa="Hola CRY Studio, tengo una consulta sobre el servicio de Diseño Web desde Bs. 500 para mi negocio.">
+                  <span>Consultar por WhatsApp</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+              </div>
             </aside>
           </div>
         </section>
@@ -714,7 +638,7 @@
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.22-3.74.98 1-3.64-.24-.37a9.88 9.88 0 0 1-1.52-5.25c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7c0 5.47-4.45 9.87-9.92 9.87Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
   </a>
 
-  <script src="/src/studio-pages.js?v=20261226v3" defer></script>
-  <script src="/src/wa-widget.js?v=20261226v3" defer></script>
+  <script src="/src/studio-pages.js?v=20261226v5" defer></script>
+  <script src="/src/wa-widget.js?v=20261226v5" defer></script>
 </body>
 </html>

@@ -227,20 +227,6 @@
   }
   document.addEventListener('visibilitychange', syncSdHeroCycle);
 
-  // Selector Vista Clara / Vista Oscura del Hero MacBook + iPhone
-  const heroStageEl = document.getElementById('sdHeroStage');
-  document.querySelectorAll('#sdHeroThemeSwitch [data-hero-theme-btn]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const next = btn.dataset.heroThemeBtn || 'light';
-      if (heroStageEl) heroStageEl.dataset.heroTheme = next;
-      document.querySelectorAll('#sdHeroThemeSwitch [data-hero-theme-btn]').forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-selected', String(active));
-      });
-    });
-  });
-
   /* ============================================================
      2. ESTADO 100% FICTICIO PARA AMBAS DEMOS FIELES
      ============================================================ */
@@ -335,21 +321,27 @@
         { id: 'RC-880', client: 'Fernanda Lema', portfolio: 'personal', amount: 1950, method: 'QR Simple', date: '03 Dic 2026' }
       ],
 
-      // Ventas & Stock (ComercioPro POS)
-      posTab: 'caja',
+      // Inventario Digital & Ventas (StockFlow — Ámbar)
+      posTab: 'inventario',
+      posFilter: 'all',
       posQuery: '',
       posPayMethod: 'QR Simple',
       posProducts: [
-        { id: 'P-01', name: 'Audífonos Studio ANC', cat: 'Audio', price: 340, stock: 9 },
-        { id: 'P-02', name: 'Cargador GaN 65W', cat: 'Accesorios', price: 165, stock: 14 },
-        { id: 'P-03', name: 'Termo Acero 750ml', cat: 'Lifestyle', price: 120, stock: 6 },
-        { id: 'P-04', name: 'Teclado Mecánico 75%', cat: 'Oficina', price: 420, stock: 4 },
-        { id: 'P-05', name: 'Mouse Ergonómico Pro', cat: 'Oficina', price: 195, stock: 11 },
-        { id: 'P-06', name: 'Hub USB-C 8 en 1', cat: 'Accesorios', price: 210, stock: 5 }
+        { id: 'SKU-101', name: 'Audífonos Studio ANC', cat: 'Audio', cost: 210, price: 340, stock: 9, min: 5 },
+        { id: 'SKU-102', name: 'Cargador GaN 65W', cat: 'Energía', cost: 95, price: 165, stock: 14, min: 6 },
+        { id: 'SKU-103', name: 'Termo Acero 750ml', cat: 'Accesorios', cost: 65, price: 120, stock: 4, min: 6 },
+        { id: 'SKU-104', name: 'Teclado Mecánico 75%', cat: 'Oficina', cost: 260, price: 420, stock: 3, min: 5 },
+        { id: 'SKU-105', name: 'Mouse Ergonómico Pro', cat: 'Oficina', cost: 110, price: 195, stock: 11, min: 4 },
+        { id: 'SKU-106', name: 'Hub USB-C 8 en 1', cat: 'Cómputo', cost: 125, price: 210, stock: 5, min: 5 }
       ],
       posCart: [
-        { id: 'P-01', qty: 1 },
-        { id: 'P-02', qty: 1 }
+        { id: 'SKU-101', qty: 1 },
+        { id: 'SKU-102', qty: 1 }
+      ],
+      posMovements: [
+        { id: 'MV-408', type: 'venta', product: 'Audífonos Studio ANC', qty: -1, note: 'Ticket VT-512 · QR Simple', time: 'Hoy · 11:20' },
+        { id: 'MV-407', type: 'entrada', product: 'Cargador GaN 65W', qty: +10, note: 'Reposición proveedor', time: 'Hoy · 09:40' },
+        { id: 'MV-406', type: 'venta', product: 'Teclado Mecánico 75%', qty: -2, note: 'Ticket VT-511 · Tarjeta', time: 'Ayer · 18:15' }
       ],
       posSales: [
         { id: 'VT-512', items: 2, total: 535, method: 'QR Simple', time: 'Hoy · 11:20' },
@@ -357,22 +349,29 @@
         { id: 'VT-510', items: 3, total: 480, method: 'Efectivo', time: 'Ayer · 18:40' }
       ],
 
-      // Reservas & Citas (AgendaPro)
+      // Clínica Odontológica (OdontoCare — Turquesa)
       citasTab: 'agenda',
       citasNewClient: '',
-      citasNewService: 'Consulta / Evaluación',
+      citasNewDoctor: 'Dra. Camila Rojas · Ortodoncia',
+      citasNewService: 'Limpieza ultrasónica',
       citasNewTime: '17:00',
+      citasDoctors: [
+        'Dra. Camila Rojas · Ortodoncia',
+        'Dr. Andrés Paredes · Estética Dental',
+        'Dra. Valeria Cruz · Endodoncia'
+      ],
       citasServices: [
-        { id: 'SV-1', name: 'Consulta / Evaluación', duration: '30 min', price: 120 },
-        { id: 'SV-2', name: 'Sesión Completa Pro', duration: '60 min', price: 250 },
-        { id: 'SV-3', name: 'Control y Seguimiento', duration: '30 min', price: 90 },
-        { id: 'SV-4', name: 'Paquete Mensual (4 citas)', duration: '4 sesiones', price: 820 }
+        { id: 'OD-1', name: 'Limpieza ultrasónica', duration: '35 min', price: 180, tag: 'Prevención' },
+        { id: 'OD-2', name: 'Blanqueamiento LED', duration: '60 min', price: 650, tag: 'Estética' },
+        { id: 'OD-3', name: 'Control de brackets', duration: '30 min', price: 220, tag: 'Ortodoncia' },
+        { id: 'OD-4', name: 'Resina estética', duration: '45 min', price: 280, tag: 'Restauración' },
+        { id: 'OD-5', name: 'Evaluación + Radiografía', duration: '30 min', price: 120, tag: 'Diagnóstico' }
       ],
       citasList: [
-        { id: 'CT-01', time: '09:30', client: 'Mariana Velasco', service: 'Sesión Completa Pro', price: 250, status: 'atendida' },
-        { id: 'CT-02', time: '11:00', client: 'Carlos Peñaranda', service: 'Consulta / Evaluación', price: 120, status: 'confirmada' },
-        { id: 'CT-03', time: '14:30', client: 'Daniela Torrico', service: 'Control y Seguimiento', price: 90, status: 'pendiente' },
-        { id: 'CT-04', time: '16:00', client: 'Sebastián Ávila', service: 'Sesión Completa Pro', price: 250, status: 'pendiente' }
+        { id: 'ODC-01', time: '09:30', chair: 'Sillón 1', client: 'Mariana Velasco', doctor: 'Dra. Camila Rojas', service: 'Control de brackets', price: 220, status: 'atendida', plan: 'Ortodoncia · Mes 7' },
+        { id: 'ODC-02', time: '11:00', chair: 'Sillón 2', client: 'Carlos Peñaranda', doctor: 'Dr. Andrés Paredes', service: 'Blanqueamiento LED', price: 650, status: 'confirmada', plan: 'Estética dental' },
+        { id: 'ODC-03', time: '14:30', chair: 'Sillón 1', client: 'Daniela Torrico', doctor: 'Dra. Valeria Cruz', service: 'Limpieza ultrasónica', price: 180, status: 'pendiente', plan: 'Control semestral' },
+        { id: 'ODC-04', time: '16:00', chair: 'Sillón 2', client: 'Sebastián Ávila', doctor: 'Dr. Andrés Paredes', service: 'Resina estética', price: 280, status: 'pendiente', plan: 'Restauración molar' }
       ]
     };
   }
@@ -666,23 +665,34 @@
       `;
     } else if (state.subTab === 'cuentas') {
       bodyHtml = `
-        <div class="sn-cards-2">
-          ${state.subAccounts.map((a) => {
-            const pct = Math.round((a.seatsUsed / a.seatsMax) * 100);
-            return `
-              <article class="sn-card">
-                <div class="sn-card-head">
-                  <div><strong style="font-size:14px;color:var(--sn-text-strong)">${esc(a.name)}</strong><div style="font-size:11px;color:var(--sn-muted)">${esc(a.service)} · ${esc(a.email)}</div></div>
-                  <span class="sn-badge ${pct === 100 ? 'sn-badge--warn' : 'sn-badge--ok'}">${a.seatsUsed}/${a.seatsMax}</span>
-                </div>
-                <div class="sn-bar-track"><span class="sn-bar-fill is-lime" style="width:${pct}%"></span></div>
-                <div class="sn-card-head">
-                  <span style="font-size:11.5px;color:var(--sn-muted)">Ingreso ${fmtBs(a.income, state.hideAmounts)}/mes</span>
-                  <button type="button" class="sn-btn-emerald xs" data-sub-acc="${a.id}">Ver miembros</button>
-                </div>
-              </article>
-            `;
-          }).join('')}
+        <div class="sn-tab-fill">
+          <div class="sn-kpi-strip">
+            <div class="sn-kpi-mini"><small>Grupos activos</small><strong>${state.subAccounts.length}</strong></div>
+            <div class="sn-kpi-mini"><small>Plazas ocupadas</small><strong>${seatsUsed}/${seatsMax}</strong></div>
+            <div class="sn-kpi-mini"><small>Ingreso mensual</small><strong>${fmtBs(monthlyEst, state.hideAmounts)}</strong></div>
+            <div class="sn-kpi-mini"><small>Margen neto</small><strong><b>${fmtBs(monthlyEst - totalCost, state.hideAmounts)}</b></strong></div>
+          </div>
+          <div class="sn-cards-2">
+            ${state.subAccounts.map((a) => {
+              const pct = Math.round((a.seatsUsed / a.seatsMax) * 100);
+              return `
+                <article class="sn-card">
+                  <div class="sn-card-head">
+                    <div><strong style="font-size:14.5px;color:var(--sn-text-strong)">${esc(a.name)}</strong><div style="font-size:11.5px;color:var(--sn-muted);margin-top:2px">${esc(a.service)} · ${esc(a.email)}</div></div>
+                    <span class="sn-badge ${pct === 100 ? 'sn-badge--warn' : 'sn-badge--ok'}">${a.seatsUsed}/${a.seatsMax} plazas</span>
+                  </div>
+                  <div style="display:grid;gap:6px">
+                    <div class="sn-bar-labels"><span>Ocupación del grupo</span><b>${pct}%</b></div>
+                    <div class="sn-bar-track"><span class="sn-bar-fill is-lime" style="width:${pct}%"></span></div>
+                  </div>
+                  <div class="sn-card-head">
+                    <span style="font-size:11.5px;color:var(--sn-muted)">Ingreso <strong style="color:var(--sn-text-strong)">${fmtBs(a.income, state.hideAmounts)}</strong> · Costo ${fmtBs(a.cost, state.hideAmounts)}</span>
+                    <button type="button" class="sn-btn-emerald xs" data-sub-acc="${a.id}">Ver miembros</button>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
         </div>
       `;
     } else if (state.subTab === 'clientes') {
@@ -693,46 +703,72 @@
         return mf && mq;
       });
       bodyHtml = `
-        <div class="sn-search-bar">
-          <input type="search" class="sn-search-input" placeholder="Buscar cliente o plan..." value="${esc(state.subQuery)}" data-sub-search="1" />
-          <div class="sn-seg-pills">
-            ${[['all', 'Todos'], ['ok', 'Al día'], ['warn', 'Por vencer'], ['bad', 'Vencido']].map(([k, l]) => `<button type="button" class="${state.subFilter === k ? 'is-active' : ''}" data-sub-filter="${k}">${l}</button>`).join('')}
-          </div>
+        <div class="sn-tab-fill">
+          <section class="sn-card">
+            <div class="sn-search-bar" style="margin-bottom:0">
+              <input type="search" class="sn-search-input" placeholder="Buscar cliente o plan..." value="${esc(state.subQuery)}" data-sub-search="1" />
+              <div class="sn-seg-pills">
+                ${[['all', 'Todos'], ['ok', 'Al día'], ['warn', 'Por vencer'], ['bad', 'Vencido']].map(([k, l]) => `<button type="button" class="${state.subFilter === k ? 'is-active' : ''}" data-sub-filter="${k}">${l}</button>`).join('')}
+              </div>
+            </div>
+            <div class="sn-side-scroll" style="max-height:none">${list.map(renderSubClientRow).join('')}</div>
+          </section>
         </div>
-        <div class="sn-list">${list.map(renderSubClientRow).join('')}</div>
       `;
     } else if (state.subTab === 'pagos') {
+      const totalCollected = state.subPayments.reduce((a, p) => a + p.amount, 0);
       bodyHtml = `
-        <section class="sn-card">
-          <div class="sn-card-head">
-            <div class="sn-card-title">${IC.file}<h4>Historial de cobros y recibos</h4></div>
-            <span class="sn-chip-soft">${state.subPayments.length} recibos</span>
+        <div class="sn-tab-fill">
+          <div class="sn-kpi-strip">
+            <div class="sn-kpi-mini"><small>Recibos emitidos</small><strong>${state.subPayments.length}</strong></div>
+            <div class="sn-kpi-mini"><small>Últimos cobros</small><strong><b>${fmtBs(totalCollected, state.hideAmounts)}</b></strong></div>
+            <div class="sn-kpi-mini"><small>Método principal</small><strong>QR Simple</strong></div>
+            <div class="sn-kpi-mini"><small>Por cobrar</small><strong>${due.length} clientes</strong></div>
           </div>
-          <div class="sn-list">
-            ${state.subPayments.map((p) => `
-              <div class="sn-row">
-                <div class="sn-row__left">
-                  <div class="sn-avatar" style="color:var(--sn-emerald)">${IC.check}</div>
-                  <div class="sn-row__copy"><strong>${esc(p.client)}</strong><small>${esc(p.id)} · ${esc(p.service)} · ${esc(p.method)} · ${esc(p.date)}</small></div>
+          <section class="sn-card">
+            <div class="sn-card-head">
+              <div class="sn-card-title">${IC.file}<h4>Historial de cobros y recibos</h4></div>
+              <span class="sn-chip-soft">${state.subPayments.length} recibos</span>
+            </div>
+            <div class="sn-side-scroll" style="max-height:none">
+              ${state.subPayments.map((p) => `
+                <div class="sn-row">
+                  <div class="sn-row__left">
+                    <div class="sn-avatar" style="color:var(--sn-lime)">${IC.check}</div>
+                    <div class="sn-row__copy"><strong>${esc(p.client)}</strong><small>${esc(p.id)} · ${esc(p.service)} · ${esc(p.method)} · ${esc(p.date)}</small></div>
+                  </div>
+                  <div class="sn-row__right">
+                    <strong style="color:var(--sn-lime);font-size:12.5px">+${fmtBs(p.amount, state.hideAmounts)}</strong>
+                    <button type="button" class="sn-chip-soft" data-sub-receipt="${esc(p.id)}">Recibo</button>
+                  </div>
                 </div>
-                <div class="sn-row__right">
-                  <strong style="color:var(--sn-emerald);font-size:12.5px">+${fmtBs(p.amount, state.hideAmounts)}</strong>
-                  <button type="button" class="sn-chip-soft" data-sub-receipt="${esc(p.id)}">Recibo</button>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </section>
+              `).join('')}
+            </div>
+          </section>
+        </div>
       `;
     } else {
       const dayList = state.subClients.filter((c) => !state.subSelectedDay || c.dueDay === state.subSelectedDay);
       bodyHtml = `
-        <div class="sn-home-bento">
-          <section class="sn-card">${renderSubCalendar()}</section>
-          <section class="sn-card">
-            <div class="sn-card-head"><h4>${state.subSelectedDay ? `Día ${state.subSelectedDay} Dic` : 'Agenda del mes'}</h4><span class="sn-chip-soft">${dayList.length}</span></div>
-            <div class="sn-list">${dayList.slice(0, 5).map(renderSubClientRow).join('')}</div>
-          </section>
+        <div class="sn-tab-fill">
+          <div class="sn-home-bento">
+            <section class="sn-card">
+              <div class="sn-card-head">
+                <div class="sn-card-title">${IC.calendar}<h4>${state.subSelectedDay ? `Vencimientos del ${state.subSelectedDay} Dic` : 'Agenda de renovaciones'}</h4></div>
+                <span class="sn-chip-soft">${dayList.length} clientes</span>
+              </div>
+              <div class="sn-side-scroll" style="max-height:none">${dayList.map(renderSubClientRow).join('')}</div>
+            </section>
+            <aside class="sn-bento-side">
+              <section class="sn-card">
+                <div class="sn-card-head"><div class="sn-card-title">${IC.calendar}<h4>Calendario</h4></div><span class="sn-chip-soft">Dic 2026</span></div>
+                ${renderSubCalendar()}
+                <div class="sn-side-footer">
+                  <button type="button" class="sn-btn-primary" style="width:100%;justify-content:center" data-sub-wa-kit="1">${IC.wa}<span>Enviar recordatorios del día</span></button>
+                </div>
+              </section>
+            </aside>
+          </div>
         </div>
       `;
     }
@@ -977,28 +1013,38 @@
       `;
     } else if (state.finTab === 'prestamos') {
       bodyHtml = `
-        <div class="sn-cards-2">
-          ${loans.map((l) => {
-            const map = { ok: ['Al día', 'sn-badge--ok'], warn: ['Por vencer', 'sn-badge--warn'], bad: ['Vencido', 'sn-badge--bad'] };
-            const [lbl, cls] = map[l.status];
-            return `
-              <article class="sn-card">
-                <div class="sn-card-head">
-                  <div><strong style="font-size:14px;color:var(--sn-text-strong)">${esc(l.client)}</strong><div style="font-size:11px;color:var(--sn-muted)">${esc(l.id)} · ${esc(l.doc)}</div></div>
-                  <span class="sn-badge ${cls}">${lbl}</span>
-                </div>
-                <div class="sn-bar-labels"><span>Capital ${fmtBs(l.capital, state.hideAmounts)}</span><b>Saldo ${fmtBs(l.remaining, state.hideAmounts)}</b></div>
-                <div class="sn-bar-track"><span class="sn-bar-fill is-lime" style="width:${l.paidPct}%"></span></div>
-                <div class="sn-card-head">
-                  <span style="font-size:11px;color:var(--sn-muted)">Amortizado ${l.paidPct}% · Cuota ${l.installments}</span>
-                  <div style="display:flex;gap:6px">
-                    ${l.remaining > 0 ? `<button type="button" class="sn-btn-emerald xs" data-fin-pay="${l.id}">Cobrar</button>` : ''}
-                    <button type="button" class="sn-chip-soft" data-fin-dossier="${l.id}">Ficha</button>
+        <div class="sn-tab-fill">
+          <div class="sn-kpi-strip">
+            <div class="sn-kpi-mini"><small>Capital colocado</small><strong>${fmtBs(capitalTotal, state.hideAmounts)}</strong></div>
+            <div class="sn-kpi-mini"><small>Saldo por cobrar</small><strong><b>${fmtBs(remainingTotal, state.hideAmounts)}</b></strong></div>
+            <div class="sn-kpi-mini"><small>Cartera al día</small><strong>${onTrackPct}%</strong></div>
+            <div class="sn-kpi-mini"><small>Operaciones</small><strong>${loans.length} activas</strong></div>
+          </div>
+          <div class="sn-cards-2">
+            ${loans.map((l) => {
+              const map = { ok: ['Al día', 'sn-badge--ok'], warn: ['Por vencer', 'sn-badge--warn'], bad: ['Vencido', 'sn-badge--bad'] };
+              const [lbl, cls] = map[l.status];
+              return `
+                <article class="sn-card">
+                  <div class="sn-card-head">
+                    <div><strong style="font-size:14.5px;color:var(--sn-text-strong)">${esc(l.client)}</strong><div style="font-size:11.5px;color:var(--sn-muted);margin-top:2px">${esc(l.id)} · ${esc(l.doc)}</div></div>
+                    <span class="sn-badge ${cls}">${lbl}</span>
                   </div>
-                </div>
-              </article>
-            `;
-          }).join('')}
+                  <div style="display:grid;gap:6px">
+                    <div class="sn-bar-labels"><span>Capital ${fmtBs(l.capital, state.hideAmounts)}</span><b>Saldo ${fmtBs(l.remaining, state.hideAmounts)}</b></div>
+                    <div class="sn-bar-track"><span class="sn-bar-fill is-lime" style="width:${l.paidPct}%"></span></div>
+                  </div>
+                  <div class="sn-card-head">
+                    <span style="font-size:11.5px;color:var(--sn-muted)">Amortizado ${l.paidPct}% · Cuota ${l.installments}</span>
+                    <div style="display:flex;gap:6px">
+                      ${l.remaining > 0 ? `<button type="button" class="sn-btn-emerald xs" data-fin-pay="${l.id}">Cobrar</button>` : ''}
+                      <button type="button" class="sn-chip-soft" data-fin-dossier="${l.id}">Ficha</button>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
         </div>
       `;
     } else if (state.finTab === 'clientes') {
@@ -1009,86 +1055,101 @@
         return mf && mq;
       });
       bodyHtml = `
-        <div class="sn-search-bar">
-          <input type="search" class="sn-search-input" placeholder="Buscar titular o documento..." value="${esc(state.finQuery)}" data-fin-search="1" />
-          <div class="sn-seg-pills">
-            ${[['all', 'Todos'], ['ok', 'Al día'], ['risk', 'Seguimiento']].map(([k, l]) => `<button type="button" class="${state.finFilter === k ? 'is-active' : ''}" data-fin-filter="${k}">${l}</button>`).join('')}
-          </div>
-        </div>
-        <div class="sn-list">
-          ${list.map((l) => `
-            <div class="sn-row">
-              <div class="sn-row__left">
-                <div class="sn-avatar">${initials(l.client)}</div>
-                <div class="sn-row__copy"><strong>${esc(l.client)}</strong><small>${esc(l.doc)} · Puntaje ${esc(l.score)}</small></div>
-              </div>
-              <div class="sn-row__right">
-                <strong style="font-size:12px;color:var(--sn-text-strong)">${fmtBs(l.remaining, state.hideAmounts)}</strong>
-                <button type="button" class="sn-chip-soft" data-fin-dossier="${l.id}">Expediente</button>
+        <div class="sn-tab-fill">
+          <section class="sn-card">
+            <div class="sn-search-bar" style="margin-bottom:0">
+              <input type="search" class="sn-search-input" placeholder="Buscar titular o documento..." value="${esc(state.finQuery)}" data-fin-search="1" />
+              <div class="sn-seg-pills">
+                ${[['all', 'Todos'], ['ok', 'Al día'], ['risk', 'Seguimiento']].map(([k, l]) => `<button type="button" class="${state.finFilter === k ? 'is-active' : ''}" data-fin-filter="${k}">${l}</button>`).join('')}
               </div>
             </div>
-          `).join('')}
-        </div>
-      `;
-    } else if (state.finTab === 'cobros') {
-      const recs = state.finReceipts.filter((r) => r.portfolio === state.finPortfolio);
-      bodyHtml = `
-        <div class="sn-home-bento">
-          <section class="sn-card">
-            <div class="sn-card-head"><h4>Cobros del periodo</h4><span class="sn-chip-soft">${loans.length}</span></div>
-            <div class="sn-list">${loans.map(renderFinRow).join('')}</div>
-          </section>
-          <section class="sn-card">
-            <div class="sn-card-head"><h4>Comprobantes PDF</h4><span class="sn-chip-soft">${recs.length}</span></div>
-            <div class="sn-list">
-              ${recs.map((r) => `
+            <div class="sn-side-scroll" style="max-height:none">
+              ${list.map((l) => `
                 <div class="sn-row">
-                  <div class="sn-row__copy"><strong>${esc(r.client)}</strong><small>${esc(r.id)} · ${esc(r.date)}</small></div>
-                  <button type="button" class="sn-chip-soft" data-fin-receipt="${esc(r.id)}">${fmtBs(r.amount, state.hideAmounts)}</button>
+                  <div class="sn-row__left">
+                    <div class="sn-avatar">${initials(l.client)}</div>
+                    <div class="sn-row__copy"><strong>${esc(l.client)}</strong><small>${esc(l.doc)} · Puntaje ${esc(l.score)} · ${esc(l.due)}</small></div>
+                  </div>
+                  <div class="sn-row__right">
+                    <strong style="font-size:12px;color:var(--sn-text-strong)">${fmtBs(l.remaining, state.hideAmounts)}</strong>
+                    <button type="button" class="sn-chip-soft" data-fin-dossier="${l.id}">Expediente</button>
+                  </div>
                 </div>
               `).join('')}
             </div>
           </section>
         </div>
       `;
+    } else if (state.finTab === 'cobros') {
+      const recs = state.finReceipts.filter((r) => r.portfolio === state.finPortfolio);
+      bodyHtml = `
+        <div class="sn-tab-fill">
+          <div class="sn-home-bento">
+            <section class="sn-card">
+              <div class="sn-card-head"><div class="sn-card-title">${IC.wallet}<h4>Cobros del periodo</h4></div><span class="sn-chip-soft">${loans.length} operaciones</span></div>
+              <div class="sn-side-scroll" style="max-height:none">${loans.map(renderFinRow).join('')}</div>
+            </section>
+            <aside class="sn-bento-side">
+              <section class="sn-card">
+                <div class="sn-card-head"><div class="sn-card-title">${IC.file}<h4>Comprobantes PDF</h4></div><span class="sn-chip-soft">${recs.length}</span></div>
+                <div class="sn-side-scroll">
+                  ${recs.map((r) => `
+                    <div class="sn-row">
+                      <div class="sn-row__copy"><strong>${esc(r.client)}</strong><small>${esc(r.id)} · ${esc(r.date)}</small></div>
+                      <button type="button" class="sn-chip-soft" data-fin-receipt="${esc(r.id)}">${fmtBs(r.amount, state.hideAmounts)}</button>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="sn-side-footer">
+                  <div class="sn-insight-pill">${IC.spark}<span>Cada cobro emite comprobante digital y sincroniza tu celular al instante.</span></div>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </div>
+      `;
     } else {
       const sim = calcFinLoan();
       bodyHtml = `
-        <div class="sn-home-bento">
-          <section class="sn-card">
-            <div class="sn-card-head">
-              <div class="sn-card-title">${IC.calc}<h4>Simulador financiero</h4></div>
-              <div class="sn-seg-pills">
-                <button type="button" class="${state.finCalcMode === 'frances' ? 'is-active' : ''}" data-fin-mode="frances">Cuota fija</button>
-                <button type="button" class="${state.finCalcMode === 'simple' ? 'is-active' : ''}" data-fin-mode="simple">Simple</button>
+        <div class="sn-tab-fill">
+          <div class="sn-home-bento">
+            <section class="sn-card">
+              <div class="sn-card-head">
+                <div class="sn-card-title">${IC.calc}<h4>Simulador financiero</h4></div>
+                <div class="sn-seg-pills">
+                  <button type="button" class="${state.finCalcMode === 'frances' ? 'is-active' : ''}" data-fin-mode="frances">Cuota fija</button>
+                  <button type="button" class="${state.finCalcMode === 'simple' ? 'is-active' : ''}" data-fin-mode="simple">Simple</button>
+                </div>
               </div>
-            </div>
-            <div class="sn-calc">
-              <div class="sn-calc-field">
-                <label><span>Monto del préstamo (Bs.)</span><strong id="finAmtLbl">${fmtBs(state.finCalcAmount)}</strong></label>
-                <input type="range" min="1000" max="100000" step="1000" value="${state.finCalcAmount}" data-fin-calc="amount" />
+              <div class="sn-calc" style="flex:1;align-content:center;gap:18px">
+                <div class="sn-calc-field">
+                  <label><span>Monto del préstamo (Bs.)</span><strong id="finAmtLbl">${fmtBs(state.finCalcAmount)}</strong></label>
+                  <input type="range" min="1000" max="100000" step="1000" value="${state.finCalcAmount}" data-fin-calc="amount" />
+                </div>
+                <div class="sn-calc-field">
+                  <label><span>Plazo en meses</span><strong id="finMonLbl">${state.finCalcMonths} meses</strong></label>
+                  <input type="range" min="3" max="36" step="1" value="${state.finCalcMonths}" data-fin-calc="months" />
+                </div>
+                <div class="sn-calc-field">
+                  <label><span>Tasa de interés mensual</span><strong id="finRateLbl">${Number(state.finCalcRate).toFixed(1)}%</strong></label>
+                  <input type="range" min="1" max="8" step="0.5" value="${state.finCalcRate}" data-fin-calc="rate" />
+                </div>
               </div>
-              <div class="sn-calc-field">
-                <label><span>Plazo en meses</span><strong id="finMonLbl">${state.finCalcMonths} meses</strong></label>
-                <input type="range" min="3" max="36" step="1" value="${state.finCalcMonths}" data-fin-calc="months" />
-              </div>
-              <div class="sn-calc-field">
-                <label><span>Tasa de interés mensual</span><strong id="finRateLbl">${Number(state.finCalcRate).toFixed(1)}%</strong></label>
-                <input type="range" min="1" max="8" step="0.5" value="${state.finCalcRate}" data-fin-calc="rate" />
-              </div>
-            </div>
-          </section>
-          <section class="sn-card">
-            <div class="sn-card-head"><h4>Cuota estimada</h4><span class="sn-chip-soft">${state.finCalcMode === 'frances' ? 'Francés' : 'Simple'}</span></div>
-            <div class="sn-calc-result" id="finCalcOut">
-              <small>Cuota mensual aproximada</small>
-              <strong>${fmtBs2(sim.monthly)}</strong>
-              <small>Interés: ${fmtBs(Math.round(sim.interest))} · Total: ${fmtBs(Math.round(sim.total))}</small>
-            </div>
-            <div class="sn-list" id="finCalcRows">
-              ${[1, 2, 3].map((idx) => `<div class="sn-row"><span style="font-size:11.5px;color:var(--sn-muted)">Cuota #${idx}</span><strong style="font-size:12px;color:var(--sn-text-strong)">${fmtBs2(sim.monthly)}</strong></div>`).join('')}
-            </div>
-          </section>
+            </section>
+            <aside class="sn-bento-side">
+              <section class="sn-card">
+                <div class="sn-card-head"><h4>Cuota estimada</h4><span class="sn-chip-soft">${state.finCalcMode === 'frances' ? 'Francés' : 'Simple'}</span></div>
+                <div class="sn-calc-result" id="finCalcOut">
+                  <small>Cuota mensual aproximada</small>
+                  <strong>${fmtBs2(sim.monthly)}</strong>
+                  <small>Interés: ${fmtBs(Math.round(sim.interest))} · Total: ${fmtBs(Math.round(sim.total))}</small>
+                </div>
+                <div class="sn-list" id="finCalcRows">
+                  ${[1, 2, 3, 4].map((idx) => `<div class="sn-row"><span style="font-size:11.5px;color:var(--sn-muted)">Cuota #${idx}</span><strong style="font-size:12px;color:var(--sn-text-strong)">${fmtBs2(sim.monthly)}</strong></div>`).join('')}
+                </div>
+              </section>
+            </aside>
+          </div>
         </div>
       `;
     }
@@ -1120,11 +1181,13 @@
   }
 
   /* ============================================================
-     4B. RENDER COMERCIOPRO — DEMO INTERACTIVA VENTAS & STOCK (POS)
+     4B. RENDER STOCKFLOW — INVENTARIO DIGITAL Y VENTAS (ÁMBAR)
      ============================================================ */
   function renderComercioPro() {
+    const invValue = state.posProducts.reduce((a, p) => a + p.price * p.stock, 0);
+    const totalUnits = state.posProducts.reduce((a, p) => a + p.stock, 0);
+    const lowStock = state.posProducts.filter((p) => p.stock <= p.min).length;
     const todayTotal = state.posSales.filter((s) => s.time.startsWith('Hoy')).reduce((a, s) => a + s.total, 0);
-    const lowStock = state.posProducts.filter((p) => p.stock <= 5).length;
     const cartDetailed = state.posCart
       .map((item) => {
         const prod = state.posProducts.find((p) => p.id === item.id);
@@ -1135,61 +1198,137 @@
     const cartCount = cartDetailed.reduce((a, x) => a + x.qty, 0);
 
     const navItems = [
+      ['inventario', 'Inventario', IC.box],
       ['caja', 'Caja POS', IC.bag],
-      ['stock', 'Stock', IC.box],
-      ['ventas', 'Ventas', IC.wallet]
+      ['kardex', 'Kardex', IC.file]
     ];
 
-    if (urlText) urlText.textContent = `comerciopro-demo.app / ${state.posTab}`;
+    if (urlText) urlText.textContent = `stockflow-demo.app / ${state.posTab}`;
 
     let bodyHtml = '';
-    if (state.posTab === 'caja') {
+    if (state.posTab === 'inventario') {
+      const q = state.posQuery.trim().toLowerCase();
+      const prods = state.posProducts.filter((p) => {
+        const mf = state.posFilter === 'all' || (state.posFilter === 'low' ? p.stock <= p.min : p.stock > p.min);
+        const mq = !q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
+        return mf && mq;
+      });
       bodyHtml = `
         <div class="sn-home-bento">
           <div class="sn-bento-main">
             <div class="sn-hero-row">
-              <section class="sn-card sn-hero-balance" style="min-height: 148px;">
+              <section class="sn-card sn-hero-balance" style="min-height: 158px;">
                 <div class="sn-card-head">
-                  <span class="sn-chip-soft">Turno activo · Caja #1</span>
-                  <span class="sn-chip-soft">${state.posSales.length} tickets</span>
+                  <span class="sn-chip-soft">Almacén Central · Digital</span>
+                  <span class="sn-chip-soft">${state.posProducts.length} SKUs activos</span>
                 </div>
                 <div class="sn-hero-figure-wrap">
-                  <span class="sn-hero-label">Vendido hoy</span>
+                  <span class="sn-hero-label">Valorización de inventario</span>
                   <div class="sn-hero-figure-line">
-                    <strong>${fmtBs(todayTotal, state.hideAmounts)}</strong>
+                    <strong>${fmtBs(invValue, state.hideAmounts)}</strong>
                     <button type="button" class="sn-eye-btn" data-toggle-mask="1" title="Ocultar / mostrar montos">${IC.eye}</button>
                   </div>
                 </div>
+                <div class="sn-hero-actions">
+                  <button type="button" class="sn-btn-primary" data-pos-tab="caja">${IC.bag}<span>Abrir Caja POS</span></button>
+                  <button type="button" class="sn-btn-emerald" data-pos-tab="kardex">${IC.file}<span>Ver Kardex</span></button>
+                </div>
               </section>
-              <section class="sn-hero-active" style="min-height: 148px;">
+              <section class="sn-hero-active" style="min-height: 158px;">
                 <div class="sn-card-head">
-                  <span class="sn-active-badge"><span>INVENTARIO VIVO</span>${IC.spark}</span>
-                  <span class="sn-chip-soft" style="border:none;background:rgba(255,255,255,0.08);color:var(--sn-hero-ink)">${state.posProducts.length} SKUs</span>
+                  <span class="sn-active-badge"><span>STOCK EN VIVO</span>${IC.spark}</span>
+                  <span class="sn-chip-soft" style="border:none;background:rgba(255,255,255,0.08);color:var(--sn-hero-ink)">${todayTotal ? fmtBs(todayTotal, state.hideAmounts) : 'Hoy'}</span>
                 </div>
                 <div class="sn-hero-subgrid">
-                  <button type="button" class="sn-hero-subtile" data-pos-tab="stock">
-                    <small>Unidades</small>
-                    <div>${IC.box}<span>${state.posProducts.reduce((a, p) => a + p.stock, 0)}</span></div>
-                  </button>
-                  <button type="button" class="sn-hero-subtile" data-pos-tab="stock">
+                  <div class="sn-hero-subtile">
+                    <small>Unidades totales</small>
+                    <div>${IC.box}<span>${totalUnits}</span></div>
+                  </div>
+                  <button type="button" class="sn-hero-subtile" data-pos-filter="low">
                     <small>Stock bajo</small>
-                    <div>${IC.bell}<span>${lowStock}</span></div>
+                    <div>${IC.alert}<span>${lowStock}</span></div>
                   </button>
                 </div>
               </section>
             </div>
 
+            <section class="sn-card" style="height:100%">
+              <div class="sn-search-bar" style="margin-bottom:0">
+                <input type="search" class="sn-search-input" placeholder="Buscar por producto, SKU o categoría..." value="${esc(state.posQuery)}" data-pos-search="1" />
+                <div class="sn-seg-pills">
+                  ${[['all', 'Todos'], ['low', 'Stock bajo'], ['ok', 'Óptimo']].map(([k, l]) => `<button type="button" class="${state.posFilter === k ? 'is-active' : ''}" data-pos-filter="${k}">${l}</button>`).join('')}
+                </div>
+              </div>
+              <div class="sn-pos-grid" style="flex:1;align-content:start">
+                ${prods.map((p) => {
+                  const pct = Math.min(100, Math.round((p.stock / 16) * 100));
+                  const low = p.stock <= p.min;
+                  return `
+                    <article class="sn-prod-card">
+                      <div class="sn-prod-top">
+                        <span class="sn-prod-cat">${esc(p.id)} · ${esc(p.cat)}</span>
+                        <span class="sn-badge ${low ? 'sn-badge--warn' : 'sn-badge--ok'}">${p.stock} uds</span>
+                      </div>
+                      <div class="sn-prod-name">${esc(p.name)}</div>
+                      <div class="sn-bar-track"><span class="sn-bar-fill ${low ? '' : 'is-lime'}" style="width:${pct}%"></span></div>
+                      <div class="sn-prod-foot">
+                        <span class="sn-prod-price">${fmtBs(p.price, state.hideAmounts)}</span>
+                        <div class="sn-qty-ctrl">
+                          <button type="button" data-pos-stock-out="${p.id}" title="Salida -1">−</button>
+                          <button type="button" data-pos-restock-one="${p.id}" title="Entrada +1">+</button>
+                          <button type="button" data-pos-add-go="${p.id}" title="Vender" style="width:auto;padding:0 7px;border-radius:999px;font-size:10px;background:var(--sn-lime);color:var(--sn-lime-ink)">Vender</button>
+                        </div>
+                      </div>
+                    </article>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+          </div>
+
+          <aside class="sn-bento-side">
             <section class="sn-card">
               <div class="sn-card-head">
-                <div class="sn-card-title">${IC.bag}<h4>Catálogo rápido</h4></div>
-                <span class="sn-chip-soft">Toca para agregar al ticket</span>
+                <div class="sn-card-title">${IC.file}<h4>Últimos movimientos</h4></div>
+                <span class="sn-chip-soft">${state.posMovements.length}</span>
               </div>
-              <div class="sn-pos-grid">
+              <div class="sn-side-scroll">
+                ${state.posMovements.map((m) => `
+                  <div class="sn-row" style="padding:8px 10px">
+                    <div class="sn-row__copy">
+                      <strong>${esc(m.product)}</strong>
+                      <small>${esc(m.note)} · ${esc(m.time)}</small>
+                    </div>
+                    <span class="sn-badge ${m.qty > 0 ? 'sn-badge--ok' : 'sn-badge--warn'}">${m.qty > 0 ? `+${m.qty}` : m.qty}</span>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="sn-side-footer">
+                <div class="sn-card-head">
+                  <span style="font-size:11px;color:var(--sn-muted)">Alertas por reponer</span>
+                  <strong style="font-size:12px;color:var(--sn-lime)">${lowStock} productos</strong>
+                </div>
+                <button type="button" class="sn-btn-primary" style="width:100%;justify-content:center" data-pos-restock-all="1">${IC.plus}<span>Reponer stock bajo (+5 c/u)</span></button>
+              </div>
+            </section>
+          </aside>
+        </div>
+      `;
+    } else if (state.posTab === 'caja') {
+      bodyHtml = `
+        <div class="sn-home-bento">
+          <div class="sn-bento-main" style="grid-template-rows: minmax(0, 1fr)">
+            <section class="sn-card" style="height:100%">
+              <div class="sn-card-head">
+                <div class="sn-card-title">${IC.bag}<h4>Caja POS · Catálogo rápido</h4></div>
+                <span class="sn-chip-soft">Vendido hoy ${fmtBs(todayTotal, state.hideAmounts)}</span>
+              </div>
+              <div class="sn-pos-grid" style="flex:1;align-content:start">
                 ${state.posProducts.map((p) => `
                   <article class="sn-prod-card">
                     <div class="sn-prod-top">
                       <span class="sn-prod-cat">${esc(p.cat)}</span>
-                      <span class="sn-badge ${p.stock <= 5 ? 'sn-badge--warn' : 'sn-badge--ok'}">${p.stock} uds</span>
+                      <span class="sn-badge ${p.stock <= p.min ? 'sn-badge--warn' : 'sn-badge--ok'}">${p.stock} uds</span>
                     </div>
                     <div class="sn-prod-name">${esc(p.name)}</div>
                     <div class="sn-prod-foot">
@@ -1201,7 +1340,6 @@
               </div>
             </section>
           </div>
-
           <aside class="sn-bento-side">
             <section class="sn-card">
               <div class="sn-card-head">
@@ -1221,7 +1359,7 @@
                       <button type="button" data-pos-add="${c.id}" aria-label="Sumar uno">+</button>
                     </div>
                   </div>
-                `).join('') : '<div style="text-align:center;color:var(--sn-muted);padding:24px 8px;font-size:11.5px">Agrega productos desde el catálogo para armar la venta.</div>'}
+                `).join('') : '<div style="text-align:center;color:var(--sn-muted);padding:24px 8px;font-size:11.5px">Agrega productos desde el catálogo para cobrar.</div>'}
               </div>
               <div class="sn-side-footer">
                 <div class="sn-seg-pills" style="justify-content:space-between;width:100%">
@@ -1231,59 +1369,39 @@
                   <span style="font-size:12px;color:var(--sn-muted)">Total a cobrar</span>
                   <strong style="font-size:18px;color:var(--sn-text-strong)">${fmtBs(cartTotal, state.hideAmounts)}</strong>
                 </div>
-                <button type="button" class="sn-btn-primary" style="width:100%;justify-content:center" data-pos-checkout="1" ${cartTotal === 0 ? 'disabled' : ''}>${IC.check}<span>Cobrar venta (${state.posPayMethod})</span></button>
+                <button type="button" class="sn-btn-primary" style="width:100%;justify-content:center" data-pos-checkout="1" ${cartTotal === 0 ? 'disabled' : ''}>${IC.check}<span>Cobrar (${state.posPayMethod})</span></button>
               </div>
             </section>
           </aside>
         </div>
       `;
-    } else if (state.posTab === 'stock') {
-      const q = state.posQuery.trim().toLowerCase();
-      const prods = state.posProducts.filter((p) => !q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q));
-      bodyHtml = `
-        <div class="sn-search-bar">
-          <input type="search" class="sn-search-input" placeholder="Buscar producto o categoría..." value="${esc(state.posQuery)}" data-pos-search="1" />
-          <span class="sn-chip-soft">${prods.length} productos</span>
-        </div>
-        <div class="sn-list">
-          ${prods.map((p) => `
-            <div class="sn-row">
-              <div class="sn-row__left">
-                <div class="sn-avatar">${IC.box}</div>
-                <div class="sn-row__copy">
-                  <strong>${esc(p.name)}</strong>
-                  <small>${esc(p.id)} · ${esc(p.cat)} · Precio ${fmtBs(p.price, state.hideAmounts)}</small>
-                </div>
-              </div>
-              <div class="sn-row__right">
-                <span class="sn-badge ${p.stock <= 5 ? 'sn-badge--warn' : 'sn-badge--ok'}">${p.stock} en stock</span>
-                <button type="button" class="sn-btn-emerald xs" data-pos-restock="${p.id}">+5 Reponer</button>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      `;
     } else {
       bodyHtml = `
-        <section class="sn-card">
-          <div class="sn-card-head">
-            <div class="sn-card-title">${IC.file}<h4>Historial de tickets emitidos</h4></div>
-            <span class="sn-chip-soft">${state.posSales.length} ventas</span>
+        <div class="sn-tab-fill">
+          <div class="sn-kpi-strip">
+            <div class="sn-kpi-mini"><small>Tickets hoy</small><strong>${state.posSales.length}</strong></div>
+            <div class="sn-kpi-mini"><small>Vendido hoy</small><strong><b>${fmtBs(todayTotal, state.hideAmounts)}</b></strong></div>
+            <div class="sn-kpi-mini"><small>Movimientos Kardex</small><strong>${state.posMovements.length}</strong></div>
+            <div class="sn-kpi-mini"><small>Stock total</small><strong>${totalUnits} uds</strong></div>
           </div>
-          <div class="sn-list">
-            ${state.posSales.map((s) => `
-              <div class="sn-row">
-                <div class="sn-row__left">
-                  <div class="sn-avatar" style="color:var(--sn-emerald)">${IC.check}</div>
-                  <div class="sn-row__copy"><strong>Ticket ${esc(s.id)}</strong><small>${s.items} productos · ${esc(s.method)} · ${esc(s.time)}</small></div>
+          <section class="sn-card">
+            <div class="sn-card-head">
+              <div class="sn-card-title">${IC.file}<h4>Historial de Kardex y Tickets</h4></div>
+              <span class="sn-chip-soft">Sincronizado</span>
+            </div>
+            <div class="sn-side-scroll" style="max-height:none">
+              ${state.posSales.map((s) => `
+                <div class="sn-row">
+                  <div class="sn-row__left">
+                    <div class="sn-avatar" style="color:var(--sn-lime)">${IC.check}</div>
+                    <div class="sn-row__copy"><strong>Ticket ${esc(s.id)}</strong><small>${s.items} productos · ${esc(s.method)} · ${esc(s.time)}</small></div>
+                  </div>
+                  <strong style="color:var(--sn-lime);font-size:12.5px">+${fmtBs(s.total, state.hideAmounts)}</strong>
                 </div>
-                <div class="sn-row__right">
-                  <strong style="color:var(--sn-emerald);font-size:12.5px">+${fmtBs(s.total, state.hideAmounts)}</strong>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </section>
+              `).join('')}
+            </div>
+          </section>
+        </div>
       `;
     }
 
@@ -1291,14 +1409,14 @@
       <div class="sn-shell">
         <header class="sn-topbar">
           <div class="sn-top-left">
-            <span class="sn-brand-pill"><i class="sn-brand-dot"></i>ComercioPro</span>
+            <span class="sn-brand-pill"><i class="sn-brand-dot"></i>StockFlow</span>
           </div>
-          <nav class="sn-top-nav" aria-label="Navegación Ventas y Stock">
+          <nav class="sn-top-nav" aria-label="Navegación Inventario Digital">
             ${navItems.map(([id, lbl]) => `<button type="button" class="sn-nav-pill ${state.posTab === id ? 'is-active' : ''}" data-pos-tab="${id}">${lbl}</button>`).join('')}
           </nav>
           <div class="sn-top-right">
             <button type="button" class="sn-round-btn" data-toggle-theme="1" title="Cambiar modo Claro / Oscuro">${state.theme === 'dark' ? IC.sun : IC.moon}</button>
-            <button type="button" class="sn-round-btn" data-pos-tab="stock" title="Alertas de stock">${IC.bell}${lowStock ? `<span class="sn-bell-badge">${lowStock}</span>` : ''}</button>
+            <button type="button" class="sn-round-btn" data-pos-filter="low" title="Alertas de stock">${IC.bell}${lowStock ? `<span class="sn-bell-badge">${lowStock}</span>` : ''}</button>
             <button type="button" class="sn-ai-pill" data-open-ai="pos">${IC.spark}<span>IA</span></button>
           </div>
         </header>
@@ -1311,7 +1429,7 @@
   }
 
   /* ============================================================
-     4C. RENDER AGENDAPRO — DEMO INTERACTIVA RESERVAS & CITAS
+     4C. RENDER ODONTOCARE — CLÍNICA ODONTOLÓGICA (TURQUESA)
      ============================================================ */
   function renderAgendaPro() {
     const confirmed = state.citasList.filter((c) => c.status === 'confirmada' || c.status === 'atendida').length;
@@ -1319,41 +1437,45 @@
     const estIncome = state.citasList.reduce((a, c) => a + c.price, 0);
 
     const navItems = [
-      ['agenda', 'Agenda hoy', IC.calendar],
-      ['servicios', 'Servicios', IC.layers],
-      ['clientes', 'Clientes', IC.users]
+      ['agenda', 'Agenda clínica', IC.calendar],
+      ['pacientes', 'Pacientes', IC.users],
+      ['servicios', 'Tratamientos', IC.layers]
     ];
 
-    if (urlText) urlText.textContent = `agendapro-demo.app / ${state.citasTab}`;
+    if (urlText) urlText.textContent = `odontocare-demo.app / ${state.citasTab}`;
 
     let bodyHtml = '';
     if (state.citasTab === 'agenda') {
       const badgeMap = {
-        atendida: ['Atendida', 'sn-badge--ok'],
+        atendida: ['En consulta', 'sn-badge--ok'],
         confirmada: ['Confirmada', 'sn-badge--ok'],
-        pendiente: ['Pendiente', 'sn-badge--warn']
+        pendiente: ['Por confirmar', 'sn-badge--warn']
       };
       bodyHtml = `
         <div class="sn-home-bento">
           <div class="sn-bento-main">
             <div class="sn-hero-row">
-              <section class="sn-card sn-hero-balance" style="min-height: 146px;">
+              <section class="sn-card sn-hero-balance" style="min-height: 158px;">
                 <div class="sn-card-head">
-                  <span class="sn-chip-soft">Hoy · 25 Dic 2026</span>
-                  <span class="sn-chip-soft">${state.citasList.length} turnos</span>
+                  <span class="sn-chip-soft">Clínica Dental · Hoy 25 Dic</span>
+                  <span class="sn-chip-soft">2 Sillones activos</span>
                 </div>
                 <div class="sn-hero-figure-wrap">
-                  <span class="sn-hero-label">Ingreso agendado hoy</span>
+                  <span class="sn-hero-label">Facturación agendada hoy</span>
                   <div class="sn-hero-figure-line">
                     <strong>${fmtBs(estIncome, state.hideAmounts)}</strong>
                     <button type="button" class="sn-eye-btn" data-toggle-mask="1" title="Ocultar / mostrar montos">${IC.eye}</button>
                   </div>
                 </div>
+                <div class="sn-hero-actions">
+                  <button type="button" class="sn-btn-primary" data-cita-tab="pacientes">${IC.users}<span>Ver fichas</span></button>
+                  <button type="button" class="sn-btn-emerald" data-cita-tab="servicios">${IC.layers}<span>Tratamientos</span></button>
+                </div>
               </section>
-              <section class="sn-hero-active" style="min-height: 146px;">
+              <section class="sn-hero-active" style="min-height: 158px;">
                 <div class="sn-card-head">
-                  <span class="sn-active-badge"><span>AGENDA EN VIVO</span>${IC.spark}</span>
-                  <span class="sn-chip-soft" style="border:none;background:rgba(255,255,255,0.08);color:var(--sn-hero-ink)">${Math.round((confirmed / Math.max(1, state.citasList.length)) * 100)}% ok</span>
+                  <span class="sn-active-badge"><span>AGENDA DENTAL</span>${IC.spark}</span>
+                  <span class="sn-chip-soft" style="border:none;background:rgba(255,255,255,0.08);color:var(--sn-hero-ink)">${Math.round((confirmed / Math.max(1, state.citasList.length)) * 100)}% confirmadas</span>
                 </div>
                 <div class="sn-hero-subgrid">
                   <div class="sn-hero-subtile">
@@ -1368,12 +1490,12 @@
               </section>
             </div>
 
-            <section class="sn-card">
+            <section class="sn-card" style="height:100%">
               <div class="sn-card-head">
-                <div class="sn-card-title">${IC.calendar}<h4>Turnos del día</h4></div>
-                <span class="sn-chip-soft">Confirmación WhatsApp 1 clic</span>
+                <div class="sn-card-title">${IC.calendar}<h4>Turnos odontológicos del día</h4></div>
+                <span class="sn-chip-soft">${state.citasList.length} pacientes</span>
               </div>
-              <div class="sn-list">
+              <div class="sn-side-scroll" style="max-height:none">
                 ${state.citasList.map((c) => {
                   const [lbl, cls] = badgeMap[c.status] || badgeMap.pendiente;
                   return `
@@ -1381,8 +1503,8 @@
                       <div class="sn-row__left">
                         <span class="sn-slot-time">${esc(c.time)}</span>
                         <div class="sn-row__copy">
-                          <strong>${esc(c.client)}</strong>
-                          <small>${esc(c.service)} · ${fmtBs(c.price, state.hideAmounts)}</small>
+                          <strong>${esc(c.client)} <span style="font-weight:500;color:var(--sn-muted)">· ${esc(c.chair || 'Sillón 1')}</span></strong>
+                          <small>${esc(c.service)} · ${esc(c.doctor || 'Dra. Camila Rojas')} · ${fmtBs(c.price, state.hideAmounts)}</small>
                         </div>
                       </div>
                       <div class="sn-row__right">
@@ -1400,21 +1522,24 @@
           <aside class="sn-bento-side">
             <section class="sn-card">
               <div class="sn-card-head">
-                <div class="sn-card-title">${IC.plus}<h4>Nueva reserva</h4></div>
-                <span class="sn-chip-soft">Rápida</span>
+                <div class="sn-card-title">${IC.plus}<h4>Nueva cita dental</h4></div>
+                <span class="sn-chip-soft">Recepción</span>
               </div>
               <div class="sn-mini-form">
-                <input type="text" class="sn-mini-input" placeholder="Nombre del cliente (ficticio)" value="${esc(state.citasNewClient)}" data-cita-input="client" />
+                <input type="text" class="sn-mini-input" placeholder="Nombre del paciente" value="${esc(state.citasNewClient)}" data-cita-input="client" />
+                <select class="sn-mini-select" data-cita-input="doctor">
+                  ${state.citasDoctors.map((d) => `<option value="${esc(d)}" ${state.citasNewDoctor === d ? 'selected' : ''}>${esc(d)}</option>`).join('')}
+                </select>
                 <select class="sn-mini-select" data-cita-input="service">
                   ${state.citasServices.map((s) => `<option value="${esc(s.name)}" ${state.citasNewService === s.name ? 'selected' : ''}>${esc(s.name)} · ${fmtBs(s.price)}</option>`).join('')}
                 </select>
                 <select class="sn-mini-select" data-cita-input="time">
-                  ${['10:15', '12:00', '15:15', '17:00', '18:00'].map((t) => `<option value="${t}" ${state.citasNewTime === t ? 'selected' : ''}>Horario ${t}</option>`).join('')}
+                  ${['10:15', '12:00', '15:15', '17:00', '18:00'].map((t) => `<option value="${t}" ${state.citasNewTime === t ? 'selected' : ''}>Turno ${t} hrs</option>`).join('')}
                 </select>
-                <button type="button" class="sn-btn-primary" style="width:100%;justify-content:center" data-cita-add="1">${IC.plus}<span>Agendar cita ahora</span></button>
+                <button type="button" class="sn-btn-primary" style="width:100%;justify-content:center" data-cita-add="1">${IC.plus}<span>Agendar en sillón</span></button>
               </div>
               <div class="sn-side-footer">
-                <div class="sn-insight-pill">${IC.spark}<span>Evita ausencias enviando recordatorios automáticos 2 h antes por WhatsApp.</span></div>
+                <div class="sn-insight-pill">${IC.spark}<span>Envía recordatorios odontológicos 2 h antes por WhatsApp y reduce ausencias.</span></div>
               </div>
             </section>
           </aside>
@@ -1422,40 +1547,65 @@
       `;
     } else if (state.citasTab === 'servicios') {
       bodyHtml = `
-        <div class="sn-cards-2">
-          ${state.citasServices.map((s) => `
-            <article class="sn-card">
-              <div class="sn-card-head">
-                <strong style="font-size:14px;color:var(--sn-text-strong)">${esc(s.name)}</strong>
-                <span class="sn-badge sn-badge--ok">${esc(s.duration)}</span>
-              </div>
-              <div class="sn-card-head">
-                <span style="font-size:16px;font-weight:760;color:var(--sn-text-strong)">${fmtBs(s.price, state.hideAmounts)}</span>
-                <button type="button" class="sn-btn-emerald xs" data-cita-pick-service="${esc(s.name)}">Agendar</button>
-              </div>
-            </article>
-          `).join('')}
+        <div class="sn-tab-fill">
+          <div class="sn-kpi-strip">
+            <div class="sn-kpi-mini"><small>Tratamientos</small><strong>${state.citasServices.length}</strong></div>
+            <div class="sn-kpi-mini"><small>Especialistas</small><strong>${state.citasDoctors.length}</strong></div>
+            <div class="sn-kpi-mini"><small>Sillones</small><strong>2 activos</strong></div>
+            <div class="sn-kpi-mini"><small>Ticket promedio</small><strong><b>Bs. 290</b></strong></div>
+          </div>
+          <div class="sn-cards-2">
+            ${state.citasServices.map((s) => `
+              <article class="sn-card">
+                <div class="sn-card-head">
+                  <div>
+                    <strong style="font-size:14.5px;color:var(--sn-text-strong)">${esc(s.name)}</strong>
+                    <div style="font-size:11px;color:var(--sn-muted);margin-top:2px">${esc(s.tag)} · Duración ${esc(s.duration)}</div>
+                  </div>
+                  <span class="sn-badge sn-badge--ok">${esc(s.duration)}</span>
+                </div>
+                <div class="sn-card-head">
+                  <span style="font-size:17px;font-weight:760;color:var(--sn-text-strong)">${fmtBs(s.price, state.hideAmounts)}</span>
+                  <button type="button" class="sn-btn-emerald xs" data-cita-pick-service="${esc(s.name)}">Agendar turno</button>
+                </div>
+              </article>
+            `).join('')}
+          </div>
         </div>
       `;
     } else {
       bodyHtml = `
-        <section class="sn-card">
-          <div class="sn-card-head">
-            <div class="sn-card-title">${IC.users}<h4>Directorio de clientes frecuentes</h4></div>
-            <span class="sn-chip-soft">${state.citasList.length} activos</span>
+        <div class="sn-tab-fill">
+          <div class="sn-kpi-strip">
+            <div class="sn-kpi-mini"><small>Pacientes hoy</small><strong>${state.citasList.length}</strong></div>
+            <div class="sn-kpi-mini"><small>En tratamiento</small><strong><b>${confirmed}</b></strong></div>
+            <div class="sn-kpi-mini"><small>Pendientes</small><strong>${pending}</strong></div>
+            <div class="sn-kpi-mini"><small>Historia clínica</small><strong>Digital</strong></div>
           </div>
-          <div class="sn-list">
-            ${state.citasList.map((c) => `
-              <div class="sn-row">
-                <div class="sn-row__left">
-                  <div class="sn-avatar">${initials(c.client)}</div>
-                  <div class="sn-row__copy"><strong>${esc(c.client)}</strong><small>Último turno: ${esc(c.service)} · ${esc(c.time)}</small></div>
+          <section class="sn-card">
+            <div class="sn-card-head">
+              <div class="sn-card-title">${IC.users}<h4>Fichas rápidas de pacientes</h4></div>
+              <span class="sn-chip-soft">${state.citasList.length} activos</span>
+            </div>
+            <div class="sn-side-scroll" style="max-height:none">
+              ${state.citasList.map((c) => `
+                <div class="sn-row">
+                  <div class="sn-row__left">
+                    <div class="sn-avatar">${initials(c.client)}</div>
+                    <div class="sn-row__copy">
+                      <strong>${esc(c.client)}</strong>
+                      <small>${esc(c.plan || c.service)} · ${esc(c.doctor || 'Dra. Camila Rojas')} · ${esc(c.time)}</small>
+                    </div>
+                  </div>
+                  <div class="sn-row__right">
+                    <span class="sn-chip-soft">${esc(c.chair || 'Sillón 1')}</span>
+                    <button type="button" class="sn-wa-circle" data-cita-wa="${c.id}" title="Recordatorio WhatsApp">${IC.wa}</button>
+                  </div>
                 </div>
-                <button type="button" class="sn-wa-circle" data-cita-wa="${c.id}" title="Escribir por WhatsApp">${IC.wa}</button>
-              </div>
-            `).join('')}
-          </div>
-        </section>
+              `).join('')}
+            </div>
+          </section>
+        </div>
       `;
     }
 
@@ -1463,9 +1613,9 @@
       <div class="sn-shell">
         <header class="sn-topbar">
           <div class="sn-top-left">
-            <span class="sn-brand-pill"><i class="sn-brand-dot"></i>AgendaPro</span>
+            <span class="sn-brand-pill"><i class="sn-brand-dot"></i>OdontoCare</span>
           </div>
-          <nav class="sn-top-nav" aria-label="Navegación Reservas y Citas">
+          <nav class="sn-top-nav" aria-label="Navegación Clínica Odontológica">
             ${navItems.map(([id, lbl]) => `<button type="button" class="sn-nav-pill ${state.citasTab === id ? 'is-active' : ''}" data-cita-tab="${id}">${lbl}</button>`).join('')}
           </nav>
           <div class="sn-top-right">
@@ -1503,24 +1653,28 @@
     }
     const laptopBase = document.getElementById('sdLaptopBase');
     if (laptopBase) laptopBase.classList.toggle('is-hidden', state.device !== 'desktop');
-    if (root) root.dataset.demoTheme = state.theme;
+    if (root) {
+      root.dataset.demoTheme = state.theme;
+      const accentMap = { suscripciones: 'indigo', finanzas: 'lime', pos: 'amber', citas: 'teal' };
+      root.dataset.sysAccent = accentMap[state.system] || 'lime';
+    }
     if (captionText && contextCta) {
       if (state.system === 'suscripciones') {
         captionText.innerHTML =
-          '<strong>NubePass · Módulo de Suscripciones y Cobranza</strong><span>Estética Bento + Lima del sistema real: balance, ocupación, grupos familiares, WhatsApp, monitor ampliado y cotizador. Datos 100% ficticios.</span>';
+          '<strong>NubePass · Módulo de Suscripciones y Cobranza (Índigo)</strong><span>Balance, ocupación, cuentas, clientes, pagos y agenda a pantalla completa con identidad propia. Datos 100% ficticios.</span>';
         contextCta.href = waUrl('Hola CRY Studio, probé la demo de NubePass (Suscripciones y Cobranza) y quiero un sistema similar personalizado para mi negocio.');
       } else if (state.system === 'finanzas') {
         captionText.innerHTML =
-          '<strong>CapitalPro · Módulo de Finanzas y Préstamos</strong><span>Estética Bento + Lima del sistema real: multi-cartera, salud de cartera, flujo de caja, agenda de cobros y simulador. Datos 100% ficticios.</span>';
+          '<strong>CapitalPro · Módulo de Finanzas y Préstamos (Lima)</strong><span>Estética Bento + Lima original: multi-cartera, salud de cartera, flujo de caja, agenda de cobros y simulador. Datos 100% ficticios.</span>';
         contextCta.href = waUrl('Hola CRY Studio, probé la demo de CapitalPro (Finanzas y Préstamos) y quiero un sistema similar a medida para mi empresa.');
       } else if (state.system === 'pos') {
         captionText.innerHTML =
-          '<strong>ComercioPro · Punto de Venta (POS) e Inventario</strong><span>Caja rápida, carrito interactivo, cobro con QR Simple/Efectivo/Tarjeta, descuento automático de stock y tickets. Datos 100% ficticios.</span>';
-        contextCta.href = waUrl('Hola CRY Studio, probé la demo de ComercioPro (Ventas y Stock POS) y quiero un sistema a medida para mi tienda.');
+          '<strong>StockFlow · Inventario Digital y Ventas POS (Ámbar)</strong><span>Control de stock por SKU con alertas, entradas/salidas en vivo, caja rápida POS y Kardex completo. Datos 100% ficticios.</span>';
+        contextCta.href = waUrl('Hola CRY Studio, probé la demo de StockFlow (Inventario Digital y Ventas) y quiero un sistema a medida para mi negocio.');
       } else {
         captionText.innerHTML =
-          '<strong>AgendaPro · Reservas, Turnos y Citas</strong><span>Ideal para clínicas, barberías, spas y estudios: agenda del día, alta rápida de reservas y confirmación por WhatsApp. Datos 100% ficticios.</span>';
-        contextCta.href = waUrl('Hola CRY Studio, probé la demo de AgendaPro (Reservas y Citas) y quiero un sistema a medida para mi negocio.');
+          '<strong>OdontoCare · Sistema para Clínica Odontológica (Turquesa)</strong><span>Agenda por sillón y especialista, tratamientos dentales, fichas de pacientes y recordatorios por WhatsApp. Datos 100% ficticios.</span>';
+        contextCta.href = waUrl('Hola CRY Studio, probé la demo de OdontoCare (Clínica Odontológica) y quiero un sistema de reservas y citas a medida.');
       }
     }
   }
@@ -1724,9 +1878,55 @@
         return;
       }
 
-      // Ventas & Stock (POS)
+      // Inventario Digital & POS (StockFlow)
       if (el.dataset.posTab) { state.posTab = el.dataset.posTab; render(); return; }
+      if (el.dataset.posFilter) { state.posFilter = el.dataset.posFilter; state.posTab = 'inventario'; render(); return; }
       if (el.dataset.posMethod) { state.posPayMethod = el.dataset.posMethod; render(); return; }
+      if (el.dataset.posRestockOne) {
+        const p = state.posProducts.find((x) => x.id === el.dataset.posRestockOne);
+        if (p) {
+          p.stock += 1;
+          state.posMovements.unshift({ id: `MV-${409 + state.posMovements.length}`, type: 'entrada', product: p.name, qty: +1, note: 'Entrada manual', time: 'Hoy · Ahora' });
+          render();
+          showToast(`+1 entrada · ${p.name} (${p.stock} uds)`);
+        }
+        return;
+      }
+      if (el.dataset.posStockOut) {
+        const p = state.posProducts.find((x) => x.id === el.dataset.posStockOut);
+        if (p && p.stock > 0) {
+          p.stock -= 1;
+          state.posMovements.unshift({ id: `MV-${409 + state.posMovements.length}`, type: 'salida', product: p.name, qty: -1, note: 'Salida almacén', time: 'Hoy · Ahora' });
+          render();
+          showToast(`-1 salida · ${p.name} (${p.stock} uds)`);
+        }
+        return;
+      }
+      if (el.dataset.posRestockAll) {
+        let count = 0;
+        state.posProducts.forEach((p) => {
+          if (p.stock <= p.min) {
+            p.stock += 5;
+            count += 1;
+            state.posMovements.unshift({ id: `MV-${409 + state.posMovements.length}`, type: 'entrada', product: p.name, qty: +5, note: 'Reposición automática', time: 'Hoy · Ahora' });
+          }
+        });
+        render();
+        showToast(count ? `Repuestos ${count} productos con stock bajo (+5 c/u)` : 'Todo el inventario está en nivel óptimo');
+        return;
+      }
+      if (el.dataset.posAddGo) {
+        const prod = state.posProducts.find((p) => p.id === el.dataset.posAddGo);
+        if (prod && prod.stock > 0) {
+          const existing = state.posCart.find((i) => i.id === prod.id);
+          if (existing && existing.qty < prod.stock) existing.qty += 1;
+          else if (!existing) state.posCart.push({ id: prod.id, qty: 1 });
+          state.posTab = 'caja';
+          render();
+          showToast(`${prod.name} enviado a Caja POS`);
+        }
+        return;
+      }
       if (el.dataset.posAdd) {
         const prod = state.posProducts.find((p) => p.id === el.dataset.posAdd);
         if (prod && prod.stock > 0) {
@@ -1755,6 +1955,7 @@
       if (el.dataset.posCheckout) {
         let total = 0;
         let itemsCount = 0;
+        const ticketId = `VT-${513 + state.posSales.length}`;
         state.posCart.forEach((item) => {
           const p = state.posProducts.find((x) => x.id === item.id);
           if (p) {
@@ -1762,43 +1963,36 @@
             p.stock -= take;
             total += p.price * take;
             itemsCount += take;
+            if (take > 0) {
+              state.posMovements.unshift({ id: `MV-${409 + state.posMovements.length}`, type: 'venta', product: p.name, qty: -take, note: `Ticket ${ticketId} · ${state.posPayMethod}`, time: 'Hoy · Ahora' });
+            }
           }
         });
         if (itemsCount > 0) {
-          const ticketId = `VT-${513 + state.posSales.length}`;
           state.posSales.unshift({ id: ticketId, items: itemsCount, total, method: state.posPayMethod, time: 'Hoy · Ahora' });
           state.posCart = [];
           render();
           showToast(`Venta ${ticketId} cobrada · ${fmtBs(total)}`);
-          openModal(`Ticket ${ticketId}`, `<div class="dm-receipt"><div><span>Ticket</span><strong>${ticketId}</strong></div><div><span>Artículos</span><strong>${itemsCount} uds</strong></div><div><span>Pago</span><strong>${esc(state.posPayMethod)}</strong></div><div><span>Total</span><strong style="color:#a5ec6d">${fmtBs(total)}</strong></div></div>`);
-        }
-        return;
-      }
-      if (el.dataset.posRestock) {
-        const p = state.posProducts.find((x) => x.id === el.dataset.posRestock);
-        if (p) {
-          p.stock += 5;
-          render();
-          showToast(`Stock repuesto · ${p.name} (${p.stock} uds)`);
+          openModal(`Ticket ${ticketId}`, `<div class="dm-receipt"><div><span>Ticket</span><strong>${ticketId}</strong></div><div><span>Artículos</span><strong>${itemsCount} uds</strong></div><div><span>Pago</span><strong>${esc(state.posPayMethod)}</strong></div><div><span>Total</span><strong style="color:#f59e0b">${fmtBs(total)}</strong></div></div>`);
         }
         return;
       }
 
-      // Reservas & Citas
+      // Clínica Odontológica (OdontoCare)
       if (el.dataset.citaTab) { state.citasTab = el.dataset.citaTab; render(); return; }
       if (el.dataset.citaConfirm) {
         const c = state.citasList.find((x) => x.id === el.dataset.citaConfirm);
         if (c) {
           c.status = 'confirmada';
           render();
-          showToast(`Turno confirmado · ${c.client} (${c.time})`);
+          showToast(`Cita dental confirmada · ${c.client} (${c.time})`);
         }
         return;
       }
       if (el.dataset.citaWa) {
         const c = state.citasList.find((x) => x.id === el.dataset.citaWa);
         if (c) {
-          openModal('Recordatorio de cita · WhatsApp', `<div class="dm-wa-bubble">Hola ${esc(c.client.split(' ')[0])}, te recordamos tu cita en *AgendaPro Demo*.\n\n• Servicio: *${esc(c.service)}*\n• Hora: *${esc(c.time)}*\n• Tarifa: ${fmtBs(c.price)}\n\nResponde *OK* para confirmar asistencia.</div>`);
+          openModal('Recordatorio odontológico · WhatsApp', `<div class="dm-wa-bubble">Hola ${esc(c.client.split(' ')[0])}, te recordamos tu cita en *Clínica OdontoCare Demo*.\n\n• Tratamiento: *${esc(c.service)}*\n• Especialista: ${esc(c.doctor || 'Dra. Camila Rojas')}\n• Horario: *${esc(c.time)} hrs* (${esc(c.chair || 'Sillón 1')})\n\nResponde *OK* para confirmar asistencia.</div>`);
         }
         return;
       }
@@ -1806,23 +2000,27 @@
         state.citasNewService = el.dataset.citaPickService;
         state.citasTab = 'agenda';
         render();
-        showToast(`Servicio seleccionado: ${state.citasNewService}`);
+        showToast(`Tratamiento seleccionado: ${state.citasNewService}`);
         return;
       }
       if (el.dataset.citaAdd) {
         const name = (state.citasNewClient || '').trim() || 'Luciana Méndez';
         const svc = state.citasServices.find((s) => s.name === state.citasNewService) || state.citasServices[0];
+        const docShort = (state.citasNewDoctor || 'Dra. Camila Rojas').split('·')[0].trim();
         state.citasList.push({
-          id: `CT-0${state.citasList.length + 1}`,
+          id: `ODC-0${state.citasList.length + 1}`,
           time: state.citasNewTime || '17:00',
+          chair: state.citasList.length % 2 === 0 ? 'Sillón 1' : 'Sillón 2',
           client: name,
+          doctor: docShort,
           service: svc.name,
           price: svc.price,
-          status: 'confirmada'
+          status: 'confirmada',
+          plan: svc.tag || 'Odontología general'
         });
         state.citasNewClient = '';
         render();
-        showToast(`Reserva agendada · ${name} (${state.citasNewTime})`);
+        showToast(`Cita dental agendada · ${name} (${state.citasNewTime})`);
       }
     });
 
@@ -1836,6 +2034,7 @@
         showToast(`Cartera activa: ${state.finPortfolios[state.finPortfolio].label}`);
         return;
       }
+      if (t.dataset.citaInput === 'doctor') state.citasNewDoctor = t.value;
       if (t.dataset.citaInput === 'service') state.citasNewService = t.value;
       if (t.dataset.citaInput === 'time') state.citasNewTime = t.value;
     });

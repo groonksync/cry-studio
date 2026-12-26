@@ -315,8 +315,9 @@
 .sd-stage {
   position: relative;
   width: 100%;
-  max-width: 820px;
-  aspect-ratio: 1660 / 1016;
+  max-width: 840px;
+  display: flex;
+  align-items: flex-end;
   overflow: visible;
   isolation: isolate;
 }
@@ -325,7 +326,7 @@
 .sd-sync-beam {
   position: absolute;
   left: 73%;
-  top: 58%;
+  top: 63%;
   width: 11%;
   height: 2px;
   z-index: 4;
@@ -630,11 +631,11 @@
   box-shadow: 0 0 8px rgba(165, 236, 109, 0.85);
 }
 
-/* iPhone Pro Space Black frontal — Verificación en vivo (container-query cqw en frame) */
+/* iPhone Pro Space Black frontal — Alineado exactamente al nivel inferior de la MacBook */
 .sd-phone {
   position: absolute;
   right: 0.4%;
-  bottom: 1%;
+  bottom: 2.2%;
   width: 21%;
   aspect-ratio: 430 / 864;
   z-index: 5;
@@ -812,10 +813,10 @@
 .sd-hero-footer { display: flex; justify-content: center; margin-top: -6px; }
 
 /* ============================================================
-   HERO MACBOOK + IPHONE: INTERFAZ FIEL A CAPITALPRO FINANZAS (BENTO + LIMA)
+   HERO MACBOOK + IPHONE: INTERFAZ FIEL A CAPITALPRO FINANZAS (100% PANTALLA, ESPACIADO FINO)
    ============================================================ */
 .sd-mac-screen--fin {
-  padding: 1.6cqw !important;
+  padding: 1.15cqw !important;
   background: #0a0b0e !important;
 }
 
@@ -823,47 +824,47 @@
   width: 100%;
   height: 100%;
   display: grid;
-  grid-template-columns: 7.4cqw minmax(0, 1fr);
-  gap: 2cqw;
+  grid-template-columns: 6.4cqw minmax(0, 1fr);
+  gap: 1.25cqw;
   text-align: left;
 }
 
 .sd-fin-rail {
   background: #111317;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 2.4cqw;
-  padding: 1.8cqw 1cqw;
+  border: 0.75px solid rgba(255, 255, 255, 0.06);
+  border-radius: 1.9cqw;
+  padding: 1.4cqw 0.8cqw;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.8cqw;
+  gap: 1.4cqw;
 }
 
 .sd-fin-rail__logo {
-  width: 4.4cqw;
-  height: 4.4cqw;
-  border-radius: 1.3cqw;
+  width: 3.9cqw;
+  height: 3.9cqw;
+  border-radius: 1.1cqw;
   background: #a5ec6d;
   color: #0b1606;
-  font-size: 2.4cqw;
+  font-size: 2.1cqw;
   font-weight: 800;
   display: grid;
   place-items: center;
-  margin-bottom: 0.6cqw;
+  margin-bottom: 0.5cqw;
 }
 
 .sd-fin-rail__btn {
-  width: 4.2cqw;
-  height: 4.2cqw;
-  border-radius: 1.3cqw;
+  width: 3.7cqw;
+  height: 3.7cqw;
+  border-radius: 1.05cqw;
   display: grid;
   place-items: center;
   color: rgba(255, 255, 255, 0.45);
 }
 
 .sd-fin-rail__btn svg {
-  width: 2.2cqw;
-  height: 2.2cqw;
+  width: 1.95cqw;
+  height: 1.95cqw;
 }
 
 .sd-fin-rail__btn.is-active {
@@ -874,7 +875,7 @@
 .sd-fin-main {
   display: flex;
   flex-direction: column;
-  gap: 1.8cqw;
+  gap: 1.2cqw;
   min-width: 0;
   height: 100%;
 }
@@ -883,17 +884,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.6cqw;
+  gap: 1.2cqw;
+  padding: 0 0.25cqw;
 }
 
 .sd-fin-brand {
   display: inline-flex;
   align-items: center;
-  gap: 1.3cqw;
+  gap: 1.1cqw;
 }
 
 .sd-fin-brand strong {
-  font-size: 2.5cqw;
+  font-size: 2.35cqw;
   font-weight: 700;
   color: #ffffff;
   letter-spacing: -0.02em;
@@ -901,36 +903,37 @@
 
 .sd-fin-brand em {
   font-style: normal;
-  font-size: 1.85cqw;
+  font-size: 1.7cqw;
   color: rgba(255, 255, 255, 0.48);
 }
 
 .sd-fin-row1 {
   display: grid;
-  grid-template-columns: 1.08fr 1fr;
-  gap: 1.8cqw;
-  flex: 1.05;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 1.25cqw;
+  flex: 1.08;
   min-height: 0;
 }
 
 .sd-fin-row2 {
   display: grid;
-  grid-template-columns: 0.72fr 1.36fr;
-  gap: 1.8cqw;
+  grid-template-columns: 0.68fr 1.44fr;
+  gap: 1.25cqw;
   flex: 1;
   min-height: 0;
 }
 
 .sd-fin-card {
   background: #13151a;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 2.4cqw;
-  padding: 2.2cqw 2.4cqw;
+  border: 0.75px solid rgba(255, 255, 255, 0.07);
+  border-radius: 2cqw;
+  padding: 1.75cqw 1.95cqw;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-width: 0;
   overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
 }
 
 .sd-fin-card--active {
@@ -1139,18 +1142,18 @@
   height: 1.25cqw;
 }
 
-/* iPhone Pro: diseño móvil fiel a CapitalPro Finanzas */
+/* iPhone Pro: diseño móvil fiel, compacto y limpio */
 .sd-phone__screen--fin {
   background: #0a0b0e !important;
-  gap: 3cqw;
-  padding: 5.2cqw 5.4cqw 5cqw !important;
+  gap: 2.6cqw;
+  padding: 4.5cqw 4.6cqw 4.2cqw !important;
 }
 
 .sd-ph-wallet {
   background: linear-gradient(150deg, #253118 0%, #192211 100%);
-  border: 1px solid rgba(165, 236, 109, 0.28);
-  border-radius: 6cqw;
-  padding: 5.2cqw 5.5cqw;
+  border: 0.75px solid rgba(165, 236, 109, 0.28);
+  border-radius: 5.2cqw;
+  padding: 4.4cqw 4.8cqw;
   text-align: left;
 }
 
@@ -1294,8 +1297,23 @@
 }
 #sdHeroStage[data-hero-theme="light"] .sd-fin-card {
   background: #ffffff;
-  border-color: #e4e7ee;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.045);
+  border-color: rgba(15, 23, 42, 0.08);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
+}
+#sdHeroStage[data-hero-theme="light"] .sd-fin-card--op.is-sync-flash {
+  box-shadow: 0 0 0 1.5px rgba(22, 163, 74, 0.35), 0 8px 20px -6px rgba(22, 163, 74, 0.2);
+}
+#sdHeroStage[data-hero-theme="light"] .sd-ph-verify {
+  background: #ffffff;
+  border: 0.75px solid rgba(15, 23, 42, 0.09);
+  border-radius: 5.2cqw;
+  padding: 4.4cqw;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+#sdHeroStage[data-hero-theme="light"] .sd-phone.is-verified .sd-ph-verify {
+  border-color: rgba(22, 163, 74, 0.38);
+  box-shadow: 0 6px 18px -6px rgba(22, 163, 74, 0.22);
 }
 #sdHeroStage[data-hero-theme="light"] .sd-fin-card--active {
   background: linear-gradient(145deg, #b5f280 0%, #9ce862 100%);
@@ -1580,6 +1598,10 @@
 .sd-seg__btn svg { width: 16px; height: 16px; }
 .sd-seg__btn:hover { color: #ffffff; }
 .sd-seg__btn.is-active { background: #a5ec6d; color: #0d2210; font-weight: 700; }
+.sd-seg__btn[data-system="suscripciones"].is-active { background: #818cf8; color: #0b0a22; }
+.sd-seg__btn[data-system="finanzas"].is-active { background: #a5ec6d; color: #0d2210; }
+.sd-seg__btn[data-system="pos"].is-active { background: #f59e0b; color: #1c1002; }
+.sd-seg__btn[data-system="citas"].is-active { background: #2dd4bf; color: #041d1c; }
 .sd-seg--compact .sd-seg__btn { padding: 9px 15px; font-size: 0.82rem; }
 .sd-seg--compact .sd-seg__btn.is-active { background: #ffffff; color: #080809; }
 
@@ -1794,6 +1816,87 @@
   --sn-ai-ink: #a5ec6d;
 }
 
+/* ============================================================
+   IDENTIDADES DE COLOR DIFERENCIADAS POR SISTEMA
+   Finanzas = Lima (#a5ec6d) | Suscripciones = Índigo (#818cf8)
+   Inventario = Ámbar (#f59e0b) | Clínica Odontológica = Turquesa (#2dd4bf)
+   ============================================================ */
+.demo-app-root[data-sys-accent="indigo"] {
+  --sn-lime: #818cf8;
+  --sn-lime-strong: #6366f1;
+  --sn-lime-ink: #0b0a22;
+  --sn-forest: #818cf8;
+  --sn-forest-ink: #0b0a22;
+  --sn-emerald: #6366f1;
+  --sn-hero-bg: linear-gradient(145deg, #1b1838 0%, #111024 100%);
+  --sn-hero-border: rgba(129, 140, 248, 0.34);
+  --sn-ai-bg: linear-gradient(135deg, #818cf8 0%, #6366f1 100%);
+  --sn-ai-ink: #0b0a22;
+}
+.demo-app-root[data-sys-accent="indigo"][data-demo-theme="light"] {
+  --sn-forest: #312e81;
+  --sn-forest-ink: #ffffff;
+  --sn-hero-bg: linear-gradient(145deg, #c7d2fe 0%, #a5b4fc 100%);
+  --sn-hero-border: #818cf8;
+  --sn-hero-ink: #1e1b4b;
+  --sn-bar-primary: #312e81;
+  --sn-ai-bg: linear-gradient(135deg, #312e81 0%, #4338ca 100%);
+  --sn-ai-ink: #e0e7ff;
+}
+
+.demo-app-root[data-sys-accent="amber"] {
+  --sn-lime: #f59e0b;
+  --sn-lime-strong: #fb923c;
+  --sn-lime-ink: #1d1002;
+  --sn-forest: #f59e0b;
+  --sn-forest-ink: #1d1002;
+  --sn-emerald: #ea580c;
+  --sn-hero-bg: linear-gradient(145deg, #271a0b 0%, #161008 100%);
+  --sn-hero-border: rgba(245, 158, 11, 0.34);
+  --sn-ai-bg: linear-gradient(135deg, #f59e0b 0%, #fb923c 100%);
+  --sn-ai-ink: #1d1002;
+}
+.demo-app-root[data-sys-accent="amber"][data-demo-theme="light"] {
+  --sn-forest: #78350f;
+  --sn-forest-ink: #ffffff;
+  --sn-hero-bg: linear-gradient(145deg, #fde68a 0%, #fcd34d 100%);
+  --sn-hero-border: #f59e0b;
+  --sn-hero-ink: #451a03;
+  --sn-bar-primary: #78350f;
+  --sn-ai-bg: linear-gradient(135deg, #78350f 0%, #b45309 100%);
+  --sn-ai-ink: #fef3c7;
+}
+
+.demo-app-root[data-sys-accent="teal"] {
+  --sn-lime: #2dd4bf;
+  --sn-lime-strong: #06b6d4;
+  --sn-lime-ink: #041d1c;
+  --sn-forest: #2dd4bf;
+  --sn-forest-ink: #041d1c;
+  --sn-emerald: #0d9488;
+  --sn-hero-bg: linear-gradient(145deg, #0d2728 0%, #08181a 100%);
+  --sn-hero-border: rgba(45, 212, 191, 0.34);
+  --sn-ai-bg: linear-gradient(135deg, #2dd4bf 0%, #06b6d4 100%);
+  --sn-ai-ink: #041d1c;
+}
+.demo-app-root[data-sys-accent="teal"][data-demo-theme="light"] {
+  --sn-forest: #115e59;
+  --sn-forest-ink: #ffffff;
+  --sn-hero-bg: linear-gradient(145deg, #99f6e4 0%, #5eead4 100%);
+  --sn-hero-border: #14b8a6;
+  --sn-hero-ink: #042f2e;
+  --sn-bar-primary: #115e59;
+  --sn-ai-bg: linear-gradient(135deg, #115e59 0%, #0f766e 100%);
+  --sn-ai-ink: #ccfbf1;
+}
+
+.demo-app-root[data-sys-accent="indigo"] .sn-active-badge { background: rgba(129, 140, 248, 0.16); border-color: rgba(129, 140, 248, 0.35); color: #a5b4fc; }
+.demo-app-root[data-sys-accent="amber"] .sn-active-badge { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.35); color: #fcd34d; }
+.demo-app-root[data-sys-accent="teal"] .sn-active-badge { background: rgba(45, 212, 191, 0.16); border-color: rgba(45, 212, 191, 0.35); color: #5eead4; }
+.demo-app-root[data-sys-accent="indigo"] .sn-hero-pct-pill { background: rgba(129, 140, 248, 0.22); color: #c7d2fe; }
+.demo-app-root[data-sys-accent="amber"] .sn-hero-pct-pill { background: rgba(245, 158, 11, 0.22); color: #fde68a; }
+.demo-app-root[data-sys-accent="teal"] .sn-hero-pct-pill { background: rgba(45, 212, 191, 0.22); color: #99f6e4; }
+
 .sn-shell {
   flex: 1;
   min-height: 0;
@@ -1924,32 +2027,89 @@
 .sd-device-frame.is-mobile .sn-ai-pill span { display: none; }
 .sd-device-frame.is-mobile .sn-ai-pill { width: 34px; padding: 0; justify-content: center; }
 
-/* Área scrollable interna */
+/* Área scrollable interna — aprovechamiento 100% del alto en portátil sin espacios vacíos */
 .sn-content {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 6px 18px 22px;
+  padding: 6px 18px 16px;
+  display: flex;
+  flex-direction: column;
   scrollbar-width: thin;
   scrollbar-color: var(--sn-border-strong) transparent;
 }
-.sd-device-frame.is-mobile .sn-content { padding: 4px 12px 16px; }
+.sd-device-frame.is-mobile .sn-content { padding: 4px 12px 84px; }
 
-/* Grid Bento asimétrico exacto (Main + Rail derecho en escritorio) */
+/* Grid Bento asimétrico 100% altura + alineación exacta inferior */
 .sn-home-bento {
+  flex: 1;
+  min-height: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 304px;
+  grid-template-columns: minmax(0, 1fr) 308px;
   gap: 14px;
   align-items: stretch;
 }
 .sd-device-frame.is-tablet .sn-home-bento,
-.sd-device-frame.is-mobile .sn-home-bento { grid-template-columns: minmax(0, 1fr); }
+.sd-device-frame.is-mobile .sn-home-bento { grid-template-columns: minmax(0, 1fr); min-height: auto; }
 
-.sn-bento-main, .sn-bento-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.sn-bento-main {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+  height: 100%;
+}
+.sd-device-frame.is-mobile .sn-bento-main { display: flex; flex-direction: column; height: auto; }
+
+.sn-bento-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; height: 100%; }
 .sn-bento-side > .sn-card { flex: 1; height: 100%; justify-content: flex-start; }
-.sn-side-scroll { flex: 1; overflow-y: auto; max-height: 365px; padding-right: 3px; display: flex; flex-direction: column; gap: 7px; }
+.sn-side-scroll { flex: 1; overflow-y: auto; min-height: 0; padding-right: 3px; display: flex; flex-direction: column; gap: 7px; }
 .sn-side-footer { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--sn-border); display: flex; flex-direction: column; gap: 7px; }
+
+/* Vistas secundarias (Cuentas, Clientes, Pagos, Agenda, Inventario, etc.) ocupando 100% del alto */
+.sn-tab-fill {
+  flex: 1;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sn-tab-fill > .sn-card { flex: 1; }
+.sn-tab-fill > .sn-cards-2 { flex: 1; align-content: stretch; }
+.sn-tab-fill > .sn-cards-2 > .sn-card { height: 100%; justify-content: space-between; }
+.sn-tab-fill > .sn-home-bento { flex: 1; min-height: 0; }
+.sn-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.sd-device-frame.is-mobile .sn-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sn-kpi-mini {
+  background: var(--sn-surface);
+  border: 1px solid var(--sn-border);
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.sn-kpi-mini small { font-size: 10.5px; color: var(--sn-muted); }
+.sn-kpi-mini strong { font-size: 18px; font-weight: 760; letter-spacing: -0.03em; color: var(--sn-text-strong); font-variant-numeric: tabular-nums; }
+.sn-kpi-mini b { color: var(--sn-lime); font-weight: 700; }
+
+/* Fila 2: 3 tarjetas Bento estiradas exactamente hasta el borde inferior */
+.sn-mid-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  height: 100%;
+  align-items: stretch;
+}
+.sn-mid-row > .sn-card {
+  height: 100%;
+  justify-content: space-between;
+}
 
 /* Tarjeta base .sn-card */
 .sn-card {
@@ -2071,10 +2231,9 @@
 .sn-hero-subtile div { display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 740; }
 .sn-hero-subtile svg { width: 13px; height: 13px; opacity: 0.76; }
 
-/* Fila 2: 3 tarjetas Bento */
-.sn-mid-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.sd-device-frame.is-tablet .sn-mid-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.sd-device-frame.is-mobile .sn-mid-row { grid-template-columns: minmax(0, 1fr); }
+/* Fila 2 responsive */
+.sd-device-frame.is-tablet .sn-mid-row { grid-template-columns: repeat(2, minmax(0, 1fr)); height: auto; }
+.sd-device-frame.is-mobile .sn-mid-row { grid-template-columns: minmax(0, 1fr); height: auto; }
 
 .sn-donut-box { position: relative; width: 112px; height: 112px; margin: 0 auto; display: grid; place-items: center; }
 .sn-donut-svg { width: 112px; height: 112px; }

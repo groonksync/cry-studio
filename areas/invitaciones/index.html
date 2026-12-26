@@ -21,9 +21,9 @@
   <link id="invTemplateFonts" href="https://fonts.googleapis.com/css2?family=Carattere&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=MonteCarlo&family=Newsreader:ital,wght@0,400;0,500;1,400&family=Parisienne&family=Spectral+SC:wght@500;600&display=swap" rel="stylesheet" media="print" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Carattere&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=MonteCarlo&family=Newsreader:ital,wght@0,400;0,500;1,400&family=Parisienne&family=Spectral+SC:wght@500;600&display=swap" rel="stylesheet" /></noscript>
 
-  <link rel="stylesheet" href="/src/styles.css?v=20261226v3" />
-  <link rel="stylesheet" href="/areas/invitaciones/invitaciones.css?v=20261226v4" />
-  <link rel="stylesheet" href="/areas/invitaciones/templates.css?v=20261226v3" />
+  <link rel="stylesheet" href="/src/styles.css?v=20261226v5" />
+  <link rel="stylesheet" href="/areas/invitaciones/invitaciones.css?v=20261226v5" />
+  <link rel="stylesheet" href="/areas/invitaciones/templates.css?v=20261226v5" />
 </head>
 <body class="studio-page inv-page">
 
@@ -91,23 +91,32 @@
 
       <div class="container inv-hero__grid">
         <div class="inv-hero__copy">
-          <span class="mono-label inv-eyebrow inv-anim inv-anim--1">SERVICIO EN BOLIVIA · PAGO ÚNICO</span>
-          <h1 class="inv-hero__title inv-anim inv-anim--2">Invitaciones digitales</h1>
-          <p class="inv-hero__desc inv-anim inv-anim--3">Diseños interactivos para celular con sobre y sello 3D, libro de cuento, música, mapas GPS, galería y pases con código QR listos para WhatsApp.</p>
+          <span class="mono-label inv-eyebrow inv-kicker-anim">SERVICIO EN BOLIVIA · PAGO ÚNICO</span>
+          <h1 class="inv-hero__title" id="invHeroTitle">Invitaciones digitales</h1>
+          <p class="inv-hero__desc inv-desc-anim">Diseños interactivos para celular con sobre y sello 3D, libro de cuento, música, mapas GPS, galería y pases con código QR listos para WhatsApp.</p>
 
           <div class="inv-hero__actions inv-anim inv-anim--4">
-            <a class="inv-btn inv-btn--wa" data-wa="Hola CRY Studio, quiero probar una invitación digital para mi evento. ¿Me muestran opciones y cómo personalizarla?">
+            <a class="inv-btn inv-btn--wa inv-hero-btn" data-wa="Hola CRY Studio, quiero probar una invitación digital para mi evento. ¿Me muestran opciones y cómo personalizarla?">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.22-3.74.98 1-3.64-.24-.37a9.88 9.88 0 0 1-1.52-5.25c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7c0 5.47-4.45 9.87-9.92 9.87Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
               <span>Quiero probar por WhatsApp</span>
             </a>
-            <a href="#catalogo" class="inv-btn inv-btn--outline">Ver diseños</a>
+            <a href="#catalogo" class="inv-btn inv-btn--outline inv-hero-btn">Ver diseños</a>
           </div>
 
-          <div class="inv-trust-pills inv-anim inv-anim--5" aria-label="Garantías del servicio">
-            <span>✓ Pagas al verla lista</span>
-            <span>✓ Entrega 24–48 h</span>
-            <span>✓ Envíos ilimitados</span>
-          </div>
+          <ul class="inv-trust-list" aria-label="Garantías del servicio">
+            <li style="--inv-ck: 320ms;">
+              <span class="inv-trust-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span><strong>Pagas al verla lista</strong> · sin anticipos ni sorpresas</span>
+            </li>
+            <li style="--inv-ck: 430ms;">
+              <span class="inv-trust-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span><strong>Entrega en 24–48 h</strong> · con cambios incluidos</span>
+            </li>
+            <li style="--inv-ck: 540ms;">
+              <span class="inv-trust-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span><strong>Envíos ilimitados</strong> · un solo enlace para WhatsApp</span>
+            </li>
+          </ul>
         </div>
 
         <!-- Columna derecha: Carrusel limpio con cuadros lisos -->
@@ -142,14 +151,26 @@
     </section>
 
     <!-- ======================================================
+         LIENZO AMBIENTAL CONTINUO GRIS DESENFOCADO (#catalogo -> #preguntas)
+         ====================================================== -->
+    <div class="inv-ambient-band">
+      <div class="inv-ambient" aria-hidden="true">
+        <div class="inv-ambient__sticky">
+          <img class="inv-ambient__media" src="/media/videos/fondos/fondo-invitaciones-gris-poster.jpg?v=20261226v5" width="640" height="360" alt="" decoding="async" loading="lazy" />
+          <video id="invAmbientVideo" class="inv-ambient__media inv-ambient__video" data-src="/media/videos/fondos/fondo-invitaciones-gris.mp4?v=20261226v5" muted loop playsinline preload="none"></video>
+          <div class="inv-ambient__overlay"></div>
+        </div>
+      </div>
+
+    <!-- ======================================================
          2. CATÁLOGO COMPLETO (16 DISEÑOS FIELES: 6 XV · 5 BAUTIZOS · 5 BODAS)
          ====================================================== -->
     <section class="inv-section inv-cv" id="catalogo" data-cry-reveal>
       <div class="container">
         <div class="inv-section__head inv-section__head--center">
-          <span class="mono-label inv-eyebrow">DEMOS INTERACTIVOS</span>
-          <h2 class="inv-section__title">Elige el diseño que va contigo</h2>
-          <p class="inv-section__sub" id="invGridSub">Toca el sello, abre el sobre y pruébala tal como la verán tus invitados en su teléfono.</p>
+          <span class="mono-label inv-eyebrow cry-reveal cry-reveal--up" style="--rv-delay: 0ms;">DEMOS INTERACTIVOS</span>
+          <h2 class="inv-section__title cry-reveal cry-reveal--title" style="--rv-delay: 70ms;">Elige el diseño que va contigo</h2>
+          <p class="inv-section__sub cry-reveal cry-reveal--up" style="--rv-delay: 140ms;" id="invGridSub">Toca el sello, abre el sobre y pruébala tal como la verán tus invitados en su teléfono.</p>
           <div class="inv-cat-switch inv-cat-switch--catalog" role="tablist" aria-label="Filtrar catálogo">
             <button type="button" class="inv-cat-btn is-active" role="tab" aria-selected="true" data-cat="xv">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l2.2 5.4L20 10.5l-4.4 3.8 1.3 5.7L12 17l-4.9 3 1.3-5.7L4 10.5l5.8-2.1L12 3Z"/></svg>
@@ -177,12 +198,12 @@
     <!-- ======================================================
          3. PAGO ÚNICO + TODO INCLUIDO SIN LETRAS CHIQUITAS (UNIFICADO)
          ====================================================== -->
-    <section class="inv-section inv-section--alt inv-cv" id="precios">
+    <section class="inv-section inv-section--alt inv-cv" id="precios" data-cry-reveal>
       <div class="container">
         <div class="inv-section__head inv-section__head--center">
-          <span class="mono-label inv-eyebrow">PRECIOS EN BOLIVIA · SIN ANTICIPO</span>
-          <h2 class="inv-section__title">Pago único, sin mensualidades</h2>
-          <p class="inv-section__sub">No pagas nada hasta ver tu invitación personalizada lista. Elige el nivel que mejor se adapta a tu evento.</p>
+          <span class="mono-label inv-eyebrow cry-reveal cry-reveal--up" style="--rv-delay: 0ms;">PRECIOS EN BOLIVIA · SIN ANTICIPO</span>
+          <h2 class="inv-section__title cry-reveal cry-reveal--title" style="--rv-delay: 70ms;">Pago único, sin mensualidades</h2>
+          <p class="inv-section__sub cry-reveal cry-reveal--up" style="--rv-delay: 140ms;">No pagas nada hasta ver tu invitación personalizada lista. Elige el nivel que mejor se adapta a tu evento.</p>
         </div>
 
         <div class="inv-pricing-grid" id="invPricingGrid"></div>
@@ -250,12 +271,12 @@
     <!-- ======================================================
          4. PASES CON QR — MOCKUP REAL IPHONE PRO (NANO BANANA 3)
          ====================================================== -->
-    <section class="inv-section inv-cv" id="pases">
+    <section class="inv-section inv-cv" id="pases" data-cry-reveal>
       <div class="container">
         <div class="inv-section__head inv-section__head--center">
-          <span class="mono-label inv-eyebrow">PASES CON QR</span>
-          <h2 class="inv-section__title">Cada invitado con su pase, sin listas en papel</h2>
-          <p class="inv-section__sub">Así funciona de principio a fin, en 4 pasos.</p>
+          <span class="mono-label inv-eyebrow cry-reveal cry-reveal--up" style="--rv-delay: 0ms;">PASES CON QR</span>
+          <h2 class="inv-section__title cry-reveal cry-reveal--title" style="--rv-delay: 70ms;">Cada invitado con su pase, sin listas en papel</h2>
+          <p class="inv-section__sub cry-reveal cry-reveal--up" style="--rv-delay: 140ms;">Así funciona de principio a fin, en 4 pasos.</p>
         </div>
 
         <div class="qr-flow" id="qrFlow">
@@ -469,11 +490,11 @@
     <!-- ======================================================
          5. TU INVITACIÓN LISTA EN 3 PASOS
          ====================================================== -->
-    <section class="inv-section inv-section--alt inv-cv" id="como-funciona">
+    <section class="inv-section inv-section--alt inv-cv" id="como-funciona" data-cry-reveal>
       <div class="container">
         <div class="inv-section__head inv-section__head--center">
-          <span class="mono-label inv-eyebrow">CÓMO FUNCIONA</span>
-          <h2 class="inv-section__title">Tu invitación lista en 3 pasos</h2>
+          <span class="mono-label inv-eyebrow cry-reveal cry-reveal--up" style="--rv-delay: 0ms;">CÓMO FUNCIONA</span>
+          <h2 class="inv-section__title cry-reveal cry-reveal--title" style="--rv-delay: 70ms;">Tu invitación lista en 3 pasos</h2>
         </div>
 
         <ol class="inv-steps-row">
@@ -499,11 +520,11 @@
     <!-- ======================================================
          6. PREGUNTAS FRECUENTES + CTA FINAL
          ====================================================== -->
-    <section class="inv-section inv-cv" id="preguntas">
+    <section class="inv-section inv-cv" id="preguntas" data-cry-reveal>
       <div class="container inv-faq-wrap">
         <div class="inv-section__head inv-section__head--center">
-          <span class="mono-label inv-eyebrow">PREGUNTAS FRECUENTES</span>
-          <h2 class="inv-section__title">Resolvemos tus dudas antes de empezar</h2>
+          <span class="mono-label inv-eyebrow cry-reveal cry-reveal--up" style="--rv-delay: 0ms;">PREGUNTAS FRECUENTES</span>
+          <h2 class="inv-section__title cry-reveal cry-reveal--title" style="--rv-delay: 70ms;">Resolvemos tus dudas antes de empezar</h2>
         </div>
 
         <div class="inv-faq" id="invFaq">
@@ -540,6 +561,7 @@
         </div>
       </div>
     </section>
+    </div><!-- /.inv-ambient-band -->
   </main>
 
   <!-- ======================================================
@@ -610,9 +632,9 @@
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.22-3.74.98 1-3.64-.24-.37a9.88 9.88 0 0 1-1.52-5.25c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7c0 5.47-4.45 9.87-9.92 9.87Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
   </a>
 
-  <script src="/areas/invitaciones/data.js?v=20261226v3" defer></script>
-  <script src="/areas/invitaciones/engines.js?v=20261226v3" defer></script>
-  <script src="/areas/invitaciones/invitaciones.js?v=20261226v3" defer></script>
-  <script src="/src/wa-widget.js?v=20261226v3" defer></script>
+  <script src="/areas/invitaciones/data.js?v=20261226v5" defer></script>
+  <script src="/areas/invitaciones/engines.js?v=20261226v5" defer></script>
+  <script src="/areas/invitaciones/invitaciones.js?v=20261226v5" defer></script>
+  <script src="/src/wa-widget.js?v=20261226v5" defer></script>
 </body>
 </html>
