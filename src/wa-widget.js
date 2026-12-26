@@ -52,6 +52,97 @@
     });
   }
 
+  // ============================================================
+  // SKELETON LOADER GLOBAL (5 MÓDULOS · SHIMMER 60FPS CON FAILSAFE)
+  // ============================================================
+  const initCrySkeletons = () => {
+    const hosts = document.querySelectorAll('[data-skel-host]');
+    hosts.forEach((host) => {
+      const markReady = () => {
+        if (host.classList.contains('is-skel-ready')) return;
+        host.classList.add('is-skel-ready');
+      };
+
+      const mode = host.getAttribute('data-skel-host') || 'media';
+      if (mode === 'iframe') {
+        const iframe = host.querySelector('iframe');
+        if (iframe) {
+          iframe.addEventListener('load', markReady);
+        }
+        return;
+      }
+
+      if (mode === 'dom') {
+        const checkDom = () => {
+          const targetId = host.getAttribute('data-skel-target');
+          const el = targetId ? document.getElementById(targetId) : host;
+          if (el && el.children.length > 0 && !el.querySelector(':scope > .cry-skel-layer:only-child')) {
+            requestAnimationFrame(markReady);
+            return true;
+          }
+          return false;
+        };
+        if (!checkDom()) {
+          const mo = new MutationObserver(() => {
+            if (checkDom()) mo.disconnect();
+          });
+          mo.observe(host, { childList: true, subtree: true });
+          setTimeout(() => {
+            mo.disconnect();
+            markReady();
+          }, 1500);
+        }
+        return;
+      }
+
+      // Modo media: espera a la primera imagen o video clave dentro del host
+      const imgs = Array.from(host.querySelectorAll('img')).filter((img) => !img.closest('.cry-skel-layer'));
+      if (imgs.length === 0) {
+        requestAnimationFrame(markReady);
+        return;
+      }
+
+      let pending = 0;
+      const doneOne = () => {
+        pending -= 1;
+        if (pending <= 0) markReady();
+      };
+
+      imgs.forEach((img) => {
+        if (img.complete && img.naturalWidth > 0) return;
+        pending += 1;
+        img.addEventListener('load', doneOne, { once: true });
+        img.addEventListener('error', doneOne, { once: true });
+      });
+
+      if (pending === 0) {
+        requestAnimationFrame(markReady);
+      } else {
+        setTimeout(markReady, 1600);
+      }
+    });
+
+    // Reactivar skeleton al abrir o cambiar el iframe del modal de Diseño Web
+    const previewFrame = document.getElementById('webPreviewFrame');
+    if (previewFrame) {
+      const frameHost = previewFrame.closest('[data-skel-host="iframe"]');
+      if (frameHost) {
+        document.querySelectorAll('[data-preview-project]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            frameHost.classList.remove('is-skel-ready');
+            setTimeout(() => frameHost.classList.add('is-skel-ready'), 2600);
+          });
+        });
+      }
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCrySkeletons, { once: true });
+  } else {
+    initCrySkeletons();
+  }
+
   const floatBtn = document.querySelector('.wa-float, .g1-wa-float-pill, .sd-wa-float-pill');
   if (!floatBtn) return;
 

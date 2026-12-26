@@ -19,8 +19,8 @@
   <link rel="preload" as="image" href="/areas/google-one/media/macbook-frontal-lid.webp?v=20261216c" fetchpriority="high" />
   <link rel="preload" as="image" href="/areas/google-one/media/iphone-pro-spaceblack.webp?v=20261216c" fetchpriority="high" />
   <link rel="preload" as="image" href="/areas/google-one/media/google-one-screen-logo.webp?v=20261215n" />
-  <link rel="stylesheet" href="/src/styles.css?v=20261225opt2" />
-  <link rel="stylesheet" href="/areas/google-one/google-one.css?v=20261225mob" />
+  <link rel="stylesheet" href="/src/styles.css?v=20261225opt3" />
+  <link rel="stylesheet" href="/areas/google-one/google-one.css?v=20261225opt3" />
 </head>
 <body class="studio-page g1-page">
 
@@ -121,7 +121,8 @@
               </div>
 
               <!-- Capa delantera 3D: MacBook Pro frontal en Space Black -->
-              <div class="g1-mac-rig g1-pullback">
+              <div class="g1-mac-rig g1-pullback cry-skel-host" data-skel-host="media">
+                <div class="cry-skel-layer cry-skel-box" style="border-radius: 22px;" aria-hidden="true"></div>
                 <img class="g1-mac-base-4k" src="/areas/google-one/media/macbook-frontal-base.webp?v=20261216c" alt="MacBook Pro Space Black activando Google One AI Pro" fetchpriority="high" decoding="sync" />
 
                 <div class="g1-lid-pivot" id="g1LidPivot">
@@ -494,7 +495,7 @@
             </div>
           </div>
 
-          <!-- BLOQUE INTERACTIVO DE ACTIVACIÓN EN 3 PASOS CON ICONOS 3D NANO BANANA 3 -->
+          <!-- BLOQUE INTERACTIVO DE ACTIVACIÓN EN 3 PASOS CON ICONOS PLANOS (FLAT) -->
           <div class="g1-summary-glass" id="activacion">
             <div class="g1-summary-glass__head">
               <div>
@@ -509,8 +510,13 @@
 
             <div class="g1-steps-showcase" id="g1InteractiveSteps">
               <article class="g1-step-card is-active" data-step-card tabindex="0">
-                <div class="g1-step-card__media">
-                  <img src="/areas/google-one/iconos/step-01-gmail.webp?v=20261216f" alt="Envíanos tu correo Gmail por WhatsApp" width="96" height="96" loading="lazy" decoding="async" />
+                <div class="g1-step-card__media g1-step-card__media--flat g1-flat--blue" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none">
+                    <rect x="6" y="11" width="36" height="26" rx="4" fill="#4285F4"/>
+                    <path d="M6 15.5 24 27.5 42 15.5V15a4 4 0 0 0-4-4H10a4 4 0 0 0-4 4v.5Z" fill="#EA4335"/>
+                    <path d="M6 15.5 18.5 24 6 34.5V15.5Z" fill="#FBBC05"/>
+                    <path d="M42 15.5 29.5 24 42 34.5V15.5Z" fill="#34A853"/>
+                  </svg>
                 </div>
                 <span class="g1-step-card__num">PASO 01</span>
                 <h4 class="g1-step-card__title">Envíanos tu Gmail</h4>
@@ -518,8 +524,13 @@
               </article>
 
               <article class="g1-step-card" data-step-card tabindex="0">
-                <div class="g1-step-card__media">
-                  <img src="/areas/google-one/iconos/step-02-invite.webp?v=20261216f" alt="Acepta la invitación oficial de Google" width="96" height="96" loading="lazy" decoding="async" />
+                <div class="g1-step-card__media g1-step-card__media--flat g1-flat--green" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none">
+                    <rect x="7" y="13" width="34" height="24" rx="4" fill="#34A853"/>
+                    <path d="M11 17h26v16H11V17Z" fill="#0F172A"/>
+                    <rect x="13" y="9" width="22" height="19" rx="3" fill="#FFFFFF"/>
+                    <path d="m19.5 18.5 3.2 3.2 6.3-6.4" stroke="#34A853" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
                 </div>
                 <span class="g1-step-card__num">PASO 02</span>
                 <h4 class="g1-step-card__title">Acepta la invitación oficial</h4>
@@ -527,8 +538,19 @@
               </article>
 
               <article class="g1-step-card" data-step-card tabindex="0">
-                <div class="g1-step-card__media">
-                  <img src="/areas/google-one/iconos/step-03-qr.webp?v=20261216f" alt="Verifica tus 5 TB y paga por QR" width="96" height="96" loading="lazy" decoding="async" />
+                <div class="g1-step-card__media g1-step-card__media--flat g1-flat--amber" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none">
+                    <rect x="8" y="8" width="13" height="13" rx="2.5" fill="#4285F4"/>
+                    <rect x="11.5" y="11.5" width="6" height="6" rx="1" fill="#0B0D12"/>
+                    <rect x="27" y="8" width="13" height="13" rx="2.5" fill="#EA4335"/>
+                    <rect x="30.5" y="11.5" width="6" height="6" rx="1" fill="#0B0D12"/>
+                    <rect x="8" y="27" width="13" height="13" rx="2.5" fill="#FBBC05"/>
+                    <rect x="11.5" y="30.5" width="6" height="6" rx="1" fill="#0B0D12"/>
+                    <rect x="27" y="27" width="5" height="5" rx="1" fill="#34A853"/>
+                    <rect x="35" y="27" width="5" height="5" rx="1" fill="#34A853"/>
+                    <rect x="27" y="35" width="5" height="5" rx="1" fill="#34A853"/>
+                    <rect x="35" y="35" width="5" height="5" rx="1" fill="#34A853"/>
+                  </svg>
                 </div>
                 <span class="g1-step-card__num">PASO 03</span>
                 <h4 class="g1-step-card__title">Verifica y paga por QR</h4>
@@ -590,7 +612,7 @@
   </a>
 
   <script src="/src/studio-pages.js?v=20261225opt" defer></script>
-  <script src="/src/wa-widget.js?v=20261225opt2" defer></script>
+  <script src="/src/wa-widget.js?v=20261225opt3" defer></script>
   <script src="/areas/google-one/google-one.js?v=20261216f" defer></script>
 </body>
 </html>

@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="/media/imagenes/miniaturas/urbanizacion-laurita-poster-sm.jpg?v=20261225opt2" fetchpriority="high" />
-  <link rel="stylesheet" href="/src/styles.css?v=20261225opt2" />
+  <link rel="stylesheet" href="/src/styles.css?v=20261225opt3" />
   <link rel="stylesheet" href="/areas/edicion-de-video/coverflow.css?v=20261225opt2" />
 </head>
 <body>
@@ -104,8 +104,13 @@
           <p class="hero-desc" id="heroDesc">Trazado aéreo 3D de manzanas y lotes con tipografía comercial</p>
         </div>
 
-        <!-- Escenario Coverflow 3D (5 reels en perspectiva) -->
-        <div class="cf-stage" id="coverflowStage">
+        <!-- Escenario Coverflow 3D (5 reels en perspectiva) con Skeleton Loader inicial -->
+        <div class="cf-stage cry-skel-host" id="coverflowStage" data-skel-host="dom" data-skel-target="coverflowTrack">
+          <div class="cry-skel-layer cry-skel-coverflow" aria-hidden="true">
+            <div class="cry-skel-card cry-skel-card--side"></div>
+            <div class="cry-skel-card cry-skel-card--main"></div>
+            <div class="cry-skel-card cry-skel-card--side"></div>
+          </div>
           <button type="button" class="cf-arrow cf-arrow--prev" id="reelPrev" aria-label="Video anterior">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
           </button>
@@ -460,6 +465,6 @@
   </a>
 
   <script src="/areas/edicion-de-video/app.js?v=20261225opt2" defer></script>
-  <script src="/src/wa-widget.js?v=20261225opt2" defer></script>
+  <script src="/src/wa-widget.js?v=20261225opt3" defer></script>
 </body>
 </html>

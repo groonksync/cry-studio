@@ -51,35 +51,44 @@
   };
 
   /* ============================================================
-     1. ANIMACIÓN SINCRONIZADA MACBOOK (EJECUCIÓN) ↔ IPHONE (VERIFICACIÓN)
+     1. ANIMACIÓN SINCRONIZADA MACBOOK ↔ IPHONE (CAPITALPRO FINANZAS REAL)
      ============================================================ */
   const HERO_SCENARIOS = [
     {
       app: 'CapitalPro',
-      module: 'Finanzas',
+      module: 'Cartera Comercial',
       task: 'Registrando cobro de cuota',
       amount: 'Bs. 3.720',
+      totalBefore: 'Bs. 24.680',
+      totalAfter: 'Bs. 28.400',
+      capital: 'Bs. 118.500',
       client: 'Jorge Benítez · Cuota #6',
       phoneSub: 'Jorge Benítez · #RC-885',
       phoneFoot: 'Recibo PDF verificado'
     },
     {
-      app: 'NubePass',
-      module: 'Suscripciones',
-      task: 'Renovando suscripción mensual',
-      amount: 'Bs. 30',
-      client: 'Valeria Mendoza · Grupo Norte',
-      phoneSub: 'Grupo Norte · +1 mes',
-      phoneFoot: 'Aviso WhatsApp listo'
-    },
-    {
       app: 'CapitalPro',
-      module: 'Finanzas',
+      module: 'Cartera Comercial',
       task: 'Aprobando nuevo préstamo',
       amount: 'Bs. 24.500',
+      totalBefore: 'Bs. 28.400',
+      totalAfter: 'Bs. 28.400',
+      capital: 'Bs. 143.000',
       client: 'Inversiones Andina · 12 cuotas',
       phoneSub: 'Cronograma 12 cuotas',
       phoneFoot: 'Contrato sincronizado'
+    },
+    {
+      app: 'CapitalPro',
+      module: 'Cartera Comercial',
+      task: 'Liquidando interés mensual',
+      amount: 'Bs. 1.950',
+      totalBefore: 'Bs. 28.400',
+      totalAfter: 'Bs. 30.350',
+      capital: 'Bs. 143.000',
+      client: 'Clínica Sur SRL · Cuota #4',
+      phoneSub: 'Clínica Sur · #RC-886',
+      phoneFoot: 'Saldo actualizado en vivo'
     }
   ];
 
@@ -103,6 +112,8 @@
     const macState = document.getElementById('sdMacState');
     const macTask = document.getElementById('sdMacTaskLabel');
     const macAmt = document.getElementById('sdMacAmount');
+    const macTotal = document.getElementById('sdMacTotal');
+    const macCap = document.getElementById('sdMacCapital');
     const macCli = document.getElementById('sdMacClient');
     const macStep = document.getElementById('sdMacStepText');
     const macPct = document.getElementById('sdMacPct');
@@ -115,17 +126,20 @@
     const phApp = document.getElementById('sdPhoneApp');
     const phState = document.getElementById('sdPhoneState');
     const phAmt = document.getElementById('sdPhoneAmount');
+    const phTotal = document.getElementById('sdPhoneTotal');
     const phSub = document.getElementById('sdPhoneSub');
     const phFoot = document.getElementById('sdPhoneFoot');
 
     if (!macFill || !phone) return;
 
-    // Fase 0: Preparar operación en MacBook, iPhone en espera
+    // Fase 0: Preparar operación en MacBook (CapitalPro Finanzas), iPhone en espera
     if (macApp) macApp.textContent = sc.app;
     if (macMod) macMod.textContent = sc.module;
     if (macState) { macState.textContent = 'Ejecutando'; macState.classList.remove('is-done'); }
     if (macTask) macTask.textContent = sc.task;
     if (macAmt) macAmt.textContent = sc.amount;
+    if (macTotal) macTotal.textContent = sc.totalBefore;
+    if (macCap) macCap.textContent = sc.capital;
     if (macCli) macCli.textContent = sc.client;
     if (macStep) macStep.textContent = 'Validando datos…';
     if (macPct) macPct.textContent = '18%';
@@ -136,6 +150,7 @@
     if (phApp) phApp.textContent = sc.app;
     if (phState) phState.textContent = 'Recibiendo…';
     if (phAmt) phAmt.textContent = sc.amount;
+    if (phTotal) phTotal.textContent = sc.totalBefore;
     if (phSub) phSub.textContent = sc.phoneSub;
     if (phFoot) phFoot.textContent = 'Esperando confirmación';
 
@@ -166,10 +181,12 @@
       if (macStep) macStep.textContent = 'Completado y sincronizado';
       if (macPct) macPct.textContent = '100%';
       macFill.style.width = '100%';
+      if (macTotal) macTotal.textContent = sc.totalAfter;
       if (macState) { macState.textContent = 'Completado'; macState.classList.add('is-done'); }
 
       phone.classList.add('is-verified');
       if (phState) phState.textContent = 'Verificado';
+      if (phTotal) phTotal.textContent = sc.totalAfter;
       if (phFoot) phFoot.textContent = sc.phoneFoot;
     }, 1700));
 

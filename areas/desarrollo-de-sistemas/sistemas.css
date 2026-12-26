@@ -773,6 +773,447 @@
 }
 
 .sd-hero-footer { display: flex; justify-content: center; margin-top: -6px; }
+
+/* ============================================================
+   HERO MACBOOK + IPHONE: INTERFAZ FIEL A CAPITALPRO FINANZAS (BENTO + LIMA)
+   ============================================================ */
+.sd-mac-screen--fin {
+  padding: 2.2cqw !important;
+  background: #0a0b0e !important;
+}
+
+.sd-fin-app {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 7.4cqw minmax(0, 1fr);
+  gap: 2cqw;
+  text-align: left;
+}
+
+.sd-fin-rail {
+  background: #111317;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 2.4cqw;
+  padding: 1.8cqw 1cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8cqw;
+}
+
+.sd-fin-rail__logo {
+  width: 4.4cqw;
+  height: 4.4cqw;
+  border-radius: 1.3cqw;
+  background: #a5ec6d;
+  color: #0b1606;
+  font-size: 2.4cqw;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.6cqw;
+}
+
+.sd-fin-rail__btn {
+  width: 4.2cqw;
+  height: 4.2cqw;
+  border-radius: 1.3cqw;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.sd-fin-rail__btn svg {
+  width: 2.2cqw;
+  height: 2.2cqw;
+}
+
+.sd-fin-rail__btn.is-active {
+  background: rgba(165, 236, 109, 0.16);
+  color: #a5ec6d;
+}
+
+.sd-fin-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8cqw;
+  min-width: 0;
+  height: 100%;
+}
+
+.sd-fin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6cqw;
+}
+
+.sd-fin-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.3cqw;
+}
+
+.sd-fin-brand strong {
+  font-size: 2.5cqw;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.sd-fin-brand em {
+  font-style: normal;
+  font-size: 1.85cqw;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.sd-fin-row1 {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 1.8cqw;
+  flex: 1.05;
+  min-height: 0;
+}
+
+.sd-fin-row2 {
+  display: grid;
+  grid-template-columns: 0.72fr 1.36fr;
+  gap: 1.8cqw;
+  flex: 1;
+  min-height: 0;
+}
+
+.sd-fin-card {
+  background: #13151a;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 2.4cqw;
+  padding: 2.2cqw 2.4cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.sd-fin-card--active {
+  background: linear-gradient(145deg, #253118 0%, #192211 100%);
+  border-color: rgba(165, 236, 109, 0.28);
+}
+
+.sd-fin-bal-top,
+.sd-fin-act-head,
+.sd-fin-op-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1cqw;
+}
+
+.sd-fin-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8cqw;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.45cqw 0.7cqw;
+  border-radius: 999px;
+}
+
+.sd-fin-pills i {
+  font-style: normal;
+  font-size: 1.45cqw;
+  font-weight: 700;
+  color: #0b1606;
+  background: #ffffff;
+  padding: 0.25cqw 1cqw;
+  border-radius: 999px;
+}
+
+.sd-fin-pills b {
+  font-size: 1.45cqw;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.55);
+  padding: 0 0.5cqw;
+}
+
+.sd-fin-mini-meta {
+  font-size: 1.5cqw;
+  color: rgba(255, 255, 255, 0.45);
+  white-space: nowrap;
+}
+
+.sd-fin-kicker {
+  font-size: 1.65cqw;
+  color: rgba(255, 255, 255, 0.54);
+  line-height: 1.15;
+}
+
+.sd-fin-kicker--oliva {
+  color: rgba(226, 248, 206, 0.72);
+}
+
+.sd-fin-big {
+  font-size: 4.2cqw;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+  line-height: 1.02;
+}
+
+.sd-fin-big--oliva {
+  color: #e9f9d6;
+}
+
+.sd-fin-acts {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+}
+
+.sd-fin-act {
+  font-size: 1.55cqw;
+  font-weight: 700;
+  padding: 0.65cqw 1.5cqw;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.sd-fin-act--pri {
+  background: #ffffff;
+  color: #0a0b0e;
+}
+
+.sd-fin-act--ok {
+  background: rgba(30, 169, 82, 0.22);
+  color: #6ee7b7;
+  border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+.sd-fin-badge-lime {
+  font-size: 1.4cqw;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #a5ec6d;
+}
+
+.sd-fin-pct-pill {
+  font-size: 1.45cqw;
+  font-weight: 700;
+  color: #0b1606;
+  background: #a5ec6d;
+  padding: 0.35cqw 1.1cqw;
+  border-radius: 999px;
+}
+
+.sd-fin-subtiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1cqw;
+}
+
+.sd-fin-subtiles span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(0, 0, 0, 0.24);
+  border-radius: 1.2cqw;
+  padding: 0.7cqw 1.2cqw;
+  font-size: 1.5cqw;
+  color: rgba(233, 249, 214, 0.78);
+}
+
+.sd-fin-subtiles b {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.sd-fin-card--donut {
+  align-items: center;
+  text-align: center;
+}
+
+.sd-fin-donut-wrap {
+  position: relative;
+  width: 11.5cqw;
+  height: 11.5cqw;
+  display: grid;
+  place-items: center;
+}
+
+.sd-fin-donut-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sd-fin-donut-val {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.sd-fin-donut-val strong {
+  font-size: 2.6cqw;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.sd-fin-donut-val span {
+  font-size: 1.35cqw;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.sd-fin-op-client {
+  font-size: 2.05cqw;
+  font-weight: 600;
+  color: #ffffff;
+  margin-top: 0.4cqw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sd-fin-op-amt {
+  font-size: 2.9cqw;
+  font-weight: 800;
+  color: #a5ec6d;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.sd-fin-op-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4cqw;
+}
+
+.sd-fin-op-steps .sd-ml-step {
+  font-size: 1.65cqw;
+  gap: 0.9cqw;
+}
+
+.sd-fin-op-steps .sd-ml-step i {
+  width: 1.25cqw;
+  height: 1.25cqw;
+}
+
+/* iPhone Pro: diseño móvil fiel a CapitalPro Finanzas */
+.sd-phone__screen--fin {
+  background: #0a0b0e !important;
+  gap: 3cqw;
+  padding: 5.2cqw 5.4cqw 5cqw !important;
+}
+
+.sd-ph-wallet {
+  background: linear-gradient(150deg, #253118 0%, #192211 100%);
+  border: 1px solid rgba(165, 236, 109, 0.28);
+  border-radius: 6cqw;
+  padding: 5.2cqw 5.5cqw;
+  text-align: left;
+}
+
+.sd-ph-wallet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2.4cqw;
+}
+
+.sd-ph-wallet__head span {
+  font-size: 3.6cqw;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #a5ec6d;
+}
+
+.sd-ph-wallet__head b {
+  font-size: 3.5cqw;
+  font-weight: 700;
+  color: #0b1606;
+  background: #a5ec6d;
+  padding: 0.8cqw 2.4cqw;
+  border-radius: 999px;
+}
+
+.sd-ph-wallet__lbl {
+  font-size: 4cqw;
+  color: rgba(233, 249, 214, 0.72);
+}
+
+.sd-ph-wallet__val {
+  font-size: 9.2cqw;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  line-height: 1.08;
+  margin-top: 0.6cqw;
+}
+
+.sd-ph-verify {
+  background: #13151a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6cqw;
+  padding: 5cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 3.2cqw;
+  text-align: left;
+}
+
+.sd-ph-verify__row {
+  display: flex;
+  align-items: center;
+  gap: 4cqw;
+}
+
+.sd-phone__ring--sm {
+  width: 16cqw !important;
+  height: 16cqw !important;
+  flex-shrink: 0;
+}
+
+.sd-phone__ring--sm .sd-phone__check {
+  width: 7.5cqw !important;
+  height: 7.5cqw !important;
+}
+
+.sd-ph-verify__meta {
+  min-width: 0;
+}
+
+.sd-phone__amount--sm {
+  font-size: 8.2cqw !important;
+  margin-top: 1cqw;
+}
+
+.sd-ph-nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5cqw;
+  padding: 2.2cqw;
+  border-radius: 999px;
+  background: #13151a;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  text-align: center;
+}
+
+.sd-ph-nav span {
+  font-size: 3.6cqw;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 1.8cqw 0;
+  border-radius: 999px;
+}
+
+.sd-ph-nav span.is-on {
+  background: rgba(165, 236, 109, 0.16);
+  color: #a5ec6d;
+}
 .sd-hint-link {
   display: inline-flex;
   align-items: center;
