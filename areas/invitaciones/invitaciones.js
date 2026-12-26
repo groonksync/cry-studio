@@ -142,32 +142,46 @@
           }, 260));
 
           if (tpl.id === 'lidia-xv') {
-            // Simulación humana: tocar sello dorado -> abrir sobre -> recorrer portada, fecha, itinerario y fotos
+            // Simulación humana pausada: tocar sello -> esperar apertura completa del sobre
+            // + transición completa de textos de portada + 1.2s de pausa antes de desplazar cada sección
+            let tourStarted = false;
+            const runScrollSequence = () => {
+              if (tourStarted || !liveWrap.isConnected) return;
+              tourStarted = true;
+              const scrollStops = [440, 1020, 1660, 2320, 2980];
+              // Esperar 4.2s tras abrirse el sobre (3.0s animación caligráfica del hero + 1.2s lectura)
+              const heroHoldMs = 4200;
+              const stepGapMs = 4200; // ~1.0s scroll + ~2.0s transiciones GSAP + ~1.2s pausa
+
+              scrollStops.forEach((y, i) => {
+                autoTimers.push(setTimeout(() => {
+                  try { win.scrollTo({ top: y, behavior: 'smooth' }); } catch {}
+                }, heroHoldMs + i * stepGapMs));
+              });
+
+              autoTimers.push(setTimeout(() => {
+                if (heroInView && !document.hidden && (!viewer || viewer.hidden)) mountIframeTour();
+              }, heroHoldMs + scrollStops.length * stepGapMs + 2200));
+            };
+
+            doc.addEventListener('sobreSelloAbierto', runScrollSequence, { once: true });
+
             autoTimers.push(setTimeout(() => {
               triggerTapPulse(tapEl, 53);
               const sealBtn = doc.querySelector('.seal-button, #sobre-sello button');
               if (sealBtn) sealBtn.click();
               silenceDocumentAudio(doc);
-            }, 1100));
-
-            const scrollStops = [420, 980, 1620, 2280, 2940];
-            scrollStops.forEach((y, i) => {
-              autoTimers.push(setTimeout(() => {
-                try { win.scrollTo({ top: y, behavior: 'smooth' }); } catch {}
-              }, 3600 + i * 2300));
-            });
-
-            autoTimers.push(setTimeout(() => {
-              if (heroInView && !document.hidden && (!viewer || viewer.hidden)) mountIframeTour();
-            }, 3600 + scrollStops.length * 2300 + 1800));
+              // Respaldo por si el evento ya ocurrió o prefers-reduced-motion está activo
+              autoTimers.push(setTimeout(runScrollSequence, 3300));
+            }, 1400));
           } else {
-            // Estela Libro 3D: esperar carga -> tocar portada -> pasar 5 páginas suavemente -> reiniciar
+            // Estela Libro 3D: esperar carga -> tocar portada -> esperar apertura completa + 1.2s -> pasar 5 páginas pausadamente
             autoTimers.push(setTimeout(() => {
               triggerTapPulse(tapEl, 76);
               const cover = doc.getElementById('libroTapa');
               if (cover) cover.click();
               silenceDocumentAudio(doc);
-            }, 1300));
+            }, 1600));
 
             for (let p = 0; p < 5; p++) {
               autoTimers.push(setTimeout(() => {
@@ -175,19 +189,19 @@
                 const next = doc.getElementById('btnNext');
                 if (next) next.click();
                 silenceDocumentAudio(doc);
-              }, 3500 + p * 2500));
+              }, 5200 + p * 4000));
             }
 
             autoTimers.push(setTimeout(() => {
               if (heroInView && !document.hidden && (!viewer || viewer.hidden)) mountIframeTour();
-            }, 3500 + 5 * 2500 + 1800));
+            }, 5200 + 5 * 4000 + 2200));
           }
         }, { once: true });
       };
 
       autoTimers.push(setTimeout(mountIframeTour, 320));
     } else if (window.CRYEngines && typeof window.CRYEngines.mountLiveDemo === 'function') {
-      // Auto-tour humano para las demás plantillas basadas en CRYEngines
+      // Auto-tour humano pausado para las demás plantillas basadas en CRYEngines
       const mountEngineTour = () => {
         if (!liveWrap.isConnected) return;
         liveWrap.innerHTML = '';
@@ -204,19 +218,19 @@
           triggerTapPulse(tapEl, 56);
           const trigger = box.querySelector('button, [data-open], .env-seal, .book-cover-btn');
           if (trigger) trigger.click();
-        }, 1500));
+        }, 1600));
 
         const stops = [340, 740, 1180];
         stops.forEach((y, i) => {
           autoTimers.push(setTimeout(() => {
             const scroller = box.querySelector('.tpl-body, .tpl-scroll, .inv-demo-scroll') || box;
             try { scroller.scrollTo({ top: y, behavior: 'smooth' }); } catch {}
-          }, 3400 + i * 2400));
+          }, 5000 + i * 3800));
         });
 
         autoTimers.push(setTimeout(() => {
           if (heroInView && !document.hidden && (!viewer || viewer.hidden)) mountEngineTour();
-        }, 3400 + stops.length * 2400 + 1800));
+        }, 5000 + stops.length * 3800 + 2000));
       };
       autoTimers.push(setTimeout(mountEngineTour, 360));
     }

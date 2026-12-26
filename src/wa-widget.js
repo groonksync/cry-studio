@@ -208,7 +208,7 @@
     initCryScrollReveal();
   }
 
-  const floatBtn = document.querySelector('.wa-float, .g1-wa-float-pill, .sd-wa-float-pill');
+  const floatBtn = document.querySelector('.cry-wa-float-pill, .wa-float, .g1-wa-float-pill, .sd-wa-float-pill');
   if (!floatBtn) return;
 
   // Añadir capa interna de destello diagonal (Light Sweep) sin recortar el badge "1"

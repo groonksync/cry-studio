@@ -321,10 +321,17 @@
         { id: 'RC-880', client: 'Fernanda Lema', portfolio: 'personal', amount: 1950, method: 'QR Simple', date: '03 Dic 2026' }
       ],
 
-      // Inventario Digital & Ventas (StockFlow — Ámbar)
+      // Inventario Digital & Ventas (StockFlow — Azul Cobalto)
       posTab: 'inventario',
       posFilter: 'all',
+      posCatFilter: 'all',
       posQuery: '',
+      posSelectedId: 'SKU-101',
+      posAddingNew: false,
+      posNewName: '',
+      posNewCat: 'Audio',
+      posNewPrice: 180,
+      posNewStock: 8,
       posPayMethod: 'QR Simple',
       posProducts: [
         { id: 'SKU-101', name: 'Audífonos Studio ANC', cat: 'Audio', cost: 210, price: 340, stock: 9, min: 5 },
@@ -349,8 +356,9 @@
         { id: 'VT-510', items: 3, total: 480, method: 'Efectivo', time: 'Ayer · 18:40' }
       ],
 
-      // Clínica Odontológica (OdontoCare — Turquesa)
+      // Clínica Odontológica (OdontoCare — Turquesa · 2 paneles directos)
       citasTab: 'agenda',
+      citasAddingNew: false,
       citasNewClient: '',
       citasNewDoctor: 'Dra. Camila Rojas · Ortodoncia',
       citasNewService: 'Limpieza ultrasónica',
@@ -368,10 +376,15 @@
         { id: 'OD-5', name: 'Evaluación + Radiografía', duration: '30 min', price: 120, tag: 'Diagnóstico' }
       ],
       citasList: [
-        { id: 'ODC-01', time: '09:30', chair: 'Sillón 1', client: 'Mariana Velasco', doctor: 'Dra. Camila Rojas', service: 'Control de brackets', price: 220, status: 'atendida', plan: 'Ortodoncia · Mes 7' },
-        { id: 'ODC-02', time: '11:00', chair: 'Sillón 2', client: 'Carlos Peñaranda', doctor: 'Dr. Andrés Paredes', service: 'Blanqueamiento LED', price: 650, status: 'confirmada', plan: 'Estética dental' },
-        { id: 'ODC-03', time: '14:30', chair: 'Sillón 1', client: 'Daniela Torrico', doctor: 'Dra. Valeria Cruz', service: 'Limpieza ultrasónica', price: 180, status: 'pendiente', plan: 'Control semestral' },
-        { id: 'ODC-04', time: '16:00', chair: 'Sillón 2', client: 'Sebastián Ávila', doctor: 'Dr. Andrés Paredes', service: 'Resina estética', price: 280, status: 'pendiente', plan: 'Restauración molar' }
+        { id: 'ODC-01', time: '11:00', chair: 'Sillón 1', client: 'Mariana Velasco', doctor: 'Dra. Camila Rojas', service: 'Control de brackets', price: 220, status: 'atendida', plan: 'Ortodoncia · Mes 7' },
+        { id: 'ODC-02', time: '14:00', chair: 'Sillón 2', client: 'Carlos Peñaranda', doctor: 'Dr. Andrés Paredes', service: 'Blanqueamiento LED', price: 650, status: 'confirmada', plan: 'Estética dental' },
+        { id: 'ODC-03', time: '15:30', chair: 'Sillón 1', client: 'Daniela Torrico', doctor: 'Dra. Valeria Cruz', service: 'Limpieza ultrasónica', price: 180, status: 'pendiente', plan: 'Control semestral' },
+        { id: 'ODC-04', time: '16:45', chair: 'Sillón 2', client: 'Sebastián Ávila', doctor: 'Dr. Andrés Paredes', service: 'Resina estética', price: 280, status: 'pendiente', plan: 'Restauración molar' }
+      ],
+      citasDelivered: [
+        { id: 'ENT-201', deliveredAt: '09:15', client: 'Paola Mendoza', doctor: 'Dra. Valeria Cruz', service: 'Limpieza ultrasónica + flúor', price: 180, note: 'Sin sensibilidad · Control en 6 meses' },
+        { id: 'ENT-202', deliveredAt: '10:05', client: 'Rodrigo Salas', doctor: 'Dr. Andrés Paredes', service: 'Corona cerámica pieza 14', price: 950, note: 'Cementado final · Receta entregada' },
+        { id: 'ENT-203', deliveredAt: '10:40', client: 'Andrea Cuéllar', doctor: 'Dra. Camila Rojas', service: 'Retiro de brackets + contención', price: 420, note: 'Placas de contención entregadas' }
       ]
     };
   }
@@ -1181,7 +1194,7 @@
   }
 
   /* ============================================================
-     4B. RENDER STOCKFLOW — INVENTARIO DIGITAL Y VENTAS (ÁMBAR)
+     4B. RENDER STOCKFLOW — INVENTARIO EMPRESARIAL SPLIT (AZUL COBALTO)
      ============================================================ */
   function renderComercioPro() {
     const invValue = state.posProducts.reduce((a, p) => a + p.price * p.stock, 0);
@@ -1196,6 +1209,8 @@
       .filter(Boolean);
     const cartTotal = cartDetailed.reduce((a, x) => a + x.sub, 0);
     const cartCount = cartDetailed.reduce((a, x) => a + x.qty, 0);
+    const categories = ['all', ...Array.from(new Set(state.posProducts.map((p) => p.cat)))];
+    const selectedProd = state.posProducts.find((p) => p.id === state.posSelectedId) || state.posProducts[0];
 
     const navItems = [
       ['inventario', 'Inventario', IC.box],
@@ -1210,108 +1225,152 @@
       const q = state.posQuery.trim().toLowerCase();
       const prods = state.posProducts.filter((p) => {
         const mf = state.posFilter === 'all' || (state.posFilter === 'low' ? p.stock <= p.min : p.stock > p.min);
+        const mc = state.posCatFilter === 'all' || p.cat === state.posCatFilter;
         const mq = !q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
-        return mf && mq;
+        return mf && mc && mq;
       });
+      const visibleVal = prods.reduce((a, p) => a + p.price * p.stock, 0);
       bodyHtml = `
-        <div class="sn-home-bento">
-          <div class="sn-bento-main">
-            <div class="sn-hero-row">
-              <section class="sn-card sn-hero-balance" style="min-height: 158px;">
-                <div class="sn-card-head">
-                  <span class="sn-chip-soft">Almacén Central · Digital</span>
-                  <span class="sn-chip-soft">${state.posProducts.length} SKUs activos</span>
-                </div>
-                <div class="sn-hero-figure-wrap">
-                  <span class="sn-hero-label">Valorización de inventario</span>
-                  <div class="sn-hero-figure-line">
-                    <strong>${fmtBs(invValue, state.hideAmounts)}</strong>
-                    <button type="button" class="sn-eye-btn" data-toggle-mask="1" title="Ocultar / mostrar montos">${IC.eye}</button>
-                  </div>
-                </div>
-                <div class="sn-hero-actions">
-                  <button type="button" class="sn-btn-primary" data-pos-tab="caja">${IC.bag}<span>Abrir Caja POS</span></button>
-                  <button type="button" class="sn-btn-emerald" data-pos-tab="kardex">${IC.file}<span>Ver Kardex</span></button>
-                </div>
-              </section>
-              <section class="sn-hero-active" style="min-height: 158px;">
-                <div class="sn-card-head">
-                  <span class="sn-active-badge"><span>STOCK EN VIVO</span>${IC.spark}</span>
-                  <span class="sn-chip-soft" style="border:none;background:rgba(255,255,255,0.08);color:var(--sn-hero-ink)">${todayTotal ? fmtBs(todayTotal, state.hideAmounts) : 'Hoy'}</span>
-                </div>
-                <div class="sn-hero-subgrid">
-                  <div class="sn-hero-subtile">
-                    <small>Unidades totales</small>
-                    <div>${IC.box}<span>${totalUnits}</span></div>
-                  </div>
-                  <button type="button" class="sn-hero-subtile" data-pos-filter="low">
-                    <small>Stock bajo</small>
-                    <div>${IC.alert}<span>${lowStock}</span></div>
-                  </button>
-                </div>
-              </section>
+        <div class="sn-inv-split">
+          <!-- BARRA IZQUIERDA: Información de almacén, filtros y ajustes del producto -->
+          <aside class="sn-card sn-inv-sidebar">
+            <div class="sn-card-head">
+              <div class="sn-card-title">${IC.box}<h4>Control y ajustes</h4></div>
+              <button type="button" class="sn-btn-soft-xs" data-inv-toggle-new="1">${state.posAddingNew ? 'Cerrar' : '+ Nuevo'}</button>
             </div>
 
-            <section class="sn-card" style="height:100%">
-              <div class="sn-search-bar" style="margin-bottom:0">
-                <input type="search" class="sn-search-input" placeholder="Buscar por producto, SKU o categoría..." value="${esc(state.posQuery)}" data-pos-search="1" />
-                <div class="sn-seg-pills">
-                  ${[['all', 'Todos'], ['low', 'Stock bajo'], ['ok', 'Óptimo']].map(([k, l]) => `<button type="button" class="${state.posFilter === k ? 'is-active' : ''}" data-pos-filter="${k}">${l}</button>`).join('')}
-                </div>
+            <div class="sn-inv-mini-grid">
+              <div class="sn-inv-mini-stat">
+                <small>Valorizado total</small>
+                <strong class="is-accent">${fmtBs(invValue, state.hideAmounts)}</strong>
               </div>
-              <div class="sn-pos-grid" style="flex:1;align-content:start">
-                ${prods.map((p) => {
-                  const pct = Math.min(100, Math.round((p.stock / 16) * 100));
-                  const low = p.stock <= p.min;
-                  return `
-                    <article class="sn-prod-card">
-                      <div class="sn-prod-top">
-                        <span class="sn-prod-cat">${esc(p.id)} · ${esc(p.cat)}</span>
-                        <span class="sn-badge ${low ? 'sn-badge--warn' : 'sn-badge--ok'}">${p.stock} uds</span>
-                      </div>
-                      <div class="sn-prod-name">${esc(p.name)}</div>
-                      <div class="sn-bar-track"><span class="sn-bar-fill ${low ? '' : 'is-lime'}" style="width:${pct}%"></span></div>
-                      <div class="sn-prod-foot">
-                        <span class="sn-prod-price">${fmtBs(p.price, state.hideAmounts)}</span>
-                        <div class="sn-qty-ctrl">
-                          <button type="button" data-pos-stock-out="${p.id}" title="Salida -1">−</button>
-                          <button type="button" data-pos-restock-one="${p.id}" title="Entrada +1">+</button>
-                          <button type="button" data-pos-add-go="${p.id}" title="Vender" style="width:auto;padding:0 7px;border-radius:999px;font-size:10px;background:var(--sn-lime);color:var(--sn-lime-ink)">Vender</button>
-                        </div>
-                      </div>
-                    </article>
-                  `;
-                }).join('')}
+              <div class="sn-inv-mini-stat">
+                <small>Stock · Alertas</small>
+                <strong>${totalUnits} uds · ${lowStock}</strong>
               </div>
-            </section>
-          </div>
+            </div>
 
-          <aside class="sn-bento-side">
-            <section class="sn-card">
-              <div class="sn-card-head">
-                <div class="sn-card-title">${IC.file}<h4>Últimos movimientos</h4></div>
-                <span class="sn-chip-soft">${state.posMovements.length}</span>
-              </div>
-              <div class="sn-side-scroll">
-                ${state.posMovements.map((m) => `
-                  <div class="sn-row" style="padding:8px 10px">
-                    <div class="sn-row__copy">
-                      <strong>${esc(m.product)}</strong>
-                      <small>${esc(m.note)} · ${esc(m.time)}</small>
-                    </div>
-                    <span class="sn-badge ${m.qty > 0 ? 'sn-badge--ok' : 'sn-badge--warn'}">${m.qty > 0 ? `+${m.qty}` : m.qty}</span>
-                  </div>
-                `).join('')}
-              </div>
-              <div class="sn-side-footer">
-                <div class="sn-card-head">
-                  <span style="font-size:11px;color:var(--sn-muted)">Alertas por reponer</span>
-                  <strong style="font-size:12px;color:var(--sn-lime)">${lowStock} productos</strong>
+            <div class="sn-inv-cats" aria-label="Filtrar por categoría">
+              ${categories.map((cat) => `<button type="button" class="sn-inv-cat-chip ${state.posCatFilter === cat ? 'is-active' : ''}" data-inv-cat="${esc(cat)}">${cat === 'all' ? 'Todas' : esc(cat)}</button>`).join('')}
+            </div>
+
+            ${state.posAddingNew ? `
+              <div class="sn-inv-inspector">
+                <div class="sn-inv-inspector__sku">ALTA RÁPIDA DE SKU</div>
+                <input type="text" class="sn-mini-input" placeholder="Nombre del producto" value="${esc(state.posNewName)}" data-inv-new-input="name" />
+                <div class="sn-inv-ctrl-grid">
+                  <select class="sn-mini-select" data-inv-new-input="cat">
+                    ${['Audio', 'Energía', 'Oficina', 'Cómputo', 'Accesorios'].map((c) => `<option value="${c}" ${state.posNewCat === c ? 'selected' : ''}>${c}</option>`).join('')}
+                  </select>
+                  <input type="number" class="sn-mini-input" placeholder="Precio Bs." value="${state.posNewPrice}" data-inv-new-input="price" />
                 </div>
-                <button type="button" class="sn-btn-primary" style="width:100%;justify-content:center" data-pos-restock-all="1">${IC.plus}<span>Reponer stock bajo (+5 c/u)</span></button>
+                <button type="button" class="sn-btn-primary" style="width:100%;justify-content:center;margin-top:auto" data-inv-create="1">${IC.plus}<span>Guardar en inventario</span></button>
               </div>
-            </section>
+            ` : (selectedProd ? `
+              <div class="sn-inv-inspector">
+                <div class="sn-inv-inspector__head">
+                  <div>
+                    <div class="sn-inv-inspector__sku">${esc(selectedProd.id)} · ${esc(selectedProd.cat.toUpperCase())}</div>
+                    <div class="sn-inv-inspector__name">${esc(selectedProd.name)}</div>
+                  </div>
+                  <span class="sn-badge ${selectedProd.stock <= selectedProd.min ? 'sn-badge--warn' : 'sn-badge--ok'}">${selectedProd.stock} uds</span>
+                </div>
+
+                <div class="sn-inv-ctrl-grid">
+                  <div class="sn-inv-stepper-box">
+                    <small>Precio venta</small>
+                    <div class="sn-inv-stepper-row">
+                      <button type="button" data-inv-price-step="-10" aria-label="Bajar precio">−</button>
+                      <strong>${fmtBs(selectedProd.price, state.hideAmounts)}</strong>
+                      <button type="button" data-inv-price-step="10" aria-label="Subir precio">+</button>
+                    </div>
+                  </div>
+                  <div class="sn-inv-stepper-box">
+                    <small>Stock mínimo</small>
+                    <div class="sn-inv-stepper-row">
+                      <button type="button" data-inv-min-step="-1" aria-label="Bajar mínimo">−</button>
+                      <strong>${selectedProd.min} uds</strong>
+                      <button type="button" data-inv-min-step="1" aria-label="Subir mínimo">+</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sn-inv-quick-actions">
+                  <button type="button" class="sn-inv-qbtn" data-inv-quick-qty="-1">Salida −1</button>
+                  <button type="button" class="sn-inv-qbtn" data-inv-quick-qty="5">Entrada +5</button>
+                  <button type="button" class="sn-inv-qbtn" data-inv-quick-qty="10">Lote +10</button>
+                </div>
+
+                <div style="margin-top:auto;display:grid;gap:7px">
+                  <div class="sn-card-head" style="font-size:11px;color:var(--sn-muted)">
+                    <span>Valor en almacén</span>
+                    <strong style="color:var(--sn-text-strong)">${fmtBs(selectedProd.price * selectedProd.stock, state.hideAmounts)}</strong>
+                  </div>
+                  <button type="button" class="sn-btn-primary" style="width:100%;justify-content:center" data-pos-add-go="${selectedProd.id}">${IC.bag}<span>Enviar a Caja POS</span></button>
+                </div>
+              </div>
+            ` : '')}
           </aside>
+
+          <!-- PANEL DERECHO (PRINCIPAL): Listado empresarial de productos -->
+          <section class="sn-card sn-inv-main">
+            <div class="sn-search-bar" style="margin-bottom:0">
+              <input type="search" class="sn-search-input" placeholder="Buscar SKU, producto o categoría..." value="${esc(state.posQuery)}" data-pos-search="1" />
+              <div class="sn-seg-pills">
+                ${[['all', 'Todos'], ['low', 'Stock bajo'], ['ok', 'Óptimo']].map(([k, l]) => `<button type="button" class="${state.posFilter === k ? 'is-active' : ''}" data-pos-filter="${k}">${l}</button>`).join('')}
+              </div>
+            </div>
+
+            <div class="sn-inv-table-head" aria-hidden="true">
+              <span>Producto / SKU</span>
+              <span>Rubro</span>
+              <span>Nivel de stock</span>
+              <span>Precio</span>
+              <span style="text-align:right">Acciones</span>
+            </div>
+
+            <div class="sn-inv-table-body">
+              ${prods.map((p) => {
+                const pct = Math.min(100, Math.round((p.stock / Math.max(16, p.min * 2)) * 100));
+                const low = p.stock <= p.min;
+                const isSel = selectedProd && selectedProd.id === p.id;
+                return `
+                  <div class="sn-inv-item ${isSel ? 'is-selected' : ''}" data-inv-row="${p.id}">
+                    <div class="sn-inv-item__prod">
+                      <strong>${esc(p.name)}</strong>
+                      <small>${esc(p.id)} · Valor ${fmtBs(p.price * p.stock, state.hideAmounts)}</small>
+                    </div>
+                    <span class="sn-chip-soft sn-inv-item__cat" style="justify-self:start">${esc(p.cat)}</span>
+                    <div class="sn-inv-item__stock">
+                      <div class="sn-inv-item__stock-top">
+                        <b>${p.stock} uds</b>
+                        <span>Mín. ${p.min}</span>
+                      </div>
+                      <div class="sn-bar-track"><span class="sn-bar-fill ${low ? '' : 'is-lime'}" style="width:${pct}%"></span></div>
+                    </div>
+                    <span class="sn-inv-item__price sn-inv-item__val">${fmtBs(p.price, state.hideAmounts)}</span>
+                    <div class="sn-inv-item__acts">
+                      <div class="sn-qty-ctrl">
+                        <button type="button" data-pos-stock-out="${p.id}" title="Salida -1">−</button>
+                        <button type="button" data-pos-restock-one="${p.id}" title="Entrada +1">+</button>
+                      </div>
+                      <button type="button" class="sn-btn-emerald xs" data-pos-add-go="${p.id}">Vender</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="sn-inv-foot">
+              <div style="font-size:11.5px;color:var(--sn-muted)">
+                Mostrando <strong style="color:var(--sn-text-strong)">${prods.length} SKUs</strong> · Valor visible <strong style="color:var(--sn-lime)">${fmtBs(visibleVal, state.hideAmounts)}</strong>
+              </div>
+              <div style="display:flex;gap:7px;align-items:center">
+                <button type="button" class="sn-btn-soft-xs" data-pos-tab="kardex">Ver Kardex (${state.posMovements.length})</button>
+                <button type="button" class="sn-btn-primary" style="height:30px;padding:0 12px;font-size:11px" data-pos-restock-all="1">${IC.plus}<span>Reponer stock bajo (${lowStock})</span></button>
+              </div>
+            </div>
+          </section>
         </div>
       `;
     } else if (state.posTab === 'caja') {
@@ -1386,17 +1445,17 @@
           </div>
           <section class="sn-card">
             <div class="sn-card-head">
-              <div class="sn-card-title">${IC.file}<h4>Historial de Kardex y Tickets</h4></div>
+              <div class="sn-card-title">${IC.file}<h4>Historial de Kardex y movimientos</h4></div>
               <span class="sn-chip-soft">Sincronizado</span>
             </div>
             <div class="sn-side-scroll" style="max-height:none">
-              ${state.posSales.map((s) => `
+              ${state.posMovements.map((m) => `
                 <div class="sn-row">
                   <div class="sn-row__left">
-                    <div class="sn-avatar" style="color:var(--sn-lime)">${IC.check}</div>
-                    <div class="sn-row__copy"><strong>Ticket ${esc(s.id)}</strong><small>${s.items} productos · ${esc(s.method)} · ${esc(s.time)}</small></div>
+                    <div class="sn-avatar" style="color:var(--sn-lime)">${IC.box}</div>
+                    <div class="sn-row__copy"><strong>${esc(m.product)}</strong><small>${esc(m.id)} · ${esc(m.note)} · ${esc(m.time)}</small></div>
                   </div>
-                  <strong style="color:var(--sn-lime);font-size:12.5px">+${fmtBs(s.total, state.hideAmounts)}</strong>
+                  <span class="sn-badge ${m.qty > 0 ? 'sn-badge--ok' : 'sn-badge--warn'}">${m.qty > 0 ? `+${m.qty} uds` : `${m.qty} uds`}</span>
                 </div>
               `).join('')}
             </div>
@@ -1429,15 +1488,15 @@
   }
 
   /* ============================================================
-     4C. RENDER ODONTOCARE — CLÍNICA ODONTOLÓGICA (TURQUESA)
+     4C. RENDER ODONTOCARE — CLÍNICA ODONTOLÓGICA (2 PANELES DIRECTOS)
      ============================================================ */
   function renderAgendaPro() {
     const confirmed = state.citasList.filter((c) => c.status === 'confirmada' || c.status === 'atendida').length;
     const pending = state.citasList.filter((c) => c.status === 'pendiente').length;
-    const estIncome = state.citasList.reduce((a, c) => a + c.price, 0);
+    const deliveredTotal = state.citasDelivered.reduce((a, d) => a + d.price, 0);
 
     const navItems = [
-      ['agenda', 'Agenda clínica', IC.calendar],
+      ['agenda', 'Citas y entregas', IC.calendar],
       ['pacientes', 'Pacientes', IC.users],
       ['servicios', 'Tratamientos', IC.layers]
     ];
@@ -1447,102 +1506,109 @@
     let bodyHtml = '';
     if (state.citasTab === 'agenda') {
       const badgeMap = {
-        atendida: ['En consulta', 'sn-badge--ok'],
+        atendida: ['En sillón', 'sn-badge--ok'],
         confirmada: ['Confirmada', 'sn-badge--ok'],
         pendiente: ['Por confirmar', 'sn-badge--warn']
       };
       bodyHtml = `
-        <div class="sn-home-bento">
-          <div class="sn-bento-main">
-            <div class="sn-hero-row">
-              <section class="sn-card sn-hero-balance" style="min-height: 158px;">
-                <div class="sn-card-head">
-                  <span class="sn-chip-soft">Clínica Dental · Hoy 25 Dic</span>
-                  <span class="sn-chip-soft">2 Sillones activos</span>
-                </div>
-                <div class="sn-hero-figure-wrap">
-                  <span class="sn-hero-label">Facturación agendada hoy</span>
-                  <div class="sn-hero-figure-line">
-                    <strong>${fmtBs(estIncome, state.hideAmounts)}</strong>
-                    <button type="button" class="sn-eye-btn" data-toggle-mask="1" title="Ocultar / mostrar montos">${IC.eye}</button>
-                  </div>
-                </div>
-                <div class="sn-hero-actions">
-                  <button type="button" class="sn-btn-primary" data-cita-tab="pacientes">${IC.users}<span>Ver fichas</span></button>
-                  <button type="button" class="sn-btn-emerald" data-cita-tab="servicios">${IC.layers}<span>Tratamientos</span></button>
-                </div>
-              </section>
-              <section class="sn-hero-active" style="min-height: 158px;">
-                <div class="sn-card-head">
-                  <span class="sn-active-badge"><span>AGENDA DENTAL</span>${IC.spark}</span>
-                  <span class="sn-chip-soft" style="border:none;background:rgba(255,255,255,0.08);color:var(--sn-hero-ink)">${Math.round((confirmed / Math.max(1, state.citasList.length)) * 100)}% confirmadas</span>
-                </div>
-                <div class="sn-hero-subgrid">
-                  <div class="sn-hero-subtile">
-                    <small>Confirmadas</small>
-                    <div>${IC.check}<span>${confirmed}</span></div>
-                  </div>
-                  <div class="sn-hero-subtile">
-                    <small>Por confirmar</small>
-                    <div>${IC.clock}<span>${pending}</span></div>
-                  </div>
-                </div>
-              </section>
+        <div class="sn-clinic-wrap">
+          <!-- Barra operativa compacta (sin cuadros grandes KPI) -->
+          <div class="sn-clinic-bar">
+            <div class="sn-clinic-pills">
+              <span class="sn-clinic-stat">Citas y reservas <strong>${state.citasList.length}</strong></span>
+              <span class="sn-clinic-stat">Entregados hoy <strong class="is-accent">${state.citasDelivered.length}</strong></span>
+              <span class="sn-clinic-stat">Cobrado en altas <strong>${fmtBs(deliveredTotal, state.hideAmounts)}</strong></span>
             </div>
+            <button type="button" class="sn-btn-primary" style="height:32px;padding:0 13px;font-size:11.5px" data-cita-toggle-new="1">
+              ${IC.plus}<span>${state.citasAddingNew ? 'Cerrar formulario' : 'Nueva cita dental'}</span>
+            </button>
+          </div>
 
-            <section class="sn-card" style="height:100%">
+          ${state.citasAddingNew ? `
+            <div class="sn-clinic-quickform">
+              <input type="text" class="sn-mini-input" placeholder="Nombre del paciente" value="${esc(state.citasNewClient)}" data-cita-input="client" />
+              <select class="sn-mini-select" data-cita-input="doctor">
+                ${state.citasDoctors.map((d) => `<option value="${esc(d)}" ${state.citasNewDoctor === d ? 'selected' : ''}>${esc(d)}</option>`).join('')}
+              </select>
+              <select class="sn-mini-select" data-cita-input="service">
+                ${state.citasServices.map((s) => `<option value="${esc(s.name)}" ${state.citasNewService === s.name ? 'selected' : ''}>${esc(s.name)} · ${fmtBs(s.price)}</option>`).join('')}
+              </select>
+              <select class="sn-mini-select" data-cita-input="time">
+                ${['10:15', '12:00', '15:15', '17:00', '18:00'].map((t) => `<option value="${t}" ${state.citasNewTime === t ? 'selected' : ''}>${t} hrs</option>`).join('')}
+              </select>
+              <button type="button" class="sn-btn-primary" style="height:36px;padding:0 14px" data-cita-add="1">${IC.check}<span>Agendar</span></button>
+            </div>
+          ` : ''}
+
+          <!-- DOS PANELES DIRECTOS DE LISTADOS DE PACIENTES -->
+          <div class="sn-clinic-dual">
+            <!-- Panel 1: Citas y Reservas -->
+            <section class="sn-card sn-clinic-col">
               <div class="sn-card-head">
-                <div class="sn-card-title">${IC.calendar}<h4>Turnos odontológicos del día</h4></div>
-                <span class="sn-chip-soft">${state.citasList.length} pacientes</span>
+                <div class="sn-card-title">${IC.calendar}<h4>Citas y reservas</h4></div>
+                <span class="sn-chip-soft">${state.citasList.length} en agenda</span>
               </div>
               <div class="sn-side-scroll" style="max-height:none">
-                ${state.citasList.map((c) => {
+                ${state.citasList.length ? state.citasList.map((c) => {
                   const [lbl, cls] = badgeMap[c.status] || badgeMap.pendiente;
                   return `
-                    <div class="sn-row">
-                      <div class="sn-row__left">
-                        <span class="sn-slot-time">${esc(c.time)}</span>
-                        <div class="sn-row__copy">
-                          <strong>${esc(c.client)} <span style="font-weight:500;color:var(--sn-muted)">· ${esc(c.chair || 'Sillón 1')}</span></strong>
-                          <small>${esc(c.service)} · ${esc(c.doctor || 'Dra. Camila Rojas')} · ${fmtBs(c.price, state.hideAmounts)}</small>
+                    <article class="sn-clinic-row">
+                      <div class="sn-clinic-row__top">
+                        <div class="sn-clinic-row__who">
+                          <span class="sn-slot-time">${esc(c.time)}</span>
+                          <div style="min-width:0">
+                            <strong>${esc(c.client)}</strong>
+                            <small>${esc(c.service)} · ${esc(c.doctor || 'Dra. Camila Rojas')}</small>
+                          </div>
+                        </div>
+                        <span class="sn-badge ${cls}">${lbl}</span>
+                      </div>
+                      <div class="sn-clinic-row__foot">
+                        <span class="sn-clinic-row__meta">${esc(c.chair || 'Sillón 1')} · <b>${fmtBs(c.price, state.hideAmounts)}</b></span>
+                        <div class="sn-clinic-row__acts">
+                          ${c.status === 'pendiente' ? `<button type="button" class="sn-btn-soft-xs" data-cita-confirm="${c.id}">Confirmar</button>` : ''}
+                          <button type="button" class="sn-btn-emerald xs" data-cita-deliver="${c.id}">Entregar</button>
+                          <button type="button" class="sn-wa-circle" data-cita-wa="${c.id}" title="Recordatorio WhatsApp">${IC.wa}</button>
                         </div>
                       </div>
-                      <div class="sn-row__right">
-                        <span class="sn-badge ${cls}">${lbl}</span>
-                        ${c.status === 'pendiente' ? `<button type="button" class="sn-btn-emerald xs" data-cita-confirm="${c.id}">Confirmar</button>` : ''}
-                        <button type="button" class="sn-wa-circle" data-cita-wa="${c.id}" title="Recordatorio WhatsApp">${IC.wa}</button>
+                    </article>
+                  `;
+                }).join('') : '<div style="text-align:center;color:var(--sn-muted);padding:36px 12px;font-size:12px">Todas las citas del turno fueron entregadas. Agenda un nuevo paciente arriba.</div>'}
+              </div>
+            </section>
+
+            <!-- Panel 2: Atendidos y Tratamientos Entregados -->
+            <section class="sn-card sn-clinic-col">
+              <div class="sn-card-head">
+                <div class="sn-card-title">${IC.check}<h4>Atendidos y entregados</h4></div>
+                <span class="sn-chip-soft">${state.citasDelivered.length} completados</span>
+              </div>
+              <div class="sn-side-scroll" style="max-height:none">
+                ${state.citasDelivered.map((d) => `
+                  <article class="sn-clinic-row">
+                    <div class="sn-clinic-row__top">
+                      <div class="sn-clinic-row__who">
+                        <div class="sn-avatar" style="color:var(--sn-lime)">${IC.check}</div>
+                        <div style="min-width:0">
+                          <strong>${esc(d.client)}</strong>
+                          <small>${esc(d.service)} · ${esc(d.doctor)}</small>
+                        </div>
+                      </div>
+                      <span class="sn-badge sn-badge--ok">Entregado · ${esc(d.deliveredAt)}</span>
+                    </div>
+                    <div class="sn-clinic-row__foot">
+                      <span class="sn-clinic-row__meta">${esc(d.note)} · <b>${fmtBs(d.price, state.hideAmounts)}</b></span>
+                      <div class="sn-clinic-row__acts">
+                        <button type="button" class="sn-btn-soft-xs" data-cita-recipe="${d.id}">Receta</button>
+                        <button type="button" class="sn-btn-soft-xs" data-cita-followup="${d.id}">+ Control</button>
+                        <button type="button" class="sn-wa-circle" data-cita-wa-done="${d.id}" title="Enviar indicaciones por WhatsApp">${IC.wa}</button>
                       </div>
                     </div>
-                  `;
-                }).join('')}
+                  </article>
+                `).join('')}
               </div>
             </section>
           </div>
-
-          <aside class="sn-bento-side">
-            <section class="sn-card">
-              <div class="sn-card-head">
-                <div class="sn-card-title">${IC.plus}<h4>Nueva cita dental</h4></div>
-                <span class="sn-chip-soft">Recepción</span>
-              </div>
-              <div class="sn-mini-form">
-                <input type="text" class="sn-mini-input" placeholder="Nombre del paciente" value="${esc(state.citasNewClient)}" data-cita-input="client" />
-                <select class="sn-mini-select" data-cita-input="doctor">
-                  ${state.citasDoctors.map((d) => `<option value="${esc(d)}" ${state.citasNewDoctor === d ? 'selected' : ''}>${esc(d)}</option>`).join('')}
-                </select>
-                <select class="sn-mini-select" data-cita-input="service">
-                  ${state.citasServices.map((s) => `<option value="${esc(s.name)}" ${state.citasNewService === s.name ? 'selected' : ''}>${esc(s.name)} · ${fmtBs(s.price)}</option>`).join('')}
-                </select>
-                <select class="sn-mini-select" data-cita-input="time">
-                  ${['10:15', '12:00', '15:15', '17:00', '18:00'].map((t) => `<option value="${t}" ${state.citasNewTime === t ? 'selected' : ''}>Turno ${t} hrs</option>`).join('')}
-                </select>
-                <button type="button" class="sn-btn-primary" style="width:100%;justify-content:center" data-cita-add="1">${IC.plus}<span>Agendar en sillón</span></button>
-              </div>
-              <div class="sn-side-footer">
-                <div class="sn-insight-pill">${IC.spark}<span>Envía recordatorios odontológicos 2 h antes por WhatsApp y reduce ausencias.</span></div>
-              </div>
-            </section>
-          </aside>
         </div>
       `;
     } else if (state.citasTab === 'servicios') {
@@ -1574,32 +1640,35 @@
         </div>
       `;
     } else {
+      const allPatients = [
+        ...state.citasList.map((c) => ({ ...c, badge: 'En agenda' })),
+        ...state.citasDelivered.map((d) => ({ id: d.id, client: d.client, service: d.service, doctor: d.doctor, time: d.deliveredAt, chair: 'Entregado', badge: 'Entregado' }))
+      ];
       bodyHtml = `
         <div class="sn-tab-fill">
           <div class="sn-kpi-strip">
-            <div class="sn-kpi-mini"><small>Pacientes hoy</small><strong>${state.citasList.length}</strong></div>
-            <div class="sn-kpi-mini"><small>En tratamiento</small><strong><b>${confirmed}</b></strong></div>
-            <div class="sn-kpi-mini"><small>Pendientes</small><strong>${pending}</strong></div>
+            <div class="sn-kpi-mini"><small>Total pacientes</small><strong>${allPatients.length}</strong></div>
+            <div class="sn-kpi-mini"><small>En agenda</small><strong><b>${state.citasList.length}</b></strong></div>
+            <div class="sn-kpi-mini"><small>Entregados hoy</small><strong>${state.citasDelivered.length}</strong></div>
             <div class="sn-kpi-mini"><small>Historia clínica</small><strong>Digital</strong></div>
           </div>
           <section class="sn-card">
             <div class="sn-card-head">
-              <div class="sn-card-title">${IC.users}<h4>Fichas rápidas de pacientes</h4></div>
-              <span class="sn-chip-soft">${state.citasList.length} activos</span>
+              <div class="sn-card-title">${IC.users}<h4>Listado general de pacientes</h4></div>
+              <span class="sn-chip-soft">${allPatients.length} fichas</span>
             </div>
             <div class="sn-side-scroll" style="max-height:none">
-              ${state.citasList.map((c) => `
+              ${allPatients.map((c) => `
                 <div class="sn-row">
                   <div class="sn-row__left">
                     <div class="sn-avatar">${initials(c.client)}</div>
                     <div class="sn-row__copy">
                       <strong>${esc(c.client)}</strong>
-                      <small>${esc(c.plan || c.service)} · ${esc(c.doctor || 'Dra. Camila Rojas')} · ${esc(c.time)}</small>
+                      <small>${esc(c.service)} · ${esc(c.doctor || 'Dra. Camila Rojas')} · ${esc(c.time)}</small>
                     </div>
                   </div>
                   <div class="sn-row__right">
-                    <span class="sn-chip-soft">${esc(c.chair || 'Sillón 1')}</span>
-                    <button type="button" class="sn-wa-circle" data-cita-wa="${c.id}" title="Recordatorio WhatsApp">${IC.wa}</button>
+                    <span class="sn-badge ${c.badge === 'Entregado' ? 'sn-badge--ok' : 'sn-badge--warn'}">${esc(c.badge)}</span>
                   </div>
                 </div>
               `).join('')}
@@ -1655,13 +1724,13 @@
     if (laptopBase) laptopBase.classList.toggle('is-hidden', state.device !== 'desktop');
     if (root) {
       root.dataset.demoTheme = state.theme;
-      const accentMap = { suscripciones: 'indigo', finanzas: 'lime', pos: 'amber', citas: 'teal' };
+      const accentMap = { suscripciones: 'coral-orange', finanzas: 'lime', pos: 'cobalt', citas: 'teal' };
       root.dataset.sysAccent = accentMap[state.system] || 'lime';
     }
     if (captionText && contextCta) {
       if (state.system === 'suscripciones') {
         captionText.innerHTML =
-          '<strong>NubePass · Módulo de Suscripciones y Cobranza (Índigo)</strong><span>Balance, ocupación, cuentas, clientes, pagos y agenda a pantalla completa con identidad propia. Datos 100% ficticios.</span>';
+          '<strong>NubePass · Módulo de Suscripciones y Cobranza (Rojo Anaranjado)</strong><span>Balance, ocupación, cuentas, clientes, pagos y agenda a pantalla completa con identidad propia. Datos 100% ficticios.</span>';
         contextCta.href = waUrl('Hola CRY Studio, probé la demo de NubePass (Suscripciones y Cobranza) y quiero un sistema similar personalizado para mi negocio.');
       } else if (state.system === 'finanzas') {
         captionText.innerHTML =
@@ -1669,11 +1738,11 @@
         contextCta.href = waUrl('Hola CRY Studio, probé la demo de CapitalPro (Finanzas y Préstamos) y quiero un sistema similar a medida para mi empresa.');
       } else if (state.system === 'pos') {
         captionText.innerHTML =
-          '<strong>StockFlow · Inventario Digital y Ventas POS (Ámbar)</strong><span>Control de stock por SKU con alertas, entradas/salidas en vivo, caja rápida POS y Kardex completo. Datos 100% ficticios.</span>';
+          '<strong>StockFlow · Inventario Empresarial y Ventas POS (Azul Cobalto)</strong><span>Panel lateral de control y ajustes de producto + listado de almacén en vivo, entradas/salidas, Caja POS y Kardex. Datos 100% ficticios.</span>';
         contextCta.href = waUrl('Hola CRY Studio, probé la demo de StockFlow (Inventario Digital y Ventas) y quiero un sistema a medida para mi negocio.');
       } else {
         captionText.innerHTML =
-          '<strong>OdontoCare · Sistema para Clínica Odontológica (Turquesa)</strong><span>Agenda por sillón y especialista, tratamientos dentales, fichas de pacientes y recordatorios por WhatsApp. Datos 100% ficticios.</span>';
+          '<strong>OdontoCare · Sistema para Clínica Odontológica (Turquesa)</strong><span>Gestión directa en dos paneles: citas y reservas por sillón + pacientes atendidos y tratamientos entregados. Datos 100% ficticios.</span>';
         contextCta.href = waUrl('Hola CRY Studio, probé la demo de OdontoCare (Clínica Odontológica) y quiero un sistema de reservas y citas a medida.');
       }
     }
@@ -1736,8 +1805,16 @@
 
   if (root) {
     root.addEventListener('click', (e) => {
+      const invRow = e.target.closest('[data-inv-row]');
       const el = e.target.closest('button');
-      if (!el) return;
+      if (!el) {
+        if (invRow && invRow.dataset.invRow) {
+          state.posSelectedId = invRow.dataset.invRow;
+          state.posAddingNew = false;
+          render();
+        }
+        return;
+      }
 
       if (el.dataset.toggleTheme) {
         state.theme = state.theme === 'dark' ? 'light' : 'dark';
@@ -1881,6 +1958,61 @@
       // Inventario Digital & POS (StockFlow)
       if (el.dataset.posTab) { state.posTab = el.dataset.posTab; render(); return; }
       if (el.dataset.posFilter) { state.posFilter = el.dataset.posFilter; state.posTab = 'inventario'; render(); return; }
+      if (el.dataset.invCat) { state.posCatFilter = el.dataset.invCat; render(); return; }
+      if (el.dataset.invToggleNew) { state.posAddingNew = !state.posAddingNew; render(); return; }
+      if (el.dataset.invPriceStep) {
+        const p = state.posProducts.find((x) => x.id === state.posSelectedId);
+        if (p) {
+          p.price = Math.max(10, p.price + Number(el.dataset.invPriceStep));
+          render();
+          showToast(`Precio actualizado · ${p.name} (${fmtBs(p.price)})`);
+        }
+        return;
+      }
+      if (el.dataset.invMinStep) {
+        const p = state.posProducts.find((x) => x.id === state.posSelectedId);
+        if (p) {
+          p.min = Math.max(1, p.min + Number(el.dataset.invMinStep));
+          render();
+          showToast(`Stock mínimo · ${p.name} (${p.min} uds)`);
+        }
+        return;
+      }
+      if (el.dataset.invQuickQty) {
+        const p = state.posProducts.find((x) => x.id === state.posSelectedId);
+        const delta = Number(el.dataset.invQuickQty);
+        if (p) {
+          const next = Math.max(0, p.stock + delta);
+          const diff = next - p.stock;
+          if (diff !== 0) {
+            p.stock = next;
+            state.posMovements.unshift({
+              id: `MV-${409 + state.posMovements.length}`,
+              type: diff > 0 ? 'entrada' : 'salida',
+              product: p.name,
+              qty: diff,
+              note: diff > 0 ? 'Ajuste rápido almacén' : 'Salida manual',
+              time: 'Hoy · Ahora'
+            });
+            render();
+            showToast(`${diff > 0 ? `+${diff}` : diff} uds · ${p.name} (${p.stock} uds)`);
+          }
+        }
+        return;
+      }
+      if (el.dataset.invCreate) {
+        const name = (state.posNewName || '').trim() || 'Webcam 4K Pro';
+        const price = Math.max(10, Number(state.posNewPrice) || 180);
+        const id = `SKU-${101 + state.posProducts.length}`;
+        state.posProducts.unshift({ id, name, cat: state.posNewCat || 'Audio', cost: Math.round(price * 0.6), price, stock: 8, min: 4 });
+        state.posMovements.unshift({ id: `MV-${409 + state.posMovements.length}`, type: 'entrada', product: name, qty: +8, note: 'Alta nuevo SKU', time: 'Hoy · Ahora' });
+        state.posSelectedId = id;
+        state.posNewName = '';
+        state.posAddingNew = false;
+        render();
+        showToast(`Producto agregado · ${id} ${name}`);
+        return;
+      }
       if (el.dataset.posMethod) { state.posPayMethod = el.dataset.posMethod; render(); return; }
       if (el.dataset.posRestockOne) {
         const p = state.posProducts.find((x) => x.id === el.dataset.posRestockOne);
@@ -1978,14 +2110,66 @@
         return;
       }
 
-      // Clínica Odontológica (OdontoCare)
+      // Clínica Odontológica (OdontoCare — 2 paneles directos)
       if (el.dataset.citaTab) { state.citasTab = el.dataset.citaTab; render(); return; }
+      if (el.dataset.citaToggleNew) { state.citasAddingNew = !state.citasAddingNew; render(); return; }
       if (el.dataset.citaConfirm) {
         const c = state.citasList.find((x) => x.id === el.dataset.citaConfirm);
         if (c) {
           c.status = 'confirmada';
           render();
           showToast(`Cita dental confirmada · ${c.client} (${c.time})`);
+        }
+        return;
+      }
+      if (el.dataset.citaDeliver) {
+        const idx = state.citasList.findIndex((x) => x.id === el.dataset.citaDeliver);
+        if (idx >= 0) {
+          const [c] = state.citasList.splice(idx, 1);
+          state.citasDelivered.unshift({
+            id: `ENT-${204 + state.citasDelivered.length}`,
+            deliveredAt: 'Ahora',
+            client: c.client,
+            doctor: c.doctor || 'Dra. Camila Rojas',
+            service: c.service,
+            price: c.price,
+            note: 'Tratamiento finalizado · Alta entregada'
+          });
+          render();
+          showToast(`Entregado · ${c.client} movido a Atendidos`);
+        }
+        return;
+      }
+      if (el.dataset.citaRecipe) {
+        const d = state.citasDelivered.find((x) => x.id === el.dataset.citaRecipe);
+        if (d) {
+          openModal(`Alta clínica · ${d.client}`, `<div class="dm-receipt"><div><span>Tratamiento</span><strong>${esc(d.service)}</strong></div><div><span>Especialista</span><strong>${esc(d.doctor)}</strong></div><div><span>Entrega</span><strong>${esc(d.deliveredAt)}</strong></div><div><span>Indicaciones</span><strong>${esc(d.note)}</strong></div><div><span>Cobrado</span><strong style="color:var(--sn-lime)">${fmtBs(d.price)}</strong></div></div>`);
+        }
+        return;
+      }
+      if (el.dataset.citaWaDone) {
+        const d = state.citasDelivered.find((x) => x.id === el.dataset.citaWaDone);
+        if (d) {
+          openModal('Indicaciones post-tratamiento · WhatsApp', `<div class="dm-wa-bubble">Hola ${esc(d.client.split(' ')[0])}, gracias por visitarnos en *Clínica OdontoCare Demo*.\n\n• Tratamiento entregado: *${esc(d.service)}*\n• Especialista: ${esc(d.doctor)}\n• Nota: ${esc(d.note)}\n\nAnte cualquier molestia escríbenos directo por este chat.</div>`);
+        }
+        return;
+      }
+      if (el.dataset.citaFollowup) {
+        const d = state.citasDelivered.find((x) => x.id === el.dataset.citaFollowup);
+        if (d) {
+          state.citasList.push({
+            id: `ODC-0${state.citasList.length + 5}`,
+            time: '17:30',
+            chair: 'Sillón 1',
+            client: d.client,
+            doctor: d.doctor,
+            service: 'Control de seguimiento',
+            price: 120,
+            status: 'confirmada',
+            plan: 'Control post-entrega'
+          });
+          render();
+          showToast(`Control agendado para ${d.client} (17:30)`);
         }
         return;
       }
@@ -1999,6 +2183,7 @@
       if (el.dataset.citaPickService) {
         state.citasNewService = el.dataset.citaPickService;
         state.citasTab = 'agenda';
+        state.citasAddingNew = true;
         render();
         showToast(`Tratamiento seleccionado: ${state.citasNewService}`);
         return;
@@ -2007,8 +2192,8 @@
         const name = (state.citasNewClient || '').trim() || 'Luciana Méndez';
         const svc = state.citasServices.find((s) => s.name === state.citasNewService) || state.citasServices[0];
         const docShort = (state.citasNewDoctor || 'Dra. Camila Rojas').split('·')[0].trim();
-        state.citasList.push({
-          id: `ODC-0${state.citasList.length + 1}`,
+        state.citasList.unshift({
+          id: `ODC-0${state.citasList.length + 5}`,
           time: state.citasNewTime || '17:00',
           chair: state.citasList.length % 2 === 0 ? 'Sillón 1' : 'Sillón 2',
           client: name,
@@ -2019,6 +2204,7 @@
           plan: svc.tag || 'Odontología general'
         });
         state.citasNewClient = '';
+        state.citasAddingNew = false;
         render();
         showToast(`Cita dental agendada · ${name} (${state.citasNewTime})`);
       }
@@ -2037,10 +2223,13 @@
       if (t.dataset.citaInput === 'doctor') state.citasNewDoctor = t.value;
       if (t.dataset.citaInput === 'service') state.citasNewService = t.value;
       if (t.dataset.citaInput === 'time') state.citasNewTime = t.value;
+      if (t.dataset.invNewInput === 'cat') state.posNewCat = t.value;
     });
 
     root.addEventListener('input', (e) => {
       const t = e.target;
+      if (t.dataset.invNewInput === 'name') { state.posNewName = t.value; return; }
+      if (t.dataset.invNewInput === 'price') { state.posNewPrice = Number(t.value) || 0; return; }
       if (t.dataset.subDiscount) {
         state.subCalcDiscount = Number(t.value);
         const lbl = root.querySelector('#subDiscLbl');
