@@ -19,10 +19,11 @@
     el.setAttribute('rel', 'noopener noreferrer');
   });
 
-  // Estado: iniciar en índice 0 en XV años para mostrar Lidia XV Rojo al centro y Estela Libro 3D al lado
+  // Estado: iniciar en índice 1 en XV años para mostrar las 3 plantillas reales juntas:
+  // Lidia (izq.) · Jairo XV Caballero Real (centro en vivo) · Estela Libro 3D (der.)
   let carouselCat = 'xv';
   let gridCat = 'xv';
-  let activeIndex = 0;
+  let activeIndex = 1;
 
   // Animación tipográfica carácter por carácter en el título del Hero (igual a Edición de Video)
   const heroTitleEl = document.getElementById('invHeroTitle');
@@ -141,7 +142,41 @@
             liveWrap.classList.add('is-ready');
           }, 260));
 
-          if (tpl.id === 'lidia-xv') {
+          if (tpl.id === 'jairo-xv') {
+            // Simulación humana pausada para Jairo XV (Caballero Real):
+            // 1) Toca la placa ÁBREME -> 2) Espera la entrada completa del caballero + título + 1.2s ->
+            // 3) Recorre cada sección esperando que las transiciones terminen completas + pausa de lectura
+            let tourStarted = false;
+            const runJairoScroll = () => {
+              if (tourStarted || !liveWrap.isConnected) return;
+              tourStarted = true;
+              const scrollStops = [540, 1220, 1980, 2760, 3560];
+              const heroHoldMs = 4500;
+              const stepGapMs = 4300;
+
+              scrollStops.forEach((y, i) => {
+                autoTimers.push(setTimeout(() => {
+                  try { win.scrollTo({ top: y, behavior: 'smooth' }); } catch {}
+                }, heroHoldMs + i * stepGapMs));
+              });
+
+              autoTimers.push(setTimeout(() => {
+                if (heroInView && !document.hidden && (!viewer || viewer.hidden)) mountIframeTour();
+              }, heroHoldMs + scrollStops.length * stepGapMs + 2200));
+            };
+
+            doc.addEventListener('jairoCartaAbierta', runJairoScroll, { once: true });
+
+            autoTimers.push(setTimeout(() => {
+              triggerTapPulse(tapEl, 61);
+              const openBtn = doc.getElementById('carta-open-btn') || doc.getElementById('envelope-wrapper');
+              if (openBtn) {
+                openBtn.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+              }
+              silenceDocumentAudio(doc);
+              autoTimers.push(setTimeout(runJairoScroll, 1400));
+            }, 1500));
+          } else if (tpl.id === 'lidia-xv') {
             // Simulación humana pausada: tocar sello -> esperar apertura completa del sobre
             // + transición completa de textos de portada + 1.2s de pausa antes de desplazar cada sección
             let tourStarted = false;
@@ -368,7 +403,7 @@
   document.querySelectorAll('#escena .inv-cat-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       carouselCat = btn.dataset.cat;
-      activeIndex = 0;
+      activeIndex = carouselCat === 'xv' ? 1 : 0;
       document.querySelectorAll('#escena .inv-cat-btn').forEach((b) => {
         const on = b === btn;
         b.classList.toggle('is-active', on);

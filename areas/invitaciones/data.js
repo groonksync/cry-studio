@@ -1,6 +1,6 @@
 /* ============================================================
-   CRY STUDIO — Catálogo Oficial de 16 Plantillas Interactivas
-   6 XV Años · 5 Bautizos · 5 Bodas
+   CRY STUDIO — Catálogo Oficial de 17 Plantillas Interactivas
+   7 XV Años · 5 Bautizos · 5 Bodas
    Fotografía editorial libre de derechos + motores 60fps propios
    ============================================================ */
 window.CRY_WA_PHONE = '59169109766';
@@ -27,7 +27,7 @@ const PHOTOS = {
 };
 
 window.CRY_TEMPLATES = [
-  /* ===================== XV AÑOS (6 MODELOS) ===================== */
+  /* ===================== XV AÑOS (7 MODELOS) ===================== */
   {
     id: 'lidia-xv',
     category: 'xv',
@@ -124,10 +124,103 @@ window.CRY_TEMPLATES = [
     }
   },
   {
-    id: 'estela-xv',
+    id: 'jairo-xv',
     category: 'xv',
     flagship: true,
     num: '02',
+    name: 'Jairo XV · Caballero Real',
+    shortName: 'Jairo',
+    paletteLabel: 'Carmesí, fuego y oro',
+    desc: 'Plantilla real edición Caballeros con carta sellada, chispas de fuego, música, mapa interactivo y confirmación.',
+    engine: 'editorial-sello',
+    liveUrl: '/areas/invitaciones/plantillas/jairo-xv/index.html',
+    coverImg: '/areas/invitaciones/plantillas/jairo-xv-cover.jpg?v=20270101v1',
+    sealStyle: 'gold-floral',
+    accent: '#e2b761',
+    dotColor: '#b91c1c',
+    glowColor: 'rgba(214, 72, 34, 0.4)',
+    photos: {
+      hero: '/areas/invitaciones/plantillas/jairo-xv-cover.jpg?v=20270101v1',
+      interludes: [PHOTOS.xvRed2],
+      ceremony: PHOTOS.church,
+      reception: PHOTOS.hall,
+      gallery: ['/areas/invitaciones/plantillas/jairo-xv-cover.jpg?v=20270101v1', PHOTOS.hall]
+    },
+    theme: {
+      bg: '#140608',
+      bgDeep: '#080304',
+      bgSoft: '#3a0d14',
+      surface: '#1d0a0d',
+      surfaceAlt: '#2a0f14',
+      accent: '#e2b761',
+      accentLight: '#fff0c2',
+      accentDark: '#9e7023',
+      ink: '#fff7e8',
+      paperInk: '#fff7e8',
+      inkLight: '#fff7e8',
+      inkMuted: 'rgba(255, 244, 224, 0.82)',
+      metalGrad: 'linear-gradient(135deg, #8b5e18 0%, #ffe6a3 35%, #d6a447 60%, #fff0c2 80%, #6b4610 100%)',
+      scriptFont: "'Cinzel', serif",
+      displayFont: "'Cinzel', serif",
+      bodyFont: "'Cormorant Garamond', serif"
+    },
+    sample: {
+      topTagEs: 'XV',
+      eventTagEs: 'INVITACIÓN REAL · EDICIÓN CABALLEROS',
+      eventTagEn: 'ROYAL INVITATION · KNIGHTS EDITION',
+      eventTitleEs: 'MIS XV AÑOS',
+      eventTitleEn: 'MY XV YEARS',
+      honoree: 'Jairo',
+      fullName: 'Jairo Tola Mendez',
+      dateDisplay: '09 · ENERO · 2027',
+      dateShort: '09 · 01 · 2027',
+      dayName: 'SÁBADO',
+      dayNum: '09',
+      monthShort: 'ENE',
+      yearNum: '2027',
+      monthYearEs: 'Enero 2027',
+      monthYearEn: 'January 2027',
+      isoDate: '2027-01-09T19:00:00',
+      envelopePromptEs: 'TOCA ÁBREME PARA INGRESAR',
+      envelopePromptEn: 'TAP OPEN TO ENTER',
+      envelopeNoteEs: 'Una noche inolvidable edición Caballeros',
+      envelopeNoteEn: 'An unforgettable Knights edition night',
+      envelopeFooterEs: 'INVITACIÓN REAL',
+      welcomeEyebrowEs: 'UN NUEVO CAPÍTULO COMIENZA',
+      welcomeHeadlineEs: 'Con honor, valentía y el amor de mi familia.',
+      quoteEs: 'Con la bendición de Dios y el amor de mi familia, te invito a celebrar conmigo mis XV años en una noche inolvidable.',
+      quoteEn: 'With God’s blessing and my family’s love, I invite you to celebrate my 15th birthday on an unforgettable night.',
+      parents: ['Christian Tola Beltrán', 'Cristina Mendez Quiroga'],
+      godparents: ['Familia Tola Mendez'],
+      ceremony: { titleEs: 'Recepción Real', titleEn: 'Royal Reception', place: 'Salón de Recepción', time: '19:00', address: 'R/27 entre 3 y 4 anillo C/1 B/Ende #21, Santa Cruz' },
+      reception: { titleEs: 'Banquete & Vals', titleEn: 'Banquet & Waltz', place: 'Salón de Recepción', time: '21:30', address: 'R/27 entre 3 y 4 anillo C/1 B/Ende #21, Santa Cruz' },
+      itinerary: [
+        { time: '19:00', labelEs: 'Recepción', labelEn: 'Reception' },
+        { time: '20:00', labelEs: 'Bus Fiestero', labelEn: 'Party Bus' },
+        { time: '21:30', labelEs: 'Vals', labelEn: 'Waltz' },
+        { time: '22:00', labelEs: 'Cena', labelEn: 'Dinner' },
+        { time: '23:00', labelEs: 'Hora Loca', labelEn: 'Party Time' }
+      ],
+      dressCodeEs: 'Formal · Color rojo reservado para el quinceañero',
+      dressCodeEn: 'Formal · Red reserved for the birthday honoree',
+      infoEs: 'Confirma tu asistencia directamente desde la invitación.',
+      infoEn: 'Confirm your attendance directly inside the invitation.',
+      hashtag: '#XVJairo2027',
+      bank: 'QR de Regalos incluido',
+      guestName: 'Invitado Especial',
+      passes: 4,
+      galleryStyle: 'arch-carousel',
+      galleryCaptions: ['Edición Caballeros', 'Velada Real'],
+      closingEs: 'Una noche para recordar por siempre',
+      closingEn: 'A night to remember forever',
+      iconType: 'crown'
+    }
+  },
+  {
+    id: 'estela-xv',
+    category: 'xv',
+    flagship: true,
+    num: '03',
     name: 'Invitación Estela · Libro 3D',
     shortName: 'Estela',
     paletteLabel: 'Azul rey y plata',

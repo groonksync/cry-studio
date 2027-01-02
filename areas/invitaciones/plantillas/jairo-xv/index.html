@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080506" />
+  <title>Mis XV Años — Jairo Tola Mendez</title>
+  <meta name="description" content="Con la bendición de Dios y de mis padres, te invito a celebrar mis XV Años · Sábado 09 de enero del 2027." />
+
+  <!-- Portada Open Graph / WhatsApp / Redes Sociales (Mis XV Años · Jairo sobre fondo negro) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jairo-tola-mendez.vercel.app/" />
+  <meta property="og:site_name" content="Mis XV Años — Jairo Tola Mendez" />
+  <meta property="og:title" content="Mis XV Años — Jairo Tola Mendez" />
+  <meta property="og:description" content="Con la bendición de Dios y de mis padres, te invito a celebrar mis XV Años · Sábado 09 de enero del 2027." />
+  <meta property="og:image" content="https://jairo-tola-mendez.vercel.app/assets/web/og-portada.jpg" />
+  <meta property="og:image:secure_url" content="https://jairo-tola-mendez.vercel.app/assets/web/og-portada.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Mis XV Años — Jairo" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mis XV Años — Jairo Tola Mendez" />
+  <meta name="twitter:description" content="Te invito a celebrar mis XV Años · Sábado 09 de enero del 2027." />
+  <meta name="twitter:image" content="https://jairo-tola-mendez.vercel.app/assets/web/og-portada.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css?v=20270110a" />
+</head>
+<body class="locked">
+  <!-- Elementos de audio reales en el DOM para máxima compatibilidad en iOS, Android y Escritorio -->
+  <audio id="audio-intro" src="assets/web/intro-carta.mp3" autoplay loop preload="auto" playsinline></audio>
+  <audio id="audio-main" src="assets/web/amor-emmanuel-cortes.mp3" loop preload="metadata" playsinline></audio>
+  <!-- =====================================================================
+       PANTALLA 1: CARTA INICIAL (Recursos/Carta.jpg) + CHISPAS ARRIBA + ÁBREME
+       SVG unificado 1237x2200: placa ÁBREME bloqueada con precisión exacta de 1px
+       ===================================================================== -->
+  <section id="envelope-stage" class="carta-stage" aria-label="Invitación sellada">
+    <div id="envelope-wrapper" class="carta-viewport">
+      <svg
+        id="carta-scene-svg"
+        class="carta-scene-svg"
+        viewBox="0 0 1237 2200"
+        preserveAspectRatio="xMidYMid slice"
+        role="img"
+        aria-label="Carta real Mis XV Años — Ábreme"
+      >
+        <defs>
+          <!-- Recorte exacto de la zona de fuego ARRIBA del sobre rojo (y: 0..805) -->
+          <clipPath id="carta-sky-clip">
+            <rect x="0" y="0" width="1237" height="805" />
+          </clipPath>
+
+          <radialGradient id="carta-fire-rad" cx="50%" cy="76%" r="58%">
+            <stop offset="0%" stop-color="#FF7A1A" stop-opacity="0.34" />
+            <stop offset="52%" stop-color="#B61826" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+          </radialGradient>
+
+          <filter id="abreme-fixed-glow" x="-35%" y="-85%" width="170%" height="270%">
+            <feGaussianBlur stdDeviation="8" result="outerBlur" />
+            <feMerge>
+              <feMergeNode in="outerBlur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Imagen base en resolución optimizada -->
+        <image
+          href="assets/web/inicio-carta.webp"
+          x="0"
+          y="0"
+          width="1237"
+          height="2200"
+          preserveAspectRatio="none"
+        />
+
+        <!-- Resplandor cálido de fuego EXCLUSIVAMENTE arriba del sobre rojo -->
+        <rect
+          class="carta-svg-fire-glow"
+          x="0"
+          y="0"
+          width="1237"
+          height="805"
+          fill="url(#carta-fire-rad)"
+          clip-path="url(#carta-sky-clip)"
+          style="mix-blend-mode: screen;"
+        />
+
+        <!-- Botón interactivo exacto sobre la placa ÁBREME con resplandor fijo marcado (sin giro) -->
+        <g
+          id="carta-open-btn"
+          class="carta-svg-abreme"
+          role="button"
+          tabindex="0"
+          aria-label="Ábreme — Abrir invitación de Mis XV Años de Jairo Tola Mendez"
+        >
+          <!-- Halo dorado fijo envolvente detrás del contorno -->
+          <polygon
+            class="abreme-fixed-halo"
+            points="501,1305 735,1305 748,1318 748,1358 735,1371 501,1371 488,1358 488,1318"
+            fill="rgba(255, 224, 152, 0.08)"
+            stroke="#FFD678"
+            stroke-width="4.5"
+            filter="url(#abreme-fixed-glow)"
+          />
+
+          <!-- Trazo dorado nítido marcado exactamente sobre el bisel octogonal -->
+          <polygon
+            class="abreme-fixed-border"
+            points="501,1305 735,1305 748,1318 748,1358 735,1371 501,1371 488,1358 488,1318"
+            fill="none"
+            stroke="#FFF4CC"
+            stroke-width="2"
+          />
+
+          <!-- Área táctil generosa centrada sobre todo el marco ornamental ÁBREME -->
+          <rect
+            x="448"
+            y="1272"
+            width="340"
+            height="132"
+            rx="16"
+            fill="transparent"
+          />
+        </g>
+      </svg>
+
+      <!-- Canvas de chispas sincronizado en JS para terminar exactamente en y=805 (encima de la carta roja) -->
+      <canvas id="carta-sparks-canvas" aria-hidden="true"></canvas>
+    </div>
+  </section>
+
+  <!-- CONTROL FLOTANTE DE AUDIO (SILENCIAR / ACTIVAR MÚSICA) -->
+  <button
+    id="audio-floating-btn"
+    class="audio-floating-btn"
+    type="button"
+    aria-label="Silenciar o activar música"
+    title="Amor — Emmanuel Cortes"
+  >
+    <span id="audio-btn-icon" class="audio-btn-icon" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+    </span>
+    <span id="audio-btn-label" class="audio-btn-label">Música</span>
+  </button>
+
+  <!-- TOAST DE FEEDBACK (EJ. DIRECCIÓN COPIADA) -->
+  <div id="ui-toast" class="ui-toast" role="status" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       PÁGINA PRINCIPAL
+       ===================================================================== -->
+  <main id="cinema-page" class="cinema-page">
+    <!-- HERO EN 4 CAPAS: CABALLERO EN TRONO ANTERIOR + TITULO.PNG + CHISPAS EN LÍNEAS -->
+    <section id="sec-hero" class="hero-epic-stage">
+      <!-- Capa 1: Fondo catedral y llamas (hero fondo.jpg) -->
+      <div id="hero-layer-bg" class="hero-layer-bg" aria-hidden="true"></div>
+      <!-- Capa 2: Chispas en líneas pasando POR DETRÁS del caballero -->
+      <canvas id="hero-sparks-back" aria-hidden="true"></canvas>
+      <!-- Capa 3: Caballero en el trono con espada (hero personaje.png) -->
+      <div id="hero-layer-knight" class="hero-layer-knight" aria-hidden="true"></div>
+      <div class="hero-bottom-vignette" aria-hidden="true"></div>
+      <!-- Capa 4: Chispas en líneas pasando POR DELANTE y DEBAJO del caballero -->
+      <canvas id="hero-sparks-front" aria-hidden="true"></canvas>
+
+      <div class="hero-content-wrap">
+        <!-- Imagen Titulo.png (Corona + MIS XV AÑOS + JAIRO) -->
+        <div class="hero-titulo-image-wrap">
+          <img
+            src="assets/web/hero-titulo.webp"
+            alt="Mis XV Años — Jairo"
+          />
+        </div>
+
+        <p id="cfg-hero-subtitle" class="hero-subtitle-line">
+          Tola Mendez &bull; 09 &bull; Enero &bull; 2027
+        </p>
+
+        <!-- Indicador limpio de deslizamiento hacia abajo (sin cuadro ni texto) -->
+        <a class="hero-slide-cue" href="#sec-conteo" aria-label="Deslizar hacia abajo">
+          <span class="slide-cue-rail" aria-hidden="true">
+            <span class="slide-cue-spark"></span>
+          </span>
+          <svg class="slide-cue-chevrons" width="32" height="34" viewBox="0 0 32 34" fill="none" aria-hidden="true">
+            <path class="chev-1" d="M8 7L16 15L24 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="chev-2" d="M6 16L16 26L26 16" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CUERPO LIMPIO Y PROFESIONAL (ROJO CARMESÍ, BLANCO MARFIL Y DORADO)
+         ===================================================================== -->
+    <div class="kingdom-body">
+      <div class="kingdom-column">
+        <!-- 1. CUENTA REGRESIVA GRANDE DENTRO DE MARCO.PNG -->
+        <section id="sec-conteo" class="battle-countdown-marco" aria-label="Cuenta regresiva de cumpleaños">
+          <img
+            class="marco-real-overlay"
+            src="assets/web/conteo-marco.webp"
+            alt=""
+            aria-hidden="true"
+          />
+          <div class="battle-countdown-inner">
+            <p class="countdown-kicker reveal-el" style="--d: 0ms;">Faltan para mis XV Años</p>
+            <h2 class="battle-title reveal-el" style="--d: 90ms;">Cuenta Regresiva</h2>
+
+            <div class="battle-digits-row reveal-el" style="--d: 180ms;" role="timer" aria-live="polite">
+              <div class="battle-unit">
+                <div id="cd-days" class="battle-num-frame">00</div>
+                <div class="battle-unit-label">Días</div>
+              </div>
+              <span class="battle-sep" aria-hidden="true">:</span>
+              <div class="battle-unit">
+                <div id="cd-hours" class="battle-num-frame">00</div>
+                <div class="battle-unit-label">Horas</div>
+              </div>
+              <span class="battle-sep" aria-hidden="true">:</span>
+              <div class="battle-unit">
+                <div id="cd-minutes" class="battle-num-frame">00</div>
+                <div class="battle-unit-label">Min</div>
+              </div>
+              <span class="battle-sep" aria-hidden="true">:</span>
+              <div class="battle-unit">
+                <div id="cd-seconds" class="battle-num-frame">00</div>
+                <div class="battle-unit-label">Seg</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 1B. EMBLEMA ANIMADO: ESCUDO + DOS ESPADAS EN X (SIN CÍRCULO NI BRILLO DETRÁS) -->
+        <section id="sec-emblema" class="emblem-stage" aria-label="Escudo real con espadas cruzadas">
+          <img
+            class="emblem-sword emblem-sword-left"
+            src="assets/web/espada-iz.webp"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            class="emblem-sword emblem-sword-right"
+            src="assets/web/espada-dr.webp"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            class="emblem-shield"
+            src="assets/web/escudo.webp"
+            alt="Escudo Real — XV Años de Jairo Tola Mendez"
+            loading="lazy"
+            decoding="async"
+          />
+        </section>
+
+        <!-- 2. RESERVA TU LUGAR / CONFIRMAR ASISTENCIA — BOTÓN VICTORIANO REGÍSTRATE AQUÍ -->
+        <section id="sec-rsvp" class="editorial-rsvp" aria-label="Confirmación de asistencia">
+          <span class="editorial-rule reveal-el" style="--d: 0ms;" aria-hidden="true"></span>
+          <p class="editorial-kicker reveal-el" style="--d: 70ms;">Reserva tu lugar</p>
+          <h2 class="editorial-title reveal-el" style="--d: 140ms;">Confirmar Asistencia</h2>
+          <p class="editorial-copy reveal-el" style="--d: 210ms;">
+            Será un honor compartir esta noche especial contigo. Registra tu asistencia y confírmala al instante por WhatsApp.
+          </p>
+
+          <button id="btn-open-rsvp" class="victorian-rsvp-btn reveal-el" style="--d: 280ms;" type="button">
+            <img class="vbtn-frame-img" src="assets/web/btn-marco-metal.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+            <span class="vbtn-inner">
+              <span class="vbtn-label">Regístrate aquí</span>
+              <svg class="vbtn-arrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="13 6 19 12 13 18"/>
+              </svg>
+            </span>
+          </button>
+
+          <p class="editorial-meta reveal-el" style="--d: 340ms;">Para asistir &bull; WhatsApp 67871137</p>
+        </section>
+
+        <!-- 3. CÓDIGO DE VESTIMENTA — DISEÑO VICTORIANO ELEGANTE DENTRO DE MARCO 2.PNG -->
+        <section id="sec-codigo" class="marco-dos-section" aria-label="Código de vestimenta">
+          <img
+            class="marco-dos-art"
+            src="assets/web/marco-2.webp"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="marco-dos-content">
+            <p class="editorial-kicker reveal-el" style="--d: 0ms;">Indicaciones para la velada</p>
+            <h2 class="editorial-title reveal-el" style="--d: 80ms;">Código de Vestimenta</h2>
+
+            <!-- Ornamento victoriano dorado -->
+            <div class="victorian-flourish reveal-el" style="--d: 140ms;" aria-hidden="true">
+              <span class="vf-line"></span>
+              <svg width="26" height="14" viewBox="0 0 26 14" fill="none">
+                <path d="M13 1L16.5 7L13 13L9.5 7L13 1Z" stroke="currentColor" stroke-width="1.2" fill="rgba(232,196,118,0.22)"/>
+                <path d="M1 7H7.5M18.5 7H25" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+              </svg>
+              <span class="vf-line"></span>
+            </div>
+
+            <div class="dress-formal-crest reveal-el" style="--d: 200ms;">
+              <span class="crest-dash" aria-hidden="true"></span>
+              <p class="dress-headline">Formal</p>
+              <span class="crest-dash" aria-hidden="true"></span>
+            </div>
+            <p id="cfg-dress-main" class="dress-subline reveal-el" style="--d: 260ms;">Traje formal &bull; Vestimenta de gala</p>
+
+            <!-- Aviso victoriano centrado del color reservado -->
+            <div class="dress-reserved-crest reveal-el" style="--d: 320ms;">
+              <div class="dress-reserved-kicker">
+                <span class="crimson-gem-inline" aria-hidden="true"></span>
+                <span>Color Reservado</span>
+                <span class="crimson-gem-inline" aria-hidden="true"></span>
+              </div>
+              <p id="cfg-reserved-note" class="dress-reserved-copy">
+                Se reserva el color rojo exclusivamente para el quinceañero
+              </p>
+            </div>
+
+            <p class="dress-tones-line reveal-el" style="--d: 380ms;">
+              <em>Tonos sugeridos:</em> Negro &bull; Blanco Marfil &bull; Dorado &bull; Azul Marino
+            </p>
+          </div>
+        </section>
+
+        <!-- 4 & 5. FONDO 1.JPG OSCURECIDO + CHISPAS DE FUEGO + DIFUMINADO ARRIBA Y ABAJO -->
+        <div id="fondo-uno-stage" class="fondo-uno-wrapper">
+          <canvas id="fondo1-sparks-canvas" aria-hidden="true"></canvas>
+
+          <div class="fondo-uno-inner">
+            <!-- PRIMERO: FAMILIA Y PADRES 100% CENTRADOS CON DOBLE LÍNEA ARRIBA Y ABAJO -->
+            <section id="sec-padres" class="editorial-parents" aria-label="Padres del quinceañero">
+              <div class="parents-kicker-framed reveal-el" style="--d: 0ms;">
+                <span class="editorial-rule" aria-hidden="true"></span>
+                <p class="editorial-kicker">Con la bendición de Dios y de mis padres</p>
+                <span class="editorial-rule" aria-hidden="true"></span>
+              </div>
+
+              <div class="parents-names-stack reveal-el" style="--d: 120ms;">
+                <p id="cfg-father-name" class="parent-noble-name">Christian Tola Beltrán</p>
+                <span class="parents-amp" aria-hidden="true">&amp;</span>
+                <p id="cfg-mother-name" class="parent-noble-name">Cristina Mendez Quiroga</p>
+              </div>
+
+              <div class="victorian-flourish reveal-el" style="--d: 200ms;" aria-hidden="true">
+                <span class="vf-line"></span>
+                <svg width="26" height="14" viewBox="0 0 26 14" fill="none">
+                  <path d="M13 1L16.5 7L13 13L9.5 7L13 1Z" stroke="currentColor" stroke-width="1.2" fill="rgba(232,196,118,0.22)"/>
+                  <path d="M1 7H7.5M18.5 7H25" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                </svg>
+                <span class="vf-line"></span>
+              </div>
+
+              <blockquote id="cfg-welcome-message" class="editorial-quote reveal-el" style="--d: 280ms;"></blockquote>
+            </section>
+
+            <!-- LUEGO: ITINERARIO EN LÍNEA DE TIEMPO VERTICAL SIN CUADROS -->
+            <section id="sec-itinerario" class="editorial-itinerary" aria-label="Itinerario del evento">
+              <p class="editorial-kicker reveal-el" style="--d: 0ms;">Sábado 09 de enero del 2027</p>
+              <h2 class="editorial-title reveal-el" style="--d: 80ms;">Itinerario de la Noche</h2>
+              <div class="victorian-flourish reveal-el" style="--d: 150ms;" aria-hidden="true">
+                <span class="vf-line"></span>
+                <svg width="26" height="14" viewBox="0 0 26 14" fill="none">
+                  <path d="M13 1L16.5 7L13 13L9.5 7L13 1Z" stroke="currentColor" stroke-width="1.2" fill="rgba(232,196,118,0.22)"/>
+                  <path d="M1 7H7.5M18.5 7H25" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                </svg>
+                <span class="vf-line"></span>
+              </div>
+
+              <div id="itinerary-list" class="royal-timeline" aria-label="Horarios del evento"></div>
+            </section>
+          </div>
+        </div>
+
+        <!-- 6. UBICACIÓN DEL EVENTO — INTERACTIVA CON SELECTOR DE VISTA (MAPA / SATÉLITE) Y DATOS CLAROS -->
+        <section id="sec-ubicacion" class="editorial-location" aria-label="Ubicación del evento">
+          <div class="loc-pin-mark reveal-el" style="--d: 0ms;" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <p class="editorial-kicker reveal-el" style="--d: 70ms;">Cómo llegar al festejo</p>
+          <h2 class="editorial-title reveal-el" style="--d: 140ms;">Ubicación del Evento</h2>
+
+          <!-- Ficha rápida interactiva de fecha, hora y dirección -->
+          <div class="loc-details-strip reveal-el" style="--d: 200ms;">
+            <div class="loc-detail-col">
+              <span class="loc-detail-label">Fecha</span>
+              <span class="loc-detail-val">Sáb 09 Ene 2027</span>
+            </div>
+            <span class="loc-detail-div" aria-hidden="true"></span>
+            <div class="loc-detail-col">
+              <span class="loc-detail-label">Recepción</span>
+              <span id="cfg-event-time" class="loc-detail-val">19:00 PM</span>
+            </div>
+          </div>
+
+          <p id="cfg-venue-address" class="loc-address-headline reveal-el" style="--d: 260ms;">R/27 entre 3 y 4 anillo C/1 B/Ende #21</p>
+
+          <!-- Selector interactivo de vista del mapa -->
+          <div class="map-mode-switch reveal-el" style="--d: 300ms;" role="tablist" aria-label="Tipo de mapa">
+            <button id="map-mode-street" class="map-mode-btn is-active" type="button" role="tab" aria-selected="true" data-map-type="m">
+              Mapa de Calles
+            </button>
+            <button id="map-mode-sat" class="map-mode-btn" type="button" role="tab" aria-selected="false" data-map-type="k">
+              Vista Satélite
+            </button>
+          </div>
+
+          <!-- Mapa Real de Google Maps -->
+          <div class="editorial-map-frame reveal-el" style="--d: 340ms;">
+            <iframe
+              id="event-map-iframe"
+              title="Mapa real del evento de Jairo Tola Mendez"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=-17.753498,-63.183674&t=m&z=16&ie=UTF8&iwloc=&output=embed"
+            ></iframe>
+          </div>
+
+          <!-- Acciones GPS claras -->
+          <div class="loc-primary-actions reveal-el" style="--d: 400ms;">
+            <a
+              id="cfg-maps-link"
+              class="editorial-cta loc-cta-btn"
+              href="https://maps.google.com/?q=-17.753498,-63.183674"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Abrir Google Maps</span>
+            </a>
+            <a
+              id="cfg-maps-route"
+              class="editorial-cta-outline loc-cta-btn"
+              href="https://www.google.com/maps/dir/?api=1&destination=-17.753498,-63.183674"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Iniciar Ruta</span>
+            </a>
+          </div>
+
+          <div class="loc-utility-links reveal-el" style="--d: 450ms;">
+            <button id="btn-copy-url" class="loc-text-action" type="button" aria-label="Copiar enlace de ubicación">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+              </svg>
+              <span>Copiar URL</span>
+            </button>
+            <span class="loc-sep" aria-hidden="true">&bull;</span>
+            <button id="btn-share-location" class="loc-text-action" type="button" aria-label="Compartir ubicación">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+              <span>Compartir ubicación</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Footer limpio + botón metalizado final "Regístrate aquí" -->
+        <footer class="kingdom-footer">
+          <p>Te esperamos para celebrar una noche inolvidable.</p>
+          <button id="btn-open-rsvp-footer" class="victorian-rsvp-btn" type="button">
+            <img class="vbtn-frame-img" src="assets/web/btn-marco-metal.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+            <span class="vbtn-inner">
+              <span class="vbtn-label">Regístrate aquí</span>
+              <svg class="vbtn-arrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="13 6 19 12 13 18"/>
+              </svg>
+            </span>
+          </button>
+          <p class="editorial-meta">Confirma tu asistencia &bull; WhatsApp 67871137</p>
+        </footer>
+
+        <!-- 7. MESA DE REGALOS — CUADRO CON MARCO METÁLICO VICTORIANO + QR BANCO GANADERO -->
+        <section id="sec-regalo" class="gift-qr-section" aria-label="Mesa de regalos por código QR">
+          <div class="gift-qr-card reveal-el" style="--d: 40ms;">
+            <img
+              class="gift-frame-art"
+              src="assets/web/marco-regalos-metal.webp"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+            />
+
+            <div class="gift-crest-mark reveal-el" style="--d: 80ms;" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="8" width="18" height="4" rx="1"/>
+                <path d="M12 8v13"/>
+                <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
+                <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
+              </svg>
+            </div>
+
+            <p class="editorial-kicker reveal-el" style="--d: 120ms;">Obsequio Especial</p>
+            <h2 class="editorial-title reveal-el" style="--d: 170ms;">Mesa de Regalos</h2>
+
+            <div class="victorian-flourish reveal-el" style="--d: 210ms;" aria-hidden="true">
+              <span class="vf-line"></span>
+              <svg width="26" height="14" viewBox="0 0 26 14" fill="none">
+                <path d="M13 1L16.5 7L13 13L9.5 7L13 1Z" stroke="currentColor" stroke-width="1.2" fill="rgba(232,196,118,0.22)"/>
+                <path d="M1 7H7.5M18.5 7H25" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+              </svg>
+              <span class="vf-line"></span>
+            </div>
+
+            <p class="gift-qr-copy reveal-el" style="--d: 250ms;">
+              Tu presencia es mi mejor regalo, pero si deseas tener un detalle especial conmigo, <strong>puedes enviar tu regalo a este QR</strong>.
+            </p>
+
+            <!-- Marco limpio sin borde blanco para que el QR verde ocupe todo el cuadro -->
+            <button id="btn-zoom-qr" class="gift-qr-frame reveal-el" style="--d: 300ms;" type="button" aria-label="Ampliar código QR de regalos">
+              <img
+                src="assets/web/qr-regalo-jairo.jpg"
+                alt="Código QR Banco Ganadero — Regalo Jairo Tola, Cuenta 1311873063"
+                width="720"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+
+            <!-- Datos bancarios de respaldo -->
+            <div class="gift-bank-strip reveal-el" style="--d: 350ms;">
+              <p class="gift-bank-name">Banco Ganadero S.A.</p>
+              <p class="gift-bank-meta">Titular: <span>Mendez Quiroga Cristina</span></p>
+              <p class="gift-bank-meta">Cuenta: <span id="gift-account-number">1311873063</span> &bull; Ref. <span>Regalo Jairo Tola</span></p>
+            </div>
+
+            <!-- Botón principal con marco metalizado victoriano + copia rápida de cuenta -->
+            <div class="gift-qr-actions reveal-el" style="--d: 400ms;">
+              <a
+                id="btn-download-qr"
+                class="victorian-rsvp-btn gift-metal-btn"
+                href="assets/web/qr-regalo-jairo.jpg"
+                download="QR-Regalo-Jairo-Tola.jpg"
+              >
+                <img class="vbtn-frame-img" src="assets/web/btn-marco-metal.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                <span class="vbtn-inner">
+                  <svg class="vbtn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                  <span class="vbtn-label">Descargar QR</span>
+                </span>
+              </a>
+
+              <button id="btn-copy-account" class="loc-text-action gift-copy-action" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                </svg>
+                <span>Copiar número de cuenta</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       BARRA FLOTANTE INFERIOR RENOVADA (4 ICONOS LIMPIOS + REGALO EN ASISTIR)
+       Sin botón de silencio (ya existe arriba) y sin píldora deslizante
+       ===================================================================== -->
+  <nav id="bottom-royal-nav" class="bottom-royal-nav" aria-label="Accesos directos">
+    <div id="bottom-nav-inner" class="bottom-royal-nav-inner">
+      <a class="nav-shortcut is-active" href="#sec-hero" data-nav-index="0" data-section="sec-hero">
+        <span class="nav-ico" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </span>
+        <span>Inicio</span>
+      </a>
+
+      <a class="nav-shortcut" href="#sec-itinerario" data-nav-index="1" data-section="sec-itinerario">
+        <span class="nav-ico" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </span>
+        <span>Horario</span>
+      </a>
+
+      <a class="nav-shortcut" href="#sec-ubicacion" data-nav-index="2" data-section="sec-ubicacion">
+        <span class="nav-ico" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </span>
+        <span>Mapa</span>
+      </a>
+
+      <button id="nav-rsvp-btn" class="nav-shortcut" type="button" data-nav-index="3">
+        <span class="nav-ico" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="8" width="18" height="4" rx="1"/>
+            <path d="M12 8v13"/>
+            <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
+            <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
+          </svg>
+        </span>
+        <span>Asistir</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL CONFIRMAR ASISTENCIA CON MARCO METÁLICO VICTORIANO (+591 67871137) -->
+  <div id="rsvp-backdrop" class="rsvp-backdrop" role="dialog" aria-modal="true" aria-labelledby="rsvp-title">
+    <div class="rsvp-sheet">
+      <img
+        class="rsvp-frame-art"
+        src="assets/web/marco-modal-metal.webp"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="rsvp-sheet-inner">
+        <div class="rsvp-head">
+          <h3 id="rsvp-title">Confirmar Asistencia</h3>
+          <button id="rsvp-close" class="rsvp-close" type="button" aria-label="Cerrar">&times;</button>
+        </div>
+
+        <form id="rsvp-form">
+          <div class="rsvp-field">
+            <label for="rsvp-name">Nombre completo</label>
+            <input id="rsvp-name" type="text" placeholder="Ej. Familia Rojas Morales" autocomplete="name" required />
+          </div>
+
+          <div class="rsvp-field">
+            <label for="rsvp-phone">Número de teléfono / WhatsApp</label>
+            <input id="rsvp-phone" type="tel" inputmode="tel" placeholder="Ej. 70012345" autocomplete="tel" required />
+          </div>
+
+          <div class="rsvp-field">
+            <label>Número de asistentes</label>
+            <div class="guest-pills">
+              <button type="button" class="guest-pill is-active" data-guests="1">1</button>
+              <button type="button" class="guest-pill" data-guests="2">2</button>
+              <button type="button" class="guest-pill" data-guests="3">3</button>
+              <button type="button" class="guest-pill" data-guests="4">4</button>
+              <button type="button" class="guest-pill" data-guests="custom">5+</button>
+            </div>
+            <div id="rsvp-custom-guests-wrap" class="rsvp-custom-guests" hidden>
+              <input id="rsvp-custom-guests" type="number" min="5" max="20" value="5" placeholder="¿Cuántas personas?" />
+            </div>
+          </div>
+
+          <div class="rsvp-field">
+            <label for="rsvp-note">Mensaje para Jairo (opcional)</label>
+            <textarea id="rsvp-note" rows="2" placeholder="¡Felicidades por tus XV años!"></textarea>
+          </div>
+
+          <button id="rsvp-submit-btn" type="submit" class="editorial-cta" style="width: 100%; min-height: 54px; margin-top: 8px;">
+            <span>Confirmar y Abrir WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX DE AMPLIACIÓN DEL QR DE REGALOS -->
+  <div id="qr-lightbox" class="qr-lightbox" role="dialog" aria-modal="true" aria-label="Código QR de regalos ampliado">
+    <div class="qr-lightbox-dialog">
+      <div class="qr-lightbox-head">
+        <span>QR de Regalos &bull; Jairo Tola</span>
+        <button id="qr-lightbox-close" class="rsvp-close" type="button" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="qr-lightbox-body">
+        <img src="assets/web/qr-regalo-jairo.jpg" alt="Código QR Banco Ganadero — Regalo Jairo Tola" loading="lazy" decoding="async" />
+      </div>
+      <a class="editorial-cta gift-action-btn qr-lightbox-dl" href="assets/web/qr-regalo-jairo.jpg" download="QR-Regalo-Jairo-Tola.jpg">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>Guardar QR en mi dispositivo</span>
+      </a>
+    </div>
+  </div>
+
+  <script src="js/config.js?v=20270110a"></script>
+  <script src="js/main.js?v=20270110a"></script>
+</body>
+</html>
