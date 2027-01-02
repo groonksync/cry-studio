@@ -2871,8 +2871,8 @@
   gap: 4px;
 }
 .sn-inv-stepper-row button {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   border-radius: 7px;
   background: var(--sn-surface-2);
   border: 1px solid var(--sn-border);
@@ -2880,12 +2880,14 @@
   font-weight: 700;
   display: grid;
   place-items: center;
+  flex-shrink: 0;
 }
 .sn-inv-stepper-row strong {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 740;
   color: var(--sn-text-strong);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .sn-inv-quick-actions {
   display: grid;
@@ -3413,6 +3415,23 @@
   gap: 6px;
   flex-wrap: wrap;
 }
+.sd-device-frame.is-mobile .sn-doc-chips {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  max-width: 100%;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
+}
+.sd-device-frame.is-mobile .sn-doc-chips::-webkit-scrollbar { display: none; }
+.sd-device-frame.is-mobile .sn-doc-chip { flex-shrink: 0; }
+.sd-device-frame.is-mobile .sn-clinic-days {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.sd-device-frame.is-mobile .sn-day-pill {
+  padding: 5px 7px;
+}
 .sn-doc-chip {
   display: inline-flex;
   align-items: center;
@@ -3544,16 +3563,16 @@
   gap: 5px;
 }
 .sn-month-cell {
-  border-radius: 11px;
+  border-radius: 10px;
   background: var(--sn-surface-2);
   border: 1px solid var(--sn-border);
-  padding: 6px;
+  padding: 5px 6px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 4px;
+  gap: 3px;
   text-align: left;
-  min-height: 56px;
+  min-height: 44px;
 }
 .sn-month-cell:hover { border-color: var(--sn-lime); }
 .sn-month-cell.is-empty { opacity: 0.25; pointer-events: none; }
