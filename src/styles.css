@@ -41,6 +41,9 @@ html {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -53,14 +56,22 @@ body {
   line-height: 1.5;
 }
 
+@supports not (overflow: clip) {
+  body {
+    overflow-x: hidden;
+  }
+}
+
 img, video {
   display: block;
   max-width: 100%;
 }
 
-button, a {
+button, a, select, input, [role="button"] {
   font-family: inherit;
   color: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 button {

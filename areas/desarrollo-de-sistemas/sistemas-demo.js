@@ -246,6 +246,10 @@
       subFilter: 'all',
       subQuery: '',
       subSelectedDay: null,
+      subAddingNew: false,
+      subNewName: '',
+      subNewAccountId: 'acc-1',
+      subNewAmount: 30,
       subAccounts: [
         { id: 'acc-1', name: 'Google AI Pro · Grupo Norte', service: '5 TB + Gemini Pro', email: 'norte.demo@correo.bo', seatsUsed: 4, seatsMax: 5, income: 620, cost: 140, status: 'Activa' },
         { id: 'acc-2', name: 'Streaming 4K · Familia B', service: 'Ultra HD · 4 pantallas', email: 'familia.b.demo@correo.bo', seatsUsed: 5, seatsMax: 5, income: 540, cost: 110, status: 'Llena' },
@@ -280,6 +284,7 @@
       finCalcMonths: 12,
       finCalcRate: 3.0,
       finCalcMode: 'frances',
+      finCalcClient: '',
       finPortfolios: {
         comercial: {
           label: 'Cartera Comercial A',
@@ -321,10 +326,11 @@
         { id: 'RC-880', client: 'Fernanda Lema', portfolio: 'personal', amount: 1950, method: 'QR Simple', date: '03 Dic 2026' }
       ],
 
-      // Inventario Digital & Ventas (StockFlow — Azul Cobalto)
+      // Inventario Digital & Ventas (StockFlow — Azul Cobalto con fotos de catálogo)
       posTab: 'inventario',
       posFilter: 'all',
       posCatFilter: 'all',
+      posSort: 'low', // 'low' | 'price' | 'stock' | 'name'
       posQuery: '',
       posSelectedId: 'SKU-101',
       posAddingNew: false,
@@ -334,12 +340,12 @@
       posNewStock: 8,
       posPayMethod: 'QR Simple',
       posProducts: [
-        { id: 'SKU-101', name: 'Audífonos Studio ANC', cat: 'Audio', cost: 210, price: 340, stock: 9, min: 5 },
-        { id: 'SKU-102', name: 'Cargador GaN 65W', cat: 'Energía', cost: 95, price: 165, stock: 14, min: 6 },
-        { id: 'SKU-103', name: 'Termo Acero 750ml', cat: 'Accesorios', cost: 65, price: 120, stock: 4, min: 6 },
-        { id: 'SKU-104', name: 'Teclado Mecánico 75%', cat: 'Oficina', cost: 260, price: 420, stock: 3, min: 5 },
-        { id: 'SKU-105', name: 'Mouse Ergonómico Pro', cat: 'Oficina', cost: 110, price: 195, stock: 11, min: 4 },
-        { id: 'SKU-106', name: 'Hub USB-C 8 en 1', cat: 'Cómputo', cost: 125, price: 210, stock: 5, min: 5 }
+        { id: 'SKU-101', name: 'Audífonos Studio ANC', cat: 'Audio', img: '/areas/desarrollo-de-sistemas/media/productos/audifonos.jpg', cost: 210, price: 340, stock: 9, min: 5 },
+        { id: 'SKU-102', name: 'Cargador GaN 65W', cat: 'Energía', img: '/areas/desarrollo-de-sistemas/media/productos/cargador.jpg', cost: 95, price: 165, stock: 14, min: 6 },
+        { id: 'SKU-103', name: 'Termo Acero 750ml', cat: 'Accesorios', img: '/areas/desarrollo-de-sistemas/media/productos/termo.jpg', cost: 65, price: 120, stock: 4, min: 6 },
+        { id: 'SKU-104', name: 'Teclado Mecánico 75%', cat: 'Oficina', img: '/areas/desarrollo-de-sistemas/media/productos/teclado.jpg', cost: 260, price: 420, stock: 3, min: 5 },
+        { id: 'SKU-105', name: 'Mouse Ergonómico Pro', cat: 'Oficina', img: '/areas/desarrollo-de-sistemas/media/productos/mouse.jpg', cost: 110, price: 195, stock: 11, min: 4 },
+        { id: 'SKU-106', name: 'Hub USB-C 8 en 1', cat: 'Cómputo', img: '/areas/desarrollo-de-sistemas/media/productos/hub.jpg', cost: 125, price: 210, stock: 5, min: 5 }
       ],
       posCart: [
         { id: 'SKU-101', qty: 1 },
@@ -356,17 +362,22 @@
         { id: 'VT-510', items: 3, total: 480, method: 'Efectivo', time: 'Ayer · 18:40' }
       ],
 
-      // Clínica Odontológica (OdontoCare — Turquesa · 2 paneles directos)
+      // Clínica Odontológica (OdontoCare — Turquesa · Día / Semana / Mes + Doctores + Cupos + Retratos)
       citasTab: 'agenda',
+      citasView: 'day', // 'day' | 'week' | 'month'
+      citasDay: 25, // Día seleccionado de Diciembre 2026 (21..26 en semana activa)
+      citasDoctorFilter: 'all',
       citasAddingNew: false,
       citasNewClient: '',
-      citasNewDoctor: 'Dra. Camila Rojas · Ortodoncia',
+      citasNewDoctor: 'Dra. Camila Rojas',
       citasNewService: 'Limpieza ultrasónica',
       citasNewTime: '17:00',
+      citasNewDay: 25,
       citasDoctors: [
-        'Dra. Camila Rojas · Ortodoncia',
-        'Dr. Andrés Paredes · Estética Dental',
-        'Dra. Valeria Cruz · Endodoncia'
+        { id: 'doc-1', name: 'Dra. Camila Rojas', spec: 'Ortodoncia', chair: 'Sillón 1', slots: 4, photo: '/areas/desarrollo-de-sistemas/media/clinica/doc-camila.jpg' },
+        { id: 'doc-2', name: 'Dr. Andrés Paredes', spec: 'Estética Dental', chair: 'Sillón 2', slots: 4, photo: '/areas/desarrollo-de-sistemas/media/clinica/doc-andres.jpg' },
+        { id: 'doc-3', name: 'Dra. Valeria Cruz', spec: 'Endodoncia', chair: 'Sillón 3', slots: 3, photo: '' },
+        { id: 'doc-4', name: 'Dr. Marco Salinas', spec: 'Implantología', chair: 'Sillón 4', slots: 3, photo: '' }
       ],
       citasServices: [
         { id: 'OD-1', name: 'Limpieza ultrasónica', duration: '35 min', price: 180, tag: 'Prevención' },
@@ -376,16 +387,40 @@
         { id: 'OD-5', name: 'Evaluación + Radiografía', duration: '30 min', price: 120, tag: 'Diagnóstico' }
       ],
       citasList: [
-        { id: 'ODC-01', time: '11:00', chair: 'Sillón 1', client: 'Mariana Velasco', doctor: 'Dra. Camila Rojas', service: 'Control de brackets', price: 220, status: 'atendida', plan: 'Ortodoncia · Mes 7' },
-        { id: 'ODC-02', time: '14:00', chair: 'Sillón 2', client: 'Carlos Peñaranda', doctor: 'Dr. Andrés Paredes', service: 'Blanqueamiento LED', price: 650, status: 'confirmada', plan: 'Estética dental' },
-        { id: 'ODC-03', time: '15:30', chair: 'Sillón 1', client: 'Daniela Torrico', doctor: 'Dra. Valeria Cruz', service: 'Limpieza ultrasónica', price: 180, status: 'pendiente', plan: 'Control semestral' },
-        { id: 'ODC-04', time: '16:45', chair: 'Sillón 2', client: 'Sebastián Ávila', doctor: 'Dr. Andrés Paredes', service: 'Resina estética', price: 280, status: 'pendiente', plan: 'Restauración molar' }
+        // Viernes 25 (Hoy — 4 retratos ficticios únicos)
+        { id: 'ODC-01', day: 25, time: '09:30', chair: 'Sillón 1', client: 'Mariana Velasco', photo: '/areas/desarrollo-de-sistemas/media/clinica/pac-mariana.jpg', doctor: 'Dra. Camila Rojas', service: 'Control de brackets', price: 220, status: 'atendida', plan: 'Ortodoncia · Mes 7' },
+        { id: 'ODC-02', day: 25, time: '11:00', chair: 'Sillón 2', client: 'Carlos Peñaranda', photo: '/areas/desarrollo-de-sistemas/media/clinica/pac-carlos.jpg', doctor: 'Dr. Andrés Paredes', service: 'Blanqueamiento LED', price: 650, status: 'confirmada', plan: 'Estética dental' },
+        { id: 'ODC-03', day: 25, time: '14:30', chair: 'Sillón 3', client: 'Sebastián Ávila', photo: '/areas/desarrollo-de-sistemas/media/clinica/pac-sebastian.jpg', doctor: 'Dra. Valeria Cruz', service: 'Limpieza ultrasónica', price: 180, status: 'pendiente', plan: 'Control semestral' },
+        { id: 'ODC-04', day: 25, time: '16:15', chair: 'Sillón 4', client: 'Rodrigo Salas', photo: '/areas/desarrollo-de-sistemas/media/clinica/pac-rodrigo.jpg', doctor: 'Dr. Marco Salinas', service: 'Evaluación + Radiografía', price: 120, status: 'pendiente', plan: 'Plan implante pieza 26' },
+        // Lunes 21
+        { id: 'ODC-05', day: 21, time: '09:00', chair: 'Sillón 1', client: 'Daniela Torrico', photo: '/areas/desarrollo-de-sistemas/media/clinica/pac-mariana.jpg', doctor: 'Dra. Camila Rojas', service: 'Control de brackets', price: 220, status: 'confirmada', plan: 'Ortodoncia' },
+        { id: 'ODC-06', day: 21, time: '11:30', chair: 'Sillón 2', client: 'Gabriel Gutiérrez', photo: '/areas/desarrollo-de-sistemas/media/clinica/pac-carlos.jpg', doctor: 'Dr. Andrés Paredes', service: 'Resina estética', price: 280, status: 'confirmada', plan: 'Restauración' },
+        { id: 'ODC-07', day: 21, time: '15:00', chair: 'Sillón 3', client: 'Lucía Fernández', photo: '', doctor: 'Dra. Valeria Cruz', service: 'Limpieza ultrasónica', price: 180, status: 'pendiente', plan: 'Prevención' },
+        // Martes 22
+        { id: 'ODC-08', day: 22, time: '10:00', chair: 'Sillón 2', client: 'Mateo Salvatierra', photo: '/areas/desarrollo-de-sistemas/media/clinica/pac-sebastian.jpg', doctor: 'Dr. Andrés Paredes', service: 'Blanqueamiento LED', price: 650, status: 'confirmada', plan: 'Estética dental' },
+        { id: 'ODC-09', day: 22, time: '14:00', chair: 'Sillón 4', client: 'Héctor Zeballos', photo: '/areas/desarrollo-de-sistemas/media/clinica/pac-rodrigo.jpg', doctor: 'Dr. Marco Salinas', service: 'Evaluación + Radiografía', price: 120, status: 'confirmada', plan: 'Implante' },
+        // Miércoles 23
+        { id: 'ODC-10', day: 23, time: '09:30', chair: 'Sillón 1', client: 'Sofía Arteaga', photo: '/areas/desarrollo-de-sistemas/media/clinica/pac-mariana.jpg', doctor: 'Dra. Camila Rojas', service: 'Control de brackets', price: 220, status: 'confirmada', plan: 'Ortodoncia' },
+        { id: 'ODC-11', day: 23, time: '11:00', chair: 'Sillón 3', client: 'Diego Villarroel', photo: '/areas/desarrollo-de-sistemas/media/clinica/pac-carlos.jpg', doctor: 'Dra. Valeria Cruz', service: 'Resina estética', price: 280, status: 'pendiente', plan: 'Restauración' },
+        { id: 'ODC-12', day: 23, time: '16:00', chair: 'Sillón 4', client: 'Natalia Ortiz', photo: '', doctor: 'Dr. Marco Salinas', service: 'Limpieza ultrasónica', price: 180, status: 'confirmada', plan: 'Prevención' },
+        // Jueves 24
+        { id: 'ODC-13', day: 24, time: '10:30', chair: 'Sillón 1', client: 'Fernanda Lema', photo: '/areas/desarrollo-de-sistemas/media/clinica/pac-mariana.jpg', doctor: 'Dra. Camila Rojas', service: 'Control de brackets', price: 220, status: 'confirmada', plan: 'Ortodoncia' },
+        { id: 'ODC-14', day: 24, time: '15:00', chair: 'Sillón 2', client: 'Jorge Benítez', photo: '/areas/desarrollo-de-sistemas/media/clinica/pac-rodrigo.jpg', doctor: 'Dr. Andrés Paredes', service: 'Resina estética', price: 280, status: 'confirmada', plan: 'Restauración' },
+        // Sábado 26
+        { id: 'ODC-15', day: 26, time: '09:30', chair: 'Sillón 2', client: 'Valeria Mendoza', photo: '/areas/desarrollo-de-sistemas/media/clinica/pac-mariana.jpg', doctor: 'Dr. Andrés Paredes', service: 'Blanqueamiento LED', price: 650, status: 'pendiente', plan: 'Estética' },
+        { id: 'ODC-16', day: 26, time: '11:30', chair: 'Sillón 1', client: 'Andrés Morales', photo: '/areas/desarrollo-de-sistemas/media/clinica/pac-sebastian.jpg', doctor: 'Dra. Camila Rojas', service: 'Limpieza ultrasónica', price: 180, status: 'confirmada', plan: 'Control semestral' }
       ],
       citasDelivered: [
-        { id: 'ENT-201', deliveredAt: '09:15', client: 'Paola Mendoza', doctor: 'Dra. Valeria Cruz', service: 'Limpieza ultrasónica + flúor', price: 180, note: 'Sin sensibilidad · Control en 6 meses' },
-        { id: 'ENT-202', deliveredAt: '10:05', client: 'Rodrigo Salas', doctor: 'Dr. Andrés Paredes', service: 'Corona cerámica pieza 14', price: 950, note: 'Cementado final · Receta entregada' },
-        { id: 'ENT-203', deliveredAt: '10:40', client: 'Andrea Cuéllar', doctor: 'Dra. Camila Rojas', service: 'Retiro de brackets + contención', price: 420, note: 'Placas de contención entregadas' }
-      ]
+        { id: 'ENT-201', day: 25, deliveredAt: '09:15', client: 'Paola Mendoza', photo: '/areas/desarrollo-de-sistemas/media/clinica/pac-mariana.jpg', doctor: 'Dra. Valeria Cruz', service: 'Limpieza ultrasónica + flúor', price: 180, note: 'Sin sensibilidad · Control 6 meses' },
+        { id: 'ENT-202', day: 25, deliveredAt: '10:05', client: 'Eduardo Vargas', photo: '/areas/desarrollo-de-sistemas/media/clinica/pac-rodrigo.jpg', doctor: 'Dr. Marco Salinas', service: 'Corona cerámica pieza 14', price: 950, note: 'Cementado final · Receta entregada' },
+        { id: 'ENT-203', day: 25, deliveredAt: '10:40', client: 'Andrea Cuéllar', photo: '', doctor: 'Dra. Camila Rojas', service: 'Retiro brackets + contención', price: 420, note: 'Placas de contención entregadas' }
+      ],
+      citasMonthBase: {
+        1: 4, 2: 6, 3: 5, 4: 7, 5: 3,
+        7: 5, 8: 6, 9: 8, 10: 5, 11: 7, 12: 4,
+        14: 6, 15: 7, 16: 5, 17: 6, 18: 8, 19: 3,
+        28: 6, 29: 5, 30: 4
+      }
     };
   }
 
@@ -559,7 +594,7 @@
                   </div>
                 </div>
                 <div class="sn-hero-actions">
-                  <button type="button" class="sn-btn-primary" data-sub-tab="clientes">${IC.plus}<span>Registrar pago</span></button>
+                  <button type="button" class="sn-btn-primary" data-sub-new-open="1">${IC.plus}<span>Nuevo cliente</span></button>
                   <button type="button" class="sn-btn-emerald" data-sub-wa-kit="1">${IC.wa}<span>WhatsApp y QR</span></button>
                   <button type="button" class="sn-lime-fab" data-sub-tab="pagos" title="Ver pagos">${IC.arrowUpRight}</button>
                 </div>
@@ -723,7 +758,18 @@
               <div class="sn-seg-pills">
                 ${[['all', 'Todos'], ['ok', 'Al día'], ['warn', 'Por vencer'], ['bad', 'Vencido']].map(([k, l]) => `<button type="button" class="${state.subFilter === k ? 'is-active' : ''}" data-sub-filter="${k}">${l}</button>`).join('')}
               </div>
+              <button type="button" class="sn-btn-primary" style="height:34px;padding:0 12px;font-size:11.5px" data-sub-toggle-new="1">${IC.plus}<span>${state.subAddingNew ? 'Cerrar' : 'Nuevo'}</span></button>
             </div>
+            ${state.subAddingNew ? `
+              <div class="sn-clinic-quickform" style="grid-template-columns:1.4fr 1.3fr 0.7fr auto">
+                <input type="text" class="sn-mini-input" placeholder="Nombre del suscriptor" value="${esc(state.subNewName)}" data-sub-new-input="name" />
+                <select class="sn-mini-select" data-sub-new-input="account">
+                  ${state.subAccounts.map((a) => `<option value="${a.id}" ${state.subNewAccountId === a.id ? 'selected' : ''}>${esc(a.name.split('·')[0])} (${a.seatsUsed}/${a.seatsMax})</option>`).join('')}
+                </select>
+                <input type="number" class="sn-mini-input" placeholder="Bs." value="${state.subNewAmount}" data-sub-new-input="amount" />
+                <button type="button" class="sn-btn-primary" style="height:36px;padding:0 14px" data-sub-create="1">${IC.check}<span>Asignar</span></button>
+              </div>
+            ` : ''}
             <div class="sn-side-scroll" style="max-height:none">${list.map(renderSubClientRow).join('')}</div>
           </section>
         </div>
@@ -1158,7 +1204,11 @@
                   <small>Interés: ${fmtBs(Math.round(sim.interest))} · Total: ${fmtBs(Math.round(sim.total))}</small>
                 </div>
                 <div class="sn-list" id="finCalcRows">
-                  ${[1, 2, 3, 4].map((idx) => `<div class="sn-row"><span style="font-size:11.5px;color:var(--sn-muted)">Cuota #${idx}</span><strong style="font-size:12px;color:var(--sn-text-strong)">${fmtBs2(sim.monthly)}</strong></div>`).join('')}
+                  ${[1, 2, 3].map((idx) => `<div class="sn-row"><span style="font-size:11.5px;color:var(--sn-muted)">Cuota #${idx}</span><strong style="font-size:12px;color:var(--sn-text-strong)">${fmtBs2(sim.monthly)}</strong></div>`).join('')}
+                </div>
+                <div class="sn-side-footer">
+                  <input type="text" class="sn-mini-input" placeholder="Titular (ej. Comercial Sur)" value="${esc(state.finCalcClient)}" data-fin-calc-client="1" />
+                  <button type="button" class="sn-btn-primary" style="width:100%;justify-content:center" data-fin-disburse="1">${IC.plus}<span>Desembolsar en cartera</span></button>
                 </div>
               </section>
             </aside>
@@ -1223,20 +1273,34 @@
     let bodyHtml = '';
     if (state.posTab === 'inventario') {
       const q = state.posQuery.trim().toLowerCase();
-      const prods = state.posProducts.filter((p) => {
-        const mf = state.posFilter === 'all' || (state.posFilter === 'low' ? p.stock <= p.min : p.stock > p.min);
-        const mc = state.posCatFilter === 'all' || p.cat === state.posCatFilter;
-        const mq = !q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
-        return mf && mc && mq;
-      });
+      const prods = state.posProducts
+        .filter((p) => {
+          const mf = state.posFilter === 'all' || (state.posFilter === 'low' ? p.stock <= p.min : p.stock > p.min);
+          const mc = state.posCatFilter === 'all' || p.cat === state.posCatFilter;
+          const mq = !q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
+          return mf && mc && mq;
+        })
+        .slice()
+        .sort((a, b) => {
+          if (state.posSort === 'price') return b.price - a.price;
+          if (state.posSort === 'stock') return a.stock - b.stock;
+          if (state.posSort === 'name') return a.name.localeCompare(b.name, 'es');
+          const aLow = a.stock <= a.min ? 0 : 1;
+          const bLow = b.stock <= b.min ? 0 : 1;
+          if (aLow !== bLow) return aLow - bLow;
+          return (a.stock / Math.max(1, a.min)) - (b.stock / Math.max(1, b.min));
+        });
       const visibleVal = prods.reduce((a, p) => a + p.price * p.stock, 0);
+      const selUnitProfit = selectedProd ? selectedProd.price - selectedProd.cost : 0;
+      const selMarginPct = selectedProd && selectedProd.price > 0 ? Math.round((selUnitProfit / selectedProd.price) * 100) : 0;
+
       bodyHtml = `
         <div class="sn-inv-split">
-          <!-- BARRA IZQUIERDA: Información de almacén, filtros y ajustes del producto -->
+          <!-- BARRA IZQUIERDA: Información de almacén, filtros y ajustes con foto real -->
           <aside class="sn-card sn-inv-sidebar">
             <div class="sn-card-head">
               <div class="sn-card-title">${IC.box}<h4>Control y ajustes</h4></div>
-              <button type="button" class="sn-btn-soft-xs" data-inv-toggle-new="1">${state.posAddingNew ? 'Cerrar' : '+ Nuevo'}</button>
+              <button type="button" class="sn-btn-soft-xs" data-inv-toggle-new="1">${state.posAddingNew ? 'Cerrar' : '+ Nuevo SKU'}</button>
             </div>
 
             <div class="sn-inv-mini-grid">
@@ -1268,10 +1332,13 @@
               </div>
             ` : (selectedProd ? `
               <div class="sn-inv-inspector">
-                <div class="sn-inv-inspector__head">
-                  <div>
+                <div class="sn-inv-inspector__top">
+                  <div class="sn-inv-inspector__photo">
+                    <img src="${esc(selectedProd.img)}" alt="${esc(selectedProd.name)}" loading="lazy" decoding="async" />
+                  </div>
+                  <div style="min-width:0;flex:1">
                     <div class="sn-inv-inspector__sku">${esc(selectedProd.id)} · ${esc(selectedProd.cat.toUpperCase())}</div>
-                    <div class="sn-inv-inspector__name">${esc(selectedProd.name)}</div>
+                    <div class="sn-inv-inspector__name" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(selectedProd.name)}</div>
                   </div>
                   <span class="sn-badge ${selectedProd.stock <= selectedProd.min ? 'sn-badge--warn' : 'sn-badge--ok'}">${selectedProd.stock} uds</span>
                 </div>
@@ -1286,12 +1353,22 @@
                     </div>
                   </div>
                   <div class="sn-inv-stepper-box">
-                    <small>Stock mínimo</small>
+                    <small>Costo unit.</small>
                     <div class="sn-inv-stepper-row">
-                      <button type="button" data-inv-min-step="-1" aria-label="Bajar mínimo">−</button>
-                      <strong>${selectedProd.min} uds</strong>
-                      <button type="button" data-inv-min-step="1" aria-label="Subir mínimo">+</button>
+                      <button type="button" data-inv-cost-step="-5" aria-label="Bajar costo">−</button>
+                      <strong>${fmtBs(selectedProd.cost, state.hideAmounts)}</strong>
+                      <button type="button" data-inv-cost-step="5" aria-label="Subir costo">+</button>
                     </div>
+                  </div>
+                </div>
+
+                <div class="sn-inv-margin-bar">
+                  <span>Margen <b>${selMarginPct}%</b> (+${fmtBs(selUnitProfit, state.hideAmounts)})</span>
+                  <div class="sn-inv-min-inline">
+                    <span>Mín.</span>
+                    <button type="button" data-inv-min-step="-1" aria-label="Bajar mínimo">−</button>
+                    <b>${selectedProd.min}</b>
+                    <button type="button" data-inv-min-step="1" aria-label="Subir mínimo">+</button>
                   </div>
                 </div>
 
@@ -1312,17 +1389,23 @@
             ` : '')}
           </aside>
 
-          <!-- PANEL DERECHO (PRINCIPAL): Listado empresarial de productos -->
+          <!-- PANEL DERECHO (PRINCIPAL): Catálogo con fotos, orden inteligente y stock -->
           <section class="sn-card sn-inv-main">
-            <div class="sn-search-bar" style="margin-bottom:0">
-              <input type="search" class="sn-search-input" placeholder="Buscar SKU, producto o categoría..." value="${esc(state.posQuery)}" data-pos-search="1" />
+            <div class="sn-inv-toolbar-row">
+              <input type="search" class="sn-search-input" style="flex:1;min-width:150px" placeholder="Buscar SKU, producto o rubro..." value="${esc(state.posQuery)}" data-pos-search="1" />
+              <select class="sn-inv-sort" data-pos-sort="1" aria-label="Ordenar catálogo">
+                <option value="low" ${state.posSort === 'low' ? 'selected' : ''}>Orden: Stock bajo</option>
+                <option value="price" ${state.posSort === 'price' ? 'selected' : ''}>Orden: Mayor precio</option>
+                <option value="stock" ${state.posSort === 'stock' ? 'selected' : ''}>Orden: Menor stock</option>
+                <option value="name" ${state.posSort === 'name' ? 'selected' : ''}>Orden: Nombre A–Z</option>
+              </select>
               <div class="sn-seg-pills">
                 ${[['all', 'Todos'], ['low', 'Stock bajo'], ['ok', 'Óptimo']].map(([k, l]) => `<button type="button" class="${state.posFilter === k ? 'is-active' : ''}" data-pos-filter="${k}">${l}</button>`).join('')}
               </div>
             </div>
 
             <div class="sn-inv-table-head" aria-hidden="true">
-              <span>Producto / SKU</span>
+              <span>Catálogo / SKU</span>
               <span>Rubro</span>
               <span>Nivel de stock</span>
               <span>Precio</span>
@@ -1334,11 +1417,17 @@
                 const pct = Math.min(100, Math.round((p.stock / Math.max(16, p.min * 2)) * 100));
                 const low = p.stock <= p.min;
                 const isSel = selectedProd && selectedProd.id === p.id;
+                const mPct = p.price > 0 ? Math.round(((p.price - p.cost) / p.price) * 100) : 0;
                 return `
                   <div class="sn-inv-item ${isSel ? 'is-selected' : ''}" data-inv-row="${p.id}">
                     <div class="sn-inv-item__prod">
-                      <strong>${esc(p.name)}</strong>
-                      <small>${esc(p.id)} · Valor ${fmtBs(p.price * p.stock, state.hideAmounts)}</small>
+                      <span class="sn-inv-thumb">
+                        <img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" decoding="async" />
+                      </span>
+                      <div class="sn-inv-item__prod-txt">
+                        <strong>${esc(p.name)}</strong>
+                        <small>${esc(p.id)} · Costo ${fmtBs(p.cost, state.hideAmounts)} · +${mPct}%</small>
+                      </div>
                     </div>
                     <span class="sn-chip-soft sn-inv-item__cat" style="justify-self:start">${esc(p.cat)}</span>
                     <div class="sn-inv-item__stock">
@@ -1379,17 +1468,22 @@
           <div class="sn-bento-main" style="grid-template-rows: minmax(0, 1fr)">
             <section class="sn-card" style="height:100%">
               <div class="sn-card-head">
-                <div class="sn-card-title">${IC.bag}<h4>Caja POS · Catálogo rápido</h4></div>
+                <div class="sn-card-title">${IC.bag}<h4>Caja POS · Catálogo visual</h4></div>
                 <span class="sn-chip-soft">Vendido hoy ${fmtBs(todayTotal, state.hideAmounts)}</span>
               </div>
               <div class="sn-pos-grid" style="flex:1;align-content:start">
                 ${state.posProducts.map((p) => `
                   <article class="sn-prod-card">
-                    <div class="sn-prod-top">
-                      <span class="sn-prod-cat">${esc(p.cat)}</span>
-                      <span class="sn-badge ${p.stock <= p.min ? 'sn-badge--warn' : 'sn-badge--ok'}">${p.stock} uds</span>
+                    <div class="sn-prod-head-img">
+                      <span class="sn-inv-thumb"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" decoding="async" /></span>
+                      <div style="min-width:0;flex:1">
+                        <div class="sn-prod-top" style="margin-bottom:2px">
+                          <span class="sn-prod-cat">${esc(p.cat)}</span>
+                          <span class="sn-badge ${p.stock <= p.min ? 'sn-badge--warn' : 'sn-badge--ok'}">${p.stock} uds</span>
+                        </div>
+                        <div class="sn-prod-name">${esc(p.name)}</div>
+                      </div>
                     </div>
-                    <div class="sn-prod-name">${esc(p.name)}</div>
                     <div class="sn-prod-foot">
                       <span class="sn-prod-price">${fmtBs(p.price, state.hideAmounts)}</span>
                       <button type="button" class="sn-btn-emerald xs" data-pos-add="${p.id}" ${p.stock === 0 ? 'disabled' : ''}>+ Agregar</button>
@@ -1408,9 +1502,12 @@
               <div class="sn-side-scroll">
                 ${cartDetailed.length ? cartDetailed.map((c) => `
                   <div class="sn-row" style="padding:8px 10px">
-                    <div class="sn-row__copy">
-                      <strong>${esc(c.name)}</strong>
-                      <small>${fmtBs(c.price, state.hideAmounts)} c/u · Sub ${fmtBs(c.sub, state.hideAmounts)}</small>
+                    <div class="sn-row__left" style="gap:8px">
+                      <span class="sn-inv-thumb" style="width:32px;height:32px;border-radius:8px"><img src="${esc(c.img)}" alt="${esc(c.name)}" loading="lazy" /></span>
+                      <div class="sn-row__copy">
+                        <strong>${esc(c.name)}</strong>
+                        <small>${fmtBs(c.price, state.hideAmounts)} c/u · Sub ${fmtBs(c.sub, state.hideAmounts)}</small>
+                      </div>
                     </div>
                     <div class="sn-qty-ctrl">
                       <button type="button" data-pos-dec="${c.id}" aria-label="Quitar uno">−</button>
@@ -1488,20 +1585,76 @@
   }
 
   /* ============================================================
-     4C. RENDER ODONTOCARE — CLÍNICA ODONTOLÓGICA (2 PANELES DIRECTOS)
+     4C. RENDER ODONTOCARE — CLÍNICA ODONTOLÓGICA
+         (DÍA / SEMANA / MES + DOCTORES + CUPOS + RETRATOS)
      ============================================================ */
+  const CLINIC_WEEK_DAYS = [
+    { day: 21, short: 'Lun', label: 'Lun 21' },
+    { day: 22, short: 'Mar', label: 'Mar 22' },
+    { day: 23, short: 'Mié', label: 'Mié 23' },
+    { day: 24, short: 'Jue', label: 'Jue 24' },
+    { day: 25, short: 'Vie', label: 'Vie 25 · Hoy' },
+    { day: 26, short: 'Sáb', label: 'Sáb 26' }
+  ];
+
+  function renderPersonAvatar(photo, name, sm = false) {
+    const cls = `sn-photo-avatar${sm ? ' sn-photo-avatar--sm' : ''}`;
+    if (photo) {
+      return `<span class="${cls}"><img src="${esc(photo)}" alt="${esc(name)}" loading="lazy" decoding="async" /></span>`;
+    }
+    return `<span class="${cls}">${initials(name)}</span>`;
+  }
+
+  function getClinicDoc(docName) {
+    return state.citasDoctors.find((d) => d.name === docName) || state.citasDoctors[0];
+  }
+
+  function getClinicDayCap(docFilter) {
+    if (docFilter && docFilter !== 'all') return getClinicDoc(docFilter).slots;
+    return state.citasDoctors.reduce((a, d) => a + d.slots, 0);
+  }
+
+  function getClinicDayItems(day, docFilter = 'all') {
+    return state.citasList
+      .filter((c) => c.day === day && (docFilter === 'all' || c.doctor === docFilter))
+      .slice()
+      .sort((a, b) => a.time.localeCompare(b.time));
+  }
+
+  function getClinicMonthDayCount(day, docFilter = 'all') {
+    if (day >= 21 && day <= 26) {
+      const active = getClinicDayItems(day, docFilter).length;
+      const done = state.citasDelivered.filter((d) => d.day === day && (docFilter === 'all' || d.doctor === docFilter)).length;
+      return active + done;
+    }
+    const base = state.citasMonthBase[day] || 0;
+    if (!base) return 0;
+    if (docFilter === 'all') return base;
+    const idx = Math.max(0, state.citasDoctors.findIndex((d) => d.name === docFilter));
+    return Math.max(1, Math.round((base + (idx % 2)) / state.citasDoctors.length));
+  }
+
   function renderAgendaPro() {
-    const confirmed = state.citasList.filter((c) => c.status === 'confirmada' || c.status === 'atendida').length;
     const pending = state.citasList.filter((c) => c.status === 'pendiente').length;
     const deliveredTotal = state.citasDelivered.reduce((a, d) => a + d.price, 0);
+    const activeDocFilter = state.citasDoctorFilter || 'all';
+    const activeDocObj = activeDocFilter === 'all' ? null : getClinicDoc(activeDocFilter);
+    const dailyCap = getClinicDayCap(activeDocFilter);
+    const dayItems = getClinicDayItems(state.citasDay, activeDocFilter);
+    const dayMeta = CLINIC_WEEK_DAYS.find((d) => d.day === state.citasDay) || CLINIC_WEEK_DAYS[4];
+    const weekTotal = CLINIC_WEEK_DAYS.reduce((a, wd) => a + getClinicDayItems(wd.day, activeDocFilter).length, 0);
+    const weekCap = dailyCap * CLINIC_WEEK_DAYS.length;
+
+    let monthTotal = 0;
+    for (let d = 1; d <= 31; d += 1) monthTotal += getClinicMonthDayCount(d, activeDocFilter);
 
     const navItems = [
-      ['agenda', 'Citas y entregas', IC.calendar],
+      ['agenda', 'Citas y cupos', IC.calendar],
       ['pacientes', 'Pacientes', IC.users],
       ['servicios', 'Tratamientos', IC.layers]
     ];
 
-    if (urlText) urlText.textContent = `odontocare-demo.app / ${state.citasTab}`;
+    if (urlText) urlText.textContent = `odontocare-demo.app / ${state.citasTab}${state.citasTab === 'agenda' ? ` · ${state.citasView}` : ''}`;
 
     let bodyHtml = '';
     if (state.citasTab === 'agenda') {
@@ -1510,51 +1663,65 @@
         confirmada: ['Confirmada', 'sn-badge--ok'],
         pendiente: ['Por confirmar', 'sn-badge--warn']
       };
-      bodyHtml = `
-        <div class="sn-clinic-wrap">
-          <!-- Barra operativa compacta (sin cuadros grandes KPI) -->
-          <div class="sn-clinic-bar">
-            <div class="sn-clinic-pills">
-              <span class="sn-clinic-stat">Citas y reservas <strong>${state.citasList.length}</strong></span>
-              <span class="sn-clinic-stat">Entregados hoy <strong class="is-accent">${state.citasDelivered.length}</strong></span>
-              <span class="sn-clinic-stat">Cobrado en altas <strong>${fmtBs(deliveredTotal, state.hideAmounts)}</strong></span>
-            </div>
-            <button type="button" class="sn-btn-primary" style="height:32px;padding:0 13px;font-size:11.5px" data-cita-toggle-new="1">
-              ${IC.plus}<span>${state.citasAddingNew ? 'Cerrar formulario' : 'Nueva cita dental'}</span>
+
+      const doctorStripHtml = `
+        <div class="sn-doc-strip">
+          <div class="sn-doc-chips" aria-label="Filtrar por especialista">
+            <button type="button" class="sn-doc-chip ${activeDocFilter === 'all' ? 'is-active' : ''}" data-cita-doc-filter="all" style="padding-left:10px">
+              Todos (${state.citasDoctors.length} doctores)
             </button>
+            ${state.citasDoctors.map((d) => {
+              const shortDoc = d.name.split(' ').slice(0, 2).join(' ');
+              return `
+                <button type="button" class="sn-doc-chip ${activeDocFilter === d.name ? 'is-active' : ''}" data-cita-doc-filter="${esc(d.name)}">
+                  ${renderPersonAvatar(d.photo, d.name, true)}
+                  <span>${esc(shortDoc)} · ${d.slots}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          <div class="sn-quota-ctrl" title="Ajustar cupos diarios disponibles">
+            <span>Cupos ${activeDocObj ? esc(activeDocObj.name.split(' ')[1]) : 'clínica'}:</span>
+            <button type="button" data-cita-slot-step="-1" aria-label="Reducir cupos">−</button>
+            <b>${dailyCap}/día</b>
+            <button type="button" data-cita-slot-step="1" aria-label="Aumentar cupos">+</button>
+          </div>
+        </div>
+      `;
+
+      let viewContentHtml = '';
+      if (state.citasView === 'day') {
+        const dayDelivered = state.citasDelivered.filter((d) => activeDocFilter === 'all' || d.doctor === activeDocFilter);
+        viewContentHtml = `
+          <div class="sn-clinic-days" aria-label="Seleccionar día de la semana">
+            ${CLINIC_WEEK_DAYS.map((wd) => {
+              const cnt = getClinicDayItems(wd.day, activeDocFilter).length;
+              return `
+                <button type="button" class="sn-day-pill ${state.citasDay === wd.day ? 'is-active' : ''}" data-cita-day="${wd.day}">
+                  <div>
+                    <strong>${wd.short} ${wd.day}</strong>
+                    <small>${wd.day === 25 ? 'Hoy' : 'Dic'}</small>
+                  </div>
+                  <span class="sn-day-pill__cap">${cnt}/${dailyCap}</span>
+                </button>
+              `;
+            }).join('')}
           </div>
 
-          ${state.citasAddingNew ? `
-            <div class="sn-clinic-quickform">
-              <input type="text" class="sn-mini-input" placeholder="Nombre del paciente" value="${esc(state.citasNewClient)}" data-cita-input="client" />
-              <select class="sn-mini-select" data-cita-input="doctor">
-                ${state.citasDoctors.map((d) => `<option value="${esc(d)}" ${state.citasNewDoctor === d ? 'selected' : ''}>${esc(d)}</option>`).join('')}
-              </select>
-              <select class="sn-mini-select" data-cita-input="service">
-                ${state.citasServices.map((s) => `<option value="${esc(s.name)}" ${state.citasNewService === s.name ? 'selected' : ''}>${esc(s.name)} · ${fmtBs(s.price)}</option>`).join('')}
-              </select>
-              <select class="sn-mini-select" data-cita-input="time">
-                ${['10:15', '12:00', '15:15', '17:00', '18:00'].map((t) => `<option value="${t}" ${state.citasNewTime === t ? 'selected' : ''}>${t} hrs</option>`).join('')}
-              </select>
-              <button type="button" class="sn-btn-primary" style="height:36px;padding:0 14px" data-cita-add="1">${IC.check}<span>Agendar</span></button>
-            </div>
-          ` : ''}
-
-          <!-- DOS PANELES DIRECTOS DE LISTADOS DE PACIENTES -->
           <div class="sn-clinic-dual">
-            <!-- Panel 1: Citas y Reservas -->
             <section class="sn-card sn-clinic-col">
               <div class="sn-card-head">
-                <div class="sn-card-title">${IC.calendar}<h4>Citas y reservas</h4></div>
-                <span class="sn-chip-soft">${state.citasList.length} en agenda</span>
+                <div class="sn-card-title">${IC.calendar}<h4>Citas · ${esc(dayMeta.label)}</h4></div>
+                <span class="sn-chip-soft">${dayItems.length}/${dailyCap} cupos</span>
               </div>
               <div class="sn-side-scroll" style="max-height:none">
-                ${state.citasList.length ? state.citasList.map((c) => {
+                ${dayItems.length ? dayItems.map((c) => {
                   const [lbl, cls] = badgeMap[c.status] || badgeMap.pendiente;
                   return `
                     <article class="sn-clinic-row">
                       <div class="sn-clinic-row__top">
                         <div class="sn-clinic-row__who">
+                          ${renderPersonAvatar(c.photo, c.client, false)}
                           <span class="sn-slot-time">${esc(c.time)}</span>
                           <div style="min-width:0">
                             <strong>${esc(c.client)}</strong>
@@ -1573,22 +1740,21 @@
                       </div>
                     </article>
                   `;
-                }).join('') : '<div style="text-align:center;color:var(--sn-muted);padding:36px 12px;font-size:12px">Todas las citas del turno fueron entregadas. Agenda un nuevo paciente arriba.</div>'}
+                }).join('') : `<div style="text-align:center;color:var(--sn-muted);padding:34px 12px;font-size:12px">Sin citas pendientes para este filtro (${dailyCap} cupos libres). Agenda arriba.</div>`}
               </div>
             </section>
 
-            <!-- Panel 2: Atendidos y Tratamientos Entregados -->
             <section class="sn-card sn-clinic-col">
               <div class="sn-card-head">
                 <div class="sn-card-title">${IC.check}<h4>Atendidos y entregados</h4></div>
-                <span class="sn-chip-soft">${state.citasDelivered.length} completados</span>
+                <span class="sn-chip-soft">${dayDelivered.length} altas</span>
               </div>
               <div class="sn-side-scroll" style="max-height:none">
-                ${state.citasDelivered.map((d) => `
+                ${dayDelivered.length ? dayDelivered.map((d) => `
                   <article class="sn-clinic-row">
                     <div class="sn-clinic-row__top">
                       <div class="sn-clinic-row__who">
-                        <div class="sn-avatar" style="color:var(--sn-lime)">${IC.check}</div>
+                        ${renderPersonAvatar(d.photo, d.client, false)}
                         <div style="min-width:0">
                           <strong>${esc(d.client)}</strong>
                           <small>${esc(d.service)} · ${esc(d.doctor)}</small>
@@ -1605,10 +1771,160 @@
                       </div>
                     </div>
                   </article>
-                `).join('')}
+                `).join('') : '<div style="text-align:center;color:var(--sn-muted);padding:34px 12px;font-size:12px">Sin altas registradas para este especialista hoy.</div>'}
               </div>
             </section>
           </div>
+        `;
+      } else if (state.citasView === 'week') {
+        viewContentHtml = `
+          <div class="sn-week-grid">
+            ${CLINIC_WEEK_DAYS.map((wd) => {
+              const items = getClinicDayItems(wd.day, activeDocFilter);
+              const pct = Math.min(100, Math.round((items.length / Math.max(1, dailyCap)) * 100));
+              const free = Math.max(0, dailyCap - items.length);
+              return `
+                <section class="sn-week-col ${wd.day === 25 ? 'is-today' : ''}">
+                  <button type="button" class="sn-week-col__head" data-cita-open-day="${wd.day}" title="Abrir vista del ${wd.short} ${wd.day}">
+                    <strong>${wd.short} ${wd.day}</strong>
+                    <span>${items.length}/${dailyCap}</span>
+                  </button>
+                  <div class="sn-bar-track"><span class="sn-bar-fill is-lime" style="width:${pct}%"></span></div>
+                  <div class="sn-week-col__list">
+                    ${items.map((c) => `
+                      <button type="button" class="sn-week-item" data-cita-open-day="${wd.day}">
+                        ${renderPersonAvatar(c.photo, c.client, true)}
+                        <div class="sn-week-item__copy">
+                          <strong>${esc(c.time)} · ${esc(c.client.split(' ')[0])}</strong>
+                          <small>${esc(c.doctor.split(' ').slice(0, 2).join(' '))} · ${esc(c.service)}</small>
+                        </div>
+                      </button>
+                    `).join('') || '<div style="font-size:10.5px;color:var(--sn-muted);padding:10px 4px;text-align:center">Disponible</div>'}
+                  </div>
+                  <div class="sn-week-col__foot">
+                    <span>${free} libres</span>
+                    <button type="button" class="sn-week-col__add" data-cita-quick-day="${wd.day}">+ Cita</button>
+                  </div>
+                </section>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        const monthCells = [];
+        // Diciembre 2026 inicia en Martes -> 1 celda vacía el Lunes
+        monthCells.push('<div class="sn-month-cell is-empty"></div>');
+        const totalDailyClinicCap = state.citasDoctors.reduce((a, d) => a + d.slots, 0);
+        for (let day = 1; day <= 31; day += 1) {
+          const isSunday = day === 6 || day === 13 || day === 20 || day === 27;
+          const cnt = isSunday ? 0 : getClinicMonthDayCount(day, activeDocFilter);
+          const pct = Math.min(100, Math.round((cnt / Math.max(1, dailyCap)) * 100));
+          const inActiveWeek = day >= 21 && day <= 26;
+          monthCells.push(`
+            <button type="button" class="sn-month-cell ${isSunday ? 'is-empty' : ''} ${day === state.citasDay ? 'is-selected' : ''}" ${inActiveWeek ? `data-cita-open-day="${day}"` : 'disabled'}>
+              <span class="sn-month-cell__num">${day}</span>
+              <span class="sn-month-cell__cnt">${isSunday ? 'Dom' : `${cnt} ${cnt === 1 ? 'cita' : 'citas'}`}</span>
+              <span class="sn-month-cell__bar"><i style="width:${pct}%"></i></span>
+            </button>
+          `);
+        }
+        const monthCap = dailyCap * 26;
+        const monthOcc = Math.min(100, Math.round((monthTotal / Math.max(1, monthCap)) * 100));
+
+        viewContentHtml = `
+          <div class="sn-month-layout">
+            <section class="sn-card sn-month-card">
+              <div class="sn-card-head">
+                <div class="sn-card-title">${IC.calendar}<h4>Diciembre 2026 · Personas por día</h4></div>
+                <span class="sn-chip-soft">${monthTotal} pacientes en el mes</span>
+              </div>
+              <div class="sn-month-weekdays">
+                <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+              </div>
+              <div class="sn-month-grid">${monthCells.join('')}</div>
+            </section>
+
+            <section class="sn-card" style="height:100%;justify-content:flex-start;gap:10px">
+              <div class="sn-card-head">
+                <div class="sn-card-title">${IC.users}<h4>Cupos por doctor</h4></div>
+                <span class="sn-chip-soft">${totalDailyClinicCap}/día</span>
+              </div>
+              <div class="sn-inv-mini-grid">
+                <div class="sn-inv-mini-stat">
+                  <small>Citas Dic 2026</small>
+                  <strong class="is-accent">${monthTotal} pers.</strong>
+                </div>
+                <div class="sn-inv-mini-stat">
+                  <small>Ocupación mes</small>
+                  <strong>${monthOcc}%</strong>
+                </div>
+              </div>
+              <div class="sn-side-scroll" style="max-height:none">
+                ${state.citasDoctors.map((d) => {
+                  const docWeek = state.citasList.filter((c) => c.doctor === d.name).length;
+                  const docMonth = docWeek + 24;
+                  return `
+                    <div class="sn-doc-month-row">
+                      <div class="sn-doc-month-row__who">
+                        ${renderPersonAvatar(d.photo, d.name, true)}
+                        <div style="min-width:0">
+                          <strong>${esc(d.name)}</strong>
+                          <small>${esc(d.spec)} · ~${docMonth} citas/mes</small>
+                        </div>
+                      </div>
+                      <div class="sn-doc-month-row__ctrl">
+                        <button type="button" data-cita-doc-slot-id="${d.id}" data-cita-doc-slot-delta="-1" aria-label="Menos cupos">−</button>
+                        <span>${d.slots}</span>
+                        <button type="button" data-cita-doc-slot-id="${d.id}" data-cita-doc-slot-delta="1" aria-label="Más cupos">+</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <div class="sn-insight-pill" style="margin-top:auto">${IC.spark}<span>Toca del 21 al 26 Dic en el calendario para ver cada paciente con su horario.</span></div>
+            </section>
+          </div>
+        `;
+      }
+
+      bodyHtml = `
+        <div class="sn-clinic-wrap">
+          <div class="sn-clinic-bar">
+            <div class="sn-clinic-pills">
+              <div class="sn-seg-pills" role="tablist" aria-label="Vista de agenda">
+                <button type="button" class="${state.citasView === 'day' ? 'is-active' : ''}" data-cita-view="day">Día</button>
+                <button type="button" class="${state.citasView === 'week' ? 'is-active' : ''}" data-cita-view="week">Semana</button>
+                <button type="button" class="${state.citasView === 'month' ? 'is-active' : ''}" data-cita-view="month">Mes</button>
+              </div>
+              <span class="sn-clinic-stat">${state.citasView === 'month' ? 'Citas en Dic' : state.citasView === 'week' ? 'Semana 21–26' : 'Cupos hoy'} <strong class="is-accent">${state.citasView === 'month' ? `${monthTotal} pers.` : state.citasView === 'week' ? `${weekTotal}/${weekCap}` : `${dayItems.length}/${dailyCap}`}</strong></span>
+              <span class="sn-clinic-stat">Cobrado altas <strong>${fmtBs(deliveredTotal, state.hideAmounts)}</strong></span>
+            </div>
+            <button type="button" class="sn-btn-primary" style="height:32px;padding:0 13px;font-size:11.5px" data-cita-toggle-new="1">
+              ${IC.plus}<span>${state.citasAddingNew ? 'Cerrar' : 'Nueva cita'}</span>
+            </button>
+          </div>
+
+          ${state.citasAddingNew ? `
+            <div class="sn-clinic-quickform">
+              <input type="text" class="sn-mini-input" placeholder="Nombre del paciente" value="${esc(state.citasNewClient)}" data-cita-input="client" />
+              <select class="sn-mini-select" data-cita-input="doctor">
+                ${state.citasDoctors.map((d) => `<option value="${esc(d.name)}" ${state.citasNewDoctor === d.name ? 'selected' : ''}>${esc(d.name)} · ${esc(d.spec)}</option>`).join('')}
+              </select>
+              <select class="sn-mini-select" data-cita-input="service">
+                ${state.citasServices.map((s) => `<option value="${esc(s.name)}" ${state.citasNewService === s.name ? 'selected' : ''}>${esc(s.name)} · ${fmtBs(s.price)}</option>`).join('')}
+              </select>
+              <select class="sn-mini-select" data-cita-input="day">
+                ${CLINIC_WEEK_DAYS.map((wd) => `<option value="${wd.day}" ${Number(state.citasNewDay) === wd.day ? 'selected' : ''}>${wd.short} ${wd.day}</option>`).join('')}
+              </select>
+              <select class="sn-mini-select" data-cita-input="time">
+                ${['09:00', '10:30', '12:00', '15:15', '17:00', '18:00'].map((t) => `<option value="${t}" ${state.citasNewTime === t ? 'selected' : ''}>${t} hrs</option>`).join('')}
+              </select>
+              <button type="button" class="sn-btn-primary" style="height:36px;padding:0 14px" data-cita-add="1">${IC.check}<span>Agendar</span></button>
+            </div>
+          ` : ''}
+
+          ${state.citasView !== 'month' ? doctorStripHtml : ''}
+          ${viewContentHtml}
         </div>
       `;
     } else if (state.citasTab === 'servicios') {
@@ -1616,8 +1932,8 @@
         <div class="sn-tab-fill">
           <div class="sn-kpi-strip">
             <div class="sn-kpi-mini"><small>Tratamientos</small><strong>${state.citasServices.length}</strong></div>
-            <div class="sn-kpi-mini"><small>Especialistas</small><strong>${state.citasDoctors.length}</strong></div>
-            <div class="sn-kpi-mini"><small>Sillones</small><strong>2 activos</strong></div>
+            <div class="sn-kpi-mini"><small>Especialistas</small><strong>${state.citasDoctors.length} doctores</strong></div>
+            <div class="sn-kpi-mini"><small>Capacidad diaria</small><strong>${state.citasDoctors.reduce((a, d) => a + d.slots, 0)} cupos</strong></div>
             <div class="sn-kpi-mini"><small>Ticket promedio</small><strong><b>Bs. 290</b></strong></div>
           </div>
           <div class="sn-cards-2">
@@ -1641,30 +1957,30 @@
       `;
     } else {
       const allPatients = [
-        ...state.citasList.map((c) => ({ ...c, badge: 'En agenda' })),
-        ...state.citasDelivered.map((d) => ({ id: d.id, client: d.client, service: d.service, doctor: d.doctor, time: d.deliveredAt, chair: 'Entregado', badge: 'Entregado' }))
+        ...state.citasList.map((c) => ({ ...c, badge: `Dic ${c.day} · ${c.time}` })),
+        ...state.citasDelivered.map((d) => ({ id: d.id, client: d.client, photo: d.photo, service: d.service, doctor: d.doctor, time: d.deliveredAt, chair: 'Entregado', badge: 'Entregado' }))
       ];
       bodyHtml = `
         <div class="sn-tab-fill">
           <div class="sn-kpi-strip">
-            <div class="sn-kpi-mini"><small>Total pacientes</small><strong>${allPatients.length}</strong></div>
-            <div class="sn-kpi-mini"><small>En agenda</small><strong><b>${state.citasList.length}</b></strong></div>
+            <div class="sn-kpi-mini"><small>Pacientes semana</small><strong>${allPatients.length}</strong></div>
+            <div class="sn-kpi-mini"><small>Citas en agenda</small><strong><b>${state.citasList.length}</b></strong></div>
             <div class="sn-kpi-mini"><small>Entregados hoy</small><strong>${state.citasDelivered.length}</strong></div>
-            <div class="sn-kpi-mini"><small>Historia clínica</small><strong>Digital</strong></div>
+            <div class="sn-kpi-mini"><small>Citas en el mes</small><strong>${monthTotal} pers.</strong></div>
           </div>
           <section class="sn-card">
             <div class="sn-card-head">
-              <div class="sn-card-title">${IC.users}<h4>Listado general de pacientes</h4></div>
+              <div class="sn-card-title">${IC.users}<h4>Directorio de pacientes con ficha</h4></div>
               <span class="sn-chip-soft">${allPatients.length} fichas</span>
             </div>
             <div class="sn-side-scroll" style="max-height:none">
               ${allPatients.map((c) => `
                 <div class="sn-row">
                   <div class="sn-row__left">
-                    <div class="sn-avatar">${initials(c.client)}</div>
+                    ${renderPersonAvatar(c.photo, c.client, false)}
                     <div class="sn-row__copy">
                       <strong>${esc(c.client)}</strong>
-                      <small>${esc(c.service)} · ${esc(c.doctor || 'Dra. Camila Rojas')} · ${esc(c.time)}</small>
+                      <small>${esc(c.service)} · ${esc(c.doctor || 'Dra. Camila Rojas')}</small>
                     </div>
                   </div>
                   <div class="sn-row__right">
@@ -1738,11 +2054,11 @@
         contextCta.href = waUrl('Hola CRY Studio, probé la demo de CapitalPro (Finanzas y Préstamos) y quiero un sistema similar a medida para mi empresa.');
       } else if (state.system === 'pos') {
         captionText.innerHTML =
-          '<strong>StockFlow · Inventario Empresarial y Ventas POS (Azul Cobalto)</strong><span>Panel lateral de control y ajustes de producto + listado de almacén en vivo, entradas/salidas, Caja POS y Kardex. Datos 100% ficticios.</span>';
+          '<strong>StockFlow · Inventario Empresarial y Ventas POS (Azul Cobalto)</strong><span>Catálogo visual con fotos de estudio, margen de ganancia en vivo, orden inteligente, ajustes de costo/precio, Caja POS y Kardex. Datos 100% ficticios.</span>';
         contextCta.href = waUrl('Hola CRY Studio, probé la demo de StockFlow (Inventario Digital y Ventas) y quiero un sistema a medida para mi negocio.');
       } else {
         captionText.innerHTML =
-          '<strong>OdontoCare · Sistema para Clínica Odontológica (Turquesa)</strong><span>Gestión directa en dos paneles: citas y reservas por sillón + pacientes atendidos y tratamientos entregados. Datos 100% ficticios.</span>';
+          '<strong>OdontoCare · Sistema para Clínica Odontológica (Turquesa)</strong><span>Vistas por Día, Semana y Mes con conteo mensual, retratos de pacientes y especialistas, filtro por doctor y control de cupos diarios en vivo. Datos 100% ficticios.</span>';
         contextCta.href = waUrl('Hola CRY Studio, probé la demo de OdontoCare (Clínica Odontológica) y quiero un sistema de reservas y citas a medida.');
       }
     }
@@ -1831,8 +2147,8 @@
         const aiCopy = {
           finanzas: '✦ *Análisis CapitalPro Demo*\n• 75% de tu cartera está al día.\n• Prioridad de hoy: Jorge Benítez (Bs. 3.720) y Roberto Cáceres (atraso).\n• Sugerencia: enviar recordatorio automático por WhatsApp antes de las 18:00.',
           suscripciones: '✦ *Análisis NubePass Demo*\n• Ocupación global: 76% (5 plazas libres listas para asignar).\n• 4 clientes por renovar este mes suman Bs. 170.\n• Margen neto estimado: +Bs. 1.690/mes.',
-          pos: '✦ *Análisis ComercioPro POS*\n• Producto estrella del turno: Audífonos Studio ANC.\n• Alerta de reposición: Teclado Mecánico 75% (4 uds) y Hub USB-C (5 uds).\n• Sugerencia: activar combo oficina con 8% de descuento.',
-          citas: '✦ *Análisis AgendaPro Citas*\n• 2 turnos pendientes de confirmación para esta tarde.\n• Sugerencia: enviar recordatorio WhatsApp en 1 clic para reducir ausencias.'
+          pos: '✦ *Análisis StockFlow POS*\n• Margen promedio del catálogo: 39% sobre precio de venta.\n• Alerta de reposición: Termo Acero (4 uds) y Teclado Mecánico 75% (3 uds).\n• Sugerencia: activar reposición rápida +5 en los productos críticos.',
+          citas: '✦ *Análisis OdontoCare Clínica*\n• 4 especialistas activos con cupos diarios configurables.\n• Vista Día, Semana y Mes sincronizadas con conteo mensual en tiempo real.\n• Sugerencia: confirmar los turnos pendientes por WhatsApp en 1 clic.'
         };
         openModal(
           'Asistente IA · Resumen en vivo',
@@ -1843,6 +2159,42 @@
 
       // Suscripciones
       if (el.dataset.subTab) { state.subTab = el.dataset.subTab; render(); return; }
+      if (el.dataset.subNewOpen) { state.subTab = 'clientes'; state.subAddingNew = true; render(); return; }
+      if (el.dataset.subToggleNew) { state.subAddingNew = !state.subAddingNew; render(); return; }
+      if (el.dataset.subCreate) {
+        const name = (state.subNewName || '').trim() || 'Renata Chávez';
+        const acc = state.subAccounts.find((a) => a.id === state.subNewAccountId) || state.subAccounts[0];
+        const amt = Math.max(10, Number(state.subNewAmount) || 30);
+        if (acc) {
+          if (acc.seatsUsed < acc.seatsMax) acc.seatsUsed += 1;
+          else acc.seatsMax += 1, acc.seatsUsed += 1;
+          acc.income += amt;
+        }
+        state.subClients.unshift({
+          id: `sc-${state.subClients.length + 1}`,
+          name,
+          email: `${name.toLowerCase().replace(/[^a-z0-9]+/g, '.')}@ejemplo.bo`,
+          accountId: acc ? acc.id : 'acc-1',
+          plan: acc ? acc.service : 'Google AI Pro · 5 TB',
+          amount: amt,
+          dueDay: 25,
+          dueLabel: 'Al día · +1 mes',
+          status: 'ok'
+        });
+        state.subPayments.unshift({
+          id: `NP-${3043 + state.subPayments.length}`,
+          client: name,
+          service: acc ? acc.service : 'Google AI Pro · 5 TB',
+          amount: amt,
+          method: 'QR Simple',
+          date: 'Hoy · 25 Dic 2026'
+        });
+        state.subNewName = '';
+        state.subAddingNew = false;
+        render();
+        showToast(`Suscriptor asignado · ${name} (${fmtBs(amt)})`);
+        return;
+      }
       if (el.dataset.subPeriod) { state.subPeriod = el.dataset.subPeriod; render(); return; }
       if (el.dataset.subWidget) { state.subWidget = el.dataset.subWidget; render(); return; }
       if (el.dataset.subMonths) { state.subCalcMonths = Number(el.dataset.subMonths); render(); return; }
@@ -1910,6 +2262,32 @@
       if (el.dataset.finBar !== undefined) { state.finActiveBar = Number(el.dataset.finBar); render(); return; }
       if (el.dataset.finFilter) { state.finFilter = el.dataset.finFilter; render(); return; }
       if (el.dataset.finMode) { state.finCalcMode = el.dataset.finMode; render(); return; }
+      if (el.dataset.finDisburse) {
+        const port = state.finPortfolios[state.finPortfolio];
+        const sim = calcFinLoan();
+        const clientName = (state.finCalcClient || '').trim() || 'Comercial Andina Norte';
+        const nextId = `PR-${105 + port.loans.length}`;
+        port.loans.unshift({
+          id: nextId,
+          client: clientName,
+          doc: `C.I. ${6100000 + port.loans.length * 137} SC`,
+          capital: state.finCalcAmount,
+          remaining: state.finCalcAmount,
+          rate: state.finCalcRate,
+          nextInstallment: Math.round(sim.monthly),
+          due: '25 Ene',
+          paidPct: 0,
+          status: 'ok',
+          score: '95/100',
+          installments: `0 / ${state.finCalcMonths}`
+        });
+        port.flow[port.flow.length - 1].outVal += state.finCalcAmount;
+        state.finCalcClient = '';
+        state.finTab = 'prestamos';
+        render();
+        showToast(`Préstamo ${nextId} desembolsado · ${clientName} (${fmtBs(state.finCalcAmount)})`);
+        return;
+      }
       if (el.dataset.finPay) {
         const port = state.finPortfolios[state.finPortfolio];
         const l = port.loans.find((x) => x.id === el.dataset.finPay);
@@ -1969,6 +2347,15 @@
         }
         return;
       }
+      if (el.dataset.invCostStep) {
+        const p = state.posProducts.find((x) => x.id === state.posSelectedId);
+        if (p) {
+          p.cost = Math.max(5, Math.min(p.price - 5, p.cost + Number(el.dataset.invCostStep)));
+          render();
+          showToast(`Costo actualizado · ${p.name} (${fmtBs(p.cost)})`);
+        }
+        return;
+      }
       if (el.dataset.invMinStep) {
         const p = state.posProducts.find((x) => x.id === state.posSelectedId);
         if (p) {
@@ -2004,7 +2391,15 @@
         const name = (state.posNewName || '').trim() || 'Webcam 4K Pro';
         const price = Math.max(10, Number(state.posNewPrice) || 180);
         const id = `SKU-${101 + state.posProducts.length}`;
-        state.posProducts.unshift({ id, name, cat: state.posNewCat || 'Audio', cost: Math.round(price * 0.6), price, stock: 8, min: 4 });
+        const catImgMap = {
+          Audio: '/areas/desarrollo-de-sistemas/media/productos/audifonos.jpg',
+          'Energía': '/areas/desarrollo-de-sistemas/media/productos/cargador.jpg',
+          Oficina: '/areas/desarrollo-de-sistemas/media/productos/teclado.jpg',
+          'Cómputo': '/areas/desarrollo-de-sistemas/media/productos/hub.jpg',
+          Accesorios: '/areas/desarrollo-de-sistemas/media/productos/termo.jpg'
+        };
+        const img = catImgMap[state.posNewCat] || '/areas/desarrollo-de-sistemas/media/productos/audifonos.jpg';
+        state.posProducts.unshift({ id, name, cat: state.posNewCat || 'Audio', img, cost: Math.round(price * 0.6), price, stock: 8, min: 4 });
         state.posMovements.unshift({ id: `MV-${409 + state.posMovements.length}`, type: 'entrada', product: name, qty: +8, note: 'Alta nuevo SKU', time: 'Hoy · Ahora' });
         state.posSelectedId = id;
         state.posNewName = '';
@@ -2110,9 +2505,44 @@
         return;
       }
 
-      // Clínica Odontológica (OdontoCare — 2 paneles directos)
+      // Clínica Odontológica (OdontoCare — Día / Semana / Mes + Doctores + Cupos)
       if (el.dataset.citaTab) { state.citasTab = el.dataset.citaTab; render(); return; }
-      if (el.dataset.citaToggleNew) { state.citasAddingNew = !state.citasAddingNew; render(); return; }
+      if (el.dataset.citaView) { state.citasView = el.dataset.citaView; render(); return; }
+      if (el.dataset.citaDay) { state.citasDay = Number(el.dataset.citaDay); state.citasNewDay = state.citasDay; render(); return; }
+      if (el.dataset.citaOpenDay) { state.citasDay = Number(el.dataset.citaOpenDay); state.citasNewDay = state.citasDay; state.citasView = 'day'; render(); return; }
+      if (el.dataset.citaQuickDay) { state.citasDay = Number(el.dataset.citaQuickDay); state.citasNewDay = state.citasDay; state.citasAddingNew = true; state.citasView = 'day'; render(); return; }
+      if (el.dataset.citaDocFilter) { state.citasDoctorFilter = el.dataset.citaDocFilter; render(); return; }
+      if (el.dataset.citaSlotStep) {
+        const delta = Number(el.dataset.citaSlotStep);
+        if (state.citasDoctorFilter && state.citasDoctorFilter !== 'all') {
+          const doc = getClinicDoc(state.citasDoctorFilter);
+          doc.slots = Math.max(1, Math.min(10, doc.slots + delta));
+          render();
+          showToast(`Cupos ${doc.name.split(' ').slice(0, 2).join(' ')}: ${doc.slots}/día`);
+        } else {
+          state.citasDoctors.forEach((d) => { d.slots = Math.max(1, Math.min(10, d.slots + delta)); });
+          const tot = state.citasDoctors.reduce((a, d) => a + d.slots, 0);
+          render();
+          showToast(`Capacidad clínica actualizada: ${tot} cupos/día`);
+        }
+        return;
+      }
+      if (el.dataset.citaDocSlotId) {
+        const doc = state.citasDoctors.find((d) => d.id === el.dataset.citaDocSlotId);
+        const delta = Number(el.dataset.citaDocSlotDelta || 0);
+        if (doc && delta) {
+          doc.slots = Math.max(1, Math.min(10, doc.slots + delta));
+          render();
+          showToast(`${doc.name}: ${doc.slots} cupos diarios`);
+        }
+        return;
+      }
+      if (el.dataset.citaToggleNew) {
+        state.citasAddingNew = !state.citasAddingNew;
+        if (state.citasAddingNew) state.citasNewDay = state.citasDay;
+        render();
+        return;
+      }
       if (el.dataset.citaConfirm) {
         const c = state.citasList.find((x) => x.id === el.dataset.citaConfirm);
         if (c) {
@@ -2128,8 +2558,10 @@
           const [c] = state.citasList.splice(idx, 1);
           state.citasDelivered.unshift({
             id: `ENT-${204 + state.citasDelivered.length}`,
+            day: c.day || state.citasDay,
             deliveredAt: 'Ahora',
             client: c.client,
+            photo: c.photo || '',
             doctor: c.doctor || 'Dra. Camila Rojas',
             service: c.service,
             price: c.price,
@@ -2157,11 +2589,14 @@
       if (el.dataset.citaFollowup) {
         const d = state.citasDelivered.find((x) => x.id === el.dataset.citaFollowup);
         if (d) {
+          const docObj = getClinicDoc(d.doctor);
           state.citasList.push({
-            id: `ODC-0${state.citasList.length + 5}`,
+            id: `ODC-${state.citasList.length + 20}`,
+            day: state.citasDay,
             time: '17:30',
-            chair: 'Sillón 1',
+            chair: docObj ? docObj.chair : 'Sillón 1',
             client: d.client,
+            photo: d.photo || '',
             doctor: d.doctor,
             service: 'Control de seguimiento',
             price: 120,
@@ -2176,13 +2611,14 @@
       if (el.dataset.citaWa) {
         const c = state.citasList.find((x) => x.id === el.dataset.citaWa);
         if (c) {
-          openModal('Recordatorio odontológico · WhatsApp', `<div class="dm-wa-bubble">Hola ${esc(c.client.split(' ')[0])}, te recordamos tu cita en *Clínica OdontoCare Demo*.\n\n• Tratamiento: *${esc(c.service)}*\n• Especialista: ${esc(c.doctor || 'Dra. Camila Rojas')}\n• Horario: *${esc(c.time)} hrs* (${esc(c.chair || 'Sillón 1')})\n\nResponde *OK* para confirmar asistencia.</div>`);
+          openModal('Recordatorio odontológico · WhatsApp', `<div class="dm-wa-bubble">Hola ${esc(c.client.split(' ')[0])}, te recordamos tu cita en *Clínica OdontoCare Demo*.\n\n• Tratamiento: *${esc(c.service)}*\n• Especialista: ${esc(c.doctor || 'Dra. Camila Rojas')}\n• Fecha y hora: *${c.day} Dic · ${esc(c.time)} hrs* (${esc(c.chair || 'Sillón 1')})\n\nResponde *OK* para confirmar asistencia.</div>`);
         }
         return;
       }
       if (el.dataset.citaPickService) {
         state.citasNewService = el.dataset.citaPickService;
         state.citasTab = 'agenda';
+        state.citasView = 'day';
         state.citasAddingNew = true;
         render();
         showToast(`Tratamiento seleccionado: ${state.citasNewService}`);
@@ -2191,22 +2627,37 @@
       if (el.dataset.citaAdd) {
         const name = (state.citasNewClient || '').trim() || 'Luciana Méndez';
         const svc = state.citasServices.find((s) => s.name === state.citasNewService) || state.citasServices[0];
-        const docShort = (state.citasNewDoctor || 'Dra. Camila Rojas').split('·')[0].trim();
+        const docObj = getClinicDoc(state.citasNewDoctor);
+        const targetDay = Number(state.citasNewDay) || state.citasDay;
+        const usedForDoc = state.citasList.filter((c) => c.day === targetDay && c.doctor === docObj.name).length;
+        if (usedForDoc >= docObj.slots) {
+          showToast(`Cupos completos (${usedForDoc}/${docObj.slots}) para ${docObj.name.split(' ').slice(0, 2).join(' ')} — sube cupos con +`);
+          return;
+        }
+        const photoPool = [
+          '/areas/desarrollo-de-sistemas/media/clinica/pac-mariana.jpg',
+          '/areas/desarrollo-de-sistemas/media/clinica/pac-carlos.jpg',
+          '/areas/desarrollo-de-sistemas/media/clinica/pac-sebastian.jpg',
+          '/areas/desarrollo-de-sistemas/media/clinica/pac-rodrigo.jpg'
+        ];
         state.citasList.unshift({
-          id: `ODC-0${state.citasList.length + 5}`,
+          id: `ODC-${state.citasList.length + 20}`,
+          day: targetDay,
           time: state.citasNewTime || '17:00',
-          chair: state.citasList.length % 2 === 0 ? 'Sillón 1' : 'Sillón 2',
+          chair: docObj.chair,
           client: name,
-          doctor: docShort,
+          photo: photoPool[state.citasList.length % photoPool.length],
+          doctor: docObj.name,
           service: svc.name,
           price: svc.price,
           status: 'confirmada',
           plan: svc.tag || 'Odontología general'
         });
+        state.citasDay = targetDay;
         state.citasNewClient = '';
         state.citasAddingNew = false;
         render();
-        showToast(`Cita dental agendada · ${name} (${state.citasNewTime})`);
+        showToast(`Cita agendada · ${name} (${targetDay} Dic · ${state.citasNewTime})`);
       }
     });
 
@@ -2220,14 +2671,24 @@
         showToast(`Cartera activa: ${state.finPortfolios[state.finPortfolio].label}`);
         return;
       }
+      if (t.dataset.posSort) {
+        state.posSort = t.value;
+        render();
+        return;
+      }
+      if (t.dataset.subNewInput === 'account') state.subNewAccountId = t.value;
       if (t.dataset.citaInput === 'doctor') state.citasNewDoctor = t.value;
       if (t.dataset.citaInput === 'service') state.citasNewService = t.value;
+      if (t.dataset.citaInput === 'day') state.citasNewDay = Number(t.value) || 25;
       if (t.dataset.citaInput === 'time') state.citasNewTime = t.value;
       if (t.dataset.invNewInput === 'cat') state.posNewCat = t.value;
     });
 
     root.addEventListener('input', (e) => {
       const t = e.target;
+      if (t.dataset.subNewInput === 'name') { state.subNewName = t.value; return; }
+      if (t.dataset.subNewInput === 'amount') { state.subNewAmount = Number(t.value) || 0; return; }
+      if (t.dataset.finCalcClient) { state.finCalcClient = t.value; return; }
       if (t.dataset.invNewInput === 'name') { state.posNewName = t.value; return; }
       if (t.dataset.invNewInput === 'price') { state.posNewPrice = Number(t.value) || 0; return; }
       if (t.dataset.subDiscount) {

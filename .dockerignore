@@ -3,6 +3,11 @@
 .DS_Store
 **/.DS_Store
 .vercel
+.vercelignore
+.env*
 node_modules
 *.log
 README.md
+Google One
+propuestas-hero-video.png
+media/videos/hd/100 hectareas c21.mp4

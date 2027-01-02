@@ -1620,7 +1620,9 @@
 .sd-reset-btn:hover { color: #a5ec6d; transform: rotate(-45deg); }
 
 /* ============================================================
-   5. MARCO DE DISPOSITIVOS
+   5. MARCOS DE HARDWARE DE PRECISIÓN
+      MacBook Pro 16" · Último iPad Pro · iPhone 18 Pro
+      (Con esquinas internas concéntricas suavemente circulares)
    ============================================================ */
 .sd-stage-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
 
@@ -1629,47 +1631,83 @@
   width: 100%;
   background: #080809;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 38px 90px -30px rgba(0, 0, 0, 0.92);
-  overflow: hidden;
+  overflow: visible;
   transition: max-width 0.42s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.42s cubic-bezier(0.16, 1, 0.3, 1), padding 0.42s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.sd-device-frame.is-desktop {
-  max-width: 100%;
-  border-radius: 22px 22px 10px 10px;
-  padding: 8px 8px 0;
-  background: linear-gradient(180deg, #1d1f26 0%, #111216 100%);
-  box-shadow:
-    inset 0 0 0 1.5px rgba(255, 255, 255, 0.14),
-    0 34px 80px -24px rgba(0, 0, 0, 0.92);
-}
-.sd-device-frame.is-tablet {
-  max-width: 840px;
-  border-radius: 34px;
-  padding: 16px 18px 18px;
-  background: linear-gradient(160deg, #252730 0%, #121318 65%, #1d1f27 100%);
-  box-shadow:
-    inset 0 0 0 2px rgba(255, 255, 255, 0.16),
-    inset 0 0 0 5px #0b0c0f,
-    0 42px 92px -26px rgba(0, 0, 0, 0.95);
-}
-.sd-device-frame.is-mobile {
-  max-width: 382px;
-  border-radius: 52px;
-  padding: 11px 11px 12px;
-  background: linear-gradient(155deg, #2b2d36 0%, #14151b 55%, #23252d 100%);
-  box-shadow:
-    inset 0 0 0 2px rgba(255, 255, 255, 0.18),
-    inset 0 0 0 4.5px #090a0d,
-    0 46px 96px -22px rgba(0, 0, 0, 0.96);
+
+/* Pantalla interna concéntrica: garantiza esquinas suavemente circulares en los 3 dispositivos */
+.sd-device-screen {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #080809;
+  transition: border-radius 0.38s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Base metálica tipo MacBook Pro debajo del visor Escritorio */
+/* 5A. MacBook Pro 16 pulgadas (Space Black · Bisel CNC · Notch 1080p · Curva interna suave) */
+.sd-device-frame.is-desktop {
+  max-width: 100%;
+  border-radius: 24px 24px 8px 8px;
+  padding: 10px 10px 11px;
+  background: linear-gradient(180deg, #1d1f26 0%, #0d0e12 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.16),
+    inset 0 0 0 4px #060608,
+    0 36px 86px -22px rgba(0, 0, 0, 0.94);
+}
+.sd-device-frame.is-desktop .sd-device-screen {
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.sd-mac-notch { display: none; }
+.sd-device-frame.is-desktop .sd-mac-notch {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 126px;
+  height: 15px;
+  border-radius: 0 0 10px 10px;
+  background: #050507;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  z-index: 16;
+  pointer-events: none;
+}
+.sd-mac-notch__lens {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2f5480 0%, #0a1220 58%, #020305 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+.sd-mac-notch__led {
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: #22c55e;
+  opacity: 0.72;
+  box-shadow: 0 0 5px rgba(34, 197, 94, 0.75);
+}
+
+/* Base metálica MacBook Pro 16" Space Black con bisagra, muesca y pies de apoyo */
 .sd-laptop-base {
-  width: min(104%, calc(100% + 28px));
-  height: 16px;
-  margin-top: -16px;
-  border-radius: 2px 2px 14px 14px;
-  background: linear-gradient(180deg, #343742 0%, #1c1e26 52%, #0e1015 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 18px 34px -10px rgba(0, 0, 0, 0.9);
+  position: relative;
+  width: min(105%, calc(100% + 44px));
+  height: 18px;
+  margin-top: -17px;
+  border-radius: 3px 3px 16px 16px;
+  background: linear-gradient(180deg, #3a3e4b 0%, #242731 34%, #15171e 72%, #0b0c10 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.75),
+    0 24px 44px -10px rgba(0, 0, 0, 0.94);
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -1677,65 +1715,231 @@
 }
 .sd-laptop-base.is-hidden { display: none; }
 .sd-laptop-notch {
-  width: 116px;
-  height: 5px;
-  border-radius: 0 0 6px 6px;
-  background: linear-gradient(180deg, #101217, #23262f);
+  width: 138px;
+  height: 6px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(180deg, #0d0e13, #242731);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+.sd-laptop-feet {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: -3px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.sd-laptop-feet i {
+  width: 44px;
+  height: 3.5px;
+  border-radius: 0 0 4px 4px;
+  background: #070709;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.9);
 }
 
-.sd-hw-btn { display: none; }
+/* 5B. Último iPad Pro (Aluminio Space Black ultrafino · Tandem OLED · Cámara horizontal) */
+.sd-device-frame.is-tablet {
+  max-width: 876px;
+  border-radius: 36px;
+  padding: 14px;
+  background: linear-gradient(155deg, #2d303b 0%, #15171e 48%, #252832 100%);
+  box-shadow:
+    inset 0 0 0 1.8px rgba(255, 255, 255, 0.2),
+    inset 0 0 0 5px #070709,
+    0 44px 96px -24px rgba(0, 0, 0, 0.96);
+}
+.sd-device-frame.is-tablet .sd-device-screen {
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+.sd-ipad-camera { display: none; }
+.sd-device-frame.is-tablet .sd-ipad-camera {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  z-index: 15;
+  pointer-events: none;
+}
+.sd-ipad-camera__sensor {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #1a1b22;
+}
+.sd-ipad-camera__lens {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2f5480 0%, #09111f 62%, #020305 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+/* 5C. iPhone 18 Pro (Titanio cepillado · Biseles ultrafinos · Camera Control · Curva concéntrica 46px) */
+.sd-device-frame.is-mobile {
+  max-width: 386px;
+  border-radius: 58px;
+  padding: 10px;
+  background: linear-gradient(150deg, #353844 0%, #161820 42%, #292c37 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.22),
+    inset 0 0 0 4.5px #070709,
+    0 50px 104px -20px rgba(0, 0, 0, 0.98);
+}
+.sd-device-frame.is-mobile .sd-device-screen {
+  border-radius: 48px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Botones físicos de precisión (iPhone 18 Pro & iPad Pro) */
+.sd-hw-btn { display: none; pointer-events: none; }
 .sd-device-frame.is-mobile .sd-hw-btn {
   display: block;
   position: absolute;
-  background: #30333e;
-  border-radius: 3px;
-  z-index: 12;
-  pointer-events: none;
+  background: linear-gradient(180deg, #4b4f5e, #262933, #424654);
+  z-index: 14;
 }
-.sd-hw-btn--vol1 { left: -2px; top: 124px; width: 3px; height: 34px; }
-.sd-hw-btn--vol2 { left: -2px; top: 168px; width: 3px; height: 34px; }
-.sd-hw-btn--pwr { right: -2px; top: 148px; width: 3px; height: 52px; }
+.sd-device-frame.is-mobile .sd-hw-btn--action { left: -3px; top: 106px; width: 3px; height: 22px; border-radius: 2px 0 0 2px; }
+.sd-device-frame.is-mobile .sd-hw-btn--vol1 { left: -3px; top: 144px; width: 3px; height: 42px; border-radius: 2px 0 0 2px; }
+.sd-device-frame.is-mobile .sd-hw-btn--vol2 { left: -3px; top: 196px; width: 3px; height: 42px; border-radius: 2px 0 0 2px; }
+.sd-device-frame.is-mobile .sd-hw-btn--pwr { right: -3px; top: 158px; width: 3px; height: 64px; border-radius: 0 2px 2px 0; }
+.sd-device-frame.is-mobile .sd-hw-btn--cam { right: -3px; top: 396px; width: 3px; height: 44px; border-radius: 0 2px 2px 0; opacity: 0.9; }
 
-.sd-chrome { display: none; }
+.sd-device-frame.is-tablet .sd-hw-btn--pwr {
+  display: block;
+  position: absolute;
+  top: -3px;
+  right: 54px;
+  width: 34px;
+  height: 3px;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(90deg, #4b4f5e, #262933, #424654);
+}
+.sd-device-frame.is-tablet .sd-hw-btn--vol1 {
+  display: block;
+  position: absolute;
+  right: -3px;
+  top: 56px;
+  width: 3px;
+  height: 28px;
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(180deg, #4b4f5e, #262933);
+}
+.sd-device-frame.is-tablet .sd-hw-btn--vol2 {
+  display: block;
+  position: absolute;
+  right: -3px;
+  top: 90px;
+  width: 3px;
+  height: 28px;
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(180deg, #4b4f5e, #262933);
+}
+
+/* Barras de estado internas por dispositivo */
+.sd-chrome { display: none; flex-shrink: 0; }
 .sd-device-frame.is-desktop .sd-chrome--desktop {
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  padding: 11px 18px; background: #101012; border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 12px 18px 10px; background: #101013; border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
-.sd-chrome__dots { display: inline-flex; gap: 6px; }
-.sd-chrome__dots i { width: 10px; height: 10px; border-radius: 50%; }
-.sd-chrome__dots i:nth-child(1) { background: #ef4444; opacity: 0.72; }
-.sd-chrome__dots i:nth-child(2) { background: #f59e0b; opacity: 0.72; }
-.sd-chrome__dots i:nth-child(3) { background: #10b981; opacity: 0.72; }
+.sd-chrome__dots { display: inline-flex; gap: 7px; }
+.sd-chrome__dots i { width: 10.5px; height: 10.5px; border-radius: 50%; }
+.sd-chrome__dots i:nth-child(1) { background: #ff5f57; }
+.sd-chrome__dots i:nth-child(2) { background: #febc2e; }
+.sd-chrome__dots i:nth-child(3) { background: #28c840; }
 .sd-chrome__url {
-  display: inline-flex; align-items: center; gap: 7px; padding: 5px 14px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.045); font-family: var(--font-mono); font-size: 0.7rem; color: rgba(255, 255, 255, 0.62);
+  display: inline-flex; align-items: center; gap: 7px; padding: 5px 15px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.048); font-family: var(--font-mono); font-size: 0.7rem; color: rgba(255, 255, 255, 0.68);
 }
 .sd-chrome__url svg { width: 12px; height: 12px; color: #a5ec6d; }
-.sd-chrome__pill { font-size: 0.72rem; font-weight: 500; color: rgba(255, 255, 255, 0.56); white-space: nowrap; }
+.sd-chrome__pill { font-size: 0.71rem; font-weight: 500; color: rgba(255, 255, 255, 0.52); white-space: nowrap; }
 
-.sd-device-frame.is-tablet .sd-chrome--tablet { display: flex; justify-content: center; padding-bottom: 10px; }
-.sd-tablet-cam { width: 8px; height: 8px; border-radius: 50%; background: #2f2f36; }
+.sd-device-frame.is-tablet .sd-chrome--tablet {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 18px 7px;
+  background: #080809;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.sd-ipad-status-left { font-size: 0.72rem; font-weight: 700; color: #f5f5f7; display: inline-flex; gap: 7px; }
+.sd-ipad-status-left em { font-style: normal; font-weight: 500; color: rgba(255, 255, 255, 0.56); }
+.sd-ipad-status-pill { font-family: var(--font-mono); font-size: 0.66rem; color: rgba(255, 255, 255, 0.45); letter-spacing: 0.04em; }
+.sd-ipad-status-right { display: inline-flex; align-items: center; gap: 3px; }
 
+/* iPhone 18 Pro Status Bar + Dynamic Island compacta */
 .sd-device-frame.is-mobile .sd-chrome--mobile {
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-  padding: 10px 18px 8px; background: #080809; border-radius: 36px 36px 0 0;
+  padding: 11px 22px 8px; background: #080809;
 }
-.sd-phone-time { font-size: 0.76rem; font-weight: 700; color: #f5f5f7; }
-.sd-phone-island { width: 84px; height: 22px; border-radius: 999px; background: #000000; }
-.sd-phone-icons { display: inline-flex; justify-content: flex-end; align-items: flex-end; gap: 2.5px; }
-.sd-bar { width: 3px; border-radius: 2px; background: #f5f5f7; }
+.sd-phone-time { font-size: 0.77rem; font-weight: 700; color: #f5f5f7; letter-spacing: -0.01em; }
+.sd-phone-island {
+  width: 78px;
+  height: 21px;
+  border-radius: 999px;
+  background: #000000;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 7px;
+}
+.sd-phone-island__lens {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2d5584 0%, #091221 58%, #020305 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.sd-phone-icons { display: inline-flex; justify-content: flex-end; align-items: center; gap: 3px; }
+.sd-bar { width: 2.8px; border-radius: 2px; background: #f5f5f7; align-self: flex-end; }
 .sd-bar--1 { height: 5px; }
 .sd-bar--2 { height: 8px; }
 .sd-bar--3 { height: 11px; }
+.sd-battery {
+  position: relative;
+  width: 20px;
+  height: 10px;
+  margin-left: 3px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  padding: 1.5px;
+  display: inline-flex;
+  align-items: center;
+}
+.sd-battery::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.8px;
+  height: 4px;
+  border-radius: 0 1.5px 1.5px 0;
+  background: rgba(255, 255, 255, 0.55);
+}
+.sd-battery i {
+  display: block;
+  width: 82%;
+  height: 100%;
+  border-radius: 1.5px;
+  background: #f5f5f7;
+}
 
 .sd-viewport { position: relative; background: #080809; overflow: hidden; min-height: 540px; }
-.sd-device-frame.is-desktop .sd-viewport { height: 670px; }
-.sd-device-frame.is-tablet .sd-viewport { border-radius: 18px; height: 620px; }
-.sd-device-frame.is-mobile .sd-viewport { border-radius: 0 0 36px 36px; height: 560px; }
+.sd-device-frame.is-desktop .sd-viewport { height: 676px; }
+.sd-device-frame.is-tablet .sd-viewport { height: 610px; }
+.sd-device-frame.is-mobile .sd-viewport { height: 604px; }
 
-.sd-home-bar { display: none; }
-.sd-device-frame.is-mobile .sd-home-bar { display: flex; justify-content: center; padding-top: 9px; }
-.sd-home-bar span { width: 108px; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.3); }
+.sd-home-bar { display: none; background: #080809; flex-shrink: 0; }
+.sd-device-frame.is-tablet .sd-home-bar { display: flex; justify-content: center; padding: 6px 0 8px; }
+.sd-device-frame.is-mobile .sd-home-bar { display: flex; justify-content: center; padding: 6px 0 9px; }
+.sd-home-bar span { width: 122px; height: 4.5px; border-radius: 999px; background: rgba(255, 255, 255, 0.36); }
 
 .sd-stage-caption {
   width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -2753,7 +2957,171 @@
 .sd-device-frame.is-mobile .sn-inv-item__cat,
 .sd-device-frame.is-mobile .sn-inv-item__val { display: none; }
 
-.sn-inv-item__prod { min-width: 0; }
+/* Miniatura de foto de producto en Inventario y Caja POS */
+.sn-inv-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #eff1f5;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.sn-inv-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.sn-inv-inspector__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sn-inv-inspector__photo {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #eff1f5;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+}
+.sn-inv-inspector__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.sn-inv-margin-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: var(--sn-surface);
+  border: 1px solid var(--sn-border);
+  font-size: 10.5px;
+  color: var(--sn-muted);
+}
+.sn-inv-margin-bar b { color: var(--sn-lime); font-weight: 740; }
+.sn-inv-min-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.sn-inv-min-inline button {
+  width: 19px;
+  height: 19px;
+  border-radius: 6px;
+  background: var(--sn-surface-2);
+  border: 1px solid var(--sn-border);
+  color: var(--sn-text-strong);
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.sn-inv-min-inline button:hover { border-color: var(--sn-lime); color: var(--sn-lime); }
+
+.sn-week-col__foot {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--sn-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 9.8px;
+  color: var(--sn-muted);
+}
+.sn-week-col__add {
+  font-size: 9.8px;
+  font-weight: 700;
+  color: var(--sn-lime);
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--sn-lime) 12%, transparent);
+}
+.sn-doc-month-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--sn-surface-2);
+  border: 1px solid var(--sn-border);
+}
+.sn-doc-month-row__who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.sn-doc-month-row__who strong {
+  display: block;
+  font-size: 11.5px;
+  color: var(--sn-text-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sn-doc-month-row__who small {
+  display: block;
+  font-size: 9.8px;
+  color: var(--sn-muted);
+}
+.sn-doc-month-row__ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--sn-text-strong);
+}
+.sn-doc-month-row__ctrl button {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--sn-surface);
+  border: 1px solid var(--sn-border);
+  color: var(--sn-text-strong);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.sn-doc-month-row__ctrl button:hover { border-color: var(--sn-lime); color: var(--sn-lime); }
+
+.sn-inv-toolbar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sn-inv-sort {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: var(--sn-surface-2);
+  border: 1px solid var(--sn-border);
+  color: var(--sn-text-strong);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.sn-inv-item__prod {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.sn-inv-item__prod-txt { min-width: 0; }
 .sn-inv-item__prod strong {
   display: block;
   font-size: 12.5px;
@@ -2769,6 +3137,16 @@
   font-size: 10px;
   color: var(--sn-muted);
   margin-top: 1px;
+}
+
+.sn-prod-head-img {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sn-prod-head-img .sn-inv-thumb {
+  width: 44px;
+  height: 44px;
 }
 .sn-inv-item__stock {
   display: flex;
@@ -2850,9 +3228,9 @@
 
 .sn-clinic-quickform {
   display: grid;
-  grid-template-columns: 1.2fr 1.2fr 1.2fr 0.7fr auto;
-  gap: 8px;
-  padding: 11px 14px;
+  grid-template-columns: 1.15fr 1.15fr 1.15fr 0.78fr 0.68fr auto;
+  gap: 7px;
+  padding: 10px 12px;
   border-radius: 16px;
   background: var(--sn-surface);
   border: 1px solid var(--sn-lime);
@@ -2950,6 +3328,246 @@
   font-weight: 640;
 }
 .sn-btn-soft-xs:hover { border-color: var(--sn-lime); color: var(--sn-lime); }
+
+/* Fotos reales de personas, filtros de doctores, cupos y vistas Día / Semana / Mes (Clínica) */
+.sn-photo-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--sn-surface);
+  border: 1.5px solid var(--sn-border-strong);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sn-text-strong);
+}
+.sn-photo-avatar--sm { width: 24px; height: 24px; font-size: 9px; border-width: 1px; }
+.sn-photo-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.sn-clinic-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sn-clinic-days {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.sd-device-frame.is-mobile .sn-clinic-days {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.sn-day-pill {
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: var(--sn-surface);
+  border: 1px solid var(--sn-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  text-align: left;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+.sn-day-pill strong { font-size: 11.5px; font-weight: 700; color: var(--sn-text-strong); display: block; }
+.sn-day-pill small { font-size: 9.8px; color: var(--sn-muted); display: block; }
+.sn-day-pill__cap {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--sn-surface-2);
+  color: var(--sn-muted);
+}
+.sn-day-pill.is-active {
+  border-color: var(--sn-lime);
+  background: color-mix(in srgb, var(--sn-lime) 10%, var(--sn-surface));
+}
+.sn-day-pill.is-active .sn-day-pill__cap {
+  background: var(--sn-lime);
+  color: var(--sn-lime-ink);
+}
+
+.sn-doc-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sn-doc-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.sn-doc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 5px;
+  border-radius: 999px;
+  background: var(--sn-surface);
+  border: 1px solid var(--sn-border);
+  color: var(--sn-muted);
+  font-size: 11px;
+  font-weight: 600;
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+}
+.sn-doc-chip.is-active {
+  border-color: var(--sn-lime);
+  color: var(--sn-text-strong);
+  background: color-mix(in srgb, var(--sn-lime) 12%, var(--sn-surface));
+}
+.sn-quota-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--sn-surface);
+  border: 1px solid var(--sn-border);
+  font-size: 10.8px;
+  color: var(--sn-muted);
+}
+.sn-quota-ctrl b { color: var(--sn-lime); font-weight: 760; }
+.sn-quota-ctrl button {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--sn-surface-2);
+  border: 1px solid var(--sn-border);
+  color: var(--sn-text-strong);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+/* Vista Semana (6 columnas de días con citas y cupos) */
+.sn-week-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  align-items: stretch;
+}
+.sd-device-frame.is-tablet .sn-week-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sd-device-frame.is-mobile .sn-week-grid { grid-template-columns: 1fr; }
+
+.sn-week-col {
+  background: var(--sn-surface);
+  border: 1px solid var(--sn-border);
+  border-radius: 16px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.sn-week-col.is-today { border-color: var(--sn-lime); }
+.sn-week-col__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--sn-border);
+}
+.sn-week-col__head strong { font-size: 12px; color: var(--sn-text-strong); }
+.sn-week-col__head span { font-family: var(--font-mono); font-size: 10px; color: var(--sn-lime); font-weight: 700; }
+.sn-week-col__list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sn-week-item {
+  padding: 7px 8px;
+  border-radius: 11px;
+  background: var(--sn-surface-2);
+  border: 1px solid var(--sn-border);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-align: left;
+  width: 100%;
+}
+.sn-week-item:hover { border-color: var(--sn-lime); }
+.sn-week-item__copy { min-width: 0; flex: 1; }
+.sn-week-item__copy strong { display: block; font-size: 11px; color: var(--sn-text-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sn-week-item__copy small { display: block; font-size: 9.6px; color: var(--sn-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Vista Mes (Calendario mensual con conteo de personas/citas por día + resumen por doctores) */
+.sn-month-layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 278px;
+  gap: 12px;
+  align-items: stretch;
+}
+.sd-device-frame.is-tablet .sn-month-layout,
+.sd-device-frame.is-mobile .sn-month-layout { grid-template-columns: 1fr; }
+
+.sn-month-card {
+  height: 100%;
+  justify-content: flex-start;
+  gap: 10px;
+}
+.sn-month-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--sn-muted);
+}
+.sn-month-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+.sn-month-cell {
+  border-radius: 11px;
+  background: var(--sn-surface-2);
+  border: 1px solid var(--sn-border);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  text-align: left;
+  min-height: 56px;
+}
+.sn-month-cell:hover { border-color: var(--sn-lime); }
+.sn-month-cell.is-empty { opacity: 0.25; pointer-events: none; }
+.sn-month-cell.is-selected { border-color: var(--sn-lime); background: color-mix(in srgb, var(--sn-lime) 10%, var(--sn-surface-2)); }
+.sn-month-cell__num { font-size: 11px; font-weight: 700; color: var(--sn-text-strong); }
+.sn-month-cell__cnt { font-family: var(--font-mono); font-size: 9.5px; color: var(--sn-lime); font-weight: 700; }
+.sn-month-cell__bar { height: 3.5px; border-radius: 999px; background: var(--sn-surface); overflow: hidden; }
+.sn-month-cell__bar i { display: block; height: 100%; border-radius: 999px; background: var(--sn-lime); }
+
+/* Mejora de compacidad en filas de Suscripciones y Finanzas para no cortar nombres */
+.sn-mid-row .sn-row__copy strong { font-size: 11.6px; }
+.sn-mid-row .sn-row__copy small { font-size: 10px; }
+.sn-mid-row .sn-avatar { width: 24px; height: 24px; font-size: 9.5px; }
+.sn-mid-row .sn-btn-emerald.xs { height: 24px; padding: 0 8px; font-size: 10.5px; }
 
 /* Modal y Toast internos */
 .demo-modal-backdrop { position: absolute; inset: 0; z-index: 20; background: rgba(0, 0, 0, 0.72); display: flex; align-items: center; justify-content: center; padding: 16px; }
