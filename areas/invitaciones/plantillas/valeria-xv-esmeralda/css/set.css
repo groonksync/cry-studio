@@ -1,0 +1,82 @@
+/* VALERIA XV · ESMERALDA IMPERIAL & ORO CHAMPAGNE.
+   Variables maestras de la paleta, texturas y decoraciones florales. */
+
+@font-face {
+  font-family: LidiaDisplay;
+  src: url("../assets/fonts/CormorantGaramond-Lidia.woff2")
+    format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: LidiaScript;
+  src: url("../assets/fonts/MonteCarlo-Lidia.woff2")
+    format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: LidiaBody;
+  src: url("../assets/fonts/Jost-Lidia.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  /* PALETA ESMERALDA IMPERIAL & ORO CHAMPAGNE */
+  --ivory: #fbf8f1;
+  --paper: #eef3ef;
+  --blush: #c7ddd3;
+  --rose: #0d6b52;
+  --rose-dark: #074736;
+  --sage: #07382b;
+  --sage-dark: #04251d;
+  --ink: #162a24;
+  --muted: #4b6159;
+  --gold: #c9a45c;
+  --line: #b9d2c7;
+  --outside: #061b15;
+
+  /* ESMERALDA DOMINANTE: superficies y contraste */
+  --red-surface: #084435;
+  --red-deep: #04251d;
+  --on-red: #fbf7ee;
+  --on-red-muted: #d5e6de;
+  --on-red-gold: #efd196;
+  --backdrop-image: url("../assets/fondos/esmeralda.jpg");
+  --backdrop-veil: #04251da6;
+  --backdrop-duration: 30s;
+
+  /* TIPOGRAFÍA Y RITMO */
+  --font-display: LidiaDisplay, Georgia, serif;
+  --font-script: LidiaScript, cursive;
+  --font-body: LidiaBody, Arial, sans-serif;
+  --text-size: 17px;
+  --text-small: 14px;
+  --title-size: 42px;
+  --script-size: 60px;
+  --page-width: 430px;
+  --gutter: 32px;
+  --section-space: 78px;
+  --wave-height: 52px;
+
+  /* TEXTURAS Y DECORACIONES ESMERALDA & ORO */
+  --texture-paper: url("../assets/decoraciones/sobre/papel-lidia.jpg");
+  --floral-image: url("../assets/decoraciones/sueltos/flores_esmeralda_dorada.png");
+  --floral-bottom: url("../assets/decoraciones/sueltos/flores_esmeralda_beige.png");
+  --seal-image: url("../assets/decoraciones/sobre/sello-metalico-dorado.png");
+  --paper-grain: 0.24;
+
+  /* SOBRE ESMERALDA IMPERIAL CON SELLO DORADO 3D */
+  --envelope-color: #094938;
+  --envelope-ink: #fae4b6;
+  --seal-color: #dbaf5f;
+  --seal-metal-filter: none;
+  --envelope-floral-opacity: 0.1;
+  --seal-size: 180px;
+
+  /* FOTOGRAFÍAS */
+  --photo-position: 50% 42%;
+  --parallax-travel: 76;
+}

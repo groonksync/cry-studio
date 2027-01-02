@@ -1,6 +1,6 @@
 /* ============================================================
-   CRY STUDIO — Catálogo Oficial de 17 Plantillas Interactivas
-   7 XV Años · 5 Bautizos · 5 Bodas
+   CRY STUDIO — Catálogo Oficial de 18 Plantillas Interactivas
+   8 XV Años · 5 Bautizos · 5 Bodas
    Fotografía editorial libre de derechos + motores 60fps propios
    ============================================================ */
 window.CRY_WA_PHONE = '59169109766';
@@ -27,7 +27,7 @@ const PHOTOS = {
 };
 
 window.CRY_TEMPLATES = [
-  /* ===================== XV AÑOS (7 MODELOS) ===================== */
+  /* ===================== XV AÑOS (8 MODELOS) ===================== */
   {
     id: 'lidia-xv',
     category: 'xv',
@@ -124,10 +124,114 @@ window.CRY_TEMPLATES = [
     }
   },
   {
-    id: 'jairo-xv',
+    id: 'valeria-xv',
     category: 'xv',
     flagship: true,
     num: '02',
+    name: 'Valeria XV · Esmeralda Imperial',
+    shortName: 'Valeria',
+    paletteLabel: 'Verde esmeralda y oro champagne',
+    desc: 'Plantilla real en verde esmeralda imperial con sello floral dorado 3D, sesión editorial exclusiva, música, álbum y pases QR.',
+    engine: 'editorial-sello',
+    liveUrl: '/areas/invitaciones/plantillas/valeria-xv-esmeralda/index.html',
+    coverImg: '/areas/invitaciones/plantillas/valeria-xv-cover.jpg?v=20270101v1',
+    sealStyle: 'gold-floral',
+    accent: '#efd196',
+    dotColor: '#095e47',
+    glowColor: 'rgba(13, 128, 96, 0.42)',
+    photos: {
+      hero: '/areas/invitaciones/plantillas/valeria-xv-esmeralda/data/fondos/1.jpg',
+      interludes: [
+        '/areas/invitaciones/plantillas/valeria-xv-esmeralda/data/fondos/2.jpg',
+        '/areas/invitaciones/plantillas/valeria-xv-esmeralda/data/fondos/3.jpg'
+      ],
+      ceremony: PHOTOS.church,
+      reception: PHOTOS.hall,
+      gallery: [
+        '/areas/invitaciones/plantillas/valeria-xv-esmeralda/data/fondos/1.jpg',
+        '/areas/invitaciones/plantillas/valeria-xv-esmeralda/data/fondos/2.jpg',
+        '/areas/invitaciones/plantillas/valeria-xv-esmeralda/data/fondos/3.jpg',
+        '/areas/invitaciones/plantillas/valeria-xv-esmeralda/data/fondos/4.jpg',
+        '/areas/invitaciones/plantillas/valeria-xv-esmeralda/data/fondos/5.jpg',
+        '/areas/invitaciones/plantillas/valeria-xv-esmeralda/data/fondos/6.jpg'
+      ]
+    },
+    theme: {
+      bg: '#084435',
+      bgDeep: '#04251d',
+      bgSoft: '#0d6b52',
+      surface: '#fbf8f1',
+      surfaceAlt: '#eef3ef',
+      accent: '#efd196',
+      accentLight: '#fae4b6',
+      accentDark: '#8f6b2e',
+      ink: '#fbf7ee',
+      paperInk: '#074232',
+      inkLight: '#fbf7ee',
+      inkMuted: 'rgba(213, 230, 222, 0.88)',
+      metalGrad: 'linear-gradient(135deg, #9f7938 0%, #f2d59a 32%, #c9a45c 56%, #fae4b6 78%, #8f6b2e 100%)',
+      scriptFont: "'MonteCarlo', cursive",
+      displayFont: "'Cormorant Garamond', serif",
+      bodyFont: "'Cormorant Garamond', serif"
+    },
+    sample: {
+      topTagEs: 'XV',
+      eventTagEs: 'UNA NOCHE PARA BRILLAR',
+      eventTagEn: 'A NIGHT TO SHINE',
+      eventTitleEs: 'MIS QUINCE AÑOS',
+      eventTitleEn: 'MY QUINCEAÑERA',
+      honoree: 'Valeria',
+      fullName: 'Valeria Mendoza Siles',
+      dateDisplay: '15 · MAYO · 2027',
+      dateShort: '15 · 05 · 2027',
+      dayName: 'SÁBADO',
+      dayNum: '15',
+      monthShort: 'MAY',
+      yearNum: '2027',
+      monthYearEs: 'Mayo 2027',
+      monthYearEn: 'May 2027',
+      isoDate: '2027-05-15T18:30:00',
+      envelopePromptEs: 'TOCA EL SELLO PARA ABRIR',
+      envelopePromptEn: 'TAP THE SEAL TO OPEN',
+      envelopeNoteEs: 'Quiero celebrar este sueño contigo',
+      envelopeNoteEn: 'I want to celebrate this dream with you',
+      envelopeFooterEs: 'UNA INVITACIÓN PARA TI',
+      welcomeEyebrowEs: 'UN SUEÑO HECHO REALIDAD',
+      welcomeHeadlineEs: 'Hay momentos que brillan para siempre.',
+      quoteEs: 'Mis XV años serán un sueño hecho realidad, y quiero que formes parte de este capítulo único en mi vida.',
+      quoteEn: 'My quinceañera will be a dream come true, and I want you to be part of this unique chapter of my life.',
+      parents: ['Carlos Mendoza Rivas', 'Gabriela Siles Ortega'],
+      godparents: ['Ricardo Paredes', 'Sofía Alarcón'],
+      ceremony: { titleEs: 'La ceremonia', titleEn: 'The ceremony', place: 'Basílica Menor de San Lorenzo', time: '18:30', address: 'Plaza 24 de Septiembre, Santa Cruz de la Sierra' },
+      reception: { titleEs: 'La celebración', titleEn: 'The celebration', place: 'Quinta Jardín Esmeralda', time: '20:00', address: 'Av. Principal Urubó Norte, Santa Cruz de la Sierra' },
+      itinerary: [
+        { time: '18:30', labelEs: 'Misa', labelEn: 'Mass' },
+        { time: '20:00', labelEs: 'Recepción', labelEn: 'Reception' },
+        { time: '20:45', labelEs: 'Cóctel', labelEn: 'Cocktail' },
+        { time: '21:30', labelEs: 'Cena', labelEn: 'Dinner' },
+        { time: '22:20', labelEs: 'Vals', labelEn: 'Waltz' },
+        { time: '23:30', labelEs: 'Baile', labelEn: 'Party' }
+      ],
+      dressCodeEs: 'Formal · Color verde esmeralda reservado para la quinceañera',
+      dressCodeEn: 'Formal · Emerald green reserved for the quinceañera',
+      infoEs: 'Celebración reservada para adultos. Favor confirmar asistencia en el boleto digital.',
+      infoEn: 'Adults-only celebration. Please confirm attendance in your digital pass.',
+      hashtag: '#XVValeria2027',
+      bank: 'Banco Económico · 4027 6657 1234 4321',
+      guestName: 'Laura Mendoza',
+      passes: 6,
+      galleryStyle: 'arch-carousel',
+      galleryCaptions: ['Un sueño en esmeralda', 'Palacio colonial', 'Detalles en oro', 'Luz de gala', 'Rosas blancas', 'Por siempre XV'],
+      closingEs: 'Una noche para atesorar',
+      closingEn: 'A night to treasure',
+      iconType: 'rose'
+    }
+  },
+  {
+    id: 'jairo-xv',
+    category: 'xv',
+    flagship: true,
+    num: '03',
     name: 'Jairo XV · Caballero Real',
     shortName: 'Jairo',
     paletteLabel: 'Carmesí, fuego y oro',

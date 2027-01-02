@@ -19,11 +19,10 @@
     el.setAttribute('rel', 'noopener noreferrer');
   });
 
-  // Estado: iniciar en índice 1 en XV años para mostrar las 3 plantillas reales juntas:
-  // Lidia (izq.) · Jairo XV Caballero Real (centro en vivo) · Estela Libro 3D (der.)
+  // Estado: iniciar siempre en índice 0 en XV años para mostrar Lidia XV Rojo Vino en primer lugar al centro
   let carouselCat = 'xv';
   let gridCat = 'xv';
-  let activeIndex = 1;
+  let activeIndex = 0;
 
   // Animación tipográfica carácter por carácter en el título del Hero (igual a Edición de Video)
   const heroTitleEl = document.getElementById('invHeroTitle');
@@ -176,7 +175,7 @@
               silenceDocumentAudio(doc);
               autoTimers.push(setTimeout(runJairoScroll, 1400));
             }, 1500));
-          } else if (tpl.id === 'lidia-xv') {
+          } else if (tpl.id === 'lidia-xv' || tpl.id === 'valeria-xv') {
             // Simulación humana pausada: tocar sello -> esperar apertura completa del sobre
             // + transición completa de textos de portada + 1.2s de pausa antes de desplazar cada sección
             let tourStarted = false;
@@ -403,7 +402,7 @@
   document.querySelectorAll('#escena .inv-cat-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       carouselCat = btn.dataset.cat;
-      activeIndex = carouselCat === 'xv' ? 1 : 0;
+      activeIndex = 0;
       document.querySelectorAll('#escena .inv-cat-btn').forEach((b) => {
         const on = b === btn;
         b.classList.toggle('is-active', on);
@@ -506,6 +505,7 @@
   /* ---------------- VISOR INTERACTIVO FULLSCREEN ---------------- */
   const viewer = document.getElementById('demoViewer');
   const dvBackdrop = document.getElementById('demoViewerBackdrop');
+  const dvDot = document.getElementById('dvDot');
   const dvBadge = document.getElementById('dvBadge');
   const dvName = document.getElementById('dvName');
   const dvStage = document.getElementById('dvStage');
@@ -515,7 +515,9 @@
   const dvDeviceMobile = document.getElementById('dvDeviceMobile');
   const dvDeviceDesktop = document.getElementById('dvDeviceDesktop');
   const dvLangBtn = document.getElementById('dvLangBtn');
+  const dvLangLabel = document.getElementById('dvLangLabel');
   const dvReplayBtn = document.getElementById('dvReplayBtn');
+  const dvReplayLabel = document.getElementById('dvReplayLabel');
 
   let currentDemoTpl = null;
   let currentLang = 'es';
@@ -545,7 +547,7 @@
       lang: currentLang,
       onToggleLang: (nextLang) => {
         currentLang = nextLang;
-        dvLangBtn.textContent = currentLang === 'es' ? 'ES / EN' : 'EN / ES';
+        if (dvLangLabel) dvLangLabel.textContent = currentLang === 'es' ? 'ES / EN' : 'EN / ES';
       }
     });
   }
@@ -556,7 +558,13 @@
     stopCarouselAutoDemo();
     currentDemoTpl = tpl;
     currentLang = 'es';
-    dvLangBtn.textContent = 'ES / EN';
+    if (dvLangLabel) dvLangLabel.textContent = 'ES / EN';
+    if (dvLangBtn) dvLangBtn.hidden = tpl.id === 'jairo-xv';
+    if (dvReplayLabel) dvReplayLabel.textContent = tpl.engine === 'libro-3d' ? 'Cerrar libro' : 'Cerrar sobre';
+    if (dvDot) {
+      dvDot.style.background = tpl.dotColor || '#9b203c';
+      dvDot.style.color = tpl.dotColor || '#9b203c';
+    }
     dvBadge.textContent = `${tpl.category === 'xv' ? 'XV AÑOS' : tpl.category === 'bautizo' ? 'BAUTIZO' : 'BODA'} · ${tpl.paletteLabel.toUpperCase()}`;
     dvName.textContent = tpl.name;
     dvWaBtn.href = waUrl(makeWaMessage(tpl));
@@ -593,17 +601,19 @@
     dvStage.classList.toggle('is-desktop', mode === 'desktop');
     dvDeviceMobile.classList.toggle('is-active', mode === 'mobile');
     dvDeviceDesktop.classList.toggle('is-active', mode === 'desktop');
+    dvDeviceMobile.setAttribute('aria-selected', String(mode === 'mobile'));
+    dvDeviceDesktop.setAttribute('aria-selected', String(mode === 'desktop'));
   }
 
   dvDeviceMobile.addEventListener('click', () => setDevice('mobile'));
   dvDeviceDesktop.addEventListener('click', () => setDevice('desktop'));
   dvLangBtn.addEventListener('click', () => {
     currentLang = currentLang === 'es' ? 'en' : 'es';
-    dvLangBtn.textContent = currentLang === 'es' ? 'ES / EN' : 'EN / ES';
+    if (dvLangLabel) dvLangLabel.textContent = currentLang === 'es' ? 'ES / EN' : 'EN / ES';
     if (currentDemoTpl) {
       const liveFrame = dvCanvas.querySelector('.dv-live-iframe');
       if (liveFrame && liveFrame.contentDocument) {
-        const langBtn = liveFrame.contentDocument.querySelector(`[data-lang="${currentLang}"], .idioma__btn[data-lang="${currentLang}"]`);
+        const langBtn = liveFrame.contentDocument.querySelector(`[data-idioma-opcion="${currentLang}"], [data-lang="${currentLang}"], .idioma__btn[data-lang="${currentLang}"]`);
         if (langBtn) langBtn.click();
         return;
       }

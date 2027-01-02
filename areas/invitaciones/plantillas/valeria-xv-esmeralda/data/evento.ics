@@ -1,0 +1,11 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CRY Studio//Invitacion XV Valeria//ES
+BEGIN:VEVENT
+SUMMARY:XV de Valeria
+DTSTART:20270515T223000Z
+DTEND:20270516T070000Z
+LOCATION:Basílica Menor de San Lorenzo & Quinta Jardín Esmeralda, Santa Cruz de la Sierra
+DESCRIPTION:Misa 6:30 p. m. en Basílica Menor de San Lorenzo. Recepción 8:00 p. m. en Quinta Jardín Esmeralda, Urubó.
+END:VEVENT
+END:VCALENDAR
